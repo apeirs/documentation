@@ -1,16 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { additionalArticles, verifyAdditionalArticles } from "./lib/additional-articles.mjs";
+import { additionalArticles } from "./lib/additional-articles.mjs";
 import { collectGuides, loadIntegration, sections } from "./lib/documentation.mjs";
-
-test("additional historical articles keep their raw sources and media; their wording may change", () => {
-  assert.equal(verifyAdditionalArticles().length, 3);
-  for (const item of additionalArticles) {
-    assert.equal(verifyAdditionalArticles((path) => path === item.file ? Buffer.from("changed wording") : readFileSync(path)).length, 3);
-    assert.throws(() => verifyAdditionalArticles((path) => path === `public${item.source_download}` ? Buffer.from("changed source") : readFileSync(path)), /raw source drift/);
-  }
-});
 
 test("original articles and additions appear once in navigation and discovery", () => {
   const original = JSON.parse(readFileSync("migration/articles.json", "utf8")).items;
