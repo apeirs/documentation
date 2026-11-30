@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 // Articles written for this site after the wiki recovery (src/data/new-articles.json). They are
-// listed apart from the recovered articles: they have no source in the old wiki, so the source
-// checks, receipts and old addresses do not apply. A documentation reviewer approves each change.
+// listed apart from the recovered articles: they have no source in the old wiki and no old
+// address. A documentation reviewer approves each change.
 export const newArticlesManifest = JSON.parse(readFileSync("src/data/new-articles.json", "utf8"));
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

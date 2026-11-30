@@ -17,7 +17,7 @@ Issues and pull requests are public and stay visible. Do not include wallet seed
 
 ## What happens next
 
-A reviewer or maintainer reads each report. A correction that holds up becomes a pull request that names the report. A pull request that changes an article is labelled and checked automatically; a documentation reviewer then accepts the final wording and approves it, and a maintainer merges it. Merging publishes the change, and the article names it with a link to its pull request. The [contributor guide](https://github.com/bisq-network/documentation/blob/main/CONTRIBUTING.md#how-a-change-reaches-the-site) explains each step.
+A reviewer or maintainer reads each report. A correction that holds up becomes a pull request that names the report. A pull request that changes an article is labelled and checked automatically; a documentation reviewer then approves the final wording, and a maintainer merges it. Merging publishes the change, and the article is marked as edited, with a link to its history on GitHub. The [contributor guide](https://github.com/bisq-network/documentation/blob/main/CONTRIBUTING.md#how-a-change-reaches-the-site) explains each step.
 
 ## What to review
 

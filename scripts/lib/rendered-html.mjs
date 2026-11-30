@@ -1,4 +1,4 @@
-// The rendered HTML of an article as a tree, for the fidelity gate.
+// The rendered HTML of an article as a tree, for the build checks.
 //
 // Rendered output (scripts/lib/render-markdown.mjs) is parsed with the HTML5 parser
 // of the Markdown processor the site uses (Sätteri's htmlToHast), so elements,
@@ -6,14 +6,10 @@
 // from the same library's serializer, so every element has one canonical start tag:
 // lowercase names, double-quoted values, attributes in a fixed (sorted) order.
 //
-// Two comparisons use these trees:
-// - formatDifference (scripts/lib/markdown-format.mjs): a converted Markdown article
-//   against the HTML it was converted from, after the narrow normalization in
-//   normalizeFormat (attribute order, whitespace a browser does not display, and
-//   Starlight's dir="auto" on inline code). Nothing else is normalized; the site's
-//   heading links are on both pages and must match.
-// - the accepted-edit structure checks in scripts/check-source-fidelity.mjs, on the
-//   exact trees (attribute order aside).
+// scripts/check-rendered-articles.mjs and the template and section checks compare
+// these trees. normalizeFormat (attribute order, whitespace a browser does not
+// display, Starlight's dir="auto" on inline code) is what the Markdown conversion
+// was checked with.
 import { createHash } from "node:crypto";
 import { loadSatteri } from "./render-markdown.mjs";
 

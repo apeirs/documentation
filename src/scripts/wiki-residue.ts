@@ -1,6 +1,6 @@
 /*
  * Recovery markers and wiki residue inside the article, made readable after the page loads. The
- * server HTML, which the fidelity gate checks, stays as it is; without scripts the article shows as
+ * server HTML stays as it is; without scripts the article shows as
  * before. Only how the text is laid out changes, never its words.
  * - A lost link ("label [unresolved link: Target]") reads as its words with a dotted underline and a
  *   small button that says the original link could not be restored and names its target; a link to a

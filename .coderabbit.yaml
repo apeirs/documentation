@@ -51,13 +51,9 @@ reviews:
       mode: "off" # not a code base that uses docstrings
 
   # Exclusions only: an include pattern would restrict the review to the
-  # matching files. Everything listed is immutable or generated. Files that
-  # people edit during review (review/PROPOSAL-INDEX.md, review/proposal-coverage.json,
-  # migration/accepted-edits.json and its receipts in migration/accepted-edits/,
-  # migration/source-formatting.json,
+  # matching files. Everything listed is a record of the recovery or generated.
+  # Files that people edit (review/PROPOSAL-INDEX.md, review/proposal-coverage.json,
   # migration/source-review-notes.json and the small repair records) stay in scope.
-  # So does the restoration receipt, migration/restoration-fidelity.json: any change
-  # to it must draw a comment (see path_instructions).
   path_filters:
     # Immutable comparison snapshot of the earlier AI-edited guides.
     - "!review/ai-edited/**"
@@ -87,9 +83,9 @@ reviews:
   path_instructions:
     - path: "src/content/docs/wiki/**"
       instructions: |
-        These files are original Bisq wiki articles, restored word for word. The
-        wording is canonical. scripts/check-source-fidelity.mjs rejects any change
-        to the article text unless a human-reviewed accepted-edit receipt exists.
+        These files are original Bisq wiki articles, restored word for word.
+        Changes to them are decided by the documentation reviewers, whose
+        approval GitHub requires before a change merges.
 
         Never suggest rewording, restyling, restructuring, reordering, tone,
         grammar, spelling, punctuation, capitalization or terminology changes,
@@ -118,16 +114,10 @@ reviews:
 
     - path: "scripts/**"
       instructions: |
-        Check that the source-fidelity gate is not weakened. That covers
-        scripts/check-source-fidelity.mjs, scripts/lib/accepted-edits.mjs and the
-        other check-*.mjs scripts. Flag any change that:
+        Check that the build checks are not weakened (the check-*.mjs scripts
+        and their libraries in scripts/lib/). Flag any change that:
         - skips, loosens or removes an assertion or a hash comparison;
-        - lets an article body change without a reviewed accepted-edit receipt in
-          migration/accepted-edits/;
-        - lets an approval count from someone who is not a reviewer listed in the
-          base's migration/accepted-edits.json;
-        - rewrites or rehashes a restoration receipt, a raw export or a snapshot
-          so that a check passes;
+        - rehashes a raw export or a recovered image so that a check passes;
         - catches and ignores an error, or turns a failure into a warning.
 
         Check that tests change along with the code: new or changed behaviour needs
@@ -147,48 +137,21 @@ reviews:
         Check that actions are pinned: a full commit SHA, never a branch or an
         unpinned tag such as @main or @latest.
 
-        Check that the required `check` job keeps running `npm ci`, `npm test`, the
-        source-fidelity gate with `--awaiting-receipt-base` and
-        `npm run build:after-fidelity` (everything `npm run build` runs after the
-        gate), so that the gate and the build stay required for every pull request.
-        The base directory reaches the gate only through that flag, never through
-        an environment variable or default, because `npm run build` and pages.yml
-        must stay strict. The `receipts` job must keep failing while any article
-        awaits a receipt.
+        Check that the required `check` job keeps running `npm ci`, `npm test`,
+        `npm run lint:css` and `npm run build`, so that the tests and the build stay
+        required for every pull request.
 
     - path: "package.json"
       instructions: |
-        The `build` script runs the source-fidelity gate, then
-        `npm run build:after-fidelity` with the other check scripts, and `test`
-        lists the test files explicitly. Flag any change
-        that removes or reorders those gate steps, or drops a test file from the
-        list.
+        The `build` script runs the check scripts around the Astro build, and
+        `test` lists the test files explicitly. Flag any change that removes a
+        check step or drops a test file from the list.
 
     - path: "migration/restoration-fidelity.json"
       instructions: |
-        This file is the restoration receipt: the hashes of the preserved original
-        articles. It must not change in any pull request. Flag every modification
-        as a problem, and quote the changed slugs or hashes. State that
-        restoration receipts are never rehashed or edited to make a check pass;
-        accepted wording changes go through receipts in migration/accepted-edits/ instead.
-
-    - path: "migration/accepted-edits.json"
-      instructions: |
-        The settings for accepted-edit receipts: `required_approvals` and the
-        `reviewers` whose approval counts. Flag any change that lowers
-        `required_approvals` or adds or removes a reviewer, and say that such a
-        change needs the maintainers' explicit agreement. It must not hold the
-        receipts themselves.
-
-    - path: "migration/accepted-edits/**"
-      instructions: |
-        Each file is a receipt for one human-approved wording change to one
-        article, named <slug>.pr-<number>.json, and the only way an article body
-        may differ from the preserved original. Flag any change that edits or
-        removes an existing receipt, or adds a receipt whose `pull_request` does
-        not point to this pull request, whose approvals are not reviewers other
-        than the author, or whose `summary` reads like an endorsement or does not
-        describe the change.
+        The hashes of the restored original articles, as recovered. They record
+        the restoration and are not updated when an article changes. Flag every
+        modification and quote the changed slugs or hashes.
 
   tools:
     # They would flag original wiki prose and markup as wording or style issues.

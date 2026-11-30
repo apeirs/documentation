@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import { frontmatterTitle, markdownHeadings, verifyNewArticles } from "./lib/new-articles.mjs";
 import { collectGuides, newArticles, sections } from "./lib/documentation.mjs";
 import { productEvidence } from "./lib/product-evidence.mjs";
@@ -54,4 +55,12 @@ test("the listed new articles appear once in the sidebar", () => {
     assert.equal(guides[0].directory, article.directory);
     assert.equal(sections.find((section) => section.directory === article.directory).articles.filter((entry) => entry.route === article.route).length, 1);
   }
+});
+
+test("every article file is a recovered article, an additional one or a listed new one", () => {
+  const recovered = JSON.parse(readFileSync("migration/articles.json", "utf8")).items.map((entry) => entry.slug);
+  const additional = JSON.parse(readFileSync("migration/additional-articles.json", "utf8")).items.map((entry) => entry.slug);
+  const known = new Set([...recovered, ...additional, ...newArticles.map((entry) => entry.slug)].map((slug) => `${slug}.md`));
+  const unlisted = readdirSync("src/content/docs/wiki").filter((name) => !known.has(name));
+  assert.deepEqual(unlisted, [], "list a new article in src/data/new-articles.json");
 });

@@ -9,8 +9,8 @@ import { templateHtmlProblem } from "./lib/template-html.mjs";
 
 // The placements are counted on each article's rendered page, where
 // src/components/SourceHistory.astro replaces them, so Markdown articles count as well.
-// The renderings are preserved materials (scripts/lib/immutable-materials.mjs); as a
-// second line, the HTML they put into articles may use only the elements and
+// The renderings change only with a documentation reviewer's approval (migration/**); as
+// a second line, the HTML they put into articles may use only the elements and
 // attributes that historical templates need, links only to http(s), relative or
 // same-page targets and images only from the recovered media.
 const parse = await htmlParser();

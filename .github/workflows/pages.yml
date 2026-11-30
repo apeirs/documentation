@@ -2,7 +2,8 @@ name: Build and deploy documentation
 
 # Publishes main to GitHub Pages after every merge, and when run by hand (Actions → Run workflow, for
 # a re-deploy after changing the site address). Changes reach main only through pull requests that
-# passed `check` and `receipts`; the build here checks again and fails on any unaccepted wording.
+# passed `check` (and, for articles, were approved by a documentation reviewer); the build here tests
+# and builds main again before deploying.
 on:
   push:
     branches: [main]

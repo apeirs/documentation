@@ -6,7 +6,7 @@ Before publication, review the exact changes, the source preservation checks and
 
 ## Publish source updates
 
-Changes reach `main` only through pull requests: `main` accepts no direct push, and a pull request merges only with green `check` and `receipts` checks, as a merge commit, and, when it changes an article or `migration/`, with a documentation reviewer's approval. [CONTRIBUTING.md](CONTRIBUTING.md#how-a-change-reaches-the-site) describes each step. Merging also deploys the change: whatever reaches `main` is published.
+Changes reach `main` only through pull requests: `main` accepts no direct push, and a pull request merges only with a green `check`, as a merge commit, and, when it changes an article, `migration/` or an image in `public/media/`, with a documentation reviewer's approval. [CONTRIBUTING.md](CONTRIBUTING.md#how-a-change-reaches-the-site) describes each step. Merging also deploys the change: whatever reaches `main` is published.
 
 ## Deploy the website
 

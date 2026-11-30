@@ -10,7 +10,7 @@ import { beforeYouStartFor } from "../../scripts/lib/before-you-start.mjs";
 import notes from "../../migration/source-review-notes.json";
 import backupCheck from "../data/backup-check.json";
 import navigation from "../data/navigation.json";
-import { acceptedEditsFor, pullRequestLabel } from "../../scripts/lib/accepted-edits.mjs";
+import { articleHistoryUrl, editedSinceRestoration } from "../../scripts/lib/article-edits.mjs";
 import { articlePageContent } from "../../scripts/lib/article-page.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
@@ -30,7 +30,7 @@ const guide = article ? collectGuides().find((item) => item.slug === article.slu
 const topic = sections.find((section) => section.directory === guide?.directory)?.label;
 const products = article ? productEvidence(article) : newArticle ? productEvidence(newArticle) : [];
 // The page shows the rendered article after the string replacements in
-// scripts/lib/article-page.mjs; the fidelity gate checks the same result.
+// scripts/lib/article-page.mjs; scripts/check-rendered-articles.mjs checks the built pages against it.
 const page = articlePageContent(await Astro.slots.render("default"), id, import.meta.env.BASE_URL);
 const { links, templates } = page;
 const unresolvedSections = page.sections.unresolved;
@@ -45,7 +45,7 @@ const gaps = [
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
 const images = page.media.images;
-const edits = article ? acceptedEditsFor(article.slug) : [];
+const edited = article ? editedSinceRestoration(article.slug) : false;
 const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
 ---
 {languages && <nav class="language-switch" aria-label="Language versions" data-pagefind-ignore>
@@ -85,8 +85,8 @@ const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
 {article && <section class="source-history" data-pagefind-ignore aria-labelledby="docs-source-history">
   <h2 id="docs-source-history">Source and history</h2>
-  <p>{edits.length
-    ? `This article keeps its recovered headings and available images. Some wording was changed after restoration in the pull request${edits.length === 1 ? "" : "s"} listed below; the original wikitext keeps the earlier wording.`
+  <p>{edited
+    ? "This article was changed after restoration; its history on GitHub lists each change, and the original wikitext keeps the earlier wording."
     : "This article keeps its recovered wording, headings, step order and available images."} Formatting and links are adapted for this site. {article.recovery_note || (inBackup ? "The restored revision is identical to the latest revision in the wiki's full backup of 19 October 2026." : "")}</p>
   <dl>
     <dt>Original page</dt><dd><a href={article.original_url}>{article.title}</a></dd>
@@ -95,7 +95,7 @@ const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
     <dt>Snapshot</dt><dd>{article.snapshot_label || "18 October 2026"}</dd>
     {/* src/data/backup-check.json: the restored revision checked against the wiki's full backup. */}
     <dt>Full wiki backup</dt><dd>{inBackup ? "Matches the latest revision (19 October 2026 backup, checked 20 November 2026)" : "Not in the 19 October 2026 backup; recovered from another source"}</dd>
-    {edits.length > 0 && <><dt>Edited after restoration</dt><dd><ul class="source-edits">{edits.map((edit) => <li>{date(edit.accepted_on)} · {edit.summary} · <a href={edit.pull_request}>{pullRequestLabel(edit.pull_request)}</a></li>)}</ul></dd></>}
+    {edited && <><dt>Edited after restoration</dt><dd><a href={articleHistoryUrl(article.slug)}>Changes on GitHub</a></dd></>}
     <dt>Source files</dt><dd><a href={`${base}${article.source_download}`}>Original wikitext</a> · <a href={`${base}${article.source_metadata}`}>Revision metadata</a></dd>
     {images.length > 0 && <><dt>Image references</dt><dd>{images.filter((image) => image.asset_path).length} recovered, {images.filter((image) => !image.asset_path).length} missing{images.some((image) => image.status === "partial") && ` (${images.filter((image) => image.status === "partial").length} recovered as thumbnails or partial files)`} · <a href={`${base}/recovered-media/`}>Media catalogue</a></dd></>}
     <dt>Recovery gaps</dt><dd>{gaps.length ? gaps.join(" · ") : "None"}</dd>
