@@ -1,4 +1,5 @@
-# Values and blocks of text that several articles share, kept in one place.
+# Values and blocks of text that several articles share, kept in one place. The site lists them,
+# with the articles that use each, on its Shared values page (/shared-values/).
 #
 # An article shows one by its name in double braces, as on the old wiki: {{MaxTradeSizeBisq1}}.
 # A block with parameters takes them after the name, separated by |:
@@ -9,10 +10,22 @@
 # - value: a short text, shown where the name is written.
 # - file: a block of HTML in src/data/shared-blocks/, shown in place of the name.
 # - inline: true for a block shown inside a sentence.
+# - source (optional): one https:// link where the value can be checked.
+# - checked (optional): the date it was last checked against that source, YYYY-MM-DD.
 #
 # Changing an entry changes every article that uses it: npm run build lists them under
 # "Shared values", and the build fails for a name that is not here or an entry no article uses.
 # These are the Bisq wiki's templates as captured on 14 October 2026.
+#
+# To add a value, copy these lines below the last entry that has a value:, remove the # at
+# the start of each line, keep the two spaces before value:, description:, source: and checked:,
+# and fill in the quotes. Then write {{TheName}} in at least one article in the same pull request.
+#
+# - name: "TheName"
+#   value: "what readers should see, for example 0.0624 BTC"
+#   description: "One line: what the value is and where it comes from."
+#   source: "https://github.com/bisq-network/... (optional)"
+#   checked: "2026-11-30"
 
 - name: "MaxTradeSizeBisq1"
   value: "0.0624 BTC"

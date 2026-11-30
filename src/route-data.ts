@@ -11,7 +11,7 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   const { entry } = route;
   const id = entry.id.replace(/\.(md|mdx)$/, "");
   // All originals remain searchable; directories and provenance would duplicate results.
-  if (id.startsWith("browse/") || ["browse", "review", "categories/teams"].includes(id)) {
+  if (id.startsWith("browse/") || ["browse", "review", "shared-values", "categories/teams"].includes(id)) {
     entry.data.pagefind = false;
   }
   // The header shows the Bisq logo next to the site title "Documentation"; a browser tab or a link
