@@ -21,7 +21,7 @@ for (const section of sections) {
   await writeFile(`src/content/docs/browse/${section.directory}.md`, frontmatter(section.label, section.intro, noContents) + body);
 }
 const groups = sections.map((section) => `- [${section.label}](${section.directory}/) (${section.count}): ${section.intro}`);
-await writeFile("src/content/docs/browse/index.md", frontmatter("Browse the documentation", "Browse the original Bisq Wiki articles by topic or title.") + `Find articles by topic or name, or use the [complete title index](all/).\n\n## Browse by subject\n\n${groups.join("\n")}\n\n## Saved wiki links\n\nExported wiki paths such as \`/Finding_your_mediator\` and \`/Last_resort_restore\` open the corresponding original articles. Links to the previous edited guides lead to the relevant originals or a list of their source articles.\n\n## Contribute\n\nSee [Help improve this documentation](../review/) to report a correction or propose a new article.\n`);
+await writeFile("src/content/docs/browse/index.md", frontmatter("Browse the documentation", "Browse the original Bisq Wiki articles by topic or title.") + `Find articles by topic or name, or use the [complete title index](all/).\n\n## Browse by subject\n\n${groups.join("\n")}\n\n## Saved wiki links\n\nExported wiki paths such as \`/Finding_your_mediator\` and \`/Last_resort_restore\` open the corresponding original articles.\n\n## Contribute\n\nSee [Help improve this documentation](../review/) to report a correction or propose a new article.\n`);
 await rm("src/content/docs/browse/all.md", { force: true });
 await writeFile("src/content/docs/browse/all.mdx", frontmatter("All articles", "Browse Bisq documentation by title, topic or product.", "tableOfContents: false\n") + `import ArticleDirectory from "../../../components/ArticleDirectory.astro";\n\n<ArticleDirectory />\n\n<span id="former-wiki-titles"></span><span id="guides-and-reference"></span>\n`);
 
@@ -33,7 +33,7 @@ for (const [oldDirectory, directory] of [["payment-methods", "payments"], ["cont
   const body = directory === "payments" ? hubIntro(section) : `This topic is now listed under [${section.label}](../${directory}/).\n\n${topicList(section)}\n\n[Browse all articles](../all/)\n`;
   await writeFile(`src/content/docs/browse/${oldDirectory}.md`, frontmatter(section.label, section.intro, noContents) + body);
 }
-const taxonomy = JSON.parse(await readFile("migration/taxonomy.json", "utf8")).items;
+const taxonomy = JSON.parse(await readFile("src/data/product-groups.json", "utf8")).items;
 for (const product of ["bisq-1", "bisq-2"]) {
   const titles = new Set(taxonomy.filter((item) => item.topics.includes(product)).map((item) => item.title));
   const label = product === "bisq-1" ? "Bisq 1" : "Bisq 2";

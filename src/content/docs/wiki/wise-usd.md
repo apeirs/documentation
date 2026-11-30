@@ -33,7 +33,7 @@ Wise itself is a web- and app-based money transfer service supporting multiple c
   - [Sending US dollars to countries outside the US](https://wise.com/help/articles/2946451/sending-usd-to-countries-outside-the-us)
   - [What countries can I send USD to?](https://wise.com/help/articles/2974947/what-countries-can-i-send-usd-to)
 - **Maximum Trade Duration:** 4 days.
-- **Maximum BTC Limit (Bisq v1):** <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+- **Maximum BTC Limit (Bisq v1):** {{MaxTradeSizeBisq1}}.
 - **[Account Signing](../account-limits/) Required:** No.
 
 <span class="wiki-legacy-anchor" id="Setup" aria-hidden="true">
@@ -63,7 +63,7 @@ Once your external Wise account is ready:
 6. (Optional) Add a custom **Account Name** visible only to you (e.g., \"Wise-USD - John Doe\") for easier management if you have multiple accounts.
 7. Click **Save New Account**.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/29b8fc57907033c260aed21aa820f83a5caf08fda9f4dd6a0d80e6353549e588.png"><img alt="Selecting 'Wise-USD' when adding a new National Currency Account in Bisq v1." decoding="async" height="2590" loading="lazy" src="../../media/wiki/29b8fc57907033c260aed21aa820f83a5caf08fda9f4dd6a0d80e6353549e588.png" width="4320"></a><figcaption>Selecting 'Wise-USD' when adding a new National Currency Account in Bisq v1.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/29b8fc57907033c260aed21aa820f83a5caf08fda9f4dd6a0d80e6353549e588.png"><img alt="Selecting 'Wise-USD' when adding a new National Currency Account in Bisq v1." decoding="async" height="2590" loading="lazy" src="../../media/wiki/29b8fc57907033c260aed21aa820f83a5caf08fda9f4dd6a0d80e6353549e588.png" width="4320"></a><figcaption>Selecting 'Wise-USD' when adding a new National Currency Account in Bisq v1.</figcaption></figure>&#10;<div>&#10;</div>
 
 <aside class="wiki-admonition" role="note">
 

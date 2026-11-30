@@ -25,7 +25,7 @@ test("articles are the Markdown files in src/content/docs/wiki/, and each opens 
     assert.ok(existsSync(new URL(editUrl(file.path)).pathname.replace("/bisq-network/documentation/edit/main/", "")));
   }
   // The additional historical articles are articles like any other.
-  for (const item of JSON.parse(readFileSync("migration/additional-articles.json", "utf8")).items) {
+  for (const item of JSON.parse(readFileSync("src/data/wiki-articles-historical.json", "utf8")).items) {
     assert.equal(articleFile(`src/content/docs/wiki/${item.slug}.md`)?.slug, item.slug);
   }
 });
@@ -88,7 +88,7 @@ test("the issue forms take the prefilled fields and keep the public-issue warnin
     ["textarea", "outline", false],
     ["textarea", "sources", false],
   ]);
-  const sections = JSON.parse(readFileSync("migration/nav-groups.json", "utf8")).groups.map((group) => group.label);
+  const sections = JSON.parse(readFileSync("src/data/article-groups.json", "utf8")).groups.map((group) => group.label);
   assert.equal(sections.length, 10);
   assert.deepEqual(field(proposal, "section").attributes.options, sections, "the sidebar's sections, in order");
   // An id of "title" would collide with the issue title's own query parameter.

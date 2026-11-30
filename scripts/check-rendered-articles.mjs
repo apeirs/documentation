@@ -3,8 +3,8 @@
 // - The build checks render articles offline with scripts/lib/render-markdown.mjs (it
 //   uses Astro internals). Compare that with the HTML the build itself rendered for
 //   every wiki article, read from the build's content store.
-// - Each built article page must show exactly that render after the page's string
-//   replacements (scripts/lib/article-page.mjs), and its article's IDs must be unique
+// - Each built article page must show exactly that render, with the hidden table rows the
+//   page adds for search (scripts/lib/article-page.mjs), and its article's IDs must be unique
 //   on the page. What runs or loads outside the content must be the same on every
 //   article page.
 // - Nothing else may take an article's place or an old wiki address: only known page
@@ -27,7 +27,6 @@ import { pathToFileURL } from "node:url";
 import { articlePageContent } from "./lib/article-page.mjs";
 import { builtArticleProblems, docsEntryProblems, pageChromeProblems, pageFileProblems, publicFileProblems } from "./lib/built-pages.mjs";
 import { loadIntegration } from "./lib/documentation.mjs";
-import { loadEditedRouteAliases } from "./lib/edited-route-aliases.mjs";
 import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
 import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
 import { buildRecoveredAliasRoutes } from "./lib/recovered-link-aliases.mjs";
@@ -36,8 +35,6 @@ import { documentParser, htmlParser } from "./lib/rendered-html.mjs";
 
 const storePath = "node_modules/.astro/data-store.json";
 const dist = resolve(process.env.DOCS_DIST || "dist");
-// The base path the build used (import.meta.env.BASE_URL), as astro.config.mjs sets it.
-const base = process.env.DOCS_BASE || "/";
 const filesBelow = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? filesBelow(join(dir, entry.name)) : [join(dir, entry.name)]));
 try {
   if (!existsSync(storePath)) throw new Error(`${storePath} is missing; run astro build first`);
@@ -53,7 +50,7 @@ try {
   const parseFrontmatter = await loadFrontmatterParser();
   const integration = loadIntegration();
   const originals = buildPublicLegacyRoutes(integration);
-  const reserved = [...originals, ...buildRecoveredAliasRoutes(integration, originals), ...loadEditedRouteAliases(integration), ...recoveredCategoryRoutes()].map((route) => route.path);
+  const reserved = [...originals, ...buildRecoveredAliasRoutes(integration, originals), ...recoveredCategoryRoutes()].map((route) => route.path);
   const entries = [...docs.values()].map((entry) => ({ id: entry.id, filePath: entry.filePath, ...parseFrontmatter(readFileSync(entry.filePath, "utf8")) }));
   const stored = new Set(entries.map((entry) => entry.filePath));
   for (const file of filesBelow("src/content/docs").map((path) => relative(".", path)).sort()) {
@@ -78,7 +75,7 @@ try {
       differ.push(`${path}: the built page ${relative(".", pageFile)} is missing`);
       continue;
     }
-    const expected = parse(articlePageContent(rendered, id, base).content);
+    const expected = parse(articlePageContent(rendered));
     const page = parseDocument(readFileSync(pageFile, "utf8"));
     pages.set(relative(".", pageFile), page);
     const problems = expected.selfContained ? builtArticleProblems(page, expected.nodes) : [expected.problem];

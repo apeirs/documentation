@@ -7,11 +7,10 @@ import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import { collectGuides, sections, loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
 import { beforeYouStartFor } from "../../scripts/lib/before-you-start.mjs";
-import notes from "../../migration/source-review-notes.json";
-import backupCheck from "../data/backup-check.json";
+import notes from "../data/source-code-checks.json";
 import navigation from "../data/navigation.json";
-import { articleHistoryUrl, editedSinceRestoration } from "../../scripts/lib/article-edits.mjs";
 import { articlePageContent } from "../../scripts/lib/article-page.mjs";
+import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
 const route = id ? `/${id}/` : "/";
@@ -29,24 +28,13 @@ const languages = article ? navigation.languageVersions.find((group) => group.pa
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
 const topic = sections.find((section) => section.directory === guide?.directory)?.label;
 const products = article ? productEvidence(article) : newArticle ? productEvidence(newArticle) : [];
-// The page shows the rendered article after the string replacements in
-// scripts/lib/article-page.mjs; scripts/check-rendered-articles.mjs checks the built pages against it.
-const page = articlePageContent(await Astro.slots.render("default"), id, import.meta.env.BASE_URL);
-const { links, templates } = page;
-const unresolvedSections = page.sections.unresolved;
-// Recovery gaps as a short list: only the kinds the article has, each with its own plural.
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const gaps = [
-  templates.restored > 0 && count(templates.restored, "restored historical template", "restored historical templates"),
-  templates.unresolved > 0 && count(templates.unresolved, "unresolved template", "unresolved templates"),
-  links.unresolved > 0 && count(links.unresolved, "unresolved article link", "unresolved article links"),
-  unresolvedSections > 0 && count(unresolvedSections, "unresolved section", "unresolved sections"),
-].filter(Boolean);
+// The page shows the rendered article as its file has it, plus hidden table rows for search
+// (scripts/lib/article-page.mjs); scripts/check-rendered-articles.mjs checks the built pages against it.
+const content = articlePageContent(await Astro.slots.render("default"));
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
-const images = page.media.images;
-const edited = article ? editedSinceRestoration(article.slug) : false;
-const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
+// Every article from the wiki ends with where it comes from, linking to its file's history.
+const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${article.slug}.md` : undefined;
 ---
 {languages && <nav class="language-switch" aria-label="Language versions" data-pagefind-ignore>
   <span>Also in</span>
@@ -72,35 +60,13 @@ const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
   {topic && <span hidden data-pagefind-ignore data-pagefind-filter={`topic:${topic}`}></span>}
   {(products.length ? products : [{ label: "Product not stated" }]).map((product) => <span hidden data-pagefind-ignore data-pagefind-filter={`product:${product.label}`}></span>)}
 </>}
-<Default><Fragment set:html={page.content} /></Default>
+<Default><Fragment set:html={content} /></Default>
 {["browse", "browse/all"].includes(id) && <SavedWikiLink id="browse" />}
 {newArticle && <>
   {newTopic && <span hidden data-pagefind-ignore data-pagefind-filter={`topic:${newTopic}`}></span>}
   {(products.length ? products : [{ label: "Product not stated" }]).map((product) => <span hidden data-pagefind-ignore data-pagefind-filter={`product:${product.label}`}></span>)}
-  <section class="source-history" data-pagefind-ignore aria-labelledby="docs-source-history">
-    <h2 id="docs-source-history">About this article</h2>
-    <p>This article was written for this site and added on {date(`${newArticle.added}T00:00:00Z`)}. It is not from the original Bisq wiki. A documentation reviewer approves every change to it. <a href={`https://github.com/bisq-network/documentation/commits/main/${newArticle.file}`}>History of this article</a></p>
-  </section>
+  <p class="article-origin" data-pagefind-ignore><a href={`${REPOSITORY}/commits/main/${newArticle.file}`}>Written for this site, added {date(`${newArticle.added}T00:00:00Z`)}</a></p>
 </>}
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
-{article && <section class="source-history" data-pagefind-ignore aria-labelledby="docs-source-history">
-  <h2 id="docs-source-history">Source and history</h2>
-  <p>{edited
-    ? "This article was changed after restoration; its history on GitHub lists each change, and the original wikitext keeps the earlier wording."
-    : "This article keeps its recovered wording, headings, step order and available images."} Formatting and links are adapted for this site. {article.recovery_note || (inBackup ? "The restored revision is identical to the latest revision in the wiki's full backup of 19 October 2026." : "")}</p>
-  <dl>
-    <dt>Original page</dt><dd><a href={article.original_url}>{article.title}</a></dd>
-    <dt>Revision</dt><dd><a href={article.original_revision_url}>{article.revision_id}</a> · {date(article.revision_timestamp)}</dd>
-    <dt>Last recorded editor</dt><dd>{article.available_attribution?.username || "Not recorded"} <span class="source-note-origin">(not a complete author list)</span></dd>
-    <dt>Snapshot</dt><dd>{article.snapshot_label || "18 October 2026"}</dd>
-    {/* src/data/backup-check.json: the restored revision checked against the wiki's full backup. */}
-    <dt>Full wiki backup</dt><dd>{inBackup ? "Matches the latest revision (19 October 2026 backup, checked 20 November 2026)" : "Not in the 19 October 2026 backup; recovered from another source"}</dd>
-    {edited && <><dt>Edited after restoration</dt><dd><a href={articleHistoryUrl(article.slug)}>Changes on GitHub</a></dd></>}
-    <dt>Source files</dt><dd><a href={`${base}${article.source_download}`}>Original wikitext</a> · <a href={`${base}${article.source_metadata}`}>Revision metadata</a></dd>
-    {images.length > 0 && <><dt>Image references</dt><dd>{images.filter((image) => image.asset_path).length} recovered, {images.filter((image) => !image.asset_path).length} missing{images.some((image) => image.status === "partial") && ` (${images.filter((image) => image.status === "partial").length} recovered as thumbnails or partial files)`} · <a href={`${base}/recovered-media/`}>Media catalogue</a></dd></>}
-    <dt>Recovery gaps</dt><dd>{gaps.length ? gaps.join(" · ") : "None"}</dd>
-  </dl>
-  <p><a href={`${base}/recovery-status/`}>How the wiki was recovered and checked</a></p>
-</section>}
-{article && <script type="application/json" id="article-media-data" set:html={JSON.stringify(images.map((image) => ({ id: image.element_id, status: image.status, width: image.width, height: image.height }))).replace(/</g, "\\u003c")} />}
+{article && <p class="article-origin" data-pagefind-ignore><a href={history}>Originally published on the Bisq wiki</a></p>}
 {(article || newArticle) && <ArticleScripts />}

@@ -1,11 +1,10 @@
 ---
 import Icon from "./Icon.astro";
 // The body of the "About this page" card: the migration checks with their full text behind
-// "Show checks", and a link to the source. Corrections go through "Suggest an edit" in the title row. Where the wording comes
-// from is in the title's meta line, so it isn't repeated here. TableOfContents.astro shows the
+// "Show checks". Corrections go through "Suggest an edit" in the title row. TableOfContents.astro shows the
 // card in the right rail from 72rem up; PageTitle.astro shows it as a closed row under the title
 // below that; both only for articles with checks.
-import notes from "../../migration/source-review-notes.json";
+import notes from "../data/source-code-checks.json";
 import { loadIntegration } from "../../scripts/lib/documentation.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
@@ -34,5 +33,4 @@ const lastChecked = checks.map((note) => note.checked_at).sort().at(-1);
       <ul>{note.sources.map((source) => <li><a href={source.url}>{source.label}</a></li>)}</ul>
     </section>)}
   </details>}
-  <p class="about-links"><a href="#docs-source-history">Source and history</a></p>
 </div>}

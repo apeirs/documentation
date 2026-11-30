@@ -10,7 +10,7 @@ tableOfContents: false
 
 **Mining fees** are BTC paid to miners to include a BTC transaction into a block. The amount of BTC to be paid depends on a mining fee market driven by the amount of blocks produced by miners and demand for block space, and also the size of the transaction. This price is expressed in sat/vB or satoshis per byte. BTC transactions waiting to be included into a BTC block wait at the mempools of BTC nodes, and only those offering a higher sats/vB to miners will be included for every block. Mempool state can be seen at most blockchain explorers, like [mempool.space](http://www.mempool.space). Bisq use segwit addresses by default to save space on the blockchain and hence, mining fees.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/da2c84903ae48fda0d4858674428146cb1d4470864055a160a0bb43e807d65dd.png"><img alt="Mining fees 1.png" decoding="async" height="343" loading="lazy" src="../../media/wiki/da2c84903ae48fda0d4858674428146cb1d4470864055a160a0bb43e807d65dd.png" width="555"></a><figcaption>Mining fees 1.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/da2c84903ae48fda0d4858674428146cb1d4470864055a160a0bb43e807d65dd.png"><img alt="Mining fees 1.png" decoding="async" height="343" loading="lazy" src="../../media/wiki/da2c84903ae48fda0d4858674428146cb1d4470864055a160a0bb43e807d65dd.png" width="555"></a><figcaption>Mining fees 1.png</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="Mining_fees_to_trade" aria-hidden="true">
 </span>

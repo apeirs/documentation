@@ -58,8 +58,8 @@ test("the listed new articles appear once in the sidebar", () => {
 });
 
 test("every article file is a recovered article, an additional one or a listed new one", () => {
-  const recovered = JSON.parse(readFileSync("migration/articles.json", "utf8")).items.map((entry) => entry.slug);
-  const additional = JSON.parse(readFileSync("migration/additional-articles.json", "utf8")).items.map((entry) => entry.slug);
+  const recovered = JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items.map((entry) => entry.slug);
+  const additional = JSON.parse(readFileSync("src/data/wiki-articles-historical.json", "utf8")).items.map((entry) => entry.slug);
   const known = new Set([...recovered, ...additional, ...newArticles.map((entry) => entry.slug)].map((slug) => `${slug}.md`));
   const unlisted = readdirSync("src/content/docs/wiki").filter((name) => !known.has(name));
   assert.deepEqual(unlisted, [], "list a new article in src/data/new-articles.json");

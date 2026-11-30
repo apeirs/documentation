@@ -26,7 +26,7 @@ There are many options you can specify – [see the source code for a full list]
 
 ## How to Run {#how-to-run}
 
-<p>The template below shows the typical commands for launching Bisq from the command line on different operating systems. Replace `<code class="wiki-source-code" id="source-code-1">[OPTIONS]</code>` with any specific command-line options you wish to use for that session.</p>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Run_with_command_line_options]</strong> <code>{{Run_with_command_line_options|&lt;nowiki&gt;[OPTIONS]&lt;/nowiki&gt;}}</code></span>
+<p>The template below shows the typical commands for launching Bisq from the command line on different operating systems. Replace `<code class="wiki-source-code" id="source-code-1">[OPTIONS]</code>` with any specific command-line options you wish to use for that session.</p>&#10;{{Run_with_command_line_options|[OPTIONS]}}
 
 <span class="wiki-legacy-anchor" id="Alternative:_Persistent_Options" aria-hidden="true">
 </span>

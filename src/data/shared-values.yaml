@@ -1,0 +1,61 @@
+# Values and blocks of text that several articles share, kept in one place.
+#
+# An article shows one by its name in double braces, as on the old wiki: {{MaxTradeSizeBisq1}}.
+# A block with parameters takes them after the name, separated by |:
+# {{Run with command line options|--dumpDelayedPayoutTxs=true}}. In its file, {{{1}}} is the
+# first parameter and {{{2}}} the second. Underscores and spaces in a name are the same, and so
+# is a lower-case first letter. Inside code, double braces stay as they are.
+#
+# - value: a short text, shown where the name is written.
+# - file: a block of HTML in src/data/shared-blocks/, shown in place of the name.
+# - inline: true for a block shown inside a sentence.
+#
+# Changing an entry changes every article that uses it: npm run build lists them under
+# "Shared values", and the build fails for a name that is not here or an entry no article uses.
+# These are the Bisq wiki's templates as captured on 14 October 2026.
+
+- name: "MaxTradeSizeBisq1"
+  value: "0.0624 BTC"
+  description: "Displays the max trade size for Bisq 1 trade (keeping separate for more flexibility with Bisq 2 protocols)"
+- name: "MaxTradeSizeAltcoin"
+  value: "0.50 BTC"
+  description: "Displays the max trade size for altcoin trades in Bisq 1"
+- name: "MaxTradeSizeUnsigned"
+  value: ".002 BTC"
+  description: "Displays the max trade amount for an unsigned buyer."
+- name: "MinTradeSizeToBeSigned"
+  value: ".0005"
+  description: "Displays the min trade amount for an account to be signed"
+- name: "MaxBisqEasyTrade"
+  value: "the equivalent of 600 USD"
+  description: "Displays the max trade amount for a Bisq Easy trade"
+- name: "ArbitrationCompensationTable"
+  file: "ArbitrationCompensationTable.html"
+  description: "Warning about the Burning Men protocol and the table of how arbitration cases are compensated."
+- name: "BSQ Token Intro"
+  file: "BSQ_Token_Intro.html"
+  description: "What a BSQ token is."
+- name: "Default data directory locations"
+  file: "Default_data_directory_locations.html"
+  description: "Where Bisq keeps its data directory on Windows, macOS and Linux."
+- name: "MainPage Intro"
+  file: "MainPage_Intro.html"
+  description: "The introduction to Bisq on the Bisq 1 page."
+- name: "MainPage Reasons"
+  file: "MainPage_Reasons.html"
+  description: "Why Bisq exists and who it is for, on the Bisq 1 page."
+- name: "Run with command line options"
+  file: "Run_with_command_line_options.html"
+  parameters: ["The options to start Bisq with"]
+  description: "How to start Bisq from the command line on Windows, macOS and Linux with the given options."
+- name: "Run with Java options"
+  file: "Run_with_Java_options.html"
+  parameters: ["The Java options", "The sentence before the command (no colon)"]
+  description: "How to start Bisq with the given Java options, from the command line and from the desktop launcher."
+- name: "Wallet date explainer"
+  file: "Wallet_date_explainer.html"
+  inline: true
+  description: "Why a wallet date speeds up restoring a wallet from its seed (one paragraph, used inside a sentence)."
+- name: "Wallet derivation paths"
+  file: "Wallet_derivation_paths.html"
+  description: "The derivation paths of the BTC and BSQ wallets, and a warning about sending BSQ elsewhere."

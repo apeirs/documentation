@@ -6,8 +6,6 @@
  *   small button that says the original link could not be restored and names its target; a link to a
  *   section that was not recovered ("[section not recovered: Name]") gets the same button.
  * - Where a page has an Also in switch, the wiki's unsupported <languages/> marker is hidden.
- * - A table column whose every value links to the same historical source gets one marked note.
- * - Source links whose visible text ("2026 source") is missing from their accessible name get it.
  * repairArticle() (run on every article) handles the layout residue: see its comments.
  */
 import { breakPoints, lightness, looksLikeProse, ownNumbers } from "./article-repairs-helpers.mjs";
@@ -49,55 +47,6 @@ export function enhanceResidue(article: HTMLElement) {
       if (gap.textContent?.includes("[Unsupported MediaWiki markup: languages]")) gap.hidden = true;
     });
   }
-
-  const marks = ["†", "‡", "§", "¶"];
-  article.querySelectorAll<HTMLTableElement>("table").forEach((table) => {
-    // Only plain grids: with merged cells, a cell's column is not its position in the row.
-    if (table.querySelector("[rowspan]:not([rowspan='1']), [colspan]:not([colspan='1'])")) return;
-    const body = [...table.rows].filter((row) => [...row.cells].some((cell) => cell.tagName === "TD"));
-    const width = Math.max(0, ...body.map((row) => row.cells.length));
-    const notes: HTMLElement[] = [];
-    for (let index = 0; index < width; index++) {
-      // Every value in the column must cite exactly one source, the same one; a column with an
-      // uncited value keeps its links, so the note never claims more than the table shows.
-      const links = body.map((row) => {
-        const found = row.cells[index]?.querySelectorAll<HTMLAnchorElement>(".wiki-template-expanded > sup > a");
-        return found?.length === 1 ? found[0] : undefined;
-      });
-      if (links.length < 2 || links.some((link) => !link) || notes.length >= marks.length) continue;
-      const href = links[0]!.getAttribute("href");
-      if (links.some((link) => link!.getAttribute("href") !== href)) continue;
-      const header = [...table.rows].find((row) => row.cells[index]?.tagName === "TH")?.cells[index];
-      if (!header) continue;
-      const mark = marks[notes.length];
-      links.forEach((link) => { link!.closest("sup")!.hidden = true; });
-      const sup = document.createElement("sup");
-      sup.className = "column-source-mark";
-      sup.textContent = mark;
-      sup.setAttribute("aria-hidden", "true");
-      header.append(sup);
-      const note = document.createElement("span");
-      note.append(`${mark} Every value in the column “${header.textContent?.replace(mark, "").trim()}” links to the same `);
-      const source = links[0]!.cloneNode(true) as HTMLAnchorElement;
-      const name = source.getAttribute("aria-label");
-      if (name && !name.toLowerCase().includes((source.textContent ?? "").trim().toLowerCase())) source.setAttribute("aria-label", `${source.textContent?.trim()}: ${name}`);
-      note.append(source, ".");
-      notes.push(note);
-    }
-    if (!notes.length) return;
-    const paragraph = document.createElement("p");
-    paragraph.className = "column-source-note";
-    paragraph.setAttribute("data-pagefind-ignore", "");
-    notes.forEach((note, index) => { if (index) paragraph.append(document.createElement("br")); paragraph.append(note); });
-    // The scroll hint sits before the table (src/scripts/article-experience.ts), so the note follows it.
-    (table.closest(".table-wrap") ?? table).after(paragraph);
-  });
-
-  article.querySelectorAll<HTMLAnchorElement>(".wiki-template-expanded > sup > a[aria-label]").forEach((link) => {
-    const visible = link.textContent?.trim() ?? "";
-    const label = link.getAttribute("aria-label") ?? "";
-    if (visible && !label.toLowerCase().includes(visible.toLowerCase())) link.setAttribute("aria-label", `${visible}: ${label}`);
-  });
 }
 
 const NBSP = /\u00a0/g;

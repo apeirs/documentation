@@ -1,1 +1,0 @@
-#REDIRECT [[BuyerVerifiesPreparedDelayedPayoutTx Exception error]]
