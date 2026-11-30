@@ -87,7 +87,7 @@ As a Bisq contributor, you will need at minimum a GitHub account, to be able to 
 
 ## Burning Men considerations {#burning-men-considerations}
 
-If a Bisq contributor wants to become act as one of the <span class="wiki-link-gap">Burning Ben <small>[unrecovered article: Burning Ben]</small></span> they will have additional privacy and opsec considerations.
+If a Bisq contributor wants to become act as one of the <a href="../burning-men/">Burning Ben</a> they will have additional privacy and opsec considerations.
 
 - BSQ is inherently less private than bitcoin. BSQ can easily be traced back to a compensation request, DAO vote.
 - Bitcoin accumulated from performing the role of a burning man also links it to a specific burning man address.

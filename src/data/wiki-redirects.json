@@ -1,0 +1,447 @@
+{
+  "_about": "Redirect pages of the Bisq wiki, from the 14 October 2026 archive (https://archive.org/details/wiki-bisq.wiki-20261014). Old addresses with these titles lead to the article the redirect pointed at (scripts/lib/archived-redirects.mjs).",
+  "capture_date": "2026-10-14",
+  "items": [
+    {
+      "source_title": "ACH",
+      "target_title": "ACH Transfer",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Account signing",
+      "target_title": "Account limits",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "BSQ token",
+      "target_title": "BSQ",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Back up your wallet seed",
+      "target_title": "Backing up your wallet seed",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Backing up your wallet",
+      "target_title": "Backing up your wallet seed",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq",
+      "target_title": "Introduction",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq 2 mobile",
+      "target_title": "Bisq 2 mobile applications",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq DAO technical overview",
+      "target_title": "DAO technical overview",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq DAO: Governing Bisq",
+      "target_title": "Decentralized autonomous organization",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq Price Index",
+      "target_title": "Bisq Price Indices",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq on tails",
+      "target_title": "Running Bisq on Tails",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq wallet",
+      "target_title": "Wallet",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bisq2",
+      "target_title": "Bisq 2",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Bitcointalk Moderator",
+      "target_title": "Community Manager",
+      "target_fragment": null,
+      "is_pure_redirect": false,
+      "has_substantive_trailing_body": true
+    },
+    {
+      "source_title": "Buy BSQ",
+      "target_title": "Buying BSQ",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "BuyerVerifiesPreparedDelayedPayoutTxException error",
+      "target_title": "BuyerVerifiesPreparedDelayedPayoutTx Exception error",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Buying BSQ",
+      "target_title": "Trading BSQ",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Cash by Mail",
+      "target_title": "Cash by mail",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Create a payment account",
+      "target_title": "Creating a payment account",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Critical Bugs",
+      "target_title": "Critical bugs",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "DOA PARAM",
+      "target_title": "DAO PARAM",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Delete and resync SPV file",
+      "target_title": "Resyncing SPV file",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Deposit tx",
+      "target_title": "Deposit transaction",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Deposit tx stuck in mempool and CPFP",
+      "target_title": "Deposit transaction pending in mempool and CPFP",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Development Process",
+      "target_title": "Development process",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Dispute resolution",
+      "target_title": "Dispute Resolution in Bisq 1",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Donation Address Holder",
+      "target_title": "Donation Address Owner",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Download and install",
+      "target_title": "Downloading and installing",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Draft:Auto-confirming trades",
+      "target_title": "Draft:Trading Monero",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Draft:Data Privacy",
+      "target_title": "Data Privacy",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Draft:Trading Monero",
+      "target_title": "Trading Monero",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Dump Delayed Payout Txs",
+      "target_title": "Dump delayed payout transactions",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Dump delayed payout transactions",
+      "target_title": "Dumping delayed payout transactions",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Encrypt your wallet",
+      "target_title": "Encrypting your wallet",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Events Calendar",
+      "target_title": "Events calendar",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Failed trades",
+      "target_title": "Failed Trades - Reimbursement of Trade Fees and Miner Fees",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Fee reimbursement agent",
+      "target_title": "Fee Reimbursement Agent",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Fees",
+      "target_title": "Trading costs",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Find your mediator",
+      "target_title": "Finding your mediator",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Fund your wallet",
+      "target_title": "Funding your wallet",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Governance",
+      "target_title": "Bisq DAO: Governing Bisq",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Growing Bisq",
+      "target_title": "Growth Team",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Informal Market for Small BTC Trades",
+      "target_title": "Getting your first BTC",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Keybase-Buy Bitcoin",
+      "target_title": "Informal Market for Small BTC Trades",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Known Working Linux Desktop Environments",
+      "target_title": "Downloading and installing",
+      "target_fragment": "Linux_.28General.29",
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "L-BTC",
+      "target_title": "Trading L-BTC",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Linux Memory Arenas",
+      "target_title": "Linux memory arenas",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Mempool Node Operator",
+      "target_title": "Mempool Explorer Operator",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "New Faster Payments name requirement",
+      "target_title": "Faster Payments",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Projects",
+      "target_title": "Project management",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Reduce JVM MAXRam",
+      "target_title": "Reducing memory usage",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Refund Agent",
+      "target_title": "Arbitrator",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Roles template",
+      "target_title": "Wiki style guidelines/Templates",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Support",
+      "target_title": "User support",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Take an offer",
+      "target_title": "taking an offer",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Trading Rules",
+      "target_title": "Trading rules",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Trading Rules and Dispute Resolution",
+      "target_title": "Trading Rules",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "TransferWise",
+      "target_title": "Wise",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "TransferWise-USD",
+      "target_title": "Wise-USD",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Translating Bisq",
+      "target_title": "Translation",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Update BSQ trading fees",
+      "target_title": "Updating BSQ trading fees",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "Xmr",
+      "target_title": "Trading Monero",
+      "target_fragment": null,
+      "is_pure_redirect": true,
+      "has_substantive_trailing_body": false
+    },
+    {
+      "source_title": "在中国运行Bisq (Running Bisq in China)",
+      "target_title": "Running Bisq in China",
+      "target_fragment": null,
+      "is_pure_redirect": false,
+      "has_substantive_trailing_body": true
+    }
+  ]
+}

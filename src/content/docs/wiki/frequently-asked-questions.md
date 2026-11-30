@@ -40,7 +40,7 @@ With Bisq you\'re always the owner:
 
 - Bisq does **not** hold your bitcoin. Trading funds (in the classic v1 protocol) are held in **2-of-2 multisignature addresses** controlled solely by you and your trading peer.
 - Bisq does **not** hold your national currency. Fiat transfers happen directly between traders using external payment services.
-- All data travels over Bisq\'s secure <span class="wiki-link-gap">peer-to-peer network <small>[unrecovered article: P2P Network]</small></span> built on <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span>—no central servers means **no data honeypots** vulnerable to large-scale hacks.
+- All data travels over Bisq\'s secure <span class="wiki-link-gap">peer-to-peer network <small>[unresolved link: P2P Network]</small></span> built on <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span>—no central servers means **no data honeypots** vulnerable to large-scale hacks.
 - Bisq requires **no registration or KYC**, protecting your privacy. Data about who trades with whom is not stored.
 - Bisq is code, not a company, governed by its [DAO](../decentralized-autonomous-organization/).
 
@@ -124,7 +124,7 @@ Yes, the classic Bisq v1 trading protocol requires a small amount of BTC for [se
 Here are ways to get your first small amount of BTC:
 
 - See suggestions on the [Funding your wallet](../funding-your-wallet/#how-to-obtain-your-first-bitcoin) page (e.g., friends, Bitcoin ATMs, earning BTC).
-- Visit the \`Get your first BTC\` room on [Matrix](https://bisq.chat) to potentially arrange small, informal trades (<span class="wiki-link-gap">details here <small>[unrecovered article: Informal Market for Small BTC Trades]</small></span>).
+- Visit the \`Get your first BTC\` room on [Matrix](https://bisq.chat) to potentially arrange small, informal trades (<a href="../getting-your-first-btc/">details here</a>).
 - Use the **[Bisq Easy](../bisq-easy/)** trading protocol available in [Bisq 2](../bisq-2/), which does **not** require a security deposit, making it ideal for first-time buyers.
 
 <span class="wiki-legacy-anchor" id="Trading_(Classic_v1_Protocol)" aria-hidden="true">
@@ -157,7 +157,7 @@ The classic protocol requires 4 on-chain transactions (3 paid by taker, 1 by mak
 - Be an offer **[maker](../how-to-be-a-market-maker-on-bisq/)** rather than a taker (fewer transactions to pay for).
 - Trade when network **[mining fees](../mining-fees/) are lower**.
 - Make offers for **larger BTC amounts** (fees are fixed per transaction, less impactful on larger trades).
-- **Pay [trading fees](../trading-fees/) with BSQ** for an approximate 50% discount.
+- **Pay [trading fees](../trading-fees/) with BSQ** for an approximate 25% discount.
 
 <span class="wiki-legacy-anchor" id="Why_require_a_security_deposit_in_BTC?" aria-hidden="true">
 </span>
@@ -208,7 +208,7 @@ Check the [Payment methods](../payment-methods/) page for the maximum trading pe
 
 - Bisq is standalone software, not a website logging your activity.
 - Payment information is stored locally and only shared with your direct trading peer (and potentially dispute resolution agents if needed).
-- All P2P network communication uses <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span> for IP address anonymization.
+- All P2P network communication uses <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span> for IP address anonymization.
 - All data exchanged between users is end-to-end encrypted.
 - No registration or KYC is required.
 
@@ -231,7 +231,7 @@ No. While convenient for holding trading funds (BTC, BSQ) and security deposits,
 
 #### Do I have to use the BSQ token? {#do-i-have-to-use-the-bsq-token}
 
-No, using [BSQ](../introduction-to-the-dao/) is optional. You can pay [Trading fees](../trading-fees/) in BTC. However, using BSQ provides a significant discount (around 50%) on trading fees and directly supports Bisq contributors through the [DAO](../introduction-to-the-dao/) mechanism.
+No, using [BSQ](../introduction-to-the-dao/) is optional. You can pay [Trading fees](../trading-fees/) in BTC. However, using BSQ provides a significant discount (around 25%) on trading fees and directly supports Bisq contributors through the [DAO](../introduction-to-the-dao/) mechanism.
 
 <span class="wiki-legacy-anchor" id="Will_my_bank_know_I&#x27;m_trading_bitcoin?" aria-hidden="true">
 </span>
@@ -452,7 +452,7 @@ It primarily handles funding and strategy: 1. **Funding:** [Trading fees](../tra
 
 #### What do I need to know about the DAO as a trader? {#what-do-i-need-to-know-about-the-dao-as-a-trader}
 
-Participation is **optional**. You don\'t need BSQ or DAO interaction to trade. However, using BSQ to pay [Trading fees](../trading-fees/) gives you a significant discount (\~50%) and directly funds project contributors. When you buy BSQ, you typically buy it from a contributor; when you pay fees with BSQ, it\'s \'burned\' (destroyed). [See more on this cycle here](../introduction-to-the-dao/#overview).
+Participation is **optional**. You don\'t need BSQ or DAO interaction to trade. However, using BSQ to pay [Trading fees](../trading-fees/) gives you a significant discount (\~25%) and directly funds project contributors. When you buy BSQ, you typically buy it from a contributor; when you pay fees with BSQ, it\'s \'burned\' (destroyed). [See more on this cycle here](../introduction-to-the-dao/#overview).
 
 <span class="wiki-legacy-anchor" id="Is_BSQ_just_for_fundraising?_What&#x27;s_its_issuance?" aria-hidden="true">
 </span>

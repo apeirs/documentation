@@ -38,7 +38,7 @@ The maximum trade time is 1 day. Generally Pix transfers will be completed withi
 
 ## What is the maximum BTC limit for an Pix trade? {#what-is-the-maximum-btc-limit-for-an-pix-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Pix_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -136,7 +136,7 @@ Please checked that the payment received description matches the Pix Key provide
 
 ## Are there any limits for me to be aware of when using my Pix account? {#are-there-any-limits-for-me-to-be-aware-of-when-using-my-pix-account}
 
-None.
+Pix transfers can have limits set by the institution, including time-of-day and device restrictions. Check your own available sending limit before taking an offer; Banco Central do Brasil does not describe Pix as universally unlimited.
 
 <span class="wiki-legacy-anchor" id="Are_there_any_fees_for_me_to_be_aware_of_when_using_my_Pix_account?" aria-hidden="true">
 </span>
@@ -154,6 +154,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

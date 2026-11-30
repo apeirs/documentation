@@ -16,7 +16,7 @@ tableOfContents: false
 | pazza83 | @pazza83:matrix.org | [pazza83](https://github.com/pazza83) |
 | suddenwhipvapor | @suddenwhipvapor:matrix.org | [suddenwhipvapor](https://github.com/suddenwhipvapor) |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"&#10;! Name !! Matrix !! Github&#10;|-&#10;| luis3672 || @luis3672:matrix.org || [https://github.com/luis3672 luis3672]&#10;|-&#10;| pazza83 || @pazza83:matrix.org || [https://github.com/pazza83 pazza83]&#10;|-&#10;| suddenwhipvapor || @suddenwhipvapor:matrix.org || [https://github.com/suddenwhipvapor suddenwhipvapor]&#10;|}</code></pre></details>
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"&#10;! Name !! Matrix !! Github&#10;|-&#10;| luis3672 || @luis3672:matrix.org || [https://github.com/luis3672 luis3672]&#10;|-&#10;| pazza83 || @pazza83:matrix.org || [https://github.com/pazza83 pazza83]&#10;|-&#10;| suddenwhipvapor || @suddenwhipvapor:matrix.org || [https://github.com/suddenwhipvapor suddenwhipvapor]&#10;|}</code></pre></details>
 
 Traders can find which mediator is assigned to your trades at [finding your mediator](../finding-your-mediator/).
 

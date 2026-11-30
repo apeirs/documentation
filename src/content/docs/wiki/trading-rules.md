@@ -171,6 +171,6 @@ The seller should receive the exact amount of the trade. The only exception to t
 
 Sometimes trades do not go to plan for whatever reason.
 
-It is prudent for all traders to know when entering into the trade what will happen when things go wrong. Traders would be wise to make themselves aware of the <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span> process to ensure there are no surprises.
+It is prudent for all traders to know when entering into the trade what will happen when things go wrong. Traders would be wise to make themselves aware of the <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a> process to ensure there are no surprises.
 
 </div>

@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-**Paying trade fees with BSQ** enables traders to get a 50% discount on trading fees while compensating Bisq contributors.
+**Paying trade fees with BSQ** enables traders to get a discount of about 25% on trading fees while compensating Bisq contributors.
 
 This article explains how to get BSQ and use it to pay for trading fees.
 
@@ -26,7 +26,7 @@ For traders, BSQ offers discounted trading fees. This article covers how to buy 
 
 ## Acquire BSQ {#acquire-bsq}
 
-Although BSQ is <span class="wiki-link-gap">BSQ technically bitcoin <small>[unrecovered article: BSQ technically bitcoin]</small></span>, it’s [colored bitcoin](https://en.bitcoin.it/wiki/Colored_Coins) that must be kept in a Bisq wallet, separate from plain bitcoin.
+Although BSQ is <a href="../bsq/">BSQ technically bitcoin</a>, it’s [colored bitcoin](https://en.bitcoin.it/wiki/Colored_Coins) that must be kept in a Bisq wallet, separate from plain bitcoin.
 
 To help you do this, and to avoid mistakes, Bisq automatically generates a separate BSQ wallet with addresses prefixed with a <code class="wiki-source-code" id="source-code-1">B</code>—so you can be sure when you’re sending or receiving from a BSQ address.
 
@@ -37,16 +37,16 @@ To help you do this, and to avoid mistakes, Bisq automatically generates a separ
 
 You can find your BSQ wallet address in <code class="wiki-source-code" id="source-code-2">DAO</code> > <code class="wiki-source-code" id="source-code-3">BSQ wallet</code> > <code class="wiki-source-code" id="source-code-4">Receive</code>.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/947a0fc1f1ebf1fbad5f08358488c1d090e15be59280f19f642b66fd1f39bed4.png"><img alt="Get your BSQ address." decoding="async" height="710" loading="lazy" src="../../media/wiki/947a0fc1f1ebf1fbad5f08358488c1d090e15be59280f19f642b66fd1f39bed4.png" width="1200"></a><figcaption>Get your BSQ address.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/947a0fc1f1ebf1fbad5f08358488c1d090e15be59280f19f642b66fd1f39bed4.png"><img alt="Get your BSQ address." decoding="async" height="710" loading="lazy" src="../../media/wiki/947a0fc1f1ebf1fbad5f08358488c1d090e15be59280f19f642b66fd1f39bed4.png" width="1200"></a><figcaption>Get your BSQ address.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Create_BSQ_payment_account" aria-hidden="true">
 </span>
 
 ### Create BSQ payment account {#create-bsq-payment-account}
 
-To trade BSQ on Bisq, you need to set up an altcoin account using your BSQ address. If you\'re curious about Instant trades, check out <span class="wiki-link-gap">Altcoins Instant this article <small>[unrecovered article: Altcoins Instant this article]</small></span>.
+To trade BSQ on Bisq, you need to set up an altcoin account using your BSQ address. If you\'re curious about Instant trades, check out <a href="../altcoins-instant/">Altcoins Instant this article</a>.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/9f7c07914e1b088185664e869acafd502dbfbcd77804a648bbddecaaf2653e84.png"><img alt="Use your BSQ address to create a BSQ payment account." decoding="async" height="710" loading="lazy" src="../../media/wiki/9f7c07914e1b088185664e869acafd502dbfbcd77804a648bbddecaaf2653e84.png" width="1200"></a><figcaption>Use your BSQ address to create a BSQ payment account.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/9f7c07914e1b088185664e869acafd502dbfbcd77804a648bbddecaaf2653e84.png"><img alt="Use your BSQ address to create a BSQ payment account." decoding="async" height="710" loading="lazy" src="../../media/wiki/9f7c07914e1b088185664e869acafd502dbfbcd77804a648bbddecaaf2653e84.png" width="1200"></a><figcaption>Use your BSQ address to create a BSQ payment account.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Make_or_take_a_BSQ_offer" aria-hidden="true">
 </span>
@@ -57,7 +57,7 @@ Once you have a BSQ payment account set up, you can buy and sell BSQ.
 
 Pick an offer you like (or make an offer of your own) and complete the trade.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/74ae511539a1abbd019a7ebc8a6465e0146d97548784831a2c9ac5706b1a07eb.png"><img alt="Browse offers to buy BSQ." decoding="async" height="710" loading="lazy" src="../../media/wiki/74ae511539a1abbd019a7ebc8a6465e0146d97548784831a2c9ac5706b1a07eb.png" width="1200"></a><figcaption>Browse offers to buy BSQ.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/74ae511539a1abbd019a7ebc8a6465e0146d97548784831a2c9ac5706b1a07eb.png"><img alt="Browse offers to buy BSQ." decoding="async" height="710" loading="lazy" src="../../media/wiki/74ae511539a1abbd019a7ebc8a6465e0146d97548784831a2c9ac5706b1a07eb.png" width="1200"></a><figcaption>Browse offers to buy BSQ.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Use_BSQ_to_pay_trading_fees" aria-hidden="true">
 </span>
@@ -68,7 +68,7 @@ Once you’ve got some BSQ, you can use it to pay trading fees.
 
 When you get to the <code class="wiki-source-code" id="source-code-5">Take offer</code> screen where you confirm the trade amount, you’ll see a toggle for trading fees where you can select between BTC and BSQ trading fees.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/725d165a579ccd71c133d9f77f6e4e00f005af29387ae352f6a1de4ff7cbe85c.png"><img alt="Pick BSQ to pay trading fees on the make-offer or take-offer screen." decoding="async" height="464" loading="lazy" src="../../media/wiki/725d165a579ccd71c133d9f77f6e4e00f005af29387ae352f6a1de4ff7cbe85c.png" width="1078"></a><figcaption>Pick BSQ to pay trading fees on the make-offer or take-offer screen.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/725d165a579ccd71c133d9f77f6e4e00f005af29387ae352f6a1de4ff7cbe85c.png"><img alt="Pick BSQ to pay trading fees on the make-offer or take-offer screen." decoding="async" height="464" loading="lazy" src="../../media/wiki/725d165a579ccd71c133d9f77f6e4e00f005af29387ae352f6a1de4ff7cbe85c.png" width="1078"></a><figcaption>Pick BSQ to pay trading fees on the make-offer or take-offer screen.</figcaption></figure>&#10;<div>&#10;</div>
 
 Pick the option you like better and complete the trade!
 
@@ -76,7 +76,7 @@ Pick the option you like better and complete the trade!
 
 **Note**
 
-[Using BSQ to pay trading fees](../trading-fees/) is about 50% cheaper then using plan bitcoin, and it also helps pay contributors for their work!
+[Using BSQ to pay trading fees](../trading-fees/) is about 25% cheaper then using plan bitcoin, and it also helps pay contributors for their work!
 
 </aside>
 

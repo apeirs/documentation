@@ -1,5 +1,5 @@
-// Checks on the built site that tie each published article page to what the fidelity
-// gate checked (scripts/check-rendered-articles.mjs runs them after astro build).
+// Checks on the built site that tie each published article page to its rendered
+// article (scripts/check-rendered-articles.mjs runs them after astro build).
 import { createHash } from "node:crypto";
 import { attributeValue, classes, elementsOf, serialize, startTag, textContent } from "./rendered-html.mjs";
 
@@ -88,8 +88,7 @@ export function docsEntryProblems(entries, reservedRoutes = []) {
 export const knownPublicEntries = {
   "favicon.ico": /^favicon\.ico$/,
   fonts: /^fonts\/[^/]+\.(?:woff2|woff|ttf|otf|txt)$/,
-  media: /^media\/(?:[^/]+\/)*[^/]+\.(?:png|jpe?g|gif|webp|json)$/,
-  "wiki-source": /^wiki-source\/(?:[^/]+\/)*[^/]+\.(?:txt|json)$/,
+  media: /^media\/(?:[^/]+\/)*[^/]+\.(?:png|jpe?g|gif|webp)$/,
 };
 
 /** Problems with the files under public/ (paths relative to public/). */
