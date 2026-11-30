@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-**CelPay** is a payment method added in Bisq v1.7.5.
+**CelPay** is a payment method added in Bisq v1.7.5. This is a historical service reference: Celsius\'s official distribution notice states that its mobile and web apps closed on 29 February 2024. A retained CelPay entry in Bisq is not evidence that those old transfers remain available.
 
 CelPay is a peer to peer payment service run by Celsius is a popular saving / earning crypto service.
 
@@ -64,7 +64,7 @@ The maximum trade time is 1 day. Generally CelPay transfers will be completed in
 
 ## What is the maximum BTC limit for an CelPay trade? {#what-is-the-maximum-btc-limit-for-an-celpay-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_CelPay_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -158,6 +158,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

@@ -10,7 +10,7 @@ The Bisq application automatically creates a backup whenever a data storage file
 
 Backup snapshots are created on every write (the backup filename is the store filename plus the timestamp format <code class="wiki-source-code" id="source-code-1">yyyy-MM-dd_HHmm</code>) and are grouped by the store’s parent filename.
 
-<figure class="wiki-image-gap" id="source-image-1"><p><strong>Image not recovered: Resources automatic backup.png</strong></p><p>The original file is unavailable in this local recovery.</p></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/bd174bcf28e38039ba1cd8f9f162657e70489869594b09c67a76fcec79d7cc49.png"><img alt="Resources automatic backup.png" decoding="async" height="1440" loading="lazy" src="../../media/wiki/bd174bcf28e38039ba1cd8f9f162657e70489869594b09c67a76fcec79d7cc49.png" width="2560"></a></figure>
 
 The system keeps backup snapshots based on the following rules and the <code class="wiki-source-code" id="source-code-2">MaxBackupSize</code> (default 100MB):
 

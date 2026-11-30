@@ -31,7 +31,7 @@ Do not downgrade Bisq. Installing an older version could cause irreversible dama
 
 To inform users that a new version is ready and eliminate the need to manually verify the downloaded files, a popup will appear when a new version is released.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/a9e16d42dc98e43f2bd804d78815c69fc969d7b029c5b61ce08beaffa6c6059a.png"><img alt="Updating bisq popup.png" decoding="async" height="405" loading="lazy" src="../../media/wiki/a9e16d42dc98e43f2bd804d78815c69fc969d7b029c5b61ce08beaffa6c6059a.png" width="890"></a><figcaption>Updating bisq popup.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/a9e16d42dc98e43f2bd804d78815c69fc969d7b029c5b61ce08beaffa6c6059a.png"><img alt="Updating bisq popup.png" decoding="async" height="405" loading="lazy" src="../../media/wiki/a9e16d42dc98e43f2bd804d78815c69fc969d7b029c5b61ce08beaffa6c6059a.png" width="890"></a><figcaption>Updating bisq popup.png</figcaption></figure>&#10;<div>&#10;</div>
 
 Clicking on *download installer and verify signature* will download the files needed to install Bisq and will automatically verify that the signatures are correct.\
 The files to install Bisq should be ready at *Downloads* folder to be [installed](../downloading-and-installing/).

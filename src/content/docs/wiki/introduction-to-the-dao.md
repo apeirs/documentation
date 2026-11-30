@@ -44,7 +44,7 @@ The Bisq DAO forgoes a system where governance is dictated by the rigid rules of
 It achieves this by introducing a unit of value called the **BSQ token** that enables Bisq stakeholders—contributors, traders, or anyone who owns BSQ—to make subjective value judgments. This token underlies all actions in the DAO.
 
 <a href="https://www.youtube.com/watch?v=pNvOZlIDYEQ&amp;feature=emb_logo" rel="noopener noreferrer">
-Click here for a quick introductory video on the what &amp; why of the Bisq DAO</a>&#10;<span class="wiki-legacy-anchor" id="BSQ_token" aria-hidden="true"></span><h3 id="bsq-token"> BSQ token </h3>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: BSQ_Token_Intro]</strong> <code>{{BSQ_Token_Intro}}</code></span>
+Click here for a quick introductory video on the what &amp; why of the Bisq DAO</a>&#10;<span class="wiki-legacy-anchor" id="BSQ_token" aria-hidden="true"></span><h3 id="bsq-token"> BSQ token </h3>&#10;{{BSQ_Token_Intro}}
 
 <span class="wiki-legacy-anchor" id="Overview" aria-hidden="true">
 </span>
@@ -53,7 +53,7 @@ Click here for a quick introductory video on the what &amp; why of the Bisq DAO<
 
 Here’s a graphical overview of how the DAO works at a high level:
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/b1906f5e8c57f45db45f25f538f261e6762283f6d7e9ab581bd34b35d2c0af89.png"><img alt="User-dao-diagram.png" decoding="async" height="1790" loading="lazy" src="../../media/wiki/b1906f5e8c57f45db45f25f538f261e6762283f6d7e9ab581bd34b35d2c0af89.png" width="3400"></a><figcaption>User-dao-diagram.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/b1906f5e8c57f45db45f25f538f261e6762283f6d7e9ab581bd34b35d2c0af89.png"><img alt="User-dao-diagram.png" decoding="async" height="1790" loading="lazy" src="../../media/wiki/b1906f5e8c57f45db45f25f538f261e6762283f6d7e9ab581bd34b35d2c0af89.png" width="3400"></a><figcaption>User-dao-diagram.png</figcaption></figure>&#10;<div>&#10;</div>
 
 Let’s observe some of the dynamics of this system:\
 <br>

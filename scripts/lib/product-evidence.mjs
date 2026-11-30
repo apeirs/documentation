@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-const taxonomyByTitle = new Map(JSON.parse(readFileSync("migration/taxonomy.json", "utf8")).items.map((item) => [item.title, item]));
+const taxonomyByTitle = new Map(JSON.parse(readFileSync("src/data/product-groups.json", "utf8")).items.map((item) => [item.title, item]));
 const products = [
   { label: "Bisq 1", pattern: /Bisq ?1\b/, topic: "bisq-1" },
   { label: "Bisq 2", pattern: /Bisq ?2\b|Bisq Easy|MuSig/, topic: "bisq-2" },
@@ -8,7 +8,7 @@ const products = [
 
 /**
  * Return product labels with their first explicit source: title, headings, then
- * migration taxonomy. Unverified product hints are deliberately excluded; an
+ * the migration's product groups (src/data/product-groups.json). Unverified product hints are deliberately excluded; an
  * empty result means no product was named, not that the article applies to all.
  * These labels do not certify the instructions' current applicability.
  */

@@ -15,9 +15,9 @@ List of short how-to guides for new Bisq users:
 - [How to back up your Bisq wallet seed](../how-to-back-up-your-bisq-wallet-seed/)
 - [Set up a Revolut payment account](../set-up-a-revolut-payment-account/)
 - [Set up a SEPA payment account](../set-up-a-sepa-payment-account/) (EUR)
-- <span class="wiki-link-gap">Set up a Zelle payment account <small>[unrecovered article: Set up a Zelle payment account]</small></span> (USD)
-- <span class="wiki-link-gap">Set up a UK Faster Payments account <small>[unrecovered article: Set up a UK Faster Payments account]</small></span> (GBP)
-- <span class="wiki-link-gap">Set up a National bank transfer account <small>[unrecovered article: Set up a National bank transfer account]</small></span> (BRL)
+- <span class="wiki-link-gap">Set up a Zelle payment account <small>[unresolved link: Set up a Zelle payment account]</small></span> (USD)
+- <span class="wiki-link-gap">Set up a UK Faster Payments account <small>[unresolved link: Set up a UK Faster Payments account]</small></span> (GBP)
+- <span class="wiki-link-gap">Set up a National bank transfer account <small>[unresolved link: Set up a National bank transfer account]</small></span> (BRL)
 - How to back up your payment accounts on Bisq
 
 2\. Trade
@@ -26,18 +26,18 @@ List of short how-to guides for new Bisq users:
 - [How to buy BTC on Bisq with EUR](../how-to-buy-btc-on-bisq-with-eur/)
 - [How to buy BTC on Bisq with CAD](../how-to-buy-btc-on-bisq-with-cad/)
 - How to buy BTC on Bisq with USD
-- <span class="wiki-link-gap">How to buy ETH on Bisq <small>[unrecovered article: How to buy ETH on Bisq]</small></span>
+- <span class="wiki-link-gap">How to buy ETH on Bisq <small>[unresolved link: How to buy ETH on Bisq]</small></span>
 - [How to buy USDT on Bisq](../how-to-buy-usdt-on-bisq/)
-- <span class="wiki-link-gap">How to buy XMR on Bisq <small>[unrecovered article: How to buy XMR on Bisq]</small></span>
-- <span class="wiki-link-gap">How to buy BTC on Bisq with CNY <small>[unrecovered article: How to buy BTC on Bisq with CNY]</small></span>
-- <span class="wiki-link-gap">How to buy BTC on Bisq with NGN <small>[unrecovered article: How to buy BTC on Bisq with NGN]</small></span>
-- <span class="wiki-link-gap">How to buy BTC on Bisq with INR <small>[unrecovered article: How to buy BTC on Bisq with INR]</small></span>
-- <span class="wiki-link-gap">How to buy BTC on Bisq with ARS <small>[unrecovered article: How to buy BTC on Bisq with ARS]</small></span>
+- <span class="wiki-link-gap">How to buy XMR on Bisq <small>[unresolved link: How to buy XMR on Bisq]</small></span>
+- <span class="wiki-link-gap">How to buy BTC on Bisq with CNY <small>[unresolved link: How to buy BTC on Bisq with CNY]</small></span>
+- <span class="wiki-link-gap">How to buy BTC on Bisq with NGN <small>[unresolved link: How to buy BTC on Bisq with NGN]</small></span>
+- <span class="wiki-link-gap">How to buy BTC on Bisq with INR <small>[unresolved link: How to buy BTC on Bisq with INR]</small></span>
+- <span class="wiki-link-gap">How to buy BTC on Bisq with ARS <small>[unresolved link: How to buy BTC on Bisq with ARS]</small></span>
 - [How to sell BSQ on Bisq](../how-to-sell-bsq-on-bisq/)
-- <span class="wiki-link-gap">How to sell BTC on Bisq with EUR <small>[unrecovered article: How to sell BTC on Bisq with EUR]</small></span>
+- <span class="wiki-link-gap">How to sell BTC on Bisq with EUR <small>[unresolved link: How to sell BTC on Bisq with EUR]</small></span>
 - How to sell BTC on Bisq with USD
-- <span class="wiki-link-gap">How to sell USDT on Bisq <small>[unrecovered article: How to sell USDT on Bisq]</small></span>
-- <span class="wiki-link-gap">How to sell XMR on Bisq <small>[unrecovered article: How to sell XMR on Bisq]</small></span>
+- <span class="wiki-link-gap">How to sell USDT on Bisq <small>[unresolved link: How to sell USDT on Bisq]</small></span>
+- <span class="wiki-link-gap">How to sell XMR on Bisq <small>[unresolved link: How to sell XMR on Bisq]</small></span>
 - [How to create an offer to buy BTC with EUR](../how-to-create-an-offer-to-buy-btc-with-eur/)
 - [How to create an offer to sell BTC with EUR](../how-to-create-an-offer-to-sell-btc-with-eur/)
 
