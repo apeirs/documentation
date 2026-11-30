@@ -213,7 +213,7 @@ To import the key in Linux and MacOS:
 
 <p><code><code class="wiki-source-code" id="source-code-1">curl https://bisq.network/pubkey/E222AA02.asc | gpg --import </code></code></p>
 
-An uncertified-key warning can accompany a cryptographically good signature, but does not establish the signer\'s identity. Compare the full key fingerprint with an independently obtained official source; do not treat a generic verification error as a reason to continue.
+GPG will return \"This key is not certified with a trusted signature!\", this is normal (see [https://serverfault.com/questions/569911/how-to-verify-an-imported-gpg-key](https://serverfault.com/questions/569911/how-to-verify-an-imported-gpg-key) for background information what it means)
 
 To verify the installer against the signature:
 
