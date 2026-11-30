@@ -31,7 +31,7 @@ Below is a list of current support agents and their user names on the various su
 | suddenwhipvapor | [@suddenwhipvapor:matrix.org](https://matrix.to/#/@suddenwhipvapor:matrix.org) | [suddenwhipvapor](https://github.com/suddenwhipvapor) | [suddenwhipvapor](https://bisq.community/u/suddenwhipvapor/summary) |
 | | | | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Name !! [http://bisq.chat Matrix] !! [https://github.com/bisq-network GitHub] !! [https://bisq.community/c/support/18 Bisq Community]
 |-
 | darawhelan || [https://matrix.to/#/@darawhelan:matrix.org @darawhelan:matrix.org] || [https://github.com/darawhelan darawhelan] || [https://bisq.community/u/darawheelan/summary darawheelan]
@@ -78,7 +78,7 @@ If you\'re interested in becoming a support agent, see the <a href="../support-a
 
 ## Infrastructure{#infrastructure}
 
-Includes all of <a href="../support-team/">Support Team#Infrastructure</a> <small class="wiki-link-gap">[section not recovered: Infrastructure]</small>, plus the following:
+Includes all of <a href="../support-team/#resources">Support Team#Infrastructure</a>, plus the following:
 
 <span class="wiki-legacy-anchor" id="Calendar" aria-hidden="true">
 </span>
@@ -156,7 +156,7 @@ Bisq support agents will submit a report each DAO Cycle via the [GitHub roles pa
 ## Rights{#rights}
 
 - Writer access to the <code class="wiki-source-code" id="source-code-1">Support - Private</code> Matrix room
-- [Triage](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level) access to <a href="../support-team/">Support Team#Repositories</a> <small class="wiki-link-gap">[section not recovered: Repositories]</small>
+- [Triage](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level) access to <a href="../support-team/#github-repositories">Support Team#Repositories</a>
 
 <span class="wiki-legacy-anchor" id="Policies" aria-hidden="true">
 </span>

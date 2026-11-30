@@ -10,7 +10,7 @@ tableOfContents: false
 
 A **Bisq Pricenode** is a service that provides essential market data to Bisq clients. It fetches cryptocurrency exchange rates (e.g., BTC/USD, BTC/EUR) and Bitcoin network mining fee estimations from various external providers and relays this aggregated data to Bisq users upon request.
 
-Pricenodes run as <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span> hidden services. This allows Bisq clients to retrieve price and fee data without revealing their IP address or connecting outside the Tor network, thus preserving user privacy.
+Pricenodes run as <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span> hidden services. This allows Bisq clients to retrieve price and fee data without revealing their IP address or connecting outside the Tor network, thus preserving user privacy.
 
 While anyone with the technical capability can run a pricenode for personal use (e.g., configuring their client via [command-line arguments](../command-line-options/)), the Bisq application by default connects to a list of nodes run by established, [DAO](../introduction-to-the-dao/)-approved contributors who meet certain reliability standards and are **required to be bonded**.
 
@@ -86,7 +86,7 @@ This method requires manual setup of dependencies and Tor configuration.
 
 `./gradlew clean build`
 
-1. Manually configure <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span> to create a hidden service that points to the pricenode\'s listening port (default 8080). Consult the official Tor documentation for setting up onion services.
+1. Manually configure <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span> to create a hidden service that points to the pricenode\'s listening port (default 8080). Consult the official Tor documentation for setting up onion services.
 2. Determine how to run the built Java application persistently (e.g., using \`screen\`, \`tmux\`, or creating your own \`systemd\` service).
 
 <span class="wiki-legacy-anchor" id="Running_and_Managing" aria-hidden="true">

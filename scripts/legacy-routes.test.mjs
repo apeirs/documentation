@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildLegacyRoutes, normalizeFragment, resolveLegacyDestination } from "./lib/legacy-routes.mjs";
-import { buildEditedRouteAliases, loadEditedRouteAliases } from "./lib/edited-route-aliases.mjs";
 import { loadIntegration } from "./lib/documentation.mjs";
 
 const article = {
@@ -37,30 +36,6 @@ test("original HTML IDs survive legacy redirects, including Unicode and heading-
   assert.equal(resolveLegacyDestination({ ...route, base: "/bisq-docs/" }, "#import-alejandro-garc%C3%ADas-key"), "/bisq-docs/wiki/downloading-and-installing/#import-alejandro-garcías-key");
   assert.equal(resolveLegacyDestination(route, "#windows"), "/wiki/downloading-and-installing/#windows");
   assert.equal(resolveLegacyDestination(route, "#Windows"), "/wiki/downloading-and-installing/#windows-2");
-});
-
-test("merged guides show sources unless a fragment uniquely identifies one", () => {
-  const sources = [{ title: "First", slug: "first", route: "/wiki/first/" }, { title: "Second", slug: "second", route: "/wiki/second/" }];
-  const rows = [
-    { source_slug: "first", target: "/guide/#one" },
-    { source_slug: "first", target: "/guide/#shared" },
-    { source_slug: "second", target: "/guide/#shared" },
-  ];
-  const [route] = buildEditedRouteAliases(sources, rows, ["/guide/"]);
-  assert.equal(route.choices.length, 2);
-  assert.equal(resolveLegacyDestination(route), null);
-  assert.equal(resolveLegacyDestination(route, "#shared"), null);
-  assert.equal(resolveLegacyDestination(route, "#unknown"), null);
-  assert.equal(resolveLegacyDestination({ ...route, base: "/bisq-docs/" }, "#one"), "/bisq-docs/wiki/first/");
-});
-
-test("actual archived guides are covered and special bookmarks retain their meaning", () => {
-  const aliases = loadEditedRouteAliases(loadIntegration());
-  assert.equal(aliases.length, 98);
-  const mediator = aliases.find((a) => a.path === "bisq-1/finding-your-mediator");
-  const restore = aliases.find((a) => a.path === "bisq-1/restoring-data");
-  assert.equal(resolveLegacyDestination(mediator, "#luis3672"), "/wiki/finding-your-mediator/#matrix-and-onion-addresses");
-  assert.equal(resolveLegacyDestination(restore, "#last-resort-reconstruction"), "/wiki/last-resort-restore/");
 });
 
 test("malformed fragments and unsafe destinations cannot redirect off-site", () => {

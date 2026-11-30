@@ -9,7 +9,7 @@ tableOfContents: false
 <div class="wiki-recovered-article" lang="en">
 
 <p>Bisq is known to be a resource-hungry application, so some users may want to <strong>reduce memory usage</strong>.</p>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Run_with_Java_options]</strong> <code>{{Run_with_Java_options|&lt;nowiki&gt;-XX:MaxRAM=4g&lt;/nowiki&gt;|Reduce Bisq's memory usage by setting a ceiling of 4GB}}</code></span>
+{{Run_with_Java_options|-XX:MaxRAM=4g|Reduce Bisq's memory usage by setting a ceiling of 4GB}}
 
 <span class="wiki-legacy-anchor" id="Persistent_setting_and_Windows_work-around" aria-hidden="true">
 </span>
