@@ -1,4 +1,5 @@
 {
+  "_about": "Checks of articles against the Bisq source code, written during the migration (the site calls them migration checks). An article shows its checks in the About this page card, a prominent check above the article, and src/data/before-you-start.json picks sentences of one check for the Before you start box.",
   "schema_version": 1,
   "items": [
     {

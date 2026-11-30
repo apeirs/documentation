@@ -1,5 +1,5 @@
 {
-  "_about": "Before you start callouts (src/components/SourceHistory.astro). Each entry shows, above an article's first paragraph, up to three sentences copied verbatim from one migration check in migration/source-review-notes.json that lists the article. scripts/lib/before-you-start.mjs fails the build when a sentence is not an exact part of the note's text. Support maintainers choose the entries; status says whether they have.",
+  "_about": "Before you start callouts (src/components/SourceHistory.astro). Each entry shows, above an article's first paragraph, up to three sentences copied verbatim from one migration check in src/data/source-code-checks.json that lists the article. scripts/lib/before-you-start.mjs fails the build when a sentence is not an exact part of the note's text. Support maintainers choose the entries; status says whether they have.",
   "entries": [
     {
       "article": "restoring-your-wallet-from-seed",

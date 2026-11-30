@@ -1,6 +1,6 @@
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
-import articles from "../migration/articles.json";
-import additional from "../migration/additional-articles.json";
+import articles from "./data/wiki-articles.json";
+import additional from "./data/wiki-articles-historical.json";
 import { articleDescription } from "../scripts/lib/article-description.mjs";
 
 type TocItem = { depth: number; slug: string; text: string; children: TocItem[] };

@@ -4,7 +4,7 @@ import Icon from "./Icon.astro";
 // "Show checks". Corrections go through "Suggest an edit" in the title row. TableOfContents.astro shows the
 // card in the right rail from 72rem up; PageTitle.astro shows it as a closed row under the title
 // below that; both only for articles with checks.
-import notes from "../../migration/source-review-notes.json";
+import notes from "../data/source-code-checks.json";
 import { loadIntegration } from "../../scripts/lib/documentation.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");

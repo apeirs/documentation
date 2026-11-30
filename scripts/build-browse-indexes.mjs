@@ -33,7 +33,7 @@ for (const [oldDirectory, directory] of [["payment-methods", "payments"], ["cont
   const body = directory === "payments" ? hubIntro(section) : `This topic is now listed under [${section.label}](../${directory}/).\n\n${topicList(section)}\n\n[Browse all articles](../all/)\n`;
   await writeFile(`src/content/docs/browse/${oldDirectory}.md`, frontmatter(section.label, section.intro, noContents) + body);
 }
-const taxonomy = JSON.parse(await readFile("migration/taxonomy.json", "utf8")).items;
+const taxonomy = JSON.parse(await readFile("src/data/product-groups.json", "utf8")).items;
 for (const product of ["bisq-1", "bisq-2"]) {
   const titles = new Set(taxonomy.filter((item) => item.topics.includes(product)).map((item) => item.title));
   const label = product === "bisq-1" ? "Bisq 1" : "Bisq 2";

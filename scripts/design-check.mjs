@@ -64,8 +64,8 @@ if (!existsSync(join(dist, "index.html"))) fail(`${dist}/index.html is missing; 
 if (!readFileSync(join(dist, "index.html"), "utf8").includes(`${base}_astro/`)) fail(`dist/ was not built with DOCS_BASE=${base}; run DOCS_BASE=${base} npm run build first`);
 
 const articles = [
-  ...JSON.parse(readFileSync("migration/articles.json", "utf8")).items,
-  ...JSON.parse(readFileSync("migration/additional-articles.json", "utf8")).items,
+  ...JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items,
+  ...JSON.parse(readFileSync("src/data/wiki-articles-historical.json", "utf8")).items,
 ].map((article) => ({ slug: article.slug, path: `wiki/${article.slug}/` }));
 
 // A static server for dist/ under the base path, like GitHub Pages: directories
