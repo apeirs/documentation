@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-Here is a list of current Bisq mediators and their onion addresses, as well as how you can find the mediator for a specific Bisq trade.
+For open trades, you should be able to get in touch with your mediator through Bisq mediation chat itself. This page also explains how you can find the mediator for a specific Bisq trade, and lists Bisq mediators and their onion addresses as the wiki recorded them.
 
 If you need to find your arbitrator see [here](../finding-your-arbitrator/).
 
@@ -38,7 +38,7 @@ If you cannot get in touch with your mediator on Bisq for 48 hours (sometimes Bi
 
 Go to \'Support > Mediation\' tab since mediation begins.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png"><img alt="Finding mediator message system.png" decoding="async" height="674" loading="lazy" src="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png" width="727"></a><figcaption>Finding mediator message system.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png"><img alt="Finding mediator message system.png" decoding="async" height="674" loading="lazy" src="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png" width="727"></a><figcaption>Finding mediator message system.png</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="View_contract_in_JSON" aria-hidden="true">
 </span>
@@ -71,6 +71,8 @@ The mediator for a Bisq Easy trade can be found by going to the \"My Open Trades
 </span>
 
 ## Matrix and onion addresses {#matrix-and-onion-addresses}
+
+As of rev 4155 · 30 Jun 2026. Role holders change: before you write to anyone listed here, check that they are the mediator assigned to your trade in Bisq, or see the [Mediator role](https://github.com/bisq-network/roles/issues/83) in the Bisq roles repository.
 
 <table>
 <thead>
@@ -109,7 +111,7 @@ The mediator for a Bisq Easy trade can be found by going to the \"My Open Trades
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Mediator
 ! TorV3 Address
 ! GitHub Handle

@@ -46,7 +46,7 @@ The source described profiles disappearing after roughly two weeks of inactivity
 
 Stars represent fixed score bands; the separate ranking compares scores in the network.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png"><img alt="Historical star display. In Bisq 2 v2.1.15, fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles." decoding="async" height="300" loading="lazy" src="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png" width="815"></a><figcaption>Historical star display. In Bisq 2 v2.1.15, fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png"><img alt="Historical star display. In Bisq 2 v2.1.15, fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles." decoding="async" height="300" loading="lazy" src="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png" width="815"></a><figcaption>Historical star display. In Bisq 2 v2.1.15, fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles.</figcaption></figure>
 
 \
 \
@@ -98,7 +98,7 @@ It is expected that there will be some competition between sellers to achieve hi
 
 You can access all 4 methods of increasing your reputation from the Bisq 2 reputation section found in \'User Options\' > \'Reputation\'
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/f39e709da8d6b076fb62dabb768d7f217e27593c80220678447a2380cf22f717.png"><img alt="Reputation-section.png" decoding="async" height="315" loading="lazy" src="../../media/wiki/f39e709da8d6b076fb62dabb768d7f217e27593c80220678447a2380cf22f717.png" width="806"></a><figcaption>Reputation-section.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/f39e709da8d6b076fb62dabb768d7f217e27593c80220678447a2380cf22f717.png"><img alt="Reputation-section.png" decoding="async" height="315" loading="lazy" src="../../media/wiki/f39e709da8d6b076fb62dabb768d7f217e27593c80220678447a2380cf22f717.png" width="806"></a><figcaption>Reputation-section.png</figcaption></figure>
 
 \
 \
@@ -142,7 +142,7 @@ If a user gets banned by a moderator they will lose the reputation value that th
 
 On the bisq 2 app you will find this same information under \'User Options\' > \'Reputation\'
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/9a32933305126ddcb0b9f53b2d74b681c3b434bb9d707930f73b17315e38e130.png"><img alt="Burning-bsq-reputation.png" decoding="async" height="377" loading="lazy" src="../../media/wiki/9a32933305126ddcb0b9f53b2d74b681c3b434bb9d707930f73b17315e38e130.png" width="568"></a><figcaption>Burning-bsq-reputation.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/9a32933305126ddcb0b9f53b2d74b681c3b434bb9d707930f73b17315e38e130.png"><img alt="Burning-bsq-reputation.png" decoding="async" height="377" loading="lazy" src="../../media/wiki/9a32933305126ddcb0b9f53b2d74b681c3b434bb9d707930f73b17315e38e130.png" width="568"></a><figcaption>Burning-bsq-reputation.png</figcaption></figure>
 
 \
 \
@@ -162,7 +162,7 @@ On the bisq 2 app you will find this same information under \'User Options\' > \
 
 <pre><code class="wiki-source-code" id="source-code-1">
 &#10;Burning BSQ has the highest impact on the reputation score.
-&#10;For every BSQ burnt the user receives a reputation score of 100. For example if a user burns 100 BSQ their reputation score will be increased by 10,000. Reputation obtained by burning will persist with that users profile.
+&#10;In Bisq 2 v2.1.15, each BSQ burned initially contributes 100 points; the event's score increases linearly to twice that value over its first 365 days. For example if a user burns 100 BSQ their reputation score will be increased by 10,000. Reputation obtained by burning will persist with that users profile.
 &#10;To increase their reputation further a user can burn multiple times. The scores received are cumulative.
 &#10;</code></pre>
 
@@ -192,7 +192,7 @@ Data about bonded BSQ gets published automatically by the oracle node.
 
 On the bisq 2 app you will find this same information under \'User Options\' > \'Reputation\'
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/6e8ca2d1433888fd629fda4cefbd424c457f469368701baf5034a6fe3f4f9679.png"><img alt="Bonding-bsq-reputation.png" decoding="async" height="386" loading="lazy" src="../../media/wiki/6e8ca2d1433888fd629fda4cefbd424c457f469368701baf5034a6fe3f4f9679.png" width="567"></a><figcaption>Bonding-bsq-reputation.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/6e8ca2d1433888fd629fda4cefbd424c457f469368701baf5034a6fe3f4f9679.png"><img alt="Bonding-bsq-reputation.png" decoding="async" height="386" loading="lazy" src="../../media/wiki/6e8ca2d1433888fd629fda4cefbd424c457f469368701baf5034a6fe3f4f9679.png" width="567"></a><figcaption>Bonding-bsq-reputation.png</figcaption></figure>
 
 \
 \
@@ -212,7 +212,7 @@ On the bisq 2 app you will find this same information under \'User Options\' > \
 
 <pre><code class="wiki-source-code" id="source-code-2">
 Bonding BSQ has a high impact on the reputation score.
-&#10;For every BSQ bonded the user receives a reputation score of 10. For example if a user bonds 1,000 BSQ their reputation score will be increased by 10,000. Reputation obtained by burning will persist with that users profile.
+&#10;In Bisq 2 v2.1.15, each BSQ bonded initially contributes 10 points; the event's score increases linearly to twice that value over its first 365 days while the bond remains locked. For example if a user bonds 1,000 BSQ their reputation score will be increased by 10,000. Reputation obtained from the bond persists only while the bond remains locked.
 &#10;To increase their reputation further a user can bond multiple times. The scores received are cumulative. &#10;
 Once the bond is unlocked the reputation score attributed to that bond is lost. &#10;</code></pre>
 
@@ -244,7 +244,7 @@ In case of repeated registrations the oldest account will be used (as it has the
 
 On the bisq 2 app you will find this same information under \'User Options\' > \'Reputation\'
 
-<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/80e4d249850288f1032f7ebdb76bbab9c2ee2c7664a488783e836d4357904490.png"><img alt="Age-bsq-reputation.png" decoding="async" height="427" loading="lazy" src="../../media/wiki/80e4d249850288f1032f7ebdb76bbab9c2ee2c7664a488783e836d4357904490.png" width="560"></a><figcaption>Age-bsq-reputation.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/80e4d249850288f1032f7ebdb76bbab9c2ee2c7664a488783e836d4357904490.png"><img alt="Age-bsq-reputation.png" decoding="async" height="427" loading="lazy" src="../../media/wiki/80e4d249850288f1032f7ebdb76bbab9c2ee2c7664a488783e836d4357904490.png" width="560"></a><figcaption>Age-bsq-reputation.png</figcaption></figure>
 
 \
 \
@@ -296,7 +296,7 @@ In case of repeated registrations the oldest signed account will be used (as it 
 
 On the bisq 2 app you will find this same information under \'User Options\' > \'Reputation\'
 
-<figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/78698c9a25c9567a9d4149ae4b02fb46e383726530c4810e31ecd798b027a64d.png"><img alt="Signed-bsq-reputation.png" decoding="async" height="399" loading="lazy" src="../../media/wiki/78698c9a25c9567a9d4149ae4b02fb46e383726530c4810e31ecd798b027a64d.png" width="565"></a><figcaption>Signed-bsq-reputation.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/78698c9a25c9567a9d4149ae4b02fb46e383726530c4810e31ecd798b027a64d.png"><img alt="Signed-bsq-reputation.png" decoding="async" height="399" loading="lazy" src="../../media/wiki/78698c9a25c9567a9d4149ae4b02fb46e383726530c4810e31ecd798b027a64d.png" width="565"></a><figcaption>Signed-bsq-reputation.png</figcaption></figure>
 
 \
 \
@@ -330,7 +330,7 @@ For bitcoin sellers it can get a little complicated to work out what the best wa
 
 The simulation tool can be access from the reputation system. It can be used for both burning and bonding BSQ. Here is an screenshot showing it in use for burning BSQ.
 
-<figure class="wiki-source-image" id="source-image-7"><a href="../../media/wiki/0de69e86ff5a9e552b1e048b7afc6679cb053f0271545eaf47e28c0a77dcc8f8.png"><img alt="Simulation-tool.png" decoding="async" height="371" loading="lazy" src="../../media/wiki/0de69e86ff5a9e552b1e048b7afc6679cb053f0271545eaf47e28c0a77dcc8f8.png" width="566"></a><figcaption>Simulation-tool.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-7"><a href="../../media/wiki/0de69e86ff5a9e552b1e048b7afc6679cb053f0271545eaf47e28c0a77dcc8f8.png"><img alt="Simulation-tool.png" decoding="async" height="371" loading="lazy" src="../../media/wiki/0de69e86ff5a9e552b1e048b7afc6679cb053f0271545eaf47e28c0a77dcc8f8.png" width="566"></a><figcaption>Simulation-tool.png</figcaption></figure>
 
 \
 \

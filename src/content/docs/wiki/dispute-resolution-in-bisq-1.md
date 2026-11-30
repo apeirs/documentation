@@ -21,7 +21,7 @@ Most issues on Bisq are minor and easily resolved when traders communicate with 
 
 If you\'re having any issues completing a trade, or if you just want to keep your counterparty informed (e.g., in case you\'re delayed completing your end of the deal), you can send your counterparty a message through Bisq\'s end-to-end encrypted chat mechanism. This allows traders to communicate with each other throughout the course of a trade to resolve potential trade issues quickly without involving a third party like a [mediator](../mediator/) or [arbitrator](../arbitrator/).
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4b388855b0cbd743d056d4f27e4bd4f75e3b57b1d636557ef170201d951096d2.png"><img alt="Click this icon to start trader chat." decoding="async" height="169" loading="lazy" src="../../media/wiki/4b388855b0cbd743d056d4f27e4bd4f75e3b57b1d636557ef170201d951096d2.png" width="1500"></a><figcaption>Click this icon to start trader chat.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4b388855b0cbd743d056d4f27e4bd4f75e3b57b1d636557ef170201d951096d2.png"><img alt="Click this icon to start trader chat." decoding="async" height="169" loading="lazy" src="../../media/wiki/4b388855b0cbd743d056d4f27e4bd4f75e3b57b1d636557ef170201d951096d2.png" width="1500"></a><figcaption>Click this icon to start trader chat.</figcaption></figure>
 <div>
 </div>
 
@@ -107,7 +107,7 @@ If issues persist after discussing them with the counterparty, you may need to i
 
 **[Mediation](../mediation/) can be initiated at any point during or after the trade period. To do this, select the trade from the \'Open Trades\' list and press \'Ctrl\' + \'O\'.**
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png"><img alt="Engage a mediator. This button only appears after the trade period has ended." decoding="async" height="695" loading="lazy" src="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png" width="681"></a><figcaption>Engage a mediator. This button only appears after the trade period has ended.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png"><img alt="Engage a mediator. This button only appears after the trade period has ended." decoding="async" height="695" loading="lazy" src="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png" width="681"></a><figcaption>Engage a mediator. This button only appears after the trade period has ended.</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="How_Mediation_Works" aria-hidden="true">
 </span>
@@ -190,12 +190,12 @@ If, however, you have a trade not in mediation but would like to know your assig
 
 ## Level 3: Arbitration {#level-3-arbitration}
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/2caebcdeac6af275a59fadaec67e8a89bcb055e1df579d7a1098b6ecafff5693.png"><img alt="Reject mediator's suggestion in order to start arbitration." decoding="async" height="956" loading="lazy" src="../../media/wiki/2caebcdeac6af275a59fadaec67e8a89bcb055e1df579d7a1098b6ecafff5693.png" width="1750"></a><figcaption>Reject mediator's suggestion in order to start arbitration.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/2caebcdeac6af275a59fadaec67e8a89bcb055e1df579d7a1098b6ecafff5693.png"><img alt="Reject mediator's suggestion in order to start arbitration." decoding="async" height="956" loading="lazy" src="../../media/wiki/2caebcdeac6af275a59fadaec67e8a89bcb055e1df579d7a1098b6ecafff5693.png" width="1750"></a><figcaption>Reject mediator's suggestion in order to start arbitration.</figcaption></figure>
 
 [Arbitration](../arbitration/) is the final tier of dispute resolution on Bisq. It\'s designed to be rare, and its measures are intended for extreme situations. [Arbitration](../arbitration/) is only available when:
 
 - One or both traders reject a [mediator\'s](../mediator/) proposed solution.
-- The <a href="../arbitration/">time-locked transaction</a> <small class="wiki-link-gap">[section not recovered: Time-Locked Payout Transaction]</small> (the delayed payout transaction created at the trade\'s start) is published by one of the traders.
+- The <a href="../arbitration/#time-locked-delayed-payout-payout-transaction">time-locked transaction</a> (the delayed payout transaction created at the trade\'s start) is published by one of the traders.
 
 This transaction sends **all** funds in the multisig escrow (both traders\' funds) to the [Burning Men](../burning-men/).
 
@@ -222,7 +222,7 @@ Practically, here\'s how [arbitration](../arbitration/) works:
 <li>The <a href="../arbitrator/">arbitrator</a> will then request reimbursement from the <a href="../dao-user-reference/#bisq-dao">Bisq DAO</a> for the reimbursements they've paid. This isn't something you need to worry about as a trader, but it's good to know how the process works on both sides.</li>
 <li><a href="../arbitrator/">Arbitrators</a> are required to respond to messages within 5 days, so it may take a bit longer for them to respond than mediators (you should still respond to messages within 2 days).</li>
 </ol>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: ArbitrationCompensationTable]</strong> <code>{{ArbitrationCompensationTable}}</code></span>
+{{ArbitrationCompensationTable}}
 
 <span class="wiki-legacy-anchor" id="How_to_find_your_arbitrator_?" aria-hidden="true">
 </span>

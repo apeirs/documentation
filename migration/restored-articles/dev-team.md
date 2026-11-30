@@ -1,9 +1,0 @@
----
-title: "Dev Team"
-slug: "wiki/dev-team"
-tableOfContents: false
----
-
-<nav data-pagefind-ignore class="wiki-source-toc" aria-label="Article sections"><details open><summary>On this page</summary><ul><li><a href="#roles">Roles</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#github-teams">GitHub Teams</a></li><li><a href="#github-repositories">GitHub Repositories</a></li><li><a href="#matrix-chat">Matrix Chat</a></li><li><a href="#critical-bugs-board">Critical Bugs board</a></li><li><a href="#processes">Processes</a></li></ul></details></nav>
-
-<div class="wiki-recovered-article" lang="en"><span class="wiki-legacy-anchor" id="Roles" aria-hidden="true"></span><h2 id="roles">Roles</h2>&#10;<ul>&#10;<li><a href="../bisq-maintainer/">Bisq Maintainer</a></li>&#10;</ul>&#10;<span class="wiki-legacy-anchor" id="Infrastructure" aria-hidden="true"></span><h2 id="infrastructure">Infrastructure</h2>&#10;<span class="wiki-legacy-anchor" id="GitHub_Teams" aria-hidden="true"></span><h3 id="github-teams">GitHub Teams</h3>&#10;<span class="wiki-legacy-anchor" id="GitHub_Repositories" aria-hidden="true"></span><h3 id="github-repositories">GitHub Repositories</h3>&#10;<span class="wiki-legacy-anchor" id="Matrix_Chat" aria-hidden="true"></span><h3 id="matrix-chat">Matrix Chat</h3>&#10;<a href="https://matrix.to/#/#bisq.dev:bitcoin.kyoto" rel="noopener noreferrer">https://matrix.to/#/#bisq.dev:bitcoin.kyoto</a>&#10;<span class="wiki-legacy-anchor" id="Critical_Bugs_board" aria-hidden="true"></span><h3 id="critical-bugs-board">Critical Bugs board</h3>&#10;<p>See <a href="../critical-bugs/">Critical Bugs</a></p>&#10;<span class="wiki-legacy-anchor" id="Processes" aria-hidden="true"></span><h2 id="processes">Processes</h2>&#10;<p>See <a href="../development-process/">Development Process</a></p>&#10;</div>

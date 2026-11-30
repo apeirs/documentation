@@ -1,134 +1,38 @@
 ---
 import Default from "@astrojs/starlight/components/Search.astro";
+import { tryQueries } from "../data/shortcuts.mjs";
+import { RECENT_KEY, RECENT_STORED } from "../lib/recently-read.mjs";
 ---
 <Default {...Astro.props} />
-<script>
-  // Keep Starlight's search implementation, including its lazy Pagefind loading.
-  const search = document.querySelector("site-search");
-  if (search) {
-    const addLabel = () => {
-      const input = search.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
-      const form = input?.closest("form");
-      if (!input || !form) return false;
-      if (document.getElementById("docs-search-label")) return true;
-      input.id = "docs-search-query";
-      const label = document.createElement("label");
-      label.id = "docs-search-label";
-      label.htmlFor = input.id;
-      label.className = "docs-search-label";
-      label.textContent = "Search documentation";
-      form.before(label);
-      return true;
+{/* The home page's search suggestions, for the search dialog before typing and when nothing matches.
+    src/scripts/search-results.ts copies them in when the search interface loads; the rest of the
+    site's search additions load with it (src/scripts/pagefind-ui-on-open.ts). */}
+<template id="docs-search-try">
+  <div class="home-try docs-search-try" role="group" aria-label="Search suggestions"><span>Try</span>{tryQueries.map((query) => <button type="button" data-search-try={query}>{query}</button>)}</div>
+</template>
+{/* Inline, right after Starlight's own script that shows Ctrl K or ⌘ K, so the button's name is right
+    before the first paint and no script file loads before search opens. Astro does not minify inline
+    scripts, so the notes are here:
+    - The search button shows its shortcut; its accessible name says the same, so the name contains
+      what the button shows (WCAG 2.5.3).
+    - "Recently read" in the search dialog: once an article page has loaded, it adds itself to a short
+      list in this browser's storage (src/lib/recently-read.mjs). Nothing is sent anywhere; without
+      storage (private window, blocked) the list stays empty. */}
+<script is:inline define:vars={{ key: RECENT_KEY, stored: RECENT_STORED }}>
+  document.querySelectorAll("site-search button[data-open-modal]").forEach((button) => {
+    const keys = [...button.querySelectorAll(":scope > kbd > kbd")].map((item) => item.textContent.trim()).filter(Boolean).join(" ");
+    if (keys) button.setAttribute("aria-label", `Search ${keys}`);
+  });
+  if (/\/wiki\/[a-z0-9-]+\/$/.test(location.pathname)) {
+    const remember = () => {
+      try {
+        const title = document.querySelector("h1")?.textContent.trim();
+        if (!title) return;
+        const saved = JSON.parse(localStorage.getItem(key) || "[]");
+        const others = Array.isArray(saved) ? saved.filter((item) => item && item.path !== location.pathname) : [];
+        localStorage.setItem(key, JSON.stringify([{ path: location.pathname, title }, ...others].slice(0, stored)));
+      } catch {}
     };
-    if (!addLabel()) {
-      const observer = new MutationObserver(() => { if (addLabel()) observer.disconnect(); });
-      observer.observe(search, { childList: true, subtree: true });
-    }
-
-    // Pagefind's default UI also returns partial-word matches (for qzxvplk it marks the letter "q").
-    // Say so when no result contains a query word, announce result counts, and add a copy-link button
-    // to each section result. Everything is derived from the rendered results, so nothing is re-indexed.
-    const browseUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/browse/all/`;
-    let announcer: HTMLElement | null = null;
-    let lastAnnouncement = "";
-    let announcedFor = "";
-    const announce = (text: string) => {
-      if (text === lastAnnouncement) return;
-      lastAnnouncement = text;
-      if (!announcer) {
-        announcer = document.createElement("div");
-        announcer.className = "docs-search-status sr-only";
-        announcer.setAttribute("role", "status");
-        announcer.setAttribute("aria-live", "polite");
-        search.querySelector(".pagefind-ui")?.append(announcer);
-      }
-      announcer.textContent = text;
-    };
-    // Compare words without case or accents ("metodos" matches a highlighted "métodos"), and split the
-    // query on anything that is not a letter or digit, so quotes and hyphens do not count as part of a word.
-    const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-    const wordsOf = (text: string) => text.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
-    const sharesWord = (mark: string, term: string) => {
-      let n = 0;
-      while (n < mark.length && n < term.length && mark[n] === term[n]) n++;
-      return mark.includes(term) || n >= Math.max(3, Math.ceil(term.length * 0.6));
-    };
-    const clearNotice = (area?: HTMLElement | null) => {
-      search.querySelector("[data-docs-search-notice]")?.remove();
-      area?.removeAttribute("data-no-exact");
-    };
-    const refresh = () => {
-      const area = search.querySelector<HTMLElement>(".pagefind-ui__results-area");
-      const message = area?.querySelector<HTMLElement>(".pagefind-ui__message");
-      if (!area || !message) { clearNotice(area); return; }
-      const found = /^(No|\d+) results? for (.+)$/.exec(message.textContent?.trim() || "");
-      if (!found) { clearNotice(area); return; }
-      const query = found[2];
-      const terms = wordsOf(query).map((word) => ({ word, key: fold(word) })).filter(({ key }) => key.length > 1);
-      const marks = [...area.querySelectorAll("mark")].map((mark) => fold(mark.textContent || ""));
-      const missing = terms.filter(({ key }) => !marks.some((mark) => sharesWord(mark, key)));
-      for (const result of area.querySelectorAll<HTMLElement>(".pagefind-ui__result-nested")) {
-        if (result.querySelector(".docs-search-copy")) continue;
-        const link = result.querySelector<HTMLAnchorElement>("a");
-        if (!link) continue;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "docs-search-copy";
-        button.textContent = "Copy link";
-        button.setAttribute("aria-label", `Copy link to section: ${link.textContent?.trim()}`);
-        button.addEventListener("click", async () => {
-          lastAnnouncement = "";
-          try { await navigator.clipboard.writeText(new URL(link.getAttribute("href") || "", location.href).href.replace(/#_top$/, "")); announce("Link copied"); button.textContent = "Copied"; }
-          catch { announce("Could not copy the link"); button.textContent = "Copy failed"; }
-          setTimeout(() => { button.textContent = "Copy link"; }, 1500);
-        });
-        result.append(button);
-      }
-      const fresh = `${message.textContent}` !== announcedFor;
-      announcedFor = `${message.textContent}`;
-      if (!terms.length || !missing.length) { clearNotice(area); if (fresh) announce(message.textContent?.trim() || ""); return; }
-      const all = missing.length === terms.length;
-      const none = found[1] === "No";
-      const heading = `No exact match for \u201c${all ? query : missing.map(({ word }) => word).join(" ")}\u201d.`;
-      const kind = none ? "none" : all ? "all" : "some";
-      area.toggleAttribute("data-no-exact", all);
-      // Keep an existing notice that already says the same thing, so a link in it keeps keyboard focus
-      // when unrelated parts of the dialog change (for example a Copy link label reverting).
-      const existing = search.querySelector<HTMLElement>("[data-docs-search-notice]");
-      if (existing?.dataset.docsSearchNotice === `${kind}\n${heading}` && existing.nextElementSibling === message) return;
-      existing?.remove();
-      const notice = document.createElement("div");
-      notice.dataset.docsSearchNotice = `${kind}\n${heading}`;
-      notice.className = "docs-search-notice";
-      const title = document.createElement("strong");
-      title.textContent = heading;
-      const detail = document.createElement("p");
-      detail.append(none
-        ? "Search found no articles. Check the spelling or try fewer words, or "
-        : all
-          ? "Search found only fragments of the word, so the results below are probably not relevant. Check the spelling or try fewer words, or "
-          // Pagefind searches "bisq-easy" as "bisq" only, so suggest spaces rather than a spelling check.
-          : /[\p{L}\p{N}][^\p{L}\p{M}\p{N}\s]+[\p{L}\p{N}]/u.test(query)
-            ? "The results below match only part of what you typed. Try separating the words with spaces, or "
-            : "The results below match the other words in your search. Check the spelling of the missing word, or ");
-      const browse = document.createElement("a");
-      browse.href = browseUrl;
-      browse.textContent = "browse all article titles";
-      detail.append(browse, ".");
-      notice.append(title, detail);
-      message.before(notice);
-      if (fresh) announce(`${heading} ${kind === "all" ? "Results shown are partial-word matches only." : ""}`.trim());
-    };
-    // Ignore mutations made by this script (notice, copy buttons, status text) so they do not trigger a refresh.
-    const isOwn = (node: Node) => !!(node instanceof Element ? node : node.parentElement)?.closest(".docs-search-copy, [data-docs-search-notice], .docs-search-status");
-    const ownRecord = (record: MutationRecord) => isOwn(record.target)
-      || (record.type === "childList" && [...record.addedNodes, ...record.removedNodes].every(isOwn));
-    let pending = 0;
-    const watcher = new MutationObserver((records) => {
-      if (records.every(ownRecord)) return;
-      clearTimeout(pending);
-      pending = window.setTimeout(() => { refresh(); watcher.takeRecords(); }, 120);
-    });
-    watcher.observe(search, { childList: true, subtree: true, characterData: true });
+    addEventListener("load", () => { if ("requestIdleCallback" in window) requestIdleCallback(remember); else setTimeout(remember, 200); });
   }
 </script>
