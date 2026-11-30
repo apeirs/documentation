@@ -54,7 +54,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 - `check` should turn green. If it fails, open **Details**: the log names the problem, for example a link to a section that does not exist. Fix it with another edit (in **Files changed**, the file's **⋯** menu, **Edit file**), or ask in the pull request.
 - GitHub asks both documentation reviewers for a review.
 - Every further commit runs `check` again, and dismisses an approval given before it.
-- Once a reviewer has accepted the change and a maintainer has merged it, it is live on bisq.wiki within a few minutes, and the article names the change with a link to your pull request.
+- Once a reviewer has accepted the change and a maintainer has merged it, it is live on bisq.wiki within a few minutes, and the article says "Edited after restoration", with a link to its history on GitHub.
 
 ### What makes a good proposal
 
@@ -96,7 +96,7 @@ For the maintainers.
 
 ### What the checks cover
 
-`check` runs the tests and builds the whole site as it would be published: every article must render, links, images and section anchors must resolve, each heading keeps its ID so saved links keep working, and no page may take an article's address. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to `src/content/docs/wiki/**`, `migration/**` and `public/media/**` (the articles' images); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
+`check` runs the tests and builds the whole site as it would be published: every article must render; links, images and section anchors must resolve, including the sections old wiki addresses point to; every article heading needs an explicit `{#id}`, unique on its page; and no page may take an article's address. Links from outside the site, such as saved links in support notes, are not checked, so keep a heading's `{#id}` when rewording it. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to `src/content/docs/wiki/**`, `migration/**` and `public/media/**` (the articles' images); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
 
 ## Run the checks locally
 

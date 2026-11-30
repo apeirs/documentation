@@ -120,7 +120,9 @@ export PANDOC="$PWD/../pandoc-3.13/bin/pandoc"
 Check that the environment reproduces the snapshot. All 209 articles, their
 source files, their restoration and formatting records, `migration/articles.json`
 and `migration/title-route-map.json` must be byte-identical; the command exits with status 1 otherwise and lists the
-differences in `tmp/wiki-converter/comparison.json`:
+differences in `tmp/wiki-converter/comparison.json`. An article changed after restoration by an approved pull
+request is listed there too; its history (`git log -- src/content/docs/wiki/<slug>.md`) shows the merged change.
+A difference that no merged pull request explains is a real mismatch:
 
 ```sh
 ../venv-migrate/bin/python scripts/migrate-wiki.py
