@@ -8,7 +8,7 @@ tableOfContents: false
 
 First download, install Bisq and create a backup (copy seed words - see [How to back up your Bisq wallet seed](../how-to-back-up-your-bisq-wallet-seed/)).
 
-Make sure you have a USDT payment account set up. For example see <span class="wiki-link-gap">Set up a USDT payment account <small>[unrecovered article: Set up a USDT payment account]</small></span>.
+Make sure you have a USDT payment account set up. For example see <span class="wiki-link-gap">Set up a USDT payment account <small>[unresolved link: Set up a USDT payment account]</small></span>.
 
 1\. On **Market** tab select USDT-E -Tether USD (ERC20)
 

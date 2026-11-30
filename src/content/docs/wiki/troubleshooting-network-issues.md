@@ -51,7 +51,7 @@ In certain situations, Bisq may fail to start because your ISP or network provid
 
 Tor is tries to fight such obstacles by providing *bridges*. Bridges help you connect to the Tor network through a less well-known node. If you know someone who runs a bridge, you can ask to use their bridge, or you can go to [https://bridges.torproject.org/bridges](https://bridges.torproject.org/bridges) to pick a bridge listed by the Tor Project.
 
-If you\'re in China, <span class="wiki-link-gap">this method using SStap <small>[unrecovered article: 在中国运行Bisq (Running Bisq in China)]</small></span> has worked to get around the Great Firewall.
+If you\'re in China, <a href="../running-bisq-in-china/">this method using SStap</a> has worked to get around the Great Firewall.
 
 <span class="wiki-legacy-anchor" id="Tor_bridges_that_don&#x27;t_work" aria-hidden="true">
 </span>

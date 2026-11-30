@@ -17,18 +17,18 @@ A **deposit transaction** is created when an offer is taken—this transaction i
 
 1\. Go to the <code class="wiki-source-code" id="source-code-1">Open Trades</code> or <code class="wiki-source-code" id="source-code-2">Failed</code> tab and click on the <code class="wiki-source-code" id="source-code-3">i</code> icon next to trade ID.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/c80ebc03c1277058e9b8ed9b22cb22136ed3dbd1874567e795f4353e36b9778c.png"><img alt="failed_trade_tab.png" decoding="async" height="290" loading="lazy" src="../../media/wiki/c80ebc03c1277058e9b8ed9b22cb22136ed3dbd1874567e795f4353e36b9778c.png" width="1000"></a><figcaption>failed_trade_tab.png<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/df374fe70d3255827aad21ac772314b702f5c8147ba089f2f50b6e28b9c84d40.png"><img alt="failed_trade_tab.png" decoding="async" height="347" loading="lazy" src="../../media/wiki/df374fe70d3255827aad21ac772314b702f5c8147ba089f2f50b6e28b9c84d40.png" width="1196"></a><figcaption>failed_trade_tab.png</figcaption></figure>
 
 \
 2\. Find the <code class="wiki-source-code" id="source-code-4">Deposit transaction ID</code>
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/bb6ac4d1c8f82f7031fa5686f59d3a7664b04f4052b20fe72e64dcd90b018755.png"><img alt="Trade_details.png" decoding="async" height="700" loading="lazy" src="../../media/wiki/bb6ac4d1c8f82f7031fa5686f59d3a7664b04f4052b20fe72e64dcd90b018755.png" width="906"></a><figcaption>Trade_details.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/bb6ac4d1c8f82f7031fa5686f59d3a7664b04f4052b20fe72e64dcd90b018755.png"><img alt="Trade_details.png" decoding="async" height="700" loading="lazy" src="../../media/wiki/bb6ac4d1c8f82f7031fa5686f59d3a7664b04f4052b20fe72e64dcd90b018755.png" width="906"></a><figcaption>Trade_details.png</figcaption></figure>
 
 \
 3\. Search for the ID using any Bitcoin block explorer such as [blockstream.info](https://blockstream.info/). If the <code class="wiki-source-code" id="source-code-5">Deposit transaction</code> is valid you\'ll see the following result:
 
 <code>  2 outputs - the first is the deposit to the multi signature bitcoin address and the second is an <code class="wiki-source-code" id="source-code-6">OP_RETURN</code> code.</code>
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/35ef33efa5b30c5333068444a64eeeb1d6075410f6dc0b4f3e14efdb4b14bf6e.png"><img alt="Deposittx.png" decoding="async" height="301" loading="lazy" src="../../media/wiki/35ef33efa5b30c5333068444a64eeeb1d6075410f6dc0b4f3e14efdb4b14bf6e.png" width="973"></a><figcaption>Deposittx.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<p><br>&#10;</p>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/35ef33efa5b30c5333068444a64eeeb1d6075410f6dc0b4f3e14efdb4b14bf6e.png"><img alt="Deposittx.png" decoding="async" height="301" loading="lazy" src="../../media/wiki/35ef33efa5b30c5333068444a64eeeb1d6075410f6dc0b4f3e14efdb4b14bf6e.png" width="973"></a><figcaption>Deposittx.png</figcaption></figure>&#10;<p><br>&#10;</p>
 
 </div>

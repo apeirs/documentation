@@ -13,10 +13,13 @@
 //   at their existing ID, so every article heading has exactly one link.
 // - externalLinkRel: Markdown links to http(s) URLs get rel="noopener noreferrer", as the
 //   converted HTML had, so browsers keep not sending a Referer.
+// - sharedValues (src/markdown/shared-values.mjs): {{Name}} shows the shared value of that name
+//   from src/data/shared-values.yaml, as the old wiki's templates did.
 // Other pages keep Starlight's defaults. The site's Markdown engine is Sätteri: the first
 // rule runs on the Markdown tree (mdast), the others on the HTML tree (hast).
 
 import { fileURLToPath } from "node:url";
+import { sharedValues } from "./shared-values.mjs";
 
 const wikiDirectory = fileURLToPath(new URL("../content/docs/wiki/", import.meta.url));
 const isWikiArticle = (fileURL) => Boolean(fileURL) && fileURLToPath(fileURL).startsWith(wikiDirectory);
@@ -134,7 +137,7 @@ export function wikiMarkdown() {
         const processor = config.markdown?.processor;
         if (processor?.name !== "satteri") throw new Error("wiki-markdown needs Astro's Sätteri Markdown processor");
         processor.options.mdastPlugins.push(({ fileURL }) => (isWikiArticle(fileURL) ? explicitHeadingIds(fileURL) : null));
-        processor.options.hastPlugins.push(({ fileURL }) => (isWikiArticle(fileURL) ? [rawHeadingLinks(), headingLinkLabels(), externalLinkRel()] : null));
+        processor.options.hastPlugins.push(({ fileURL }) => (isWikiArticle(fileURL) ? [sharedValues(fileURL, linkRawHeading), rawHeadingLinks(), headingLinkLabels(), externalLinkRel()] : null));
       },
     },
   };

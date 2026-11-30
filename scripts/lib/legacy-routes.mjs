@@ -30,9 +30,7 @@ export function buildLegacyRoutes(articles, headingsByRoute = new Map()) {
       const kind = explicit ? "explicit" : matching ? "matching-heading" : "topic-section";
       for (const id of [heading.legacy_id, heading.anchor, heading.explicit_source_id]) remember(id, destination, kind);
     }
-    for (const image of article.image_occurrences || []) {
-      if (image.element_id) remember(image.element_id, `${article.target.split("#")[0]}#${image.element_id}`, "source-image");
-    }
+    for (const id of article.image_ids || []) remember(id, `${article.target.split("#")[0]}#${id}`, "source-image");
     for (const [old, target] of Object.entries(article.fragment_map || {})) remember(old, target.startsWith("/") ? target : `${targetPath}#${target.replace(/^#/, "")}`, "explicit");
     // Use only IDs retained in the rendered article; layout-template IDs can be absent.
     // These IDs exist in the restored author HTML. Preserve their exact targets,
