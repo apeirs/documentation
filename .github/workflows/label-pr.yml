@@ -1,7 +1,7 @@
 name: Label pull requests
 
 # Labels a pull request by the articles it changes, so nobody has to: `wording-proposal` when it
-# changes an existing file in src/content/docs/wiki/ (wording that needs a reviewer's receipt),
+# changes an existing file in src/content/docs/wiki/ (wording a documentation reviewer approves),
 # `new-article` when it adds a file there. CodeRabbit skips labelled pull requests (.coderabbit.yaml).
 # Labels are only added, never removed.
 #

@@ -6,7 +6,7 @@
 // --in   article files to read (default src/content/docs/wiki)
 // --out  where to write the converted files (default: --in, in place)
 // --all  every article in --in whose body is still HTML, except the additional historical
-//        articles (migration/additional-articles.json), whose receipts cover their HTML
+//        articles (migration/additional-articles.json), which stay HTML
 // Already converted articles are reported and left alone. The command fails if an article
 // cannot be converted so that it renders like its HTML; nothing is written for that article.
 //
@@ -34,7 +34,7 @@ if (!slugs.length) {
 }
 for (const slug of slugs) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`invalid article slug: ${slug}`);
-  if (additional.has(slug)) throw new Error(`${slug} is an additional historical article; its receipts cover the HTML, so it stays HTML`);
+  if (additional.has(slug)) throw new Error(`${slug} is an additional historical article, which stays HTML`);
 }
 
 const convert = createArticleConverter({ render: await createSiteMarkdownRenderer() });

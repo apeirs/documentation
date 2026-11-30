@@ -1,6 +1,4 @@
-# GitHub asks the documentation reviewers to review any change to the wording of
-# the restored articles or to their accepted-edit receipts. Who may approve, and
-# how many approvals a receipt needs: CONTRIBUTING.md ("Accepted editorial changes").
+# GitHub asks the documentation reviewers to review any change to the articles. A
+# repository rule requires one approval from them (team documentation-reviewers)
+# before such a change merges: CONTRIBUTING.md ("Review and accept a change").
 /src/content/docs/wiki/ @suddenwhipvapor @pazza83
-/migration/accepted-edits.json @suddenwhipvapor @pazza83
-/migration/accepted-edits/ @suddenwhipvapor @pazza83

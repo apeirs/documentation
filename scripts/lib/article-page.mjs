@@ -1,8 +1,7 @@
 // What a page shows of a rendered article: src/components/SourceHistory.astro runs
 // this on the Markdown processor's HTML (its rendered.html) and puts the result in the
-// page. The fidelity gate runs the same function, so it checks what readers see, not
-// the HTML before these string replacements (scripts/check-source-fidelity.mjs), and
-// scripts/check-rendered-articles.mjs compares the result with every built article page.
+// page. scripts/check-rendered-articles.mjs compares the result with every built
+// article page.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { linkRawHeading } from "../../src/markdown/wiki-markdown.mjs";
