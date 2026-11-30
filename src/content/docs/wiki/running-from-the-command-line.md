@@ -26,20 +26,7 @@ There are many options you can specify – [see the source code for a full list]
 
 ## How to Run {#how-to-run}
 
-<p>The template below shows the typical commands for launching Bisq from the command line on different operating systems. Replace `<code class="wiki-source-code" id="source-code-1">[OPTIONS]</code>` with any specific command-line options you wish to use for that session.</p>&#10;<div class="wiki-template-expanded"><h3 id="tpl-314-1"> Windows </h3>
-<p>Open PowerShell (search the Start menu for <code class="wiki-source-code" id="tpl-314-source-code-1">PowerShell</code>).</p>
-<p>Then from PowerShell, run the following command to switch to your Bisq application directory:</p>
-<p><code>cd  $home\AppData\Local\Bisq</code></p>
-<p>Then run the following command to run Bisq:</p>
-<p><code>start Bisq.exe [OPTIONS]</code></p>
-<h3 id="tpl-314-2"> macOS </h3>
-<p>Open a terminal window by searching for Terminal with Spotlight, and then press <code class="wiki-source-code" id="tpl-314-source-code-3">Enter</code>.</p>
-<p>Then run the following command:</p>
-<p><code>/Applications/Bisq.app/Contents/MacOS/Bisq [OPTIONS]</code></p>
-<h3 id="tpl-314-3"> Linux </h3>
-<p>In a new terminal window, run the following command:</p>
-<p><code>/opt/bisq/bin/Bisq [OPTIONS]</code></p>
-</div>
+<p>The template below shows the typical commands for launching Bisq from the command line on different operating systems. Replace `<code class="wiki-source-code" id="source-code-1">[OPTIONS]</code>` with any specific command-line options you wish to use for that session.</p>&#10;{{Run_with_command_line_options|[OPTIONS]}}
 
 <span class="wiki-legacy-anchor" id="Alternative:_Persistent_Options" aria-hidden="true">
 </span>

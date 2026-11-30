@@ -49,7 +49,7 @@ The maximum trade time is 1 day. Generally Faster payments will be completed wit
 
 ## What is the maximum BTC limit for a SBP trade? {#what-is-the-maximum-btc-limit-for-a-sbp-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_SBP_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

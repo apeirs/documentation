@@ -80,7 +80,7 @@ Users making withdrawals from Verse (sending funds to their bank account) should
 
 ## What is the maximum BTC limit for an Verse trade? {#what-is-the-maximum-btc-limit-for-an-verse-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Verse_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

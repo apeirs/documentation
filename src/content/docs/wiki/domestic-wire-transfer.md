@@ -38,7 +38,7 @@ Domestic Wire Transfers are usually completed within 1 business day. Therefore, 
 
 ## What is the maximum BTC limit for an Domestic Wire Transfer trade? {#what-is-the-maximum-btc-limit-for-an-domestic-wire-transfer-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Domestic_Wire_Transfer_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

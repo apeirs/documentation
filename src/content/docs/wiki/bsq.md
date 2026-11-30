@@ -11,14 +11,7 @@ tableOfContents: false
 **BSQ** is the utility token of the Bisq [DAO](../introduction-to-the-dao/), used for governance participation and optionally paying [trading fees](../trading-fees/) at a discount. Technically, it is implemented as **colored** bitcoin tokens. This means BSQ functions as a token layer on the Bitcoin blockchain, where specific satoshis represent BSQ units recognized as distinct from regular bitcoin **only within the Bisq software wallet**. The easiest way to obtain BSQ via trade is through [BSQ swaps](../bsq-swaps/).
 
 <span class="wiki-legacy-anchor" id="BSQ_Token" aria-hidden="true">
-</span><h2 id="bsq-token"> BSQ Token </h2>&#10;<div class="wiki-template-expanded"><p>A BSQ token is a <strong>colored coin</strong> on the Bitcoin blockchain. A single BSQ token is defined to be 100 satoshis with some additional properties that identify it as BSQ in Bisq software.</p>
-<p>Outside Bisq, a BSQ token just looks like a few satoshis. But on Bisq, the additional properties have the following results:</p>
-<ul>
-<li>the satoshis take on the market value of a BSQ token</li>
-<li>the owner of the satoshis is endowed with power to participate in various Bisq <a href="../introduction-to-the-dao/">governance functions</a></li>
-</ul>
-<p>Technical details of BSQ tokens are available <a href="../dao-technical-overview/">in this document</a>.</p>
-</div>
+</span><h2 id="bsq-token"> BSQ Token </h2>&#10;{{BSQ_Token_Intro}}
 
 <span class="wiki-legacy-anchor" id="BSQ_vs_BTC" aria-hidden="true">
 </span>

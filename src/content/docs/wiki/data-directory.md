@@ -40,17 +40,7 @@ Notable items typically found within the main Bisq data directory:
 
 ## Default locations {#default-locations}
 
-<p>The default location of the main Bisq data directory varies by operating system. The exact path can usually be found easily from within the application itself (see below), but the standard defaults are listed by the template:</p>&#10;<div class="wiki-template-expanded"><h3 id="tpl-313-1"> Windows </h3>
-<p>Using PowerShell:</p>
-<p><code>$home\AppData\Roaming\Bisq\</code></p>
-<p>Using <code class="wiki-source-code" id="tpl-313-source-code-1">cmd</code>:</p>
-<p><code>%USERPROFILE%\AppData\Roaming\Bisq\</code></p>
-<h3 id="tpl-313-2"> macOS </h3>
-<p><code>/Users/&lt;username&gt;/Library/Application Support/Bisq/</code></p>
-<p>This folder could be hidden and not normally accessible on Macs, check the documentation by Apple to see how to be able to work with it.</p>
-<h3 id="tpl-313-3"> Linux </h3>
-<p><code>/home/&lt;username&gt;/.local/share/Bisq/</code></p>
-</div>
+<p>The default location of the main Bisq data directory varies by operating system. The exact path can usually be found easily from within the application itself (see below), but the standard defaults are listed by the template:</p>&#10;{{Default_data_directory_locations}}
 
 <span class="wiki-legacy-anchor" id="Opening_Directory_from_Bisq" aria-hidden="true">
 </span>

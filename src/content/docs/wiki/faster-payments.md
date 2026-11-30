@@ -49,7 +49,7 @@ The maximum trade time is 1 day. Generally, Faster Payments will be completed wi
 
 ## What is the maximum limit for BTC in a Faster Payments trade? {#what-is-the-maximum-limit-for-btc-in-a-faster-payments-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Faster_Payments_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

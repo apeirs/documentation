@@ -38,7 +38,7 @@ The maximum trade time is 1 day. Generally Pix transfers will be completed withi
 
 ## What is the maximum BTC limit for an Pix trade? {#what-is-the-maximum-btc-limit-for-an-pix-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Pix_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

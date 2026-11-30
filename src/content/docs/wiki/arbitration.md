@@ -11,17 +11,7 @@ tableOfContents: false
 **Arbitration** refers to the last stage of the dispute resolution process—it\'s what takes place in case trader chat and [mediation](../mediation/) fail to resolve a dispute.
 
 <p>This page first covers the arbitration process itself, in a practical sense, so that users can be made aware of what to expect when trading. Then it covers the process in more detail, including its motivations, how all the components work together, and how the process is expected to develop in the future.</p>
-<div class="wiki-template-expanded"><aside class="wiki-admonition" role="note"><p><strong>Warning</strong><img alt="" height="15" src="../../media/wiki/71ac4d60df45d6a9e78a17fca683a0f374d3bc14c9ca39a1c03788c156be001c.png" width="17"/></p><p>All trades starting from 1st January 2023 use a new trade protocol (<a href="../burning-men/">Burning Men Protocol</a>) that is designed to further improve the decentralization of Bisq. The new protocol is a result of the proposal <a href="https://github.com/bisq-network/proposals/issues/390" rel="noopener noreferrer">Distribute Burningman role to contributors who burned BSQ</a> which was voted in Bisq DAO cycle 41 with 100% approval.</p>
-<p>The protocol change means trades placed from 1st January 2023 will be treated differently in arbitration, as a result of the accepted proposal <a href="https://github.com/bisq-network/proposals/issues/386" rel="noopener noreferrer">do not pay out the security deposit of the trade peer to the arbitration case winner</a>, with further improvements from <a href="https://github.com/bisq-network/proposals/issues/411" rel="noopener noreferrer">Security deposit compensation table</a> that allows limited compensation under certain conditions.</p>
-<p>If a dispute escalates to arbitration, the RefundAgent will pay out the trade amount plus one deposit and, in some cases, a limited portion of the losing user's security deposit. Previously they paid out the trade amount plus both users' security deposits. Therefore, traders in arbitration will notice the following:</p>
-<ul>
-<li>The arbitration winning party will be compensated with the trade amount, their own deposit, and, depending on the deposit %, may also receive a limited portion of the losing peer's deposit.</li>
-<li>The arbitration losing party may lose only part of their deposit, rather than the full amount.</li>
-</ul>
-<p>This change is necessary for the security of the new protocol.</p>
-<p><strong>Arbitration should be seen as a last resort</strong>. All efforts should be made by traders to come to an agreement during mediation.</p>
-</aside>
-</div>
+{{ArbitrationCompensationTable}}
 
 <span class="wiki-legacy-anchor" id="Process" aria-hidden="true">
 </span>

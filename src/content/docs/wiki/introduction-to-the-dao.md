@@ -44,14 +44,7 @@ The Bisq DAO forgoes a system where governance is dictated by the rigid rules of
 It achieves this by introducing a unit of value called the **BSQ token** that enables Bisq stakeholders—contributors, traders, or anyone who owns BSQ—to make subjective value judgments. This token underlies all actions in the DAO.
 
 <a href="https://www.youtube.com/watch?v=pNvOZlIDYEQ&amp;feature=emb_logo" rel="noopener noreferrer">
-Click here for a quick introductory video on the what &amp; why of the Bisq DAO</a>&#10;<span class="wiki-legacy-anchor" id="BSQ_token" aria-hidden="true"></span><h3 id="bsq-token"> BSQ token </h3>&#10;<div class="wiki-template-expanded"><p>A BSQ token is a <strong>colored coin</strong> on the Bitcoin blockchain. A single BSQ token is defined to be 100 satoshis with some additional properties that identify it as BSQ in Bisq software.</p>
-<p>Outside Bisq, a BSQ token just looks like a few satoshis. But on Bisq, the additional properties have the following results:</p>
-<ul>
-<li>the satoshis take on the market value of a BSQ token</li>
-<li>the owner of the satoshis is endowed with power to participate in various Bisq <a href="../introduction-to-the-dao/">governance functions</a></li>
-</ul>
-<p>Technical details of BSQ tokens are available <a href="../dao-technical-overview/">in this document</a>.</p>
-</div>
+Click here for a quick introductory video on the what &amp; why of the Bisq DAO</a>&#10;<span class="wiki-legacy-anchor" id="BSQ_token" aria-hidden="true"></span><h3 id="bsq-token"> BSQ token </h3>&#10;{{BSQ_Token_Intro}}
 
 <span class="wiki-legacy-anchor" id="Overview" aria-hidden="true">
 </span>

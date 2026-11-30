@@ -14,29 +14,14 @@ tableOfContents: false
 
 ## Bisq{#bisq}
 
-<div id="mp-tfa">&#10;<div class="wiki-template-expanded"><figure class="template-historical-image" id="tpl-168-source-image-1"><a href="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png"><img alt="Bisq logo" decoding="async" height="234" loading="lazy" src="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png" width="216"/></a><figcaption>Bisq logo</figcaption></figure>
-<p><span><strong>Bisq</strong></span> is a decentralized bitcoin exchange network that enables secure, private and censorship-resistant exchange of bitcoin for national currencies and other cryptocurrencies over the internet.</p>
-<p>The Bisq application forms a <strong>peer-to-peer network</strong> by discovering, connecting to, and working with one another to implement the Bisq trading protocol. The Bisq network is <em>fully</em> peer-to-peer in that it requires no centrally-controlled servers and has no single points of failure.</p>
-<p>See more details in the <a href="../introduction/">introduction</a>.</p>
-</div>&#10;</div>
+<div id="mp-tfa">&#10;{{MainPage_Intro}}&#10;</div>
 
 <span id="mp-dyk-h2">
 </span><span class="wiki-legacy-anchor" id="Why?" aria-hidden="true"></span>
 
 ## Why?{#why}
 
-<div id="mp-dyk">&#10;<div class="wiki-template-expanded"><p>Satoshi Nakamoto created Bitcoin to solve the problems of centralized payment systems, so it seems inconsistent for corporate, centralized bitcoin exchanges to be the primary way to acquire bitcoin. It often seems the dominance and vulnerability of centralized exchanges is the Achilles heel in the Bitcoin ecosystem.</p>
-<p>Bisq is built on pure P2P infrastructure: <strong>desktop software, Tor, local wallets, and no central accounts</strong>. Furthermore, <a href="../decentralized-autonomous-organization/">it is not a company</a>, and its governance model actually <em>incentivizes</em> the protection of user privacy and freedoms.</p>
-<p>While the transfer of national currency requires traditional payment channels like banks and payment processors, Bisq is not dependent on any particular provider. The role of these payment channels is limited to what it should be: transferring national currency. That's it—no censoring, confiscating, monitoring, or controlling your financial transactions.</p>
-<p>Bisq is built for those who:</p>
-<ul>
-<li>Want to exchange a national currency such as dollars, euros, or yen for bitcoin.</li>
-<li>Want to exchange a wide range of alternative cryptocurrencies for bitcoin.</li>
-<li>Do not want to trust any entity to hold their funds.</li>
-<li>Do not want to forfeit control or privacy to a central authority in order to trade with other individuals.</li>
-<li>Regard financial transactions as a form of private speech that should be protected from surveillance by banks, governments, and other institutions.</li>
-</ul>
-</div>&#10;</div>
+<div id="mp-dyk">&#10;{{MainPage_Reasons}}&#10;</div>
 
 <span id="mp-otd-h2">
 </span><span class="wiki-legacy-anchor" id="Using_Bisq" aria-hidden="true"></span>

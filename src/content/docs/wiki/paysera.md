@@ -15,7 +15,7 @@ Paysera is a multi-currency mobile payment provider and web app based in Lithuan
 - Currencies accepted: AUD, BGN, BYN, CAD, CHF, CNY, CZK, DKK, EUR, GBP, GEL, HKD, HRK, HUF, ILS, INR, JPY, KZT, MXN, NOK, NZD, PHP, PLN, RON, RSD, RUB, SEK, SGD, THB, TRY, USD, ZAR
 - Trade window: 24 hours
 - Signing required: No
-- Bisq Limits: eg <span class="wiki-template-expanded">0.0624 BTC</span>.
+- Bisq Limits: eg {{MaxTradeSizeBisq1}}.
 
 Paysera is an established multi-currency payment service that provides users with the option to trade in multiple currencies instantly for low fees with the functionality of a mobile and banking app.
 
@@ -60,7 +60,7 @@ The maximum trade time is 1 day. Generally Paysera transfers will be completed i
 
 ## What is the maximum BTC limit for an Paysera trade? {#what-is-the-maximum-btc-limit-for-an-paysera-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Paysera_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

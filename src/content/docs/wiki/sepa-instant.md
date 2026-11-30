@@ -55,14 +55,14 @@ It can happen, as per multiple reports by users, and for currently unknown reaso
 
 ## What is the maximum BTC limit for a SEPA Instant trade? {#what-is-the-maximum-btc-limit-for-a-sepa-instant-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC</span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_SEPA_Instant_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
 
 ## Is SEPA Instant a payment method that can be signed? {#is-sepa-instant-a-payment-method-that-can-be-signed}
 
-Yes, SEPA Instant payment accounts on Bisq require [signing](../account-limits/) to lift limits to above <span class="wiki-template-expanded">.002 BTC</span>.
+Yes, SEPA Instant payment accounts on Bisq require [signing](../account-limits/) to lift limits to above {{MaxTradeSizeUnsigned}}.
 
 <span class="wiki-legacy-anchor" id="How_do_I_set_up_a_SEPA_Instant_account?" aria-hidden="true">
 </span>
