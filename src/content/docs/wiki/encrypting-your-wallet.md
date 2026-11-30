@@ -16,6 +16,6 @@ To set a password, go to <code class="wiki-source-code" id="source-code-1">Accou
 
 **Do not forget this password, as it cannot be reset.** Bisq will ask for your password every time it starts, so if you do happen to forget it, the only way to open Bisq will be to restore your wallet from seed words.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4789e4687c4082eb78a1e14fb22c4603ccb9ca877852a7083d8eae34591590d9.png"><img alt="Setting a password for your Bisq wallet." decoding="async" height="710" loading="lazy" src="../../media/wiki/4789e4687c4082eb78a1e14fb22c4603ccb9ca877852a7083d8eae34591590d9.png" width="1200"></a><figcaption>Setting a password for your Bisq wallet.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4789e4687c4082eb78a1e14fb22c4603ccb9ca877852a7083d8eae34591590d9.png"><img alt="Setting a password for your Bisq wallet." decoding="async" height="710" loading="lazy" src="../../media/wiki/4789e4687c4082eb78a1e14fb22c4603ccb9ca877852a7083d8eae34591590d9.png" width="1200"></a><figcaption>Setting a password for your Bisq wallet.</figcaption></figure>
 
 </div>

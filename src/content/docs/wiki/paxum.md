@@ -46,7 +46,7 @@ Paxum is available for users in 50+ Countries.
 
 Paxum can be used for the following currencies; USD, CAD, EUR, DKK, CZK, AUD, ZAR, THB, CHF, SEK, RON, PLN, NZD, NOK, INR, IDR, HUF, GBP
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5f5d36ed73a9bfacceb97b9110cdfd1878f1de853de16105b2bea6aa6bd48ba3.png"><img alt="Paxum.png" decoding="async" height="1200" loading="lazy" src="../../media/wiki/5f5d36ed73a9bfacceb97b9110cdfd1878f1de853de16105b2bea6aa6bd48ba3.png" width="1800"></a><figcaption>Paxum.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5f5d36ed73a9bfacceb97b9110cdfd1878f1de853de16105b2bea6aa6bd48ba3.png"><img alt="Paxum.png" decoding="async" height="1200" loading="lazy" src="../../media/wiki/5f5d36ed73a9bfacceb97b9110cdfd1878f1de853de16105b2bea6aa6bd48ba3.png" width="1800"></a><figcaption>Paxum.png</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="What_is_the_maximum_trading_duration_for_Paxum?" aria-hidden="true">
 </span>

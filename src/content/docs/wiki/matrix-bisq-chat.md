@@ -31,11 +31,11 @@ Matrix replaced Keybase as the main Bisq messaging platform around January 2022.
 
 Matrix can be used as a web based app. That\'s a big advantage, specially for users only requiring occasional support and who don\'t need to keep on the day to day conversations. To start using \[bisq.chat\] just click the link and you\'ll see a page like this:
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/c12bdd5aa955a9683463eb5883764227fe16a53ae1a6795c4ff9852cd64b38a7.png"><img alt="Matrix 1.png" decoding="async" height="394" loading="lazy" src="../../media/wiki/c12bdd5aa955a9683463eb5883764227fe16a53ae1a6795c4ff9852cd64b38a7.png" width="496"></a><figcaption>Matrix 1.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/c12bdd5aa955a9683463eb5883764227fe16a53ae1a6795c4ff9852cd64b38a7.png"><img alt="Matrix 1.png" decoding="async" height="394" loading="lazy" src="../../media/wiki/c12bdd5aa955a9683463eb5883764227fe16a53ae1a6795c4ff9852cd64b38a7.png" width="496"></a><figcaption>Matrix 1.png</figcaption></figure>&#10;<div>&#10;</div>
 
 Click *continue* and many Matrix clients will be displayed. Select Element, which is one of the most popular and can be used without installing software. Click the *continue in your browser* button and the [web app Element](https://app.element.io/#/room/#bisq:bitcoin.kyoto) will load. Click *join* and *create account*, as we suppose you don\'t have a matrix account yet. Next image shows fields needed to host the account at matrix.org. There are other hosts requiring different data to join.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/ae397e9bb7707110a64598cdaf035110b312b0a3258b91c53ba5cee643855547.png"><img alt="Matrix create account.png" decoding="async" height="604" loading="lazy" src="../../media/wiki/ae397e9bb7707110a64598cdaf035110b312b0a3258b91c53ba5cee643855547.png" width="703"></a><figcaption>Matrix create account.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/ae397e9bb7707110a64598cdaf035110b312b0a3258b91c53ba5cee643855547.png"><img alt="Matrix create account.png" decoding="async" height="604" loading="lazy" src="../../media/wiki/ae397e9bb7707110a64598cdaf035110b312b0a3258b91c53ba5cee643855547.png" width="703"></a><figcaption>Matrix create account.png</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Joining_channels" aria-hidden="true">
 </span>
@@ -45,11 +45,11 @@ Click *continue* and many Matrix clients will be displayed. Select Element, whic
 Once the matrix.org hosting account has been created, you\'ll see the [General](https://matrix.to/#/#bisq-general:matrix.org) and [Support](https://matrix.to/#/#bisq-support:matrix.org) channel.\
 Click on the *+* sign on *Rooms* and then *Explore rooms* to join other channels.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/baff38587ac72c9d7de2addcb3ce60c0424c05369bf38e943c5044db5937d902.png"><img alt="Matrix web main screen.png" decoding="async" height="821" loading="lazy" src="../../media/wiki/baff38587ac72c9d7de2addcb3ce60c0424c05369bf38e943c5044db5937d902.png" width="1200"></a><figcaption>Matrix web main screen.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/baff38587ac72c9d7de2addcb3ce60c0424c05369bf38e943c5044db5937d902.png"><img alt="Matrix web main screen.png" decoding="async" height="821" loading="lazy" src="../../media/wiki/baff38587ac72c9d7de2addcb3ce60c0424c05369bf38e943c5044db5937d902.png" width="1200"></a><figcaption>Matrix web main screen.png</figcaption></figure>&#10;<div>&#10;</div>
 
 Alternatively, after selecting Bisq space icon in the leftmost column, click on the Bisq dropdown and choose *Explore rooms*.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/039becbdafd397b8fd13af9e2edc0009a93bd8d4a79c045d64038a20691f9b9a.jpg"><img alt="Explore all.jpg" decoding="async" height="239" loading="lazy" src="../../media/wiki/039becbdafd397b8fd13af9e2edc0009a93bd8d4a79c045d64038a20691f9b9a.jpg" width="450"></a><figcaption>Explore all.jpg<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/039becbdafd397b8fd13af9e2edc0009a93bd8d4a79c045d64038a20691f9b9a.jpg"><img alt="Explore all.jpg" decoding="async" height="239" loading="lazy" src="../../media/wiki/039becbdafd397b8fd13af9e2edc0009a93bd8d4a79c045d64038a20691f9b9a.jpg" width="450"></a><figcaption>Explore all.jpg</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Installing_Element" aria-hidden="true">
 </span>

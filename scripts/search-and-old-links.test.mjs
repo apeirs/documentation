@@ -6,10 +6,9 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { recentPages, RECENT_STORED } from "../src/lib/recently-read.mjs";
 import { searchWordsFromAddress } from "../src/lib/not-found.mjs";
-import { earlierGuide, guideSections, legacyHeadScript, readableId, themeTokenCss, titleSections, TOKENS } from "../src/lib/legacy-page.mjs";
+import { legacyHeadScript, readableId, themeTokenCss, titleSections, TOKENS } from "../src/lib/legacy-page.mjs";
 import { buildPublicLegacyRoutes, resolveLegacyDestination } from "./lib/legacy-routes.mjs";
 import { buildRecoveredAliasRoutes } from "./lib/recovered-link-aliases.mjs";
-import { loadEditedRouteAliases } from "./lib/edited-route-aliases.mjs";
 import { loadIntegration } from "./lib/documentation.mjs";
 
 test("recently read keeps only articles under the site, newest first, without the page being read", () => {
@@ -54,7 +53,7 @@ test("page not found searches for the words in the address", () => {
 test("the old-link page's head script redirects exactly like resolveLegacyDestination", () => {
   const articles = loadIntegration();
   const originals = buildPublicLegacyRoutes(articles);
-  const routes = [...originals, ...buildRecoveredAliasRoutes(articles, originals), ...loadEditedRouteAliases(articles)];
+  const routes = [...originals, ...buildRecoveredAliasRoutes(articles, originals)];
   const script = new vm.Script(legacyHeadScript());
   let checked = 0;
   for (const route of routes) {
@@ -134,26 +133,4 @@ test("an old title lists each saved section once, named by its heading", () => {
   }
   const arbitration = titleSections(routes.find((route) => route.path === "Arbitration"));
   assert.ok(arbitration.length < routes.find((route) => route.path === "Arbitration").anchors.length);
-});
-
-test("earlier guides show their own title and headings", () => {
-  const faq = earlierGuide("bisq-1/faq");
-  assert.equal(faq.title, "Bisq 1 questions and symptom guide");
-  assert.ok(faq.headings.includes("Where to go next"));
-  assert.equal(earlierGuide("dao/bsq").title, "BSQ and BSQ swaps");
-  assert.equal(earlierGuide("bisq-2").title, "Bisq 2: start here");
-  assert.equal(earlierGuide("no/such-guide").title, "Such guide");
-  const sections = guideSections([
-    { id: "where-to-go-next", targets: [{ title: "Bisq 1", target: "/wiki/bisq-1/" }] },
-    { id: "Where_to_go_next", targets: [{ title: "Bisq 1", target: "/wiki/bisq-1/" }, { title: "FAQ", target: "/wiki/frequently-asked-questions/" }] },
-    { id: "unlisted-part", targets: [] },
-  ], faq.headings);
-  assert.deepEqual(sections, [
-    { ids: ["where-to-go-next", "Where_to_go_next"], label: "Where to go next", targets: [{ title: "Bisq 1", target: "/wiki/bisq-1/" }, { title: "FAQ", target: "/wiki/frequently-asked-questions/" }] },
-    { ids: ["unlisted-part"], label: "Unlisted part", targets: [] },
-  ]);
-  for (const guide of loadEditedRouteAliases(loadIntegration())) {
-    const { title } = earlierGuide(guide.path);
-    assert.doesNotMatch(title, /^Earlier guide|^[a-z0-9-]+$/, guide.path);
-  }
 });

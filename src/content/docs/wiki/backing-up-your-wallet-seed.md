@@ -23,7 +23,7 @@ You can find your wallet\'s seed words in <code class="wiki-source-code" id="sou
 
 **Please *actually* write down your seed words and date with a pen and paper.** Saving them on your computer, even if you do so in a secure password manager, makes it possible for a hacker to obtain them through sneaky schemes like keylogging. Going low-tech with pen and paper eliminates all such digital attack vectors.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d2ea84b7c6e2a35395099a9afe80611c07d3b159ab64954ffacf6787f9d76d42.png"><img alt="Location of wallet seed words and date." decoding="async" height="741" loading="lazy" src="../../media/wiki/d2ea84b7c6e2a35395099a9afe80611c07d3b159ab64954ffacf6787f9d76d42.png" width="1200"></a><figcaption>Location of wallet seed words and date.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d2ea84b7c6e2a35395099a9afe80611c07d3b159ab64954ffacf6787f9d76d42.png"><img alt="Location of wallet seed words and date." decoding="async" height="741" loading="lazy" src="../../media/wiki/d2ea84b7c6e2a35395099a9afe80611c07d3b159ab64954ffacf6787f9d76d42.png" width="1200"></a><figcaption>Location of wallet seed words and date.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="What_seed_words_do_and_don&#x27;t_do" aria-hidden="true">
 </span>

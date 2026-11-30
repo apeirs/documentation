@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d1327024849bbbc9afd1b71b09cde08430da903867c386d0113eb3b2e47ed423.jpg"><img alt="Teams.jpg" decoding="async" height="544" loading="lazy" src="../../media/wiki/d1327024849bbbc9afd1b71b09cde08430da903867c386d0113eb3b2e47ed423.jpg" width="960"></a><figcaption>Teams.jpg<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d1327024849bbbc9afd1b71b09cde08430da903867c386d0113eb3b2e47ed423.jpg"><img alt="Teams.jpg" decoding="async" height="544" loading="lazy" src="../../media/wiki/d1327024849bbbc9afd1b71b09cde08430da903867c386d0113eb3b2e47ed423.jpg" width="960"></a><figcaption>Teams.jpg</figcaption></figure>
 
 Bisq is a [FOSS](../foss/) project. Governance is decentralised through the <a href="../decentralized-autonomous-organization/">DAO</a>. Work is coordinated through a number of teams with some core members and other external contributors working with a particular team on a project basis. There is no CEO. True Names are not required. Anonymous and pseudonymous contributors are welcome.
 

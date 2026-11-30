@@ -184,17 +184,15 @@ if (article) {
     note.classList.add(/warning|caution|important/i.test(label) ? "adm-warning" : "adm-note");
   });
 
-  type ImageRecord = { id: string; status?: string; width?: number; height?: number };
-  const metadata: ImageRecord[] = JSON.parse(document.getElementById("article-media-data")?.textContent || "[]");
   let viewer: HTMLDialogElement | undefined;
   // Shows or hides "Actual size" for the image now open; rerun when the viewer changes size.
   let refreshSize = () => {};
   /**
-   * Reuse a modal viewer for the linked recovered file, resetting zoom and its
-   * historical recovery metadata on each open. Native dialog dismissal restores
+   * Reuse a modal viewer for the linked file, resetting zoom and its size on each
+   * open. Native dialog dismissal restores
    * focus to the original image link; modified clicks never call this helper.
    */
-  const openImage = (link: HTMLAnchorElement, original: HTMLImageElement, figure: HTMLElement) => {
+  const openImage = (link: HTMLAnchorElement, original: HTMLImageElement) => {
     if (!viewer) {
       viewer = document.createElement("dialog");
       viewer.className = "image-viewer";
@@ -214,7 +212,6 @@ if (article) {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) viewer?.close();
       });
     }
-    const record = metadata.find((item) => item.id === figure.id);
     const image = viewer.querySelector<HTMLImageElement>("img")!;
     viewer.querySelector("#docs-image-title")!.textContent = original.alt || "Recovered image";
     image.alt = original.alt;
@@ -230,12 +227,10 @@ if (article) {
     // At actual size the button stays, to go back; fitted, it shows only when the image is shown smaller than the file.
     const showSize = () => { size.hidden = stage.classList.contains("fit") && (!image.naturalWidth || (image.width >= image.naturalWidth && image.height >= image.naturalHeight)); };
     refreshSize = showSize;
-    const status = record?.status === "original" ? "Full-size recovered file" : "Recovered thumbnail or partial file";
-    /** Prefer recorded dimensions, falling back to the loaded file's natural size. */
+    /** The loaded file's size, once it is known. */
     const showDimensions = () => {
-      const width = record?.width || image.naturalWidth;
-      const height = record?.height || image.naturalHeight;
-      viewer!.querySelector("[data-image-status]")!.textContent = `${status}${width && height ? ` · ${width} × ${height} px` : ""} · Historical screenshot; current software may differ`;
+      const { naturalWidth: width, naturalHeight: height } = image;
+      viewer!.querySelector("[data-image-status]")!.textContent = `${width && height ? `${width} × ${height} px · ` : ""}Historical screenshot; current software may differ`;
     };
     image.onload = () => { showDimensions(); showSize(); };
     showDimensions();
@@ -268,7 +263,7 @@ if (article) {
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      openImage(link, image, figure);
+      openImage(link, image);
     });
   });
 }

@@ -1,6 +1,6 @@
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
-import articles from "../migration/articles.json";
-import additional from "../migration/additional-articles.json";
+import articles from "./data/wiki-articles.json";
+import additional from "./data/wiki-articles-historical.json";
 import { articleDescription } from "../scripts/lib/article-description.mjs";
 
 type TocItem = { depth: number; slug: string; text: string; children: TocItem[] };
@@ -11,7 +11,7 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   const { entry } = route;
   const id = entry.id.replace(/\.(md|mdx)$/, "");
   // All originals remain searchable; directories and provenance would duplicate results.
-  if (id.startsWith("browse/") || ["browse", "recovered-media", "recovery-status", "review", "categories/teams"].includes(id)) {
+  if (id.startsWith("browse/") || ["browse", "review", "categories/teams"].includes(id)) {
     entry.data.pagefind = false;
   }
   // The header shows the Bisq logo next to the site title "Documentation"; a browser tab or a link

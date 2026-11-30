@@ -38,7 +38,7 @@ If you cannot get in touch with your mediator on Bisq for 48 hours (sometimes Bi
 
 Go to \'Support > Mediation\' tab since mediation begins.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png"><img alt="Finding mediator message system.png" decoding="async" height="674" loading="lazy" src="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png" width="727"></a><figcaption>Finding mediator message system.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png"><img alt="Finding mediator message system.png" decoding="async" height="674" loading="lazy" src="../../media/wiki/76ca6ed050ec023117c2114497a18c81b404cb2678136f2e6939d4631e2b1a98.png" width="727"></a><figcaption>Finding mediator message system.png</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="View_contract_in_JSON" aria-hidden="true">
 </span>

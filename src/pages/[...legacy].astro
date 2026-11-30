@@ -5,8 +5,7 @@ import { loadIntegration } from "../../scripts/lib/documentation.mjs";
 import { buildPublicLegacyRoutes } from "../../scripts/lib/legacy-routes.mjs";
 import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "../../scripts/lib/recovered-link-aliases.mjs";
 import { recoveredCategoryRoutes } from "../../scripts/lib/recovered-categories.mjs";
-import { loadEditedRouteAliases } from "../../scripts/lib/edited-route-aliases.mjs";
-import { earlierGuide, guideSections, legacyHeadScript, themeTokenCss, titleSections } from "../lib/legacy-page.mjs";
+import { legacyHeadScript, themeTokenCss, titleSections } from "../lib/legacy-page.mjs";
 import siteCss from "../styles/custom.css?raw";
 import logo from "../assets/bisq-logo.svg?url";
 
@@ -19,29 +18,22 @@ export async function getStaticPaths() {
   const articles = loadIntegration();
   validateRecoveredAliases();
   const legacy = buildPublicLegacyRoutes(articles, headings);
-  const aliases = [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...loadEditedRouteAliases(articles), ...recoveredCategoryRoutes()];
+  const aliases = [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes()];
   const paths = new Set();
   for (const alias of aliases) {
     if (paths.has(alias.path)) throw new Error(`Duplicate alias: ${alias.path}`);
     paths.add(alias.path);
   }
-  // What the page shows: the earlier guide's own title and headings, or the old title with each saved
-  // section once, named by the heading it leads to (src/lib/legacy-page.mjs).
-  return aliases.map((entry) => {
-    const guide = entry.choices?.length ? earlierGuide(entry.path) : null;
-    const page = guide
-      ? { title: guide.title, sections: guideSections(entry.fragmentChoices, guide.headings) }
-      : { title: entry.title, sections: titleSections(entry, headings) };
-    return { params: { legacy: entry.path }, props: { ...entry, page } };
-  });
+  // What the page shows: the old title with each saved section once, named by the heading it
+  // leads to (src/lib/legacy-page.mjs).
+  return aliases.map((entry) => ({ params: { legacy: entry.path }, props: { ...entry, page: { title: entry.title, sections: titleSections(entry, headings) } } }));
 }
 
-const { target, fragments, choices = [], autoRedirect = true, strictFragments = false, page } = Astro.props;
+const { target, fragments, autoRedirect = true, strictFragments = false, page } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const href = `${base}${target}`;
 const canonical = Astro.site ? new URL(href, Astro.site).href : href;
 const configuration = JSON.stringify({ base, target, fragments, autoRedirect, strictFragments }).replace(/</g, "\\u003c");
-const earlier = choices.length > 0;
 ---
 <!doctype html>
 <html lang="en">
@@ -63,31 +55,17 @@ const earlier = choices.length > 0;
       <a href={`${base}/`}><img src={logo} width="98" height="34" alt="Bisq" /><span>Documentation</span></a>
     </header>
     <main>
-      <p class="legacy-kicker">{earlier ? "Earlier guide" : "Old wiki link"}</p>
+      <p class="legacy-kicker">Old wiki link</p>
       <h1>{page.title}</h1>
-      {earlier ? <>
-        <p>This earlier edited guide has been replaced by the recovered original documentation.</p>
-        {choices.length > 1 && <p>It combined several source articles. Choose the relevant original:</p>}
-        <ul class="legacy-list">{choices.map((choice) => <li><a href={`${base}${choice.target}`}><span>{choice.title}</span><Icon name="arrowRight" size={18} /></a></li>)}</ul>
-        {choices.length > 1 && <p><a href={href}>Browse all articles</a></p>}
-        {page.sections.length > 0 && <details open>
-          <summary><Icon name="chevronRight" size={16} />Find a saved guide section</summary>
-          <ul class="legacy-list legacy-sections">{page.sections.map((section) => <li id={section.ids[0]} class="legacy-section">
-            <span>{section.ids.slice(1).map((id) => <span id={id} />)}{section.label}</span>
-            {section.targets.length > 0 && <small>In {section.targets.map((choice, index) => <>{index > 0 && ", "}<a href={`${base}${choice.target}`}>{choice.title}</a></>)}</small>}
-          </li>)}</ul>
-        </details>}
-      </> : <>
-        <p>This topic is now part of the original documentation.</p>
-        <p><a id="continue-to-guide" class="legacy-primary" href={href}>Continue to the original article<Icon name="arrowRight" size={18} /></a></p>
-        {page.sections.length > 0 && <details open>
-          <summary><Icon name="chevronRight" size={16} />Find a saved section</summary>
-          <ul class="legacy-list legacy-sections">{page.sections.map((section) => <li id={section.ids[0]}>
-            {section.ids.slice(1).map((id) => <span id={id} />)}
-            <a href={`${base}${section.href}`}><span>{section.label}</span><Icon name="arrowRight" size={18} /></a>
-          </li>)}</ul>
-        </details>}
-      </>}
+      <p>This topic is now part of the original documentation.</p>
+      <p><a id="continue-to-guide" class="legacy-primary" href={href}>Continue to the original article<Icon name="arrowRight" size={18} /></a></p>
+      {page.sections.length > 0 && <details open>
+        <summary><Icon name="chevronRight" size={16} />Find a saved section</summary>
+        <ul class="legacy-list legacy-sections">{page.sections.map((section) => <li id={section.ids[0]}>
+          {section.ids.slice(1).map((id) => <span id={id} />)}
+          <a href={`${base}${section.href}`}><span>{section.label}</span><Icon name="arrowRight" size={18} /></a>
+        </li>)}</ul>
+      </details>}
     </main>
   </body>
 </html>
@@ -119,9 +97,6 @@ const earlier = choices.length > 0;
   .legacy-list li > a { display: flex; align-items: center; justify-content: space-between; gap: var(--bd-space-3); min-height: 2.75rem; padding: var(--bd-space-3) var(--bd-space-2); color: var(--sl-color-text); font-weight: 500; text-decoration: none; }
   .legacy-list li > a > svg { color: var(--sl-color-gray-3); }
   .legacy-list li > a:hover > span { text-decoration: underline; }
-  .legacy-section { display: grid; gap: var(--bd-space-1); padding: var(--bd-space-3) var(--bd-space-2); }
-  .legacy-section > span { font-weight: 500; }
-  .legacy-section small { color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
   /* Without scripts a saved #section scrolls to its entry; mark it. */
   .legacy-list li:is(:target, :has(> :target)) { background: var(--sl-color-accent-low); }
   details { margin-top: var(--bd-space-6); }

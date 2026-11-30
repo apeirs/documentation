@@ -37,7 +37,7 @@ This means that all payment accounts that deal in currencies not listed above do
 
 ## Account aging {#account-aging}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/e440c3faab16325d2eeda99b9b50b6e88cded41b61a3477a1e9d1e18b564f2ff.png"><img alt="See account age in the offer book." decoding="async" height="1168" loading="lazy" src="../../media/wiki/e440c3faab16325d2eeda99b9b50b6e88cded41b61a3477a1e9d1e18b564f2ff.png" width="2740"></a><figcaption>See account age in the offer book.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/e440c3faab16325d2eeda99b9b50b6e88cded41b61a3477a1e9d1e18b564f2ff.png"><img alt="See account age in the offer book." decoding="async" height="1168" loading="lazy" src="../../media/wiki/e440c3faab16325d2eeda99b9b50b6e88cded41b61a3477a1e9d1e18b564f2ff.png" width="2740"></a><figcaption>See account age in the offer book.</figcaption></figure>
 
 Account age is no longer used to determine trade size limits for most payment methods. It is still measured, however, and you can see a payment account\'s age in the offer book before taking an offer, but we caution against using it as a measure of integrity. Older accounts are not *necessarily* safer.
 
@@ -52,7 +52,7 @@ If you\'re interested, details on the <code class="wiki-source-code" id="source-
 
 ## Account signing {#account-signing}
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png"><img alt="A graphical overview of account signing." decoding="async" height="2150" loading="lazy" src="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png" width="854"></a><figcaption>A graphical overview of account signing.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png"><img alt="A graphical overview of account signing." decoding="async" height="2150" loading="lazy" src="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png" width="854"></a><figcaption>A graphical overview of account signing.</figcaption></figure>
 
 Account signing limits *buying* limits of risky fiat payment methods to {{MaxTradeSizeUnsigned}} until the trader has bought bitcoin from a seller with a signed payment account, and then gradually phases in full buying limits. Selling limits are unaffected.
 
@@ -137,7 +137,7 @@ Through taking an offer you can make sure that the offer fulfills the requiremen
 
 The Bisq interface makes it easy to determine if an offer can help you get signed: simply **look for buy offers with a check mark badge**:
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png"><img alt="Top offer won't get you signed. Bottom offer will get you signed." decoding="async" height="88" loading="lazy" src="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png" width="904"></a><figcaption>Top offer won't get you signed. Bottom offer will get you signed.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png"><img alt="Top offer won't get you signed. Bottom offer will get you signed." decoding="async" height="88" loading="lazy" src="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png" width="904"></a><figcaption>Top offer won't get you signed. Bottom offer will get you signed.</figcaption></figure>
 <div>
 </div>
 
@@ -145,7 +145,7 @@ In the image above, the offer on top does not have a check mark, but the offer o
 
 You can see your payment account\'s limits and signing status at <code class="wiki-source-code" id="source-code-2">Accounts</code> > <code class="wiki-source-code" id="source-code-3">National Currency Accounts</code>. Pick an account and look toward the bottom:
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png"><img alt="Where to see your payment account's limits and signing status." decoding="async" height="93" loading="lazy" src="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png" width="611"></a><figcaption>Where to see your payment account's limits and signing status.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png"><img alt="Where to see your payment account's limits and signing status." decoding="async" height="93" loading="lazy" src="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png" width="611"></a><figcaption>Where to see your payment account's limits and signing status.</figcaption></figure>
 <div>
 </div>
 
@@ -176,7 +176,7 @@ To reduce trades into arbitration for new users unfamiliar with Bisq, new users 
 
 To access this limit go to Settings > Preferences
 
-<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png"><img alt="Trade limit setting in Bisq that can opted out of or changed at any time" decoding="async" height="109" loading="lazy" src="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png" width="550"></a><figcaption>Trade limit setting in Bisq that can opted out of or changed at any time<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png"><img alt="Trade limit setting in Bisq that can opted out of or changed at any time" decoding="async" height="109" loading="lazy" src="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png" width="550"></a><figcaption>Trade limit setting in Bisq that can opted out of or changed at any time</figcaption></figure>
 
 Shown above is the trade limit setting in Bisq that can opted out of or edited higher or lower at any time.
 

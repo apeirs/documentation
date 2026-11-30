@@ -88,8 +88,7 @@ export function docsEntryProblems(entries, reservedRoutes = []) {
 export const knownPublicEntries = {
   "favicon.ico": /^favicon\.ico$/,
   fonts: /^fonts\/[^/]+\.(?:woff2|woff|ttf|otf|txt)$/,
-  media: /^media\/(?:[^/]+\/)*[^/]+\.(?:png|jpe?g|gif|webp|json)$/,
-  "wiki-source": /^wiki-source\/(?:[^/]+\/)*[^/]+\.(?:txt|json)$/,
+  media: /^media\/(?:[^/]+\/)*[^/]+\.(?:png|jpe?g|gif|webp)$/,
 };
 
 /** Problems with the files under public/ (paths relative to public/). */

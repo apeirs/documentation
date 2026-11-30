@@ -1,5 +1,5 @@
 // Before you start callouts: src/data/before-you-start.json names, per article, up to three
-// sentences from one migration check (migration/source-review-notes.json). Each must be a whole
+// sentences from one migration check (src/data/source-code-checks.json). Each must be a whole
 // sentence of the check, word for word, so a callout never says more or less than the check did,
 // and a check that still needs maintainer review cannot be used; anything else fails the build
 // (src/components/SourceHistory.astro loads this).
@@ -57,10 +57,10 @@ let cache;
 export function beforeYouStartFor(slug) {
   if (!cache) {
     const data = JSON.parse(readFileSync("src/data/before-you-start.json", "utf8"));
-    const notes = JSON.parse(readFileSync("migration/source-review-notes.json", "utf8"));
+    const notes = JSON.parse(readFileSync("src/data/source-code-checks.json", "utf8"));
     const slugs = new Set([
-      ...JSON.parse(readFileSync("migration/articles.json", "utf8")).items,
-      ...JSON.parse(readFileSync("migration/additional-articles.json", "utf8")).items,
+      ...JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items,
+      ...JSON.parse(readFileSync("src/data/wiki-articles-historical.json", "utf8")).items,
     ].map((article) => article.slug));
     const problems = beforeYouStartProblems(data, notes, slugs);
     if (problems.length) throw new Error(`Before you start callouts (src/data/before-you-start.json):\n${problems.map((problem) => `- ${problem}`).join("\n")}`);

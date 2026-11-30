@@ -1,6 +1,16 @@
 # Bisq documentation
 
-The restored Bisq wiki: its articles on Bisq 1, Bisq 2, payment methods, the DAO and contributing, restored from an 18 October 2026 snapshot and checked against the wiki's full backup of 19 October 2026, in which every one of the 209 original articles is identical to its latest revision. Publishing the complete editor lists and settling the content and media reuse terms remain open. See [source recovery](src/content/docs/recovery-status.md) and [how to contribute](src/content/docs/review.md).
+The Bisq wiki, published at [bisq.wiki](https://bisq.wiki/): articles on Bisq 1, Bisq 2, payment methods, the DAO and contributing. Old wiki links, including links to a section, still lead to the right article.
+
+## Change an article
+
+1. **Propose.** Every article has **Suggest an edit**: describe the fix in an issue, or edit the article in GitHub's editor and open a pull request. The site's [contribute page](https://bisq.wiki/review/) has the forms for reporting a problem and proposing a new article.
+2. **Approve.** A documentation reviewer reads the change and approves the pull request.
+3. **Merge.** A maintainer merges it, and the site is published again within a few minutes.
+
+Text that several articles share, such as trade limits, is kept once in [`src/data/shared-values.yaml`](src/data/shared-values.yaml) and shown in an article as `{{Name}}`, as on the old wiki; changing it there changes every article that uses it.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains each step, the checks, and how to review.
 
 ## Run locally
 
@@ -8,27 +18,17 @@ Use Node 22.12 or newer:
 
 ```sh
 npm ci
+npm test
 npm run build
 npm run preview
 ```
 
-The static site is built in `dist/`. The ordinary build uses the checked-in articles and assets; it needs neither Python nor the original acquisition workspace. Search covers the restored main documentation. Browse by topic or title as an alternative.
+The site is built in `dist/`. `DOCS_SITE=https://bisq.wiki npm run build` builds exactly what bisq.wiki serves. [PUBLISHING.md](PUBLISHING.md) describes publishing and the site address.
 
-## Sources and review
+## Where the content comes from
 
-- `src/content/docs/wiki/` contains the restored articles at canonical `/wiki/<slug>/` routes. The preserved source text and available revision metadata are in `public/wiki-source/`; `migration/articles.json` indexes the acquisition. Acquisition-workspace paths in metadata are provenance, not active content locations.
-- `review/ai-edited/` preserves 98 earlier AI-edited guides and their integration records for comparison. These guides are not served or indexed as main documentation. `review/comparison-index.json` connects the review material to the sources; see [review/README.md](review/README.md).
-- All recovered wiki title paths and 98 earlier guide paths have compatibility pages. A page representing multiple originals offers a choice of sources. Keep section mappings and base-path behavior intact when changing routes.
-- All 123 inventoried images have full-size historical files, appearing in 133 inline occurrences. The initial mapping remains preserved; 26 replacements and an additional linked image come from the 14 October 2026 archive and are documented in `recovery-evidence/` and the [media catalogue](src/content/docs/recovered-media.md). Old screenshots can differ from current software.
+The articles began as the Bisq wiki. They were recovered in October 2026 from a snapshot of 18 October 2026, and three older pages from other sources. On 20 November 2026 they were compared with the wiki operator's full backup of 19 October 2026, and every article from the snapshot matched its latest revision there. Each article ends with a link to its history on GitHub, which starts with the recovered version.
 
-Run `npm test` and `npm run build` after changes. Source preservation checks do not establish that the recovered instructions are current. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CONTENT-SOURCES.md](CONTENT-SOURCES.md) before proposing edits. To report a correction or propose an article, use **Suggest an edit** on any article or the site's [Help improve this documentation](https://bisq.wiki/review/) page.
+Two questions are still open: who wrote each article, and under which terms the wiki's text and images may be reused. The full backup holds each article's complete list of editors, which has not been published, and the wiki's content licence was not recovered. Do not assume that the Bisq software licence covers the wiki's text or images. The IBM Plex Sans font keeps its SIL Open Font License (`public/fonts/OFL.txt`), and the Bisq logo its own terms.
 
-## GitHub Pages
-
-The site is published at [bisq.wiki](https://bisq.wiki/), so links to the original wiki keep working; [bisq-network.github.io/documentation](https://bisq-network.github.io/documentation/) redirects there. Check the Actions deployment result for the actual published revision. The included workflow publishes `main` after every merge and can also be run by hand. To build what the site serves:
-
-```sh
-DOCS_SITE=https://bisq.wiki npm run build
-```
-
-See [PUBLISHING.md](PUBLISHING.md) for publishing steps and how the address is set. Official adoption, attribution and reuse terms need separate decisions.
+The recovery records were removed once the recovery was finished: the restored HTML and raw wikitext of every article, the conversion, hash and repair records, the image provenance, the backup comparison tools, and the AI-edited guides of the November 2026 preview. They stay in the history: commit [`a2fab57`](https://github.com/bisq-network/documentation/tree/a2fab5715eb97a82dbb028afecc67f4360595ad5), which wrote the recovery's repairs into the articles, has all of them.

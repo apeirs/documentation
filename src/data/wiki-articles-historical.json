@@ -1,0 +1,196 @@
+{
+  "_about": "Three older Bisq wiki pages recovered from other sources than the 18 October 2026 capture, with the same fields as wiki-articles.json and the sidebar group (directory) each is listed in. Two of them were redirects with text of their own (source_has_substantive_redirect_tail).",
+  "items": [
+    {
+      "title": "Emergency Multisig payout tool",
+      "slug": "emergency-multisig-payout-tool",
+      "route": "/wiki/emergency-multisig-payout-tool/",
+      "original_url": "https://bisq.wiki/Emergency_Multisig_payout_tool",
+      "source_language": "en",
+      "headings": [
+        {
+          "text": "Summary",
+          "anchor": "summary",
+          "legacy_id": "Summary",
+          "html_level": 2
+        },
+        {
+          "text": "Warning",
+          "anchor": "warning",
+          "legacy_id": "Warning",
+          "html_level": 2
+        },
+        {
+          "text": "Precautions",
+          "anchor": "precautions",
+          "legacy_id": "Precautions",
+          "html_level": 2
+        },
+        {
+          "text": "What you need",
+          "anchor": "what-you-need",
+          "legacy_id": "What_you_need",
+          "html_level": 2
+        },
+        {
+          "text": "Get multisig public keys",
+          "anchor": "get-multisig-public-keys",
+          "legacy_id": "Get_multisig_public_keys",
+          "html_level": 2
+        },
+        {
+          "text": "Get private keys",
+          "anchor": "get-private-keys",
+          "legacy_id": "Get_private_keys",
+          "html_level": 2
+        },
+        {
+          "text": "Get payout addresses",
+          "anchor": "get-payout-addresses",
+          "legacy_id": "Get_payout_addresses",
+          "html_level": 2
+        },
+        {
+          "text": "Create Transaction",
+          "anchor": "create-transaction",
+          "legacy_id": "Create_Transaction",
+          "html_level": 2
+        },
+        {
+          "text": "Sign Transaction",
+          "anchor": "sign-transaction",
+          "legacy_id": "Sign_Transaction",
+          "html_level": 2
+        },
+        {
+          "text": "Broadcast The Transaction",
+          "anchor": "broadcast-the-transaction",
+          "legacy_id": "Broadcast_The_Transaction",
+          "html_level": 2
+        }
+      ],
+      "directory": "wallet",
+      "source_has_substantive_redirect_tail": false
+    },
+    {
+      "title": "Bitcointalk Moderator",
+      "slug": "bitcointalk-moderator",
+      "route": "/wiki/bitcointalk-moderator/",
+      "original_url": "https://bisq.wiki/Bitcointalk_Moderator",
+      "source_language": "en",
+      "headings": [
+        {
+          "text": "Issue",
+          "anchor": "issue",
+          "legacy_id": "Issue",
+          "html_level": 2
+        },
+        {
+          "text": "Team",
+          "anchor": "team",
+          "legacy_id": "Team",
+          "html_level": 2
+        },
+        {
+          "text": "github",
+          "anchor": "github",
+          "legacy_id": "github",
+          "html_level": 3
+        },
+        {
+          "text": "wiki",
+          "anchor": "wiki",
+          "legacy_id": "wiki",
+          "html_level": 3
+        },
+        {
+          "text": "Duties",
+          "anchor": "duties",
+          "legacy_id": "Duties",
+          "html_level": 2
+        },
+        {
+          "text": "Rights",
+          "anchor": "rights",
+          "legacy_id": "Rights",
+          "html_level": 2
+        },
+        {
+          "text": "Bonding",
+          "anchor": "bonding",
+          "legacy_id": "Bonding",
+          "html_level": 2
+        }
+      ],
+      "directory": "contribute",
+      "source_has_substantive_redirect_tail": true
+    },
+    {
+      "title": "在中国运行Bisq (Running Bisq in China)",
+      "slug": "running-bisq-in-china-sstap",
+      "route": "/wiki/running-bisq-in-china-sstap/",
+      "original_url": "https://bisq.wiki/在中国运行Bisq_(Running_Bisq_in_China)",
+      "source_language": "zh",
+      "headings": [
+        {
+          "text": "你需要以下工具 / Requirements",
+          "anchor": "requirements",
+          "legacy_id": "你需要以下工具_/_Requirements",
+          "html_level": 2
+        },
+        {
+          "text": "示范如下 / Directions",
+          "anchor": "directions",
+          "legacy_id": "示范如下_/_Directions",
+          "html_level": 2
+        },
+        {
+          "text": "先在 下载 SStap",
+          "anchor": "sstap",
+          "legacy_id": "先在_下载_SStap",
+          "html_level": 4
+        },
+        {
+          "text": "然后打开之后添加你的 SS/SSR",
+          "anchor": "ss-ssr",
+          "legacy_id": "然后打开之后添加你的_SS/SSR",
+          "html_level": 4
+        },
+        {
+          "text": "或者用 Socks5 添加 SS/SSR 本地代理",
+          "anchor": "socks5-ss-ssr",
+          "legacy_id": "或者用_Socks5_添加_SS/SSR_本地代理",
+          "html_level": 4
+        },
+        {
+          "text": "若是 SS/SSR 可以如上图填写",
+          "anchor": "ss-ssr-2",
+          "legacy_id": "若是_SS/SSR_可以如上图填写",
+          "html_level": 4
+        },
+        {
+          "text": "其他的代理用不同端口来进行代理",
+          "anchor": "section",
+          "legacy_id": "其他的代理用不同端口来进行代理",
+          "html_level": 4
+        },
+        {
+          "text": "之后就进入你 Bisq 吧",
+          "anchor": "bisq",
+          "legacy_id": "之后就进入你_Bisq_吧",
+          "html_level": 4
+        }
+      ],
+      "image_ids": [
+        "source-image-1",
+        "source-image-2",
+        "source-image-3",
+        "source-image-4",
+        "source-image-5",
+        "source-image-6"
+      ],
+      "directory": "setup",
+      "source_has_substantive_redirect_tail": true
+    }
+  ]
+}

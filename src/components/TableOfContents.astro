@@ -2,7 +2,7 @@
 import Default from "@astrojs/starlight/components/TableOfContents.astro";
 import AboutPage from "./AboutPage.astro";
 import { loadIntegration } from "../../scripts/lib/documentation.mjs";
-import notes from "../../migration/source-review-notes.json";
+import notes from "../data/source-code-checks.json";
 
 // Every article has a contents list (src/route-data.ts) so the right rail is always there;
 // it lists sections only when the page has headings, and holds the About this page card.

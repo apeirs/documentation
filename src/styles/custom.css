@@ -205,8 +205,7 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
 
 .sl-markdown-content code { overflow-wrap: break-word; word-break: normal; }
 
-/* Recovered article provenance and conversion gaps remain visible in both themes. */
-.sl-markdown-content .wiki-recovery-status,
+/* The wiki's note boxes and image gaps stay visible in both themes. */
 .sl-markdown-content .wiki-admonition,
 .sl-markdown-content .wiki-image-gap {
   background: var(--sl-color-gray-6);
@@ -214,7 +213,6 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
   border-radius: var(--bd-radius-sm);
   padding: var(--bd-space-4) var(--bd-space-4);
 }
-.sl-markdown-content .wiki-source-provenance,
 .sl-markdown-content .wiki-source-toc,
 .sl-markdown-content .wiki-table-source {
   border: 1px solid var(--sl-color-gray-5);
@@ -226,7 +224,6 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
   overflow-wrap: anywhere;
   background: var(--sl-color-gray-6);
 }
-.sl-markdown-content .wiki-source-provenance code,
 .sl-markdown-content .wiki-source-markup { overflow-wrap: anywhere; }
 .sl-markdown-content pre { max-width: 100%; overflow-x: auto; }
 
@@ -239,12 +236,6 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
   background: var(--sl-color-gray-6);
 }
 .related-guide strong { display: block; margin-bottom: var(--bd-space-1); }
-
-.source-history { margin-top: var(--bd-space-7); padding: var(--bd-space-4); border: 1px solid var(--sl-color-gray-5); border-radius: var(--bd-radius-sm); font-size: var(--bd-fs-sm); }
-.source-history summary { cursor: pointer; font-weight: 600; }
-.source-history p { margin-block: var(--bd-space-3); }
-.source-history ul { padding-inline-start: var(--bd-space-5); }
-.source-history li { margin-block: var(--bd-space-2); overflow-wrap: anywhere; }
 
 .wiki-recovered-article table th, .wiki-recovered-article table td { min-width: 8rem; }
 
@@ -259,12 +250,12 @@ h1 { font-size: var(--sl-text-h1); font-weight: 600; }
 .wiki-recovered-article > :not(table, pre, figure, .table-wrap, .code-block) { max-width: 34rem; }
 .wiki-recovered-article :is(table, pre, figure) { max-width: 54rem; width: 100%; }
 .wiki-recovered-article :is(p, li) { text-wrap: pretty; }
-/* Pages without the restored-article wrapper (review, recovery status, recovered media, browse hubs, 404) get the same prose measure.
+/* Pages without the restored-article wrapper (review, browse hubs, 404) get the same prose measure.
    Starlight wraps headings in div.sl-heading-wrapper, so only paragraphs, lists and quotes are direct children here. */
 .sl-markdown-content:not(:has(.wiki-recovered-article)) > :is(p, ul, ol, dl, blockquote) { max-width: 34rem; }
 .sl-markdown-content:not(:has(.wiki-recovered-article)) > p { text-wrap: pretty; }
 .wiki-recovered-article figure img { max-width: 100%; height: auto; }
-.source-history a, .about-page-body a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+.article-origin a, .about-page-body a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
 .sidebar-content a[aria-current="page"] {
   position: relative;
   color: var(--sl-color-text);
@@ -331,7 +322,6 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
 .product-labels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2) var(--bd-space-3); }
 .article-meta { font-size: var(--bd-fs-sm); color: var(--sl-color-gray-3); }
 .product-labels { gap: var(--bd-space-1); }
-.revision-stamp { font-family: var(--sl-font-mono); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
 .docs-chip { display: inline-flex; align-items: center; gap: var(--bd-space-1); padding: var(--bd-space-1) var(--bd-space-2); border: 1px solid var(--sl-color-hairline); border-radius: var(--bd-radius-full); background: var(--bd-raised); color: var(--sl-color-gray-2); font-size: var(--bd-fs-xs); line-height: 1.3; }
 .docs-chip.product { border-color: transparent; background: var(--sl-color-accent-low); color: var(--sl-color-text); font-weight: 500; }
 .docs-chip.review { border-color: var(--bd-warn-line); background: var(--bd-warn-bg); color: var(--bd-warn-ink); }
@@ -423,17 +413,8 @@ svg.caret { --bd-glyph: var(--bd-icon-chevron-right); }
 :where(.docs-home, .article-directory) [hidden] { display: none !important; }
 @media (max-width: 40rem) { .article-directory .directory-list { columns: 1; } .directory-list li { flex-wrap: wrap; } .directory-chiprow { flex-wrap: nowrap; overflow-x: auto; padding-block: var(--bd-space-1); } .directory-chiprow > * { flex: none; } }
 
-/* Provenance stays separate from the recovered author content. */
-.source-note-origin { color: var(--sl-color-gray-3); font-size: var(--bd-fs-xs); font-weight: 400; }
-.source-history { max-width: 54rem; margin-top: var(--bd-space-8); padding: var(--bd-space-5) 0 0; border: 0; border-top: 1px solid var(--sl-color-hairline); border-radius: 0; }
-.source-history h2 { margin: 0 0 var(--bd-space-3); font-size: var(--bd-fs-h3); font-weight: 600; }
-.source-history p { max-width: 65ch; color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
-.source-history dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--bd-space-2) var(--bd-space-5); margin-block: var(--bd-space-4); font-size: var(--bd-fs-sm); }
-.source-history dt { color: var(--sl-color-gray-3); }
-.source-history dd { margin: 0; overflow-wrap: anywhere; }
-.source-history .source-edits { margin: 0; padding-inline-start: var(--bd-space-4); }
-.source-history .source-edits li { margin-block: 0 var(--bd-space-1); }
-@media (max-width: 40rem) { .source-history dl { grid-template-columns: 1fr; gap: 0; } .source-history dd { margin-bottom: var(--bd-space-3); } }
+/* Where the article comes from: one line after it, apart from the wiki's own text. */
+.article-origin { max-width: 54rem; margin-top: var(--bd-space-8); padding-top: var(--bd-space-5); border-top: 1px solid var(--sl-color-hairline); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
 
 /* Custom controls use their gap spacing, without Markdown sibling margins. */
 .directory-tools > *, .directory-chiprow > *, .home-try > *, .home-search-field > * { margin: 0; }
@@ -504,14 +485,11 @@ h1 { line-height: 1.15; }
 .about-check p { margin: 0 0 var(--bd-space-2); }
 .about-check-title .docs-chip { margin-top: var(--bd-space-1); }
 .about-check ul { margin: 0; padding-inline-start: var(--bd-space-4); }
-.about-page-body .about-links { display: grid; gap: var(--bd-space-1); margin: var(--bd-space-3) 0 0; padding-top: var(--bd-space-3); border-top: 1px solid var(--sl-color-hairline-light); }
 .right-sidebar-panel .about-page-body a { display: inline; font-size: inherit; color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 0.15em; }
-.right-sidebar-panel .about-page-body .about-links a { display: flex; align-items: center; min-height: 2.75rem; }
 .about-page-row { margin-top: var(--bd-space-3); border-block: 1px solid var(--sl-color-hairline-light); }
 .about-page-row > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); min-height: 2.75rem; cursor: pointer; font-size: var(--bd-fs-sm); font-weight: 600; }
 .about-page-row-count { color: var(--sl-color-gray-2); font-weight: 400; }
 .about-page-row > .about-page-body { padding-bottom: var(--bd-space-3); }
-.about-page-row .about-links a { display: flex; align-items: center; min-height: 2.75rem; }
 @media (min-width: 72rem) { .about-page-row { display: none; } }
 /* Before you start: sentences from a migration check, in the warning colours, above the article. */
 .site-note { max-width: 34rem; margin: 0 0 var(--bd-space-5); padding: var(--bd-space-3) var(--bd-space-4) var(--bd-space-4); border: 1px solid var(--sl-color-hairline); border-radius: var(--bd-radius-md); background: var(--bd-raised); color: var(--sl-color-text); }
@@ -647,7 +625,7 @@ body { font-size: var(--bd-fs-ui); }
   :is(.docs-icon-button, .docs-button, .directory-chiprow button, .pm-tools button, .theme-toggle button):hover { border-color: var(--sl-color-hairline-light); background: var(--bd-raised); color: inherit; }
 }
 /* Lines outside the article keep a readable length. */
-:is(.article-directory > p, .source-history p, .source-history dd, .pm-overview, .directory-count) { max-width: 65ch; }
+:is(.article-directory > p, .pm-overview, .directory-count) { max-width: 65ch; }
 /* Phones: the article starts closer to the top. */
 @media (max-width: 50rem) {
   :root:has(.article-crumbs) .main-pane .content-panel:first-child { padding-top: var(--bd-space-4); }

@@ -1,5 +1,6 @@
 ---
 title: "Bisq 1"
+description: "Bisq is a decentralized bitcoin exchange network that enables secure, private and censorship-resistant exchange of bitcoin for national currencies and…"
 slug: "wiki/bisq-1"
 tableOfContents: false
 ---
@@ -7,12 +8,6 @@ tableOfContents: false
 <nav data-pagefind-ignore class="wiki-source-toc" aria-label="Article sections"><details open><summary>On this page</summary><ul><li><a href="#bisq">Bisq</a></li><li><a href="#why">Why?</a></li><li><a href="#using-bisq">Using Bisq</a></li><li><a href="#contributing">Contributing</a></li><li><a href="#network-activity-and-stats">Network activity and stats</a></li><li><a href="#community">Community</a></li></ul></details></nav>
 
 <div class="wiki-recovered-article" lang="en">
-
-<aside role="note">
-
-Legacy portal layout adapted into sequential sections and lists. The introduction and reasons sections are rendered from recovered historical templates.
-
-</aside>
 
 <span id="mp-tfa-h2">
 </span><span class="wiki-legacy-anchor" id="Bisq" aria-hidden="true"></span>

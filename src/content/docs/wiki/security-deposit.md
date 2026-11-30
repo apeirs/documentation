@@ -40,12 +40,12 @@ Deposits and trade amounts are locked in the multisignature address to secure tr
 
 </aside>
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5986cd3cf903163de705ab673626abf2afa6177bee090a08db01c29697db66fb.png"><img alt="Depending on volatility, recommended security deposits can reach 50%." decoding="async" height="600" loading="lazy" src="../../media/wiki/5986cd3cf903163de705ab673626abf2afa6177bee090a08db01c29697db66fb.png" width="1046"></a><figcaption>Depending on volatility, recommended security deposits can reach 50%.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5986cd3cf903163de705ab673626abf2afa6177bee090a08db01c29697db66fb.png"><img alt="Depending on volatility, recommended security deposits can reach 50%." decoding="async" height="600" loading="lazy" src="../../media/wiki/5986cd3cf903163de705ab673626abf2afa6177bee090a08db01c29697db66fb.png" width="1046"></a><figcaption>Depending on volatility, recommended security deposits can reach 50%.</figcaption></figure>
 
 \
 When taking an offer, the security deposit set by the maker can be viewed on the <code class="wiki-source-code" id="source-code-1">Deposit BTC (%)</code> column.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e3c4906a75e00b17fc310cdd207c44d238fc3a41d493fb064b68f05db3d25be6.png"><img alt="See required deposit % in this column on the offer book." decoding="async" height="429" loading="lazy" src="../../media/wiki/e3c4906a75e00b17fc310cdd207c44d238fc3a41d493fb064b68f05db3d25be6.png" width="1331"></a><figcaption>See required deposit % in this column on the offer book.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e3c4906a75e00b17fc310cdd207c44d238fc3a41d493fb064b68f05db3d25be6.png"><img alt="See required deposit % in this column on the offer book." decoding="async" height="429" loading="lazy" src="../../media/wiki/e3c4906a75e00b17fc310cdd207c44d238fc3a41d493fb064b68f05db3d25be6.png" width="1331"></a><figcaption>See required deposit % in this column on the offer book.</figcaption></figure>
 <p><br>
 </p>
 

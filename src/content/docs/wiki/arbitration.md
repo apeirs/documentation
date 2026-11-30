@@ -67,7 +67,7 @@ This element was the single most problematic element in Bisq’s old trade proto
 
 The new trade protocol, launched in [Bisq v1.2](https://github.com/bisq-network/bisq/releases/tag/v1.2.0), eliminates the risks described above to a large extent by separating functions and involving the DAO. It significantly improves censorship-resistance, security, and scalability of dispute resolution on Bisq.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4371f5c907f59bf17f133e9503a393f51ab06d189d34c0a4cf599f3570658a9b.png"><img alt="Dispute resolution for trade protocol (v1.2+)." decoding="async" height="992" loading="lazy" src="../../media/wiki/4371f5c907f59bf17f133e9503a393f51ab06d189d34c0a4cf599f3570658a9b.png" width="1253"></a><figcaption>Dispute resolution for trade protocol (v1.2+).<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4371f5c907f59bf17f133e9503a393f51ab06d189d34c0a4cf599f3570658a9b.png"><img alt="Dispute resolution for trade protocol (v1.2+)." decoding="async" height="992" loading="lazy" src="../../media/wiki/4371f5c907f59bf17f133e9503a393f51ab06d189d34c0a4cf599f3570658a9b.png" width="1253"></a><figcaption>Dispute resolution for trade protocol (v1.2+).</figcaption></figure>
 
 The basic change is that it uses a 2-of-2 multisig in the deposit transaction with only the traders’ keys.
 

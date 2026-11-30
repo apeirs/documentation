@@ -35,7 +35,7 @@ Critical bugs are by definition among the most important and highest priority ta
 
 The critical bugs board can be found at [https://github.com/orgs/bisq-network/projects/7](https://github.com/orgs/bisq-network/projects/7).
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/7cade77131ec7446d6998095ce6c00f1e05b38d23ced7f84a8bf9417381f9886.png"><img alt="Critical bugs board" decoding="async" height="649" loading="lazy" src="../../media/wiki/7cade77131ec7446d6998095ce6c00f1e05b38d23ced7f84a8bf9417381f9886.png" width="1105"></a><figcaption>Critical bugs board<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/7cade77131ec7446d6998095ce6c00f1e05b38d23ced7f84a8bf9417381f9886.png"><img alt="Critical bugs board" decoding="async" height="649" loading="lazy" src="../../media/wiki/7cade77131ec7446d6998095ce6c00f1e05b38d23ced7f84a8bf9417381f9886.png" width="1105"></a><figcaption>Critical bugs board</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="Process" aria-hidden="true">
 </span>

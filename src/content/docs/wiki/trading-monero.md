@@ -74,7 +74,7 @@ Auto confirming works very well most of the time. However on some occasions user
 
 By default auto-confirming trades is turned on in the Bisq app, if you wist to turn if off it can be done in Settings > Preferences:
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/b75fd0e6e142b52742239c81d39b9cbd745acb10a54024fffcaf8480e971cdca.png"><img alt="XMR auto confirm" decoding="async" height="318" loading="lazy" src="../../media/wiki/b75fd0e6e142b52742239c81d39b9cbd745acb10a54024fffcaf8480e971cdca.png" width="1456"></a><figcaption>XMR auto confirm<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/b75fd0e6e142b52742239c81d39b9cbd745acb10a54024fffcaf8480e971cdca.png"><img alt="XMR auto confirm" decoding="async" height="318" loading="lazy" src="../../media/wiki/b75fd0e6e142b52742239c81d39b9cbd745acb10a54024fffcaf8480e971cdca.png" width="1456"></a><figcaption>XMR auto confirm</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="How_it_works" aria-hidden="true">
 </span>
@@ -88,7 +88,7 @@ By default auto-confirming trades is turned on in the Bisq app, if you wist to t
 
 The XMR seller will get a pop-up upon clicking <code class="wiki-source-code" id="source-code-7">Payment Sent</code> asking for the XMR tx ID and XMR tx key.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/4cf4058b304d93bc429a0e4aa49656339f02fb3f5d8604a7ba0deff1485d5db6.png"><img alt="The XMR seller can choose to enter this information, or not." decoding="async" height="710" loading="lazy" src="../../media/wiki/4cf4058b304d93bc429a0e4aa49656339f02fb3f5d8604a7ba0deff1485d5db6.png" width="1199"></a><figcaption>The XMR seller can choose to enter this information, or not.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/4cf4058b304d93bc429a0e4aa49656339f02fb3f5d8604a7ba0deff1485d5db6.png"><img alt="The XMR seller can choose to enter this information, or not." decoding="async" height="710" loading="lazy" src="../../media/wiki/4cf4058b304d93bc429a0e4aa49656339f02fb3f5d8604a7ba0deff1485d5db6.png" width="1199"></a><figcaption>The XMR seller can choose to enter this information, or not.</figcaption></figure>
 <div>
 </div>
 
@@ -101,7 +101,7 @@ The trader can choose to enter this information, or not. **It is not mandatory**
 
 The XMR buyer must have auto-confirm turned on in Bisq settings.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/56f246754aec999f5cb6234b9754886b8c7ac8f42bd706f8af17fe1c569ceea5.png"><img alt="Auto-confirm status on the trade screen. In this particular instance, the XMR seller didn't specify the information needed for auto-confirm to work." decoding="async" height="204" loading="lazy" src="../../media/wiki/56f246754aec999f5cb6234b9754886b8c7ac8f42bd706f8af17fe1c569ceea5.png" width="796"></a><figcaption>Auto-confirm status on the trade screen. In this particular instance, the XMR seller didn't specify the information needed for auto-confirm to work.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/56f246754aec999f5cb6234b9754886b8c7ac8f42bd706f8af17fe1c569ceea5.png"><img alt="Auto-confirm status on the trade screen. In this particular instance, the XMR seller didn't specify the information needed for auto-confirm to work." decoding="async" height="204" loading="lazy" src="../../media/wiki/56f246754aec999f5cb6234b9754886b8c7ac8f42bd706f8af17fe1c569ceea5.png" width="796"></a><figcaption>Auto-confirm status on the trade screen. In this particular instance, the XMR seller didn't specify the information needed for auto-confirm to work.</figcaption></figure>
 <div>
 </div>
 
@@ -134,7 +134,7 @@ Please note that changes to these settings are applied immediately only for trad
 
 Disabling the auto-confirm feature altogether also takes effect immediately. But re-enabling the feature will only take effect on trades for which payment hasn\'t been started yet; restart Bisq for the auto-update feature to apply to all trades.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/b97e0b293eaaa15e84b399dbe9a4a279010caccbd25ab133c323b0a21aef4d08.png"><img alt="Screenshot from 2020-09-03 12-41-19-touched.png" decoding="async" height="710" loading="lazy" src="../../media/wiki/b97e0b293eaaa15e84b399dbe9a4a279010caccbd25ab133c323b0a21aef4d08.png" width="1200"></a><figcaption>Screenshot from 2020-09-03 12-41-19-touched.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/b97e0b293eaaa15e84b399dbe9a4a279010caccbd25ab133c323b0a21aef4d08.png"><img alt="Screenshot from 2020-09-03 12-41-19-touched.png" decoding="async" height="710" loading="lazy" src="../../media/wiki/b97e0b293eaaa15e84b399dbe9a4a279010caccbd25ab133c323b0a21aef4d08.png" width="1200"></a><figcaption>Screenshot from 2020-09-03 12-41-19-touched.png</figcaption></figure>
 <div>
 </div>
 

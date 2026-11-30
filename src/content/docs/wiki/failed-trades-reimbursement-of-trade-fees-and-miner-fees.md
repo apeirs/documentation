@@ -87,7 +87,7 @@ You should also be aware of what miner fees and reimbursement fees you have lost
 
 Please also make sure you know how much miner fees you lost for a trade. This can be checked on blockchain explorer.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4b2b72cef127daa8ff78c800fe019c3801bbf6d009555008f5e7d0e77ca29f78.png"><img alt="Miner fees.png" decoding="async" height="898" loading="lazy" src="../../media/wiki/4b2b72cef127daa8ff78c800fe019c3801bbf6d009555008f5e7d0e77ca29f78.png" width="1472"></a><figcaption>This shows where you can find your miner fees on a blockchain explorer such as mempool.space</figcaption><small>Full-size historical file recovered from the 14 October 2026 archive.</small></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4b2b72cef127daa8ff78c800fe019c3801bbf6d009555008f5e7d0e77ca29f78.png"><img alt="Miner fees.png" decoding="async" height="898" loading="lazy" src="../../media/wiki/4b2b72cef127daa8ff78c800fe019c3801bbf6d009555008f5e7d0e77ca29f78.png" width="1472"></a><figcaption>This shows where you can find your miner fees on a blockchain explorer such as mempool.space</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="How_do_I_know_what_my_trader_fees_were?" aria-hidden="true">
 </span>

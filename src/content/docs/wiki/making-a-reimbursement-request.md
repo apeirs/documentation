@@ -52,7 +52,7 @@ In order to make a reimbursement request, you need to publish the <a href="../ar
 
 To access your mediator\'s suggestion, click the <code class="wiki-source-code" id="source-code-1">View Proposed Resolution</code> button:
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5ce2f1d59578c4533185db59141bd595b6eddc4071059c09c208747c0363ce0d.png"><img alt="Button to view mediator's suggested payout, so that you can reject it and enable arbitration." decoding="async" height="710" loading="lazy" src="../../media/wiki/5ce2f1d59578c4533185db59141bd595b6eddc4071059c09c208747c0363ce0d.png" width="1200"></a><figcaption>Button to view mediator's suggested payout, so that you can reject it and enable arbitration.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5ce2f1d59578c4533185db59141bd595b6eddc4071059c09c208747c0363ce0d.png"><img alt="Button to view mediator's suggested payout, so that you can reject it and enable arbitration." decoding="async" height="710" loading="lazy" src="../../media/wiki/5ce2f1d59578c4533185db59141bd595b6eddc4071059c09c208747c0363ce0d.png" width="1200"></a><figcaption>Button to view mediator's suggested payout, so that you can reject it and enable arbitration.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Obtain_the_transaction_ID_of_your_published_time-locked_transaction" aria-hidden="true">
 </span>
@@ -63,7 +63,7 @@ This transaction proves that your funds are no longer in the multisignature wall
 
 You\'ll find the transaction details in <code class="wiki-source-code" id="source-code-2">Funds</code> > <code class="wiki-source-code" id="source-code-3">Transactions</code>, and it will be titled \"Refund collateral\":
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/a4fe9f071204f89d9d03b66cbc999b571f599071c5c7efb4e777169d43da5ab5.png"><img alt="Where to find the time-locked payout TXID." decoding="async" height="710" loading="lazy" src="../../media/wiki/a4fe9f071204f89d9d03b66cbc999b571f599071c5c7efb4e777169d43da5ab5.png" width="1200"></a><figcaption>Where to find the time-locked payout TXID.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/a4fe9f071204f89d9d03b66cbc999b571f599071c5c7efb4e777169d43da5ab5.png"><img alt="Where to find the time-locked payout TXID." decoding="async" height="710" loading="lazy" src="../../media/wiki/a4fe9f071204f89d9d03b66cbc999b571f599071c5c7efb4e777169d43da5ab5.png" width="1200"></a><figcaption>Where to find the time-locked payout TXID.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Create_an_issue_on_GitHub" aria-hidden="true">
 </span>
@@ -101,7 +101,7 @@ To make the proposal, simply go to <code class="wiki-source-code" id="source-cod
 
 New proposals can only be made during the proposal phase of a DAO cycle. If the Bisq DAO is not in the proposal phase, you\'ll need to wait for the next proposal phase to begin in order to make your reimbursement request. You\'ll see when the next proposal phase will begin in <code class="wiki-source-code" id="source-code-8">DAO</code> > <code class="wiki-source-code" id="source-code-9">Governance</code> > <code class="wiki-source-code" id="source-code-10">Make Proposal</code>.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/e3882d897f7cbd94b07167e9e95cb6d117b1f015c8ac3d30e01d4d9a1fa1d1dc.png"><img alt="Creating reimbursement request proposal in the Bisq DAO." decoding="async" height="710" loading="lazy" src="../../media/wiki/e3882d897f7cbd94b07167e9e95cb6d117b1f015c8ac3d30e01d4d9a1fa1d1dc.png" width="1200"></a><figcaption>Creating reimbursement request proposal in the Bisq DAO.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/e3882d897f7cbd94b07167e9e95cb6d117b1f015c8ac3d30e01d4d9a1fa1d1dc.png"><img alt="Creating reimbursement request proposal in the Bisq DAO." decoding="async" height="710" loading="lazy" src="../../media/wiki/e3882d897f7cbd94b07167e9e95cb6d117b1f015c8ac3d30e01d4d9a1fa1d1dc.png" width="1200"></a><figcaption>Creating reimbursement request proposal in the Bisq DAO.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Add_a_comment_to_your_GitHub_reimbursement_request_with_your_BSQ_transaction_ID" aria-hidden="true">
 </span>

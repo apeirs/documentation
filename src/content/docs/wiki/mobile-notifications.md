@@ -107,7 +107,7 @@ Once a price alert is triggered, it’s automatically deleted so you don’t get
 
 ## Technical details & privacy {#technical-details-privacy}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/effae240a60f2b48ef944e277dc3adbbf51a1af713d5ec3c4f5dc3ef0f437bfb.png"><img alt="Bisq mobile notification architecture." decoding="async" height="814" loading="lazy" src="../../media/wiki/effae240a60f2b48ef944e277dc3adbbf51a1af713d5ec3c4f5dc3ef0f437bfb.png" width="1386"></a><figcaption>Bisq mobile notification architecture.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/effae240a60f2b48ef944e277dc3adbbf51a1af713d5ec3c4f5dc3ef0f437bfb.png"><img alt="Bisq mobile notification architecture." decoding="async" height="814" loading="lazy" src="../../media/wiki/effae240a60f2b48ef944e277dc3adbbf51a1af713d5ec3c4f5dc3ef0f437bfb.png" width="1386"></a><figcaption>Bisq mobile notification architecture.</figcaption></figure>
 <div>
 </div>
 

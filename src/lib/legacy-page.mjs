@@ -1,9 +1,6 @@
 // Build-time helpers for the old-link pages (src/pages/[...legacy].astro): old wiki titles such as
-// /Arbitration/ that send the reader on to the article, and the earlier edited guides such as
-// /bisq-1/faq/ that offer the original articles instead. Those pages stand alone (no Starlight
+// /Arbitration/ that send the reader on to the article. Those pages stand alone (no Starlight
 // layout), so this module also gives them the site's colours and the redirect that runs in <head>.
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { normalizeFragment, resolveLegacyDestination } from "../../scripts/lib/legacy-routes.mjs";
 
 /**
@@ -103,41 +100,4 @@ export function titleSections({ anchors = [], fragments = {}, target }, headings
     groups.get(key).ids.push(id);
   }
   return [...groups.values()].map(({ ids, href, heading }) => ({ ids, href, label: heading || readableId(preferredId(ids)) }));
-}
-
-/** Front matter title and section headings of an earlier edited guide, kept under review/ai-edited/guides/. */
-export function earlierGuide(path, root = "review/ai-edited/guides") {
-  const file = [join(root, `${path}.md`), join(root, path, "index.md")].find((candidate) => existsSync(candidate));
-  const fallback = readableId(path.split("/").filter(Boolean).at(-1) ?? path);
-  if (!file) return { title: fallback, headings: [] };
-  const text = readFileSync(file, "utf8");
-  const raw = text.match(/^---\n[\s\S]*?^title:\s*(.+?)\s*$/m)?.[1];
-  let title = raw ?? fallback;
-  if (/^".*"$/.test(title)) { try { title = JSON.parse(title); } catch { title = title.slice(1, -1); } }
-  else if (/^'.*'$/.test(title)) title = title.slice(1, -1).replaceAll("''", "'");
-  const headings = [];
-  let fenced = false;
-  for (const line of text.split("\n")) {
-    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
-    const match = !fenced && line.match(/^#{2,6}\s+(.+?)\s*#*\s*$/);
-    if (match) headings.push(match[1].replace(/\s*\{#[^}]*\}$/, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*`]/g, "").trim());
-  }
-  return { title: title.trim() || fallback, headings };
-}
-
-/**
- * The saved sections of an earlier guide, each listed once with the original articles it now
- * corresponds to, named by the guide's own heading where one matches.
- */
-export function guideSections(fragmentChoices = [], headings = []) {
-  const named = new Map(headings.map((text) => [normalizeFragment(text), text]));
-  const groups = new Map();
-  for (const { id, targets } of fragmentChoices) {
-    const key = normalizeFragment(id);
-    if (!groups.has(key)) groups.set(key, { ids: [], targets: [] });
-    const group = groups.get(key);
-    group.ids.push(id);
-    for (const choice of targets) if (!group.targets.some((item) => item.target === choice.target)) group.targets.push(choice);
-  }
-  return [...groups.entries()].map(([key, { ids, targets }]) => ({ ids, targets, label: named.get(key) || readableId(preferredId(ids)) }));
 }
