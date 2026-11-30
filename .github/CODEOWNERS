@@ -1,4 +1,6 @@
-# GitHub asks the documentation reviewers to review any change to the articles. A
-# repository rule requires one approval from them (team documentation-reviewers)
-# before such a change merges: CONTRIBUTING.md ("Review and accept a change").
+# GitHub asks the documentation reviewers to review any change to the articles or
+# their images. A repository rule requires one approval from them (team
+# documentation-reviewers) for changes to src/content/docs/wiki/**, migration/** and
+# public/media/** before they merge: CONTRIBUTING.md ("Review and accept a change").
 /src/content/docs/wiki/ @suddenwhipvapor @pazza83
+/public/media/ @suddenwhipvapor @pazza83

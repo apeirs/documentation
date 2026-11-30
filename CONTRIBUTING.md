@@ -66,7 +66,7 @@ Preserve prerequisites and warnings, identify old interfaces in images, and do n
 
 ### Change the site or tooling
 
-Changes outside the articles (layout, scripts, workflows, these guides) are ordinary pull requests and get no label: CodeRabbit reviews them, and a maintainer reviews and merges them. A change under `migration/` also needs a documentation reviewer's approval. Like every pull request they must pass `check`; [run the checks locally](#run-the-checks-locally) first. Merging publishes them like any other change.
+Changes outside the articles (layout, scripts, workflows, these guides) are ordinary pull requests and get no label: CodeRabbit reviews them, and a maintainer reviews and merges them. A change under `migration/` or to an image in `public/media/` also needs a documentation reviewer's approval. Like every pull request they must pass `check`; [run the checks locally](#run-the-checks-locally) first. Merging publishes them like any other change.
 
 ## Review and accept a change
 
@@ -96,7 +96,7 @@ For the maintainers.
 
 ### What the checks cover
 
-`check` runs the tests and builds the whole site as it would be published: every article must render, links, images and section anchors must resolve, each heading keeps its ID so saved links keep working, and no page may take an article's address. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to `src/content/docs/wiki/**` and `migration/**`; other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
+`check` runs the tests and builds the whole site as it would be published: every article must render, links, images and section anchors must resolve, each heading keeps its ID so saved links keep working, and no page may take an article's address. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to `src/content/docs/wiki/**`, `migration/**` and `public/media/**` (the articles' images); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
 
 ## Run the checks locally
 
