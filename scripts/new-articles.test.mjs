@@ -39,12 +39,17 @@ test("new articles are checked against their files and the sidebar", () => {
   assert.throws(() => verify([{ ...item, directory: "nowhere" }]), /unknown sidebar section/);
   assert.throws(() => verify([{ ...item, directory: "payments" }]), /has subgroups/);
   assert.throws(() => verify([{ ...item, added: "18 Nov 2026" }]), /added must be a date/);
+  assert.throws(() => verify([{ ...item, added: "2026-02-30" }]), /added must be a date/);
+  assert.throws(() => verify([{ ...item, added: "2025-02-29" }]), /added must be a date/);
+  assert.equal(verify([{ ...item, added: "2024-02-29" }])[0].added, "2024-02-29", "a real leap day stays valid");
   assert.throws(() => verify([{ ...item, extra: true }]), /use exactly slug, title, directory and added/);
 });
 
 test("front matter titles are read plain or quoted", () => {
   assert.equal(frontmatterTitle("---\ntitle: Plain title\n---\n"), "Plain title");
   assert.equal(frontmatterTitle('---\ntitle: "Quoted \\"title\\""\n---\n'), 'Quoted "title"');
+  assert.equal(frontmatterTitle("---\ntitle: 'A guide'\ndescription: Text\n---\n"), "A guide");
+  assert.equal(frontmatterTitle("---\ntitle: 'It''s here'\n---\n"), "It's here");
   assert.equal(frontmatterTitle("No front matter"), undefined);
 });
 

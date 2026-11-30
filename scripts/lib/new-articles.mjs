@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { parse } from "yaml";
 
 // Articles written for this site after the wiki recovery (src/data/new-articles.json). They are
 // listed apart from the recovered articles: they have no source in the old wiki and no old
@@ -9,13 +10,17 @@ export const newArticlesManifest = JSON.parse(readFileSync("src/data/new-article
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
-/** The title in a Markdown file's front matter, as a plain or JSON-quoted YAML string. */
+/** The title in a Markdown file's front matter, read as YAML (plain, single- or double-quoted). */
 export function frontmatterTitle(text) {
   const block = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text)?.[1];
-  const value = block?.match(/^title:[ \t]*(.+?)[ \t]*$/m)?.[1];
-  if (value === undefined) return undefined;
-  return value.startsWith('"') ? JSON.parse(value) : value;
+  if (block === undefined) return undefined;
+  const title = parse(block)?.title;
+  return typeof title === "string" ? title : undefined;
 }
+
+/** True for a real calendar date written YYYY-MM-DD (not 2026-02-30, which Date would turn into 2 March). */
+const isCalendarDate = (value) => typeof value === "string" && datePattern.test(value)
+  && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 
 /**
  * The text of each Markdown heading (`## Text {#id}`), outside fenced code blocks, as
@@ -54,7 +59,7 @@ export function verifyNewArticles(items, { recoveredSlugs, sections, read = (pat
     const section = sections.find((group) => group.directory === directory);
     assert(section, `new article ${slug}: unknown sidebar section ${JSON.stringify(directory)}`);
     assert(!section.subgroups, `new article ${slug}: section ${directory} has subgroups, which new articles do not support yet`);
-    assert(typeof added === "string" && datePattern.test(added) && !Number.isNaN(Date.parse(`${added}T00:00:00Z`)), `new article ${slug}: added must be a date (YYYY-MM-DD)`);
+    assert(isCalendarDate(added), `new article ${slug}: added must be a date (YYYY-MM-DD)`);
     const file = `src/content/docs/wiki/${slug}.md`;
     assert(exists(file), `new article ${slug}: ${file} is missing`);
     const text = read(file);
