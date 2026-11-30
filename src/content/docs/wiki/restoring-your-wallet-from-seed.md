@@ -24,13 +24,13 @@ To restore a wallet using seed words, go to <code class="wiki-source-code" id="s
 <dl>
 <dt></dt>
 <dd>
-<em><span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_date_explainer]</strong> <code>{{Wallet_date_explainer}}</code></span></em>
+<em>{{Wallet_date_explainer}}</em>
 </dd>
 </dl>
 
 Bisq will then restart and start to rebuild your wallet state. If you see a zero balance for BTC and/or BSQ after restoring from seed, wait until the program is done syncing with the Bitcoin network. You\'ll know syncing is done when the green bar on the bottom right labeled \"Synchronizing With Bitcoin Mainnet (using Tor) / Synchronizing DAO\" goes away.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d078ae4a42402145bcd8aa7cd3a8bc96b24ef4049b31825edfb1730017c177b0.png"><img alt="Go here to restore a Bisq wallet from seed." decoding="async" height="710" loading="lazy" src="../../media/wiki/d078ae4a42402145bcd8aa7cd3a8bc96b24ef4049b31825edfb1730017c177b0.png" width="1200"></a><figcaption>Go here to restore a Bisq wallet from seed.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d078ae4a42402145bcd8aa7cd3a8bc96b24ef4049b31825edfb1730017c177b0.png"><img alt="Go here to restore a Bisq wallet from seed." decoding="async" height="710" loading="lazy" src="../../media/wiki/d078ae4a42402145bcd8aa7cd3a8bc96b24ef4049b31825edfb1730017c177b0.png" width="1200"></a><figcaption>Go here to restore a Bisq wallet from seed.</figcaption></figure>
 <div>
 </div>
 
@@ -42,6 +42,6 @@ Things to know:
 
 <span class="wiki-legacy-anchor" id="Restoring_to_a_non-Bisq_wallet" aria-hidden="true">
 </span><h2 id="restoring-to-a-non-bisq-wallet"> Restoring to a non-Bisq wallet </h2>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_derivation_paths]</strong> <code>{{Wallet_derivation_paths}}</code></span>
+{{Wallet_derivation_paths}}
 
 </div>

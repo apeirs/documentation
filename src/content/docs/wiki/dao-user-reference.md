@@ -77,7 +77,7 @@ DAO actions such as making proposals and voting include extra data such as text 
 
 You can visualize it like this:
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/9621cd36d07652bd96d99429862fd87d4072f2485af49f0fb1a284869c2d5aee.png"><img alt="How Bisq DAO data is stored" decoding="async" height="1389" loading="lazy" src="../../media/wiki/9621cd36d07652bd96d99429862fd87d4072f2485af49f0fb1a284869c2d5aee.png" width="2414"></a><figcaption>How Bisq DAO data is stored<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/9621cd36d07652bd96d99429862fd87d4072f2485af49f0fb1a284869c2d5aee.png"><img alt="How Bisq DAO data is stored" decoding="async" height="1389" loading="lazy" src="../../media/wiki/9621cd36d07652bd96d99429862fd87d4072f2485af49f0fb1a284869c2d5aee.png" width="2414"></a><figcaption>How Bisq DAO data is stored</figcaption></figure>&#10;<div>&#10;</div>
 
 Storing a hash of the extra data on the Bitcoin blockchain ensures any attempts to manipulate it will fail, since the hash of the manipulated data will change and then not match the hash recorded in the corresponding Bitcoin transaction.
 

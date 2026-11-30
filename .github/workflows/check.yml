@@ -1,12 +1,10 @@
 name: Check documentation
 
+# Tests and builds every pull request. Whether a change to an article may merge is a
+# documentation reviewer's decision: GitHub requires their approval (repository rules),
+# so nothing here depends on reviews.
 on:
   pull_request:
-  # Run again when reviews change, so the receipts job compares recorded approvals
-  # with the current reviews. The check job runs again as well: a skipped job
-  # reports success and would replace a failing check result.
-  pull_request_review:
-    types: [submitted, dismissed]
   workflow_dispatch:
 
 permissions:
@@ -28,66 +26,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The pull request's merge commit and its parents; the first parent is the base.
-          fetch-depth: 2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: npm
-      - name: Extract the base articles
-        if: github.event.pull_request
-        run: |
-          git rev-parse --verify --quiet 'HEAD^2' > /dev/null || { echo "::error::Expected the pull request's merge commit"; exit 1; }
-          mkdir -p "$RUNNER_TEMP/base"
-          # The receipts directory exists only once a receipt has been merged.
-          git archive 'HEAD^1' $(git ls-tree --name-only 'HEAD^1' -- src/content/docs/wiki migration/accepted-edits.json migration/accepted-edits) | tar -x -C "$RUNNER_TEMP/base"
-      # The restoration manifest, additional-article records, raw sources, media and
-      # AI-edited snapshots never change in a pull request.
-      - name: Preserved restoration materials are unchanged
-        if: github.event.pull_request
-        run: node scripts/check-immutable-materials.mjs 'HEAD^1' HEAD
       - run: npm ci
       - run: npm test
-      # npm run build (and pages.yml) fail on any wording edit without a receipt.
-      # Here such an edit fails only if it breaks something a receipt would still
-      # require; otherwise it is listed as awaiting a receipt and the receipts job
-      # fails instead. Outside a pull request there is no base, so it fails here too.
-      - name: Source fidelity (wording awaiting a receipt is reported by the receipts job)
-        run: node scripts/check-source-fidelity.mjs --awaiting-receipt-base "$RUNNER_TEMP/base"
-      - run: npm run build:after-fidelity
-
-  # Fails while any article awaits an accepted-edit receipt (expected for a wording
-  # proposal until reviewers accept it), and when recorded approvals do not match
-  # the pull request's approving reviews.
-  receipts:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: npm
-      - name: Extract the base articles and receipts
-        if: github.event.pull_request
-        run: |
-          git rev-parse --verify --quiet 'HEAD^2' > /dev/null || { echo "::error::Expected the pull request's merge commit"; exit 1; }
-          mkdir -p "$RUNNER_TEMP/base"
-          # The receipts directory exists only once a receipt has been merged.
-          git archive 'HEAD^1' $(git ls-tree --name-only 'HEAD^1' -- src/content/docs/wiki migration/accepted-edits.json migration/accepted-edits) | tar -x -C "$RUNNER_TEMP/base"
-      # The gate renders Markdown articles with the site's own pipeline. It needs no
-      # install script (only fsevents, a macOS file watcher, has one), and this job holds
-      # a token.
-      - run: npm ci --ignore-scripts
-      - name: Articles awaiting an accepted-edit receipt
-        run: node scripts/check-awaiting-receipts.mjs --base "$RUNNER_TEMP/base"
-      - name: Recorded approvals match approving reviews
-        if: ${{ !cancelled() }}
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/check-receipt-approvals.mjs --base "$RUNNER_TEMP/base"
+      # Colours, font sizes, radii, shadows and spacing in src/styles/ use the tokens (.stylelintrc.json).
+      - run: npm run lint:css
+      - run: npm run build

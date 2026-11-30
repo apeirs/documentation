@@ -119,13 +119,13 @@ Windows does not come with GPG software installed by default, so you will need t
 
 Open Kleopatra (part of Gpg4win) and click on “Lookup on Server”.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/14ac38b9d82ae0c749167e6122813f0a2c1d9018e373b88580bad9edfa500d78.png"><img alt="Image_1.cleaned.png" decoding="async" height="278" loading="lazy" src="../../media/wiki/14ac38b9d82ae0c749167e6122813f0a2c1d9018e373b88580bad9edfa500d78.png" width="460"></a><figcaption>Image_1.cleaned.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/14ac38b9d82ae0c749167e6122813f0a2c1d9018e373b88580bad9edfa500d78.png"><img alt="Image_1.cleaned.png" decoding="async" height="278" loading="lazy" src="../../media/wiki/14ac38b9d82ae0c749167e6122813f0a2c1d9018e373b88580bad9edfa500d78.png" width="460"></a><figcaption>Image_1.cleaned.png</figcaption></figure>
 <p>Next type into the search field <code class="wiki-source-code" id="source-code-12">alejandro.garcia@disroot.org</code> (or <code class="wiki-source-code" id="source-code-13">0x387C8307</code> if verifying a release signed by Henrik Jannsen) and press on search. You’ll see the following output:</p>
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/bb9e8beb6c9e78248b404e7abf121478ef9e249f5e1d084bd895f65d22a8875b.png"><img alt="Image 2.cleaned.png" decoding="async" height="846" loading="lazy" src="../../media/wiki/bb9e8beb6c9e78248b404e7abf121478ef9e249f5e1d084bd895f65d22a8875b.png" width="1186"></a><figcaption>Image 2.cleaned.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/bb9e8beb6c9e78248b404e7abf121478ef9e249f5e1d084bd895f65d22a8875b.png"><img alt="Image 2.cleaned.png" decoding="async" height="846" loading="lazy" src="../../media/wiki/bb9e8beb6c9e78248b404e7abf121478ef9e249f5e1d084bd895f65d22a8875b.png" width="1186"></a><figcaption>Image 2.cleaned.png</figcaption></figure>
 
 Press on “Details…” to see the key’s fingerprint and confirm that it is correct based on the list above.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/8be1c0cef4d7135bed78f94b86768259719c681ecf5db149c1700f89b03f2fc9.png"><img alt="Image 3.cleaned.png" decoding="async" height="604" loading="lazy" src="../../media/wiki/8be1c0cef4d7135bed78f94b86768259719c681ecf5db149c1700f89b03f2fc9.png" width="1444"></a><figcaption>Image 3.cleaned.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/8be1c0cef4d7135bed78f94b86768259719c681ecf5db149c1700f89b03f2fc9.png"><img alt="Image 3.cleaned.png" decoding="async" height="604" loading="lazy" src="../../media/wiki/8be1c0cef4d7135bed78f94b86768259719c681ecf5db149c1700f89b03f2fc9.png" width="1444"></a><figcaption>Image 3.cleaned.png</figcaption></figure>
 
 After verifying that the fingerprint is correct, press on “Close” and press on “Import” to import the key.
 

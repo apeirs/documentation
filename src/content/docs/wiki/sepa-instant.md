@@ -55,14 +55,14 @@ It can happen, as per multiple reports by users, and for currently unknown reaso
 
 ## What is the maximum BTC limit for a SEPA Instant trade? {#what-is-the-maximum-btc-limit-for-a-sepa-instant-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_SEPA_Instant_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
 
 ## Is SEPA Instant a payment method that can be signed? {#is-sepa-instant-a-payment-method-that-can-be-signed}
 
-Yes, SEPA Instant payment accounts on Bisq require [signing](../account-limits/) to lift limits to above <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span>.
+Yes, SEPA Instant payment accounts on Bisq require [signing](../account-limits/) to lift limits to above {{MaxTradeSizeUnsigned}}.
 
 <span class="wiki-legacy-anchor" id="How_do_I_set_up_a_SEPA_Instant_account?" aria-hidden="true">
 </span>
@@ -167,6 +167,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

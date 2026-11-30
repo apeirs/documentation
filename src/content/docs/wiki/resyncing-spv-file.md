@@ -40,7 +40,7 @@ This is the recommended method if Bisq is operational.
 
 </aside>
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/74616f229fc23aca32ca8f2be50e9ee646cf0cc884f1df4da64965c936477ca6.png"><img alt="Click the 'RESYNC SPV WALLET' button under Settings &gt; Network Info." decoding="async" height="2306" loading="lazy" src="../../media/wiki/74616f229fc23aca32ca8f2be50e9ee646cf0cc884f1df4da64965c936477ca6.png" width="4096"></a><figcaption>Click the 'RESYNC SPV WALLET' button under Settings &gt; Network Info.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/74616f229fc23aca32ca8f2be50e9ee646cf0cc884f1df4da64965c936477ca6.png"><img alt="Click the 'RESYNC SPV WALLET' button under Settings &gt; Network Info." decoding="async" height="2306" loading="lazy" src="../../media/wiki/74616f229fc23aca32ca8f2be50e9ee646cf0cc884f1df4da64965c936477ca6.png" width="4096"></a><figcaption>Click the 'RESYNC SPV WALLET' button under Settings &gt; Network Info.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="From_the_File_System" aria-hidden="true">
 </span>

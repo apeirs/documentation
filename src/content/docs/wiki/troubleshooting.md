@@ -27,14 +27,14 @@ See [Troubleshooting network issues](../troubleshooting-network-issues/).
 
 ### My wallet has an incorrect balance {#my-wallet-has-an-incorrect-balance}
 
-- Resyncing your simplified payment verification (SPV) file may resolve this. See <span class="wiki-link-gap">Delete and resync SPV file <small>[unrecovered article: Delete and resync SPV file]</small></span>
+- Resyncing your simplified payment verification (SPV) file may resolve this. See <a href="../resyncing-spv-file/">Delete and resync SPV file</a>
 
 <span class="wiki-legacy-anchor" id="Bisq_is_using_too_much_RAM" aria-hidden="true">
 </span>
 
 ### Bisq is using too much RAM {#bisq-is-using-too-much-ram}
 
-- Limiting the maximum amount of RAM the JVM is allowed to use may resolve this. See <span class="wiki-link-gap">Reduce JVM MAXRam <small>[unrecovered article: Reduce JVM MAXRam]</small></span>
+- Limiting the maximum amount of RAM the JVM is allowed to use may resolve this. See <a href="../reducing-memory-usage/">Reduce JVM MAXRam</a>
 
 * On Linux, restricting memory arena allocation can reduce Bisq\'s off-heap memory consumption. See [Linux Memory Arenas](../linux-memory-arenas/)
 
