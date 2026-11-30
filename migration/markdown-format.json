@@ -4,7 +4,7 @@
     {
       "slug": "account-limits",
       "html_file_sha256": "968252cab3606337a0d3d98d9a9ceac90f331bc10ff74bf39d07fdfba2f44337",
-      "markdown_file_sha256": "ea07ca8099cb2bc1eef07fc8703ace05cc0d5f4c3a312274bbedb4056a8c40eb"
+      "markdown_file_sha256": "72b91d4f544de6277f28c91dd74c44762625c3a13f1746d0dcc39139f412ffa1"
     },
     {
       "slug": "ach-transfer",
@@ -24,7 +24,7 @@
     {
       "slug": "amazon-egift-card",
       "html_file_sha256": "10340d12df3e560f04338143162a01933f3b063a9b3ba0d1245d06d511866df2",
-      "markdown_file_sha256": "3f37981f5bde587c648aa21cd75d8f900629bff8e4327aa9dc644b45007428c8"
+      "markdown_file_sha256": "889738c40e54944254904d5e664a456cd5f8789a596bcdd9bf2c002363d99f48"
     },
     {
       "slug": "arbitration",
@@ -124,7 +124,7 @@
     {
       "slug": "bizum",
       "html_file_sha256": "6c014001f3ce935917477083562507d7885c87cec608bd5d1722ab0601aaf724",
-      "markdown_file_sha256": "99d95afeb992307935d20985de2dd85cf3007890faf69b60160cc44f67cd9db3"
+      "markdown_file_sha256": "e0a8ba22ee644a40670a26408d75d9f55e48d4341bef3304a56482e3a6c708d3"
     },
     {
       "slug": "bsq",
@@ -164,7 +164,7 @@
     {
       "slug": "celpay",
       "html_file_sha256": "60c1a7be9b6918298376026f342b877e4c43537016eb3ed7c1afe4c96c376e48",
-      "markdown_file_sha256": "35ca0552cb7ac21a1db65640e2931a2283af0b5f357d36762f958b8a26ad92f8"
+      "markdown_file_sha256": "83114bfbbb7d5e5cd25da5802d4b672b76b4c9a6927d2b4e7b99bec940c471e3"
     },
     {
       "slug": "changing-your-onion-address",
@@ -359,7 +359,7 @@
     {
       "slug": "finding-your-mediator",
       "html_file_sha256": "ae6c915e8b5d5ce198772c98dd0b5519fa7a1f860ac7625e7ecc12cd13a40150",
-      "markdown_file_sha256": "630811e639b3f9093d97af62b36033ab65d02541478c219c822e727f65deb7ee"
+      "markdown_file_sha256": "18792bac6f2cdb4c2d4673451fefdd8010e5024ac080a3ffb677ad45680f8fca"
     },
     {
       "slug": "fix-arch-release",
@@ -484,7 +484,7 @@
     {
       "slug": "imps",
       "html_file_sha256": "8f7a3f9fd0393e82c424fff4426e315e25e0275886dcc608e25e20fc3a11f964",
-      "markdown_file_sha256": "2cd2eec015a4c0612f3737aa7e302ad9ff4187ab3fa3257afba3e9e8f04102eb"
+      "markdown_file_sha256": "7a9f4c81df3762d39ddd8616c94cd5a3e2845e3222abedf1f40c7f15ec359cf6"
     },
     {
       "slug": "installing-your-own-bitcoin-node",
@@ -594,7 +594,7 @@
     {
       "slug": "neft",
       "html_file_sha256": "2f427cf1fa5ad27e9365e2ba1edf0e2ec58b32771ae13982dec97430f7e87e8c",
-      "markdown_file_sha256": "aa5d513ed0d640ed37063da986346a878601376ac572f2b83b36c4eb42e75932"
+      "markdown_file_sha256": "07c1e2cf6f34176cb657c9b222bd686400cd8cca79bd5c3e72b2e6d65db16dc8"
     },
     {
       "slug": "nequi",
@@ -619,7 +619,7 @@
     {
       "slug": "paxum",
       "html_file_sha256": "7cf047eac5e2bb2514ccb095649625888e240a8575ba4e5fd857f17ecb2b4734",
-      "markdown_file_sha256": "a7effaa7e9f8f73f0c23578de4eff0c1923ab745c4dccbd45a776526d63841c2"
+      "markdown_file_sha256": "3d726f78acbb01a4310be8f594f34e78d84a5a65f372cfeb3f9bc558d3ad817c"
     },
     {
       "slug": "paying-trading-fees-with-bsq",
@@ -639,27 +639,27 @@
     {
       "slug": "payment-methods",
       "html_file_sha256": "6db9646202d166cce575d3cbd7c72a0c9c614b48e873bc6bd5e7d56e311f84ee",
-      "markdown_file_sha256": "04d99a8a59f348d02ae7eb3b82bc92703577562d43ad9754465d5149240e94a9"
+      "markdown_file_sha256": "e1ac1a3f74e0944a9611d338a00c6ab832268b0c276e641d3111c067cb567e3c"
     },
     {
       "slug": "payment-methods-en",
       "html_file_sha256": "c7f9a0c17926d042ced988ddd93c8e86ef21431a5f7d902eed557cef3aaee1e4",
-      "markdown_file_sha256": "0df78937a68e66b10597e33f394f3b0099a257b4f7420f503cc32ef7d6f6a69a"
+      "markdown_file_sha256": "14e9fef03c8a1176604ad067eb72af2088091e984b14431b754acf32281d48b9"
     },
     {
       "slug": "payment-methods-es",
       "html_file_sha256": "eb05d324805b739bf1865183315be18b2278e0a3e1a16037118429fd430c8763",
-      "markdown_file_sha256": "4aad91bc0f61a85ab9578c64b6a3a187f80794fd0c14cebf97fffc6207765e5d"
+      "markdown_file_sha256": "6d2e7aa62c2ef334ff6c0e749dd9aa8f2b47b767b1dc54925a5efaf5cc15e38a"
     },
     {
       "slug": "paysera",
       "html_file_sha256": "7a758b362395345c352c29a9c292c170fc36622229b9e73a23c553ca2625ab53",
-      "markdown_file_sha256": "0b84cddaaa0bbd834d281f90892bb2726b6192aacf574ab9587b09562a179826"
+      "markdown_file_sha256": "93f5cf3484f4fbe39fe09f2561bd548cb42fcae907cd916460c675eef21cfd64"
     },
     {
       "slug": "paytm",
       "html_file_sha256": "bfdf55910098a19a1fa70d534a438071048a257958ea1bdf58f00b15721a5de7",
-      "markdown_file_sha256": "c37a953d7fc3136a34620c85fe31e9b722e84290e4cc890961f3784180feda3f"
+      "markdown_file_sha256": "1154d51a94484e488af39c7d3a983b8270a3227af66c7b27ef9df59aa74d72d5"
     },
     {
       "slug": "performance-tips",
@@ -674,7 +674,7 @@
     {
       "slug": "pix",
       "html_file_sha256": "99c2375298635c395acbedeb315410996a86caa2c6599fb9bda887be50d963c8",
-      "markdown_file_sha256": "6942239b88e745511e0386e046de041161bd384bda5bbf640fbdfb9c625e85e4"
+      "markdown_file_sha256": "653e39aa8c1f399cb16211b2ae8db2ed44ddd1ff494f914e8e98493827176ded"
     },
     {
       "slug": "pricenode",
@@ -754,7 +754,7 @@
     {
       "slug": "rtgs",
       "html_file_sha256": "f04e721b5828018809f0539cfb89581bd34161102c7dd34ab2b143cca94a28b6",
-      "markdown_file_sha256": "d8f70e3d07b9c329d802f6d260fb3deebdc5e1d37f574c58905128218ae2e292"
+      "markdown_file_sha256": "e80676db811f4d65b580ba25a98b5a1a200d60238a66c069663ec2b4046f87f2"
     },
     {
       "slug": "running-bisq-in-china",
@@ -789,7 +789,7 @@
     {
       "slug": "satispay",
       "html_file_sha256": "5a564320d0018c8a7df5974736af525d705556553a9966d068394b1225e850d0",
-      "markdown_file_sha256": "ddd249a54ed9afe5da73d195fadf27e6c03f468301f6dca8693151d5d4ddc3c8"
+      "markdown_file_sha256": "5816fe3657dbe13c77957a95cef3611b420fa8ba89e98d656be47dca043c2310"
     },
     {
       "slug": "security-deposit",
@@ -834,7 +834,7 @@
     {
       "slug": "skrill",
       "html_file_sha256": "a93fa469c5eba99bb3b1894b93e1d2a6e1895682eca6549fbfb29e698e2da567",
-      "markdown_file_sha256": "519609c99e8868c345a7c971d179ced21f7bea51c20be3d38222502d3d2d2c98"
+      "markdown_file_sha256": "640550769b5d7f44168bf0775bd8abc1a6c5b16a06e017e18408cc08b8bfe24a"
     },
     {
       "slug": "stakeholder",
@@ -849,7 +849,7 @@
     {
       "slug": "strike",
       "html_file_sha256": "49a1968ab77a949701052fcf6bb1cda21cb407fd33ab10c82cf4e4be0175bf2f",
-      "markdown_file_sha256": "9aacc9fdedb5558ed0675c8639b79b8607355207ea547d9b3b5a63c280d758ef"
+      "markdown_file_sha256": "1cd3c099e54a99fc57466685ee4222065d403a70ef8d81335ffd2f396e94f22c"
     },
     {
       "slug": "support-agent",
@@ -904,7 +904,7 @@
     {
       "slug": "tikkie",
       "html_file_sha256": "23fa53a33476da502fe69d7c2ce040e9a62279879efed9efd9bea4789807b4b3",
-      "markdown_file_sha256": "5c38e67e1b5ef21bab0e02c37255eafa2e838109e0065b8e612656eaf77e6d4f"
+      "markdown_file_sha256": "b861d912aedf33bc464763ab6c44effa8e10ef21520c95158421cce9a7d60846"
     },
     {
       "slug": "trade-payout-address-reuse-issue",
@@ -994,7 +994,7 @@
     {
       "slug": "us-postal-money-order",
       "html_file_sha256": "bd8c24d9abfce2e7eb86965e5e9e38ca1aa840a08f78b37af15a9e3c35d2fd0c",
-      "markdown_file_sha256": "0b7e15b2ab2d22784bb62bc6c9a3accf7c8beca98fdf4a05eb0eab802eb1070d"
+      "markdown_file_sha256": "8b099a0bb95c5d29a22c11d08115b1a9fd3df9c8ddfa4a8c770cf8167d4e6dd8"
     },
     {
       "slug": "user-support",
@@ -1004,7 +1004,7 @@
     {
       "slug": "verse",
       "html_file_sha256": "f968337ce9da8e7e558ed649b3adf5b97cd746bd698071a75da475a72ff2e32e",
-      "markdown_file_sha256": "64789524a1e3e68f30986980fcdc569e4cd8e1a42c404c04585207a5b4f2bc17"
+      "markdown_file_sha256": "b8b42f036d453ae065b704fa1ce907af75a18aebb06f7a9f0cfc801173b463a1"
     },
     {
       "slug": "wallet",
@@ -1044,7 +1044,7 @@
     {
       "slug": "zelle",
       "html_file_sha256": "3f64209967ab88ef13a4d593650eb2b31fdb89b646fa4d5c0b48111ae89312bf",
-      "markdown_file_sha256": "14c2c092d288318abf78b5a510b1badd6623e3baa7fce7f609683583b9ef4610"
+      "markdown_file_sha256": "065ae72d68805eb2cf8ae80915df55c5158c9eaa15570ccdaaa4bad2263feb2d"
     }
   ]
 }

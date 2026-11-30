@@ -40,7 +40,7 @@ RTGS supports INR currency.
 
 ## What is the maximum trading duration for RTGS? {#what-is-the-maximum-trading-duration-for-rtgs}
 
-The maximum trade time is X days. Generally RTGS transfers will be completed within X days.
+Bisq 1 v1.10.11 sets the RTGS trade period to 1 day. This is the client deadline, not a guaranteed bank processing time.
 
 <span class="wiki-legacy-anchor" id="What_is_the_maximum_BTC_limit_for_an_RTGS_trade?" aria-hidden="true">
 </span>
@@ -154,7 +154,7 @@ Please be aware there is a minimum trade amount of Rs. 200,000 that can be sent 
 
 Minimum amount per transaction is Rs.200,000.
 
-Maximum of 1,000,000 INR can be sent per day.
+RBI specifies a 200,000 INR RTGS minimum and no system-wide maximum. Your bank can impose channel/account limits, so verify the daily allowance rather than assuming a universal 1,000,000 INR cap.
 
 <span class="wiki-legacy-anchor" id="Are_there_any_fees_for_me_to_be_aware_of_when_using_my_RTGS_account?" aria-hidden="true">
 </span>
