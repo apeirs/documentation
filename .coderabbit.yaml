@@ -2,10 +2,10 @@
 #
 # CodeRabbit settings for bisq-network/documentation.
 #
-# The articles under src/content/docs/wiki/ are the original Bisq wiki text,
-# restored word for word. CodeRabbit must never push that text toward a rewrite,
-# and reviews are limited where possible because the organization is on the
-# free plan and hits its rate limit.
+# The articles under src/content/docs/wiki/ are the Bisq wiki's text, changed
+# only through pull requests a documentation reviewer approves. CodeRabbit must
+# never push that text toward a rewrite, and reviews are limited where possible
+# because the organization is on the free plan and hits its rate limit.
 
 # Values not set below come from the organization settings.
 inheritance: true
@@ -51,41 +51,20 @@ reviews:
       mode: "off" # not a code base that uses docstrings
 
   # Exclusions only: an include pattern would restrict the review to the
-  # matching files. Everything listed is a record of the recovery or generated.
-  # Files that people edit (review/PROPOSAL-INDEX.md, review/proposal-coverage.json,
-  # migration/source-review-notes.json and the small repair records) stay in scope.
+  # matching files.
   path_filters:
-    # Immutable comparison snapshot of the earlier AI-edited guides.
-    - "!review/ai-edited/**"
-    # Raw wikitext and revision metadata exports, including archived redirects and templates.
-    - "!public/wiki-source/**"
-    # Recovered images and their mapping.
+    # The articles' images.
     - "!public/media/**"
     # Build output and dependencies.
     - "!dist/**"
     - "!node_modules/**"
-    # Generated indexes of the acquisition (the two files are byte-identical).
-    - "!migration/articles.json"
-    - "!migration/title-route-map.json"
-    # Dated records of the 14 October 2026 archive capture and the template renderings derived from it.
-    - "!migration/*-20261014.json"
-    # Evidence for the dispute link aliases, with line numbers into the raw snapshot.
-    - "!migration/recovered-dispute-alias-evidence.json"
-    # Media and archive acquisition manifests.
-    - "!recovery-evidence/**"
-    # Dated claim ledgers from the review of the earlier guides.
-    - "!review-evidence/**"
-    # Generated comparison index of originals against the earlier AI edits.
-    - "!review/comparison-index.json"
-    # Automated raw and normalized design extraction.
-    - "!design-reference/.extract-design-system/**"
 
   path_instructions:
     - path: "src/content/docs/wiki/**"
       instructions: |
-        These files are original Bisq wiki articles, restored word for word.
-        Changes to them are decided by the documentation reviewers, whose
-        approval GitHub requires before a change merges.
+        These files are the Bisq wiki's articles. Changes to them are decided
+        by the documentation reviewers, whose approval GitHub requires before a
+        change merges.
 
         Never suggest rewording, restyling, restructuring, reordering, tone,
         grammar, spelling, punctuation, capitalization or terminology changes,
@@ -101,8 +80,7 @@ reviews:
         bisq-network source code, with the release or commit and the date), say
         what the article states and what the source states, and must not propose
         replacement wording. If you cannot name a source, do not comment. A
-        dated statement or a discontinued product is not a finding by itself:
-        the site labels historical content separately.
+        dated statement or a discontinued product is not a finding by itself.
 
         You may flag broken links (missing pages, wrong relative paths, dead
         anchors) and broken markup (unclosed tags, malformed tables). Give only
@@ -116,8 +94,7 @@ reviews:
       instructions: |
         Check that the build checks are not weakened (the check-*.mjs scripts
         and their libraries in scripts/lib/). Flag any change that:
-        - skips, loosens or removes an assertion or a hash comparison;
-        - rehashes a raw export or a recovered image so that a check passes;
+        - skips, loosens or removes an assertion;
         - catches and ignores an error, or turns a failure into a warning.
 
         Check that tests change along with the code: new or changed behaviour needs
@@ -146,12 +123,6 @@ reviews:
         The `build` script runs the check scripts around the Astro build, and
         `test` lists the test files explicitly. Flag any change that removes a
         check step or drops a test file from the list.
-
-    - path: "migration/restoration-fidelity.json"
-      instructions: |
-        The hashes of the restored original articles, as recovered. They record
-        the restoration and are not updated when an article changes. Flag every
-        modification and quote the changed slugs or hashes.
 
   tools:
     # They would flag original wiki prose and markup as wording or style issues.
