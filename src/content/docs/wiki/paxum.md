@@ -17,7 +17,7 @@ Paxum to Paxum transfers are instant.
 - Currencies accepted; USD, CAD, EUR, DKK, CZK, AUD, ZAR, THB, CHF, SEK, RON, PLN, NZD, NOK, INR, IDR, HUF, GBP
 - Trade window: 24 hours
 - Signing required: No
-- Bisq buy/sell Limits: <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+- Bisq buy/sell Limits: <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
 
 <span class="wiki-legacy-anchor" id="Where_can_I_find_out_more_about_Paxum?" aria-hidden="true">
 </span>
@@ -46,7 +46,7 @@ Paxum is available for users in 50+ Countries.
 
 Paxum can be used for the following currencies; USD, CAD, EUR, DKK, CZK, AUD, ZAR, THB, CHF, SEK, RON, PLN, NZD, NOK, INR, IDR, HUF, GBP
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/f3b4567c655e134f3019e3762b92c0739148e221c60f99ce440bbeac16ea5e52.png"><img alt="Paxum.png" decoding="async" height="533" loading="lazy" src="../../media/wiki/f3b4567c655e134f3019e3762b92c0739148e221c60f99ce440bbeac16ea5e52.png" width="800"></a><figcaption>Paxum.png<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5f5d36ed73a9bfacceb97b9110cdfd1878f1de853de16105b2bea6aa6bd48ba3.png"><img alt="Paxum.png" decoding="async" height="1200" loading="lazy" src="../../media/wiki/5f5d36ed73a9bfacceb97b9110cdfd1878f1de853de16105b2bea6aa6bd48ba3.png" width="1800"></a><figcaption>Paxum.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="What_is_the_maximum_trading_duration_for_Paxum?" aria-hidden="true">
 </span>
@@ -60,7 +60,7 @@ The maximum trade time is 1 day. Generally Paxum transfers will be completed ins
 
 ## What is the maximum BTC limit for an Paxum trade? {#what-is-the-maximum-btc-limit-for-an-paxum-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
 
 <span class="wiki-legacy-anchor" id="Is_Paxum_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -150,6 +150,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

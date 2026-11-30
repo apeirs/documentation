@@ -38,7 +38,7 @@ Just to have an idea, the transactions that are markedly different because they 
 
 - The multisig transaction (which happens when an offer is taken from the Bisq order book)
 
-The purpose here is not to detail how these transactions work or are structured, if you want to go deeper in this topic, look at this article about <span class="wiki-link-gap">the anatomy of a bisq trade <small>[unrecovered article: the anatomy of a bisq trade]</small></span>.
+The purpose here is not to detail how these transactions work or are structured, if you want to go deeper in this topic, look at this article about <span class="wiki-link-gap">the anatomy of a bisq trade <small>[unresolved link: the anatomy of a bisq trade]</small></span>.
 
 <span class="wiki-legacy-anchor" id="Understanding_the_Bisq_Wallet" aria-hidden="true">
 </span>
@@ -52,7 +52,10 @@ If you navigate to the tab called Funds in the Bisq wallet you will notice that 
 <li>Reserved - balance that is under your full control, but that was marked as not spendable by the wallet (for your convenience, so for example, you don't start a sell trade and transfer all the funds out, which would cause you to pay more mining fees to fulfill what you initially intended)</li>
 <li>Locked - This is outside of your full control. It can relate to balance that you have locked in a trade either because you're selling that BTC or because it is related to the <a href="../security-deposit/">security deposit</a> (which in most cases will simply go back to your wallet after the trade is done)</li>
 </ul>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_derivation_paths]</strong> <code>{{Wallet_derivation_paths}}</code></span>
+<div class="wiki-template-expanded"><p>Bisq’s built-in bitcoin wallet is based on BIP-44. BTC segwit addresses have a <code class="wiki-source-code" id="tpl-261-source-code-1">m/44'/0'/1'</code> derivation path and legacy addresses have a <code class="wiki-source-code" id="tpl-261-source-code-2">m/44'/0'/0'</code> derivation path. BSQ wallets have a <code class="wiki-source-code" id="tpl-261-source-code-3">m/44'/142'/0'</code> derivation path.</p>
+<p>The same seed phrase is used for BTC and BSQ wallets.</p>
+<p><strong>Please do not try to send BSQ to a non-Bisq wallet, or to otherwise create your own BSQ transactions.</strong> The rules to form a valid BSQ transaction are rather complex, and even the slightest error can result in invalid BSQ. Bisq will NOT provide support for any such cases.</p>
+<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/261.wiki.txt">source</a></small></p></div>
 
 [Watch keys](../watch-keys/) can be used to see balance from an external wallet.
 

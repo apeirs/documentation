@@ -40,7 +40,7 @@ Sellers will need to pay any fees required to send the bitcoin to the buyer afte
 
 The security of the trade is proportional to the reputation of the seller.
 
-As Bisq Easy is <span class="wiki-link-gap">reputation based <small>[unrecovered article: reputation based]</small></span>, and reputation provides a fairly low security model, it means traders on Bisq Easy are suited only to rather small amounts of bitcoin.
+As Bisq Easy is <span class="wiki-link-gap">reputation based <small>[unresolved link: reputation based]</small></span>, and reputation provides a fairly low security model, it means traders on Bisq Easy are suited only to rather small amounts of bitcoin.
 
 By default buyers can only exchange messages with sellers that have a certain level of reputation, however, buyers can opt-out from that protection.
 
@@ -161,7 +161,7 @@ Besides the presented Payment Methods, you can also add customized Payment Metho
 
 Once you are done selecting Payment Methods, you can move on by clicking *Next*.
 
-On the next screen, you will have to set how much Bitcoin you want to buy or, putting it the other way around, how much fiat currency you want to sell. The minimum trade amount on Bisq easy is the equivalent of 6 USD and the maximum amount is <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxBisqEasyTrade]</strong> <code>{{MaxBisqEasyTrade}}</code></span>. You can write the fiat amount, the BTC amount, or simply move the slider around.
+On the next screen, you will have to set how much Bitcoin you want to buy or, putting it the other way around, how much fiat currency you want to sell. The minimum trade amount on Bisq easy is the equivalent of 6 USD and the maximum amount is <span class="wiki-template-expanded">the equivalent of 600 USD<sup><a href="../../wiki-source/archive-templates/643.wiki.txt" aria-label="Historical template source for MaxBisqEasyTrade, 14 October 2026">2026 source</a></sup></span>. You can write the fiat amount, the BTC amount, or simply move the slider around.
 
 <figure class="wiki-source-image" id="source-image-7"><a href="../../media/wiki/3acffbbc6c1d9d694bc3e0ccd828a915ec37cc76fbf1ccf5605e27762cfffffd.png"><img alt="Create buy offers screenshot 9.png" decoding="async" height="556" loading="lazy" src="../../media/wiki/3acffbbc6c1d9d694bc3e0ccd828a915ec37cc76fbf1ccf5605e27762cfffffd.png" width="926"></a><figcaption>Create buy offers screenshot 9.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
@@ -208,7 +208,7 @@ On the next screen, you will have to select which Payment Methods you are willin
 
 Once you are done selecting Payment Methods, you can move on by clicking *Next*.
 
-On the next screen, you will have to set how much Bitcoin you want to buy or, putting it the other way around, how much fiat currency you want to sell. The minimum trade amount on Bisq Easy is the equivalent of 6 USD and the maximum amount is <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxBisqEasyTrade]</strong> <code>{{MaxBisqEasyTrade}}</code></span>. You can write the fiat amount, the BTC amount, or simply move the slider around.
+On the next screen, you will have to set how much Bitcoin you want to buy or, putting it the other way around, how much fiat currency you want to sell. The minimum trade amount on Bisq Easy is the equivalent of 6 USD and the maximum amount is <span class="wiki-template-expanded">the equivalent of 600 USD<sup><a href="../../wiki-source/archive-templates/643.wiki.txt" aria-label="Historical template source for MaxBisqEasyTrade, 14 October 2026">2026 source</a></sup></span>. You can write the fiat amount, the BTC amount, or simply move the slider around.
 
 <figure class="wiki-source-image" id="source-image-16"><a href="../../media/wiki/add9873fea97769f0f973a5333a99167aef2d5dff43d822d6f4a63b26b141dd8.png"><img alt="Taking offer to buy 5.png" decoding="async" height="550" loading="lazy" src="../../media/wiki/add9873fea97769f0f973a5333a99167aef2d5dff43d822d6f4a63b26b141dd8.png" width="920"></a><figcaption>Taking offer to buy 5.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 

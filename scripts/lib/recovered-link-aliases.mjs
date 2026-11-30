@@ -1,14 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { templateDefinitionTarget } from "./archived-templates.mjs";
-import scopedLinkRepairs from "../../migration/scoped-link-repairs-20261108.json" with { type: "json" };
-import mediaSupplement from "../../recovery-evidence/supplemental-media.json" with { type: "json" };
 import articlesData from "../../migration/articles.json" with { type: "json" };
 import { normalizeWikiTitle, resolveArchivedRedirects } from "./archived-redirects.mjs";
-import disputeEvidence from "../../migration/recovered-dispute-alias-evidence.json" with { type: "json" };
 
-// Each entry identifies a recovered wiki target, not a change to article text.
-// Sources record why the old target refers to this particular original article.
+// Each entry identifies a recovered wiki target: old wiki addresses with this title lead to
+// it (buildRecoveredAliasRoutes), and the recovery wrote the links it repaired into the
+// articles. Sources record why the old target refers to this particular original article.
 export const recoveredAliases = [
   { name: "rading rules", target: "/wiki/trading-rules/", evidence: "Account limits calls this link trading rules, the title of the recovered article." },
   { name: "TransferWise", target: "/wiki/wise/", evidence: "The original How do I send fiat to Bisq article says Wise was formerly TransferWise." },
@@ -50,8 +47,6 @@ export function allRecoveredAliases(articles = articlesData.items) {
   return [...aliases.values()];
 }
 
-const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-
 /** Validate repair evidence, source lines and exact destination fragments. */
 export function validateRecoveredAliases(aliases = recoveredAliases) {
   const names = new Set();
@@ -70,51 +65,6 @@ export function validateRecoveredAliases(aliases = recoveredAliases) {
     const content = readFileSync(resolve(process.cwd(), `src/content/docs/wiki/${slug}.md`), "utf8");
     if (fragment && !content.includes(`id="${fragment}"`)) throw new Error(`Missing exact alias fragment: ${alias.name} ${fragment}`);
   }
-  const scopedSlugs = new Set();
-  for (const item of disputeEvidence.items) {
-    if (!/^[a-z0-9-]+$/.test(item.slug) || scopedSlugs.has(item.slug) || item.target !== "/wiki/dispute-resolution-in-bisq-1/" || !item.reason || !item.source_lines?.length) throw new Error(`Invalid scoped evidence: ${item.slug}`);
-    scopedSlugs.add(item.slug);
-    const lines = readFileSync(resolve(process.cwd(), `public/wiki-source/${item.slug}.wiki.txt`), "utf8").split("\n");
-    if (item.source_lines.some((line) => !Number.isInteger(line) || line < 1 || line > lines.length) || !item.source_lines.some((line) => /\[\[[Dd]ispute[ _]resolution/.test(lines[line - 1]))) throw new Error(`Invalid source lines: ${item.slug}`);
-  }
-  readFileSync(resolve(process.cwd(), "src/content/docs/wiki/dispute-resolution-in-bisq-1.md"), "utf8");
-}
-
-/** Restore supported links only when their source targets have no lost fragments. */
-export function renderRecoveredLinks(html, base = "/", aliases = allRecoveredAliases(), sourceSlug = "", sourceText) {
-  if (sourceText === undefined) {
-    if (!/^[a-z0-9-]+$/.test(sourceSlug)) throw new Error(`Invalid source slug: ${sourceSlug}`);
-    sourceText = readFileSync(resolve(process.cwd(), `public/wiki-source/${sourceSlug}.wiki.txt`), "utf8");
-  }
-  // The old converter omitted fragments from marker labels. Never infer one: all
-  // occurrences of this title in the actual source must be fragment-free.
-  const originalTargets = new Map();
-  for (const match of sourceText.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)) {
-    let target = match[1].trim().replaceAll("_", " ");
-    try { target = decodeURIComponent(target); } catch { /* Keep undecodable source literal. */ }
-    const [rawTitle, ...fragment] = target.split("#");
-    const title = normalizeWikiTitle(rawTitle);
-    if (!originalTargets.has(title)) originalTargets.set(title, []);
-    originalTargets.get(title).push(fragment.length > 0);
-  }
-  const lookup = new Map(aliases.map((entry) => [escapeHtml(normalizeWikiTitle(entry.name)), entry]));
-  const prefix = base.replace(/\/$/, "");
-  let resolved = 0;
-  let unresolved = 0;
-  // Label and target are text only, so a match never reaches into another element.
-  const content = html.replace(/<span class="wiki-link-gap">([^<]*?) <small>\[unrecovered article: ([^<\]]*)\]<\/small><\/span>/g, (match, label, target) => {
-    const scoped = /^(?:dispute resolution|Dispute resolution)$/.test(target) && disputeEvidence.items.find((item) => item.slug === sourceSlug);
-    const resource = mediaSupplement.linked_resources?.find((item) => normalizeWikiTitle(item.source_target) === normalizeWikiTitle(target));
-    const template = templateDefinitionTarget(target);
-    const reviewed = scopedLinkRepairs.items.find((item) => item.source_slug === sourceSlug && item.original_title === target);
-    const alias = lookup.get(normalizeWikiTitle(target)) || scoped || (resource && { target: resource.asset_path }) || (template && { target: template }) || reviewed;
-    const originals = originalTargets.get(normalizeWikiTitle(target));
-    if (!alias || !originals?.length || originals.some(Boolean)) { unresolved++; return `<span class="wiki-link-gap">${label} <small>[unresolved link: ${target}]</small></span>`; }
-    resolved++;
-    const external = alias.target.startsWith("https://");
-    return `<a href="${escapeHtml(external ? alias.target : prefix + alias.target)}"${external ? ' rel="noopener noreferrer"' : ""}>${label}</a>`;
-  });
-  return { content, resolved, unresolved };
 }
 
 /** Build safe legacy routes for reviewed aliases without conflicting destinations. */

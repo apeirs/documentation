@@ -77,7 +77,7 @@ test("3. redirect loops and long chains fill no gap", async () => {
   const report = await reconcile({
     xml: exportFile(roundTrip([
       redirect("Tor", "99001", "Tor network"), redirect("Tor network", "99003", "Tor"),
-      ...chain("Dispute resolution", 99100, 5, "Nowhere"),
+      ...chain("P2P Network", 99100, 5, "Nowhere"),
       ...chain("UBI", 99200, 7, "Basic income"),
       page("Basic income", "99300", [revision("99301", "2026-01-01T00:00:00Z", "Text")]),
     ])),
@@ -85,7 +85,7 @@ test("3. redirect loops and long chains fill no gap", async () => {
   const gap = (target) => report.gaps.find((item) => item.kind === "article" && item.target.toLowerCase() === target.toLowerCase());
   assert.equal(gap("Tor").status, "redirect-unresolved");
   assert.match(gap("Tor").detail, /Redirect loop: Tor → Tor network → Tor/);
-  assert.equal(gap("dispute resolution").status, "not-in-backup");
+  assert.equal(gap("P2P Network").status, "not-in-backup");
   assert.equal(gap("UBI").status, "redirect-unresolved");
   assert.match(gap("UBI").detail, /More than 5 redirects/);
   assert.equal(report.summary.gap_markers_in_backup, 0);

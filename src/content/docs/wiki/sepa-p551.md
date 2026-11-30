@@ -50,14 +50,14 @@ The maximum trade time is 6 days. Generally, SEPA payments will be completed wit
 
 ## What is the maximum BTC limit for a SEPA trade? {#what-is-the-maximum-btc-limit-for-a-sepa-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
 
 <span class="wiki-legacy-anchor" id="Is_SEPA_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
 
 ## Is SEPA a payment method that can be signed? {#is-sepa-a-payment-method-that-can-be-signed}
 
-Yes, SEPA payment accounts on Bisq require [signing](../account-limits/) to lift limits to above <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span>.
+Yes, SEPA payment accounts on Bisq require [signing](../account-limits/) to lift limits to above <span class="wiki-template-expanded">.002 BTC<sup><a href="../../wiki-source/archive-templates/641.wiki.txt" aria-label="Historical template source for MaxTradeSizeUnsigned, 14 October 2026">2026 source</a></sup></span>.
 
 <span class="wiki-legacy-anchor" id="How_do_I_set_up_a_SEPA_account?" aria-hidden="true">
 </span>
@@ -162,6 +162,6 @@ If a dispute arises, the mediator may request the buyer to submit information pr
 
 The mediator may also ask the seller to provide information verifying their account details are accurate. In cases where the BTC Buyer makes a payment late or of the wrong amount, the seller should be prepared to provide this information as well.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

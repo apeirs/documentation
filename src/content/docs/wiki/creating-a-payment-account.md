@@ -73,6 +73,6 @@ Some altcoins have specific requirements. Monero, for example, requires that sel
 
 By default, all altcoins trades on Bisq have trade periods of 1 day, but you can set up an Altcoins Instant account on Bisq for 1-hour trade periods. Just check the box in the payment account creation process.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/56845df3c24c031a28167b2cf01a160b540066e8800cbdbc3b094b256f2c24da.png"><img alt="Check this box to set up an Altcoins Instant account." decoding="async" height="592" loading="lazy" src="../../media/wiki/56845df3c24c031a28167b2cf01a160b540066e8800cbdbc3b094b256f2c24da.png" width="1000"></a><figcaption>Check this box to set up an Altcoins Instant account.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/3a6e08a4c4719b4e26b41ee020ef0ba76fa5eb5c0bd0cc953c53bd046ce74136.png"><img alt="Check this box to set up an Altcoins Instant account." decoding="async" height="710" loading="lazy" src="../../media/wiki/3a6e08a4c4719b4e26b41ee020ef0ba76fa5eb5c0bd0cc953c53bd046ce74136.png" width="1200"></a><figcaption>Check this box to set up an Altcoins Instant account.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
 </div>

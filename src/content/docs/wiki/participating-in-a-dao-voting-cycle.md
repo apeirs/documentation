@@ -30,7 +30,7 @@ This governance model is composed of voting cycles: periods of 4,679 blocks (app
 
 You can see approximate start and end dates for the current voting cycle at <code class="wiki-source-code" id="source-code-1">DAO</code> > <code class="wiki-source-code" id="source-code-2">Governance</code> > <code class="wiki-source-code" id="source-code-3">Dashboard</code>.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5b4a9220e56d85177e0429b00809a856b99596b7ca68717429ddac6a6c5d4d16.png"><img alt="DAO blocks and estimated calendar times." decoding="async" height="810" loading="lazy" src="../../media/wiki/5b4a9220e56d85177e0429b00809a856b99596b7ca68717429ddac6a6c5d4d16.png" width="1400"></a><figcaption>DAO blocks and estimated calendar times.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/42c952ca3375198b29a7d8d330eacc49b724c2fd982a27b19172957a85ccc9d1.png"><img alt="DAO blocks and estimated calendar times." decoding="async" height="1389" loading="lazy" src="../../media/wiki/42c952ca3375198b29a7d8d330eacc49b724c2fd982a27b19172957a85ccc9d1.png" width="2400"></a><figcaption>DAO blocks and estimated calendar times.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 <div>
 </div>
 
@@ -88,7 +88,7 @@ Beware that proposals cannot be edited after being submitted. If you need to mak
 
 Here\'s how making a generic proposal can look:
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/3b2d88889e9ce2e02a2bbfda0c272d116204049d656a30e5aff090ce078e9c55.png"><img alt="Submit a generic proposal for DAO voting." decoding="async" height="825" loading="lazy" src="../../media/wiki/3b2d88889e9ce2e02a2bbfda0c272d116204049d656a30e5aff090ce078e9c55.png" width="1400"></a><figcaption>Submit a generic proposal for DAO voting.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/7f7f9b6fb5ee9c0554f1a417b06b46eefbcc482c2acaa79f28d32e90955314c4.png"><img alt="Submit a generic proposal for DAO voting." decoding="async" height="1420" loading="lazy" src="../../media/wiki/7f7f9b6fb5ee9c0554f1a417b06b46eefbcc482c2acaa79f28d32e90955314c4.png" width="2410"></a><figcaption>Submit a generic proposal for DAO voting.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 <div>
 </div>
 
@@ -173,7 +173,7 @@ Hence [BSQ block explorers](https://explorer.bisq.network). Whenever you do a Bi
 
 Here’s a screenshot of the past few BSQ transactions that took place at the end of Cycle 23:
 
-<figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/51f1696fa51645f3527349521205a00a0171c2c2de4977adbabdf9cf8c325c8f.png"><img alt="A listing of Bisq DAO transactions on mempool.space." decoding="async" height="961" loading="lazy" src="../../media/wiki/51f1696fa51645f3527349521205a00a0171c2c2de4977adbabdf9cf8c325c8f.png" width="1400"></a><figcaption>A listing of Bisq DAO transactions on mempool.space.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/f56b43d7ac309a65ad2a36b3327b6f5dde0298a9fa40a3724efca6bf7f5b6136.png"><img alt="A listing of Bisq DAO transactions on mempool.space." decoding="async" height="1946" loading="lazy" src="../../media/wiki/f56b43d7ac309a65ad2a36b3327b6f5dde0298a9fa40a3724efca6bf7f5b6136.png" width="2834"></a><figcaption>A listing of Bisq DAO transactions on mempool.space.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 <div>
 </div>
 

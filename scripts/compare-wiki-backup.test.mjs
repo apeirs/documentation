@@ -18,15 +18,15 @@ import { bySlug, cleanupScratch, hashedPath, mkdirFor, named, original, page, pu
 
 after(cleanupScratch);
 
-const NEW_TEXT = "'''Dispute resolution''' covers mediation and arbitration.\n\n== Mediation ==\nA mediator suggests a payout.";
+const NEW_TEXT = "'''P2P Network''' connects Bisq nodes over Tor.\n\n== Seed nodes ==\nSeed nodes help a new node join.";
 const ESCAPE_TITLE = 'Brand new <script>alert("x")</script> page';
 const ESCAPE_TEXT = "Hello <img src=x onerror=alert(1)> </pre><script>alert(2)</script> world";
 
 /** (b)–(e): newer revisions, gap fills, new pages, a redirect, a template and a file page. */
 function changedExport() {
-  const ach = bySlug.get("ach-transfer"), arbitration = bySlug.get("arbitration");
+  const ach = bySlug.get("ach-transfer"), glossary = bySlug.get("glossary");
   const achNewer = stored("ach-transfer").replace("low-value payments", "small, low-cost payments") + "\nACH transfers are reversible for a few days.";
-  const pages = restored.filter((item) => !["ach-transfer", "arbitration"].includes(item.slug)).map(original);
+  const pages = restored.filter((item) => !["ach-transfer", "glossary"].includes(item.slug)).map(original);
   pages.push(
     // (b) newer revisions: one anonymous edit (never reported by IP), then a named one.
     page(ach.title, ach.page_id, [
@@ -34,16 +34,17 @@ function changedExport() {
       revision("90001", "2026-11-01T10:00:00Z", stored("ach-transfer") + "\nDraft.", "<ip>192.0.2.44</ip>"),
       revision("90002", "2026-11-02T10:00:00Z", achNewer, named("Editor B", "8")),
     ]),
-    // (c) a newer Arbitration with the section other articles link to.
-    page(arbitration.title, arbitration.page_id, [
-      revision(arbitration.revision_id, arbitration.revision_timestamp, stored("arbitration")),
-      revision("90003", "2026-11-03T10:00:00Z", stored("arbitration").replace("=== Avoiding Fraud ===", "=== Time-Locked Payout Transaction ===\nThe delayed payout transaction is signed when the trade starts.\n\n=== Avoiding Fraud ===")),
+    // (c) a newer Glossary with the section another article links to.
+    page(glossary.title, glossary.page_id, [
+      revision(glossary.revision_id, glossary.revision_timestamp, stored("glossary")),
+      revision("90003", "2026-11-03T10:00:00Z", `${stored("glossary")}\n\n=== Delivered ===\nWork that was merged and released.`),
     ]),
     // (c, d) pages we do not have, two of them linked from our articles through gap markers.
-    page("Dispute resolution", "90100", [revision("90101", "2026-10-30T10:00:00Z", NEW_TEXT)]),
+    page("P2P Network", "90100", [revision("90101", "2026-10-30T10:00:00Z", NEW_TEXT)]),
     page("Tor", "90102", [revision("90103", "2026-10-29T10:00:00Z", "'''Tor''' is an anonymity network.", "<ip>192.0.2.45</ip>")]),
     page(ESCAPE_TITLE, "90104", [revision("90105", "2026-10-28T10:00:00Z", ESCAPE_TEXT)]),
     page("ACH", "635", [revision("3833", "2025-01-09T03:14:39Z", "#REDIRECT [[ACH Transfer]]")], { redirect: "ACH Transfer" }),
+    page("UX Team", "90114", [revision("90115", "2026-01-01T00:00:00Z", "#REDIRECT [[Growth Team]]")], { redirect: "Growth Team" }),
     page("Template:MaxTradeSizeBisq1", "90106", [revision("90107", "2026-01-01T00:00:00Z", "0.25 BTC")], { ns: 10 }),
     page("File:Emergency Wallet.png", "90108", [revision("90109", "2020-01-01T00:00:00Z", "Emergency wallet screenshot")], { ns: 6 }),
     page("Talk:ACH Transfer", "90110", [revision("90111", "2026-01-01T00:00:00Z", "Discussion")], { ns: 1 }),
@@ -106,10 +107,10 @@ test("word diff finds the changed words and rebuilds both texts", () => {
 test("gap markers are read from the restored articles", () => {
   const markers = readGapMarkers();
   const kinds = Object.groupBy(markers, (marker) => marker.kind);
-  assert.ok(kinds.article.length >= 100 && kinds.section.length >= 9 && kinds.image.length >= 3 && kinds.template.length >= 50);
-  const section = kinds.section.find((marker) => marker.target === "Time-Locked Payout Transaction");
-  assert.equal(section.target_slug, "arbitration");
-  assert.ok(kinds.article.some((marker) => marker.target === "dispute resolution" && marker.label === "dispute resolution"));
+  assert.ok(kinds.article.length >= 60 && kinds.section.length >= 1);
+  const section = kinds.section.find((marker) => marker.target === "Delivered");
+  assert.equal(section.target_slug, "glossary");
+  assert.ok(kinds.article.some((marker) => marker.target === "P2P Network" && marker.label === "peer-to-peer network"));
 });
 
 test("(a) an exact round trip leaves every article unchanged and fills nothing", async () => {
@@ -121,7 +122,7 @@ test("(a) an exact round trip leaves every article unchanged and fills nothing",
   assert.deepEqual(report.articles.filter((article) => article.status !== "unchanged"), []);
   assert.equal(report.summary.new_pages, 0);
   assert.equal(report.summary.gap_markers_in_backup, 0);
-  assert.ok(report.summary.gap_markers > 200);
+  assert.ok(report.summary.gap_markers > 60);
   const html = renderHtml(report);
   assert.match(html, /Every one of the 212 restored articles is the same in the backup\./);
 });
@@ -137,22 +138,21 @@ test("(b–e) newer revisions, gap fills, new pages and images are reported", as
   assert.equal(ach.status, "newer-revision");
   assert.deepEqual(ach.editors_after, { usernames: ["Editor B"], anonymous: 1, hidden: 0 });
 
-  // (c) gaps: an article, a section, a redirect to a restored article, a template and an image.
+  // (c) gaps: articles, a section and a redirect to a restored article. The articles have no
+  // template or image gaps left: the recovery filled them all.
   const gap = (kind, target) => report.gaps.find((item) => item.kind === kind && item.target.toLowerCase() === target.toLowerCase());
-  assert.equal(gap("article", "dispute resolution").status, "in-backup");
-  assert.ok(gap("article", "dispute resolution").markers >= 25);
+  assert.equal(gap("article", "P2P Network").status, "in-backup");
   assert.equal(gap("article", "Tor").status, "in-backup");
-  assert.equal(gap("article", "ACH").status, "restored-via-redirect");
-  const section = gap("section", "Time-Locked Payout Transaction");
+  assert.ok(gap("article", "Tor").markers >= 7);
+  assert.equal(gap("article", "UX Team").status, "restored-via-redirect");
+  const section = gap("section", "Delivered");
   assert.equal(section.status, "in-backup");
-  assert.equal(section.backup_title, "Arbitration");
-  assert.equal(gap("template", "MaxTradeSizeBisq1").status, "in-backup");
-  assert.equal(gap("image", "Emergency Wallet.png").status, "in-backup");
-  assert.equal(gap("article", "rading rules").status, "not-in-backup");
-  assert.ok(s.gap_markers_in_backup > 40 && s.gap_markers_in_backup < s.gap_markers);
+  assert.equal(section.backup_title, "Glossary");
+  assert.equal(gap("article", "UBI").status, "not-in-backup");
+  assert.ok(s.gap_markers_in_backup > 10 && s.gap_markers_in_backup < s.gap_markers);
 
   // (d) pages we do not have: articles only, linked ones flagged.
-  assert.deepEqual(report.new_pages.map((item) => item.title).sort(), [ESCAPE_TITLE, "Dispute resolution", "Tor"].sort());
+  assert.deepEqual(report.new_pages.map((item) => item.title).sort(), [ESCAPE_TITLE, "P2P Network", "Tor"].sort());
   assert.equal(s.new_pages_linked, 2);
   assert.ok(report.new_pages.find((item) => item.title === "Tor").linked_from.length >= 3);
 

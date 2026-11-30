@@ -18,7 +18,7 @@ Capitual operate in 48+ countries (unfortunately US residents are excluded). Cur
 - Cryptos supported: Bitcoin, Litecoin, Dash, Ethereum, USDT, BUSD, USDC, DAI
 - Trade window: 24 hours
 - Signing required: No
-- Bisq buy/sell limits: <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>
+- Bisq buy/sell limits: <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>
 
 <span class="wiki-legacy-anchor" id="Where_can_I_find_out_more_about_Capitual?" aria-hidden="true">
 </span>
@@ -72,7 +72,7 @@ The maximum trade time is 1 day. Generally Capitual transfers will be completed 
 
 ## What is the maximum BTC limit for an Capitual trade? {#what-is-the-maximum-btc-limit-for-an-capitual-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
 
 <span class="wiki-legacy-anchor" id="Is_Capitual_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -166,6 +166,6 @@ There are a few fees to be aware of when using your Capitual Account. Almost eve
 | Deposit crypto | Free |
 | Withdraw crypto | BTC 0.0001, LTC 0.01, DSH 0.01, ETH 0.01, USDT 0.50, BUSD 0.50, USDC 0.50, DAI 0.50 |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"&#10;|-&#10;! Description !! Fee&#10;|-&#10;| Transfer fiat to other users || Free&#10;|-&#10;| Transfer crypto to other users|| Free&#10;|-&#10;| Deposit BRL or EUR || Free&#10;|-&#10;| Withdraw BRL or EUR|| Free&#10;|-&#10;| Deposit crypto || Free&#10;|-&#10;| Withdraw crypto || BTC 0.0001, LTC 0.01, DSH 0.01, ETH 0.01, USDT 0.50, BUSD 0.50, USDC 0.50, DAI 0.50&#10;|}</code></pre></details>
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"&#10;|-&#10;! Description !! Fee&#10;|-&#10;| Transfer fiat to other users || Free&#10;|-&#10;| Transfer crypto to other users|| Free&#10;|-&#10;| Deposit BRL or EUR || Free&#10;|-&#10;| Withdraw BRL or EUR|| Free&#10;|-&#10;| Deposit crypto || Free&#10;|-&#10;| Withdraw crypto || BTC 0.0001, LTC 0.01, DSH 0.01, ETH 0.01, USDT 0.50, BUSD 0.50, USDC 0.50, DAI 0.50&#10;|}</code></pre></details>
 
 </div>

@@ -11,7 +11,8 @@ import notes from "../../migration/source-review-notes.json";
 import backupCheck from "../data/backup-check.json";
 import navigation from "../data/navigation.json";
 import { articleHistoryUrl, editedSinceRestoration } from "../../scripts/lib/article-edits.mjs";
-import { articlePageContent } from "../../scripts/lib/article-page.mjs";
+import { articlePageContent, recoveryGaps } from "../../scripts/lib/article-page.mjs";
+import { articleImages } from "../../scripts/lib/supplemental-media.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
 const route = id ? `/${id}/` : "/";
@@ -27,22 +28,21 @@ const languages = article ? navigation.languageVersions.find((group) => group.pa
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
 const topic = sections.find((section) => section.directory === guide?.directory)?.label;
 const products = article ? productEvidence(article) : [];
-// The page shows the rendered article after the string replacements in
-// scripts/lib/article-page.mjs; scripts/check-rendered-articles.mjs checks the built pages against it.
-const page = articlePageContent(await Astro.slots.render("default"), id, import.meta.env.BASE_URL);
-const { links, templates } = page;
-const unresolvedSections = page.sections.unresolved;
+// The page shows the rendered article as its file has it, plus hidden table rows for search
+// (scripts/lib/article-page.mjs); scripts/check-rendered-articles.mjs checks the built pages against it.
+const content = articlePageContent(await Astro.slots.render("default"));
+const found = recoveryGaps(content);
 // Recovery gaps as a short list: only the kinds the article has, each with its own plural.
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const gaps = [
-  templates.restored > 0 && count(templates.restored, "restored historical template", "restored historical templates"),
-  templates.unresolved > 0 && count(templates.unresolved, "unresolved template", "unresolved templates"),
-  links.unresolved > 0 && count(links.unresolved, "unresolved article link", "unresolved article links"),
-  unresolvedSections > 0 && count(unresolvedSections, "unresolved section", "unresolved sections"),
+  found.restoredTemplates > 0 && count(found.restoredTemplates, "restored historical template", "restored historical templates"),
+  found.unresolvedTemplates > 0 && count(found.unresolvedTemplates, "unresolved template", "unresolved templates"),
+  found.unresolvedLinks > 0 && count(found.unresolvedLinks, "unresolved article link", "unresolved article links"),
+  found.unresolvedSections > 0 && count(found.unresolvedSections, "unresolved section", "unresolved sections"),
 ].filter(Boolean);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
-const images = page.media.images;
+const images = article ? articleImages(article.image_occurrences || []) : [];
 const edited = article ? editedSinceRestoration(article.slug) : false;
 const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
 ---
@@ -70,7 +70,7 @@ const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
   {topic && <span hidden data-pagefind-ignore data-pagefind-filter={`topic:${topic}`}></span>}
   {(products.length ? products : [{ label: "Product not stated" }]).map((product) => <span hidden data-pagefind-ignore data-pagefind-filter={`product:${product.label}`}></span>)}
 </>}
-<Default><Fragment set:html={page.content} /></Default>
+<Default><Fragment set:html={content} /></Default>
 {["browse", "browse/all"].includes(id) && <SavedWikiLink id="browse" />}
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
 {article && <section class="source-history" data-pagefind-ignore aria-labelledby="docs-source-history">

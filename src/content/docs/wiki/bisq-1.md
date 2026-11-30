@@ -10,7 +10,7 @@ tableOfContents: false
 
 <aside role="note">
 
-Legacy portal layout adapted into sequential sections and lists. Missing introduction and reasons templates remain explicitly unresolved; no replacement prose has been invented.
+Legacy portal layout adapted into sequential sections and lists. The introduction and reasons sections are rendered from recovered historical templates.
 
 </aside>
 
@@ -19,14 +19,29 @@ Legacy portal layout adapted into sequential sections and lists. Missing introdu
 
 ## Bisq{#bisq}
 
-<div id="mp-tfa">&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MainPage_Intro]</strong> <code>{{MainPage_Intro}}</code></span>&#10;</div>
+<div id="mp-tfa">&#10;<div class="wiki-template-expanded"><figure class="template-historical-image" id="tpl-168-source-image-1"><a href="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png"><img alt="Bisq logo" decoding="async" height="234" loading="lazy" src="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png" width="216"/></a><figcaption>Bisq logo<br/><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<p><span><strong>Bisq</strong></span> is a decentralized bitcoin exchange network that enables secure, private and censorship-resistant exchange of bitcoin for national currencies and other cryptocurrencies over the internet.</p>
+<p>The Bisq application forms a <strong>peer-to-peer network</strong> by discovering, connecting to, and working with one another to implement the Bisq trading protocol. The Bisq network is <em>fully</em> peer-to-peer in that it requires no centrally-controlled servers and has no single points of failure.</p>
+<p>See more details in the <a href="../introduction/">introduction</a>.</p>
+<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/168.wiki.txt">source</a></small></p></div>&#10;</div>
 
 <span id="mp-dyk-h2">
 </span><span class="wiki-legacy-anchor" id="Why?" aria-hidden="true"></span>
 
 ## Why?{#why}
 
-<div id="mp-dyk">&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MainPage_Reasons]</strong> <code>{{MainPage_Reasons}}</code></span>&#10;</div>
+<div id="mp-dyk">&#10;<div class="wiki-template-expanded"><p>Satoshi Nakamoto created Bitcoin to solve the problems of centralized payment systems, so it seems inconsistent for corporate, centralized bitcoin exchanges to be the primary way to acquire bitcoin. It often seems the dominance and vulnerability of centralized exchanges is the Achilles heel in the Bitcoin ecosystem.</p>
+<p>Bisq is built on pure P2P infrastructure: <strong>desktop software, Tor, local wallets, and no central accounts</strong>. Furthermore, <a href="../decentralized-autonomous-organization/">it is not a company</a>, and its governance model actually <em>incentivizes</em> the protection of user privacy and freedoms.</p>
+<p>While the transfer of national currency requires traditional payment channels like banks and payment processors, Bisq is not dependent on any particular provider. The role of these payment channels is limited to what it should be: transferring national currency. That's it—no censoring, confiscating, monitoring, or controlling your financial transactions.</p>
+<p>Bisq is built for those who:</p>
+<ul>
+<li>Want to exchange a national currency such as dollars, euros, or yen for bitcoin.</li>
+<li>Want to exchange a wide range of alternative cryptocurrencies for bitcoin.</li>
+<li>Do not want to trust any entity to hold their funds.</li>
+<li>Do not want to forfeit control or privacy to a central authority in order to trade with other individuals.</li>
+<li>Regard financial transactions as a form of private speech that should be protected from surveillance by banks, governments, and other institutions.</li>
+</ul>
+<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/169.wiki.txt">source</a></small></p></div>&#10;</div>
 
 <span id="mp-otd-h2">
 </span><span class="wiki-legacy-anchor" id="Using_Bisq" aria-hidden="true"></span>
@@ -40,11 +55,11 @@ Legacy portal layout adapted into sequential sections and lists. Missing introdu
 - **[Take a tour](https://www.youtube.com/watch?v=HDkzUl9wibc)** — get acquainted with the interface
 - **[Payment methods](../payment-methods/)** — supported payment methods and limitations
 - **[Trading fees](../trading-fees/)** — competitive rates for unparalleled privacy
-- **<span class="wiki-link-gap">Dispute resolution <small>[unrecovered article: Dispute resolution]</small></span>** — what happens when a trade doesn\'t go smoothly
-- **<span class="wiki-link-gap">Support <small>[unrecovered article: Support]</small></span>** — where to go when you need support
+- **<a href="../dispute-resolution-in-bisq-1/">Dispute resolution</a>** — what happens when a trade doesn\'t go smoothly
+- **<a href="../user-support/">Support</a>** — where to go when you need support
 - **[Installing your own Bitcoin node](../installing-your-own-bitcoin-node/)** — take the next step in Bitcoin self sovereignty
 - **[Troubleshooting](../troubleshooting/)** — solutions to known issues
-- **Tips and Tricks** — how to get the most out of Bisq ([performance](../performance-tips/) + <span class="wiki-link-gap">privacy <small>[unrecovered article: Privacy Tips]</small></span>)
+- **Tips and Tricks** — how to get the most out of Bisq ([performance](../performance-tips/) + <span class="wiki-link-gap">privacy <small>[unresolved link: Privacy Tips]</small></span>)
 
 <span id="mp-otd-h2-source-2">
 </span><span class="wiki-legacy-anchor" id="Contributing" aria-hidden="true"></span>

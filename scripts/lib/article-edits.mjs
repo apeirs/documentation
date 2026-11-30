@@ -5,7 +5,9 @@ import { REPOSITORY } from "../../src/scripts/suggest-edit-links.mjs";
 
 // Whether an article still has its restored wording. The restored articles' Markdown is
 // recorded by hash in migration/markdown-format.json, the additional historical articles'
-// in migration/additional-articles.json. A file that differs was changed by a pull request
+// in migration/additional-articles.json: the file as restored, with the recovery's link,
+// section, template and image repairs written in (30 November 2026, until then applied
+// when the site was built). A file that differs was changed by a pull request
 // a documentation reviewer approved, and the file's history on GitHub lists each change.
 // Used by the article's title row (src/components/PageTitle.astro) and its "Source and
 // history" section (src/components/SourceHistory.astro).

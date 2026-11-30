@@ -2,43 +2,28 @@
 // this on the Markdown processor's HTML (its rendered.html) and puts the result in the
 // page. scripts/check-rendered-articles.mjs compares the result with every built
 // article page.
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { linkRawHeading } from "../../src/markdown/wiki-markdown.mjs";
-import { renderArchivedTemplates } from "./archived-templates.mjs";
-import { loadIntegration } from "./documentation.mjs";
-import { allRecoveredAliases, renderRecoveredLinks } from "./recovered-link-aliases.mjs";
-import { renderSectionRepairs } from "./section-repairs.mjs";
-import { renderSupplementalMedia } from "./supplemental-media.mjs";
+//
+// The article files hold what readers see: the link, section, template and image repairs
+// made during the recovery are written into them. The page only adds a hidden copy of
+// each table row for search (scripts/lib/table-search-rows.mjs).
 import { addTableRowSummaries } from "./table-search-rows.mjs";
 
-let integration;
-/** The original article whose route is /<id>/, or undefined for any other page. */
-export function articleForPage(id) {
-  integration ??= loadIntegration();
-  const route = id ? `/${id}/` : "/";
-  return integration.find((item) => item.target === route);
+/** The page content for the rendered HTML of a docs page. */
+export function articlePageContent(rendered) {
+  return addTableRowSummaries(rendered);
 }
 
+const count = (html, pattern) => (html.match(pattern) || []).length;
+
 /**
- * The page content for rendered HTML of the page with entry id (such as
- * "wiki/teams"), with base the site's base path. Returns the content and what the
- * page reports about it: { content, links, sections, templates, media }.
+ * What an article's content still shows of the recovery: restored historical templates and
+ * the gaps left visible (templates, article links and sections that could not be recovered).
  */
-export function articlePageContent(rendered, id, base = "/") {
-  const article = articleForPage(id);
-  const rawContent = rendered.replace(
-    /<details\b([^>]*\bclass="[^"]*\bwiki-table-source\b[^"]*"[^>]*)>/g,
-    (tag, attributes) => attributes.includes("data-pagefind-ignore") ? tag : `<details${attributes} data-pagefind-ignore>`,
-  );
-  const sourceText = article ? readFileSync(resolve(process.cwd(), `public${article.source_download}`), "utf8") : "";
-  const links = article ? renderRecoveredLinks(rawContent, base, allRecoveredAliases(integration), article.slug, sourceText) : { content: rawContent, unresolved: 0 };
-  const sections = article ? renderSectionRepairs(links.content, article.slug) : { content: links.content, unresolved: 0 };
-  const templates = article ? renderArchivedTemplates(sections.content, base, article.slug) : { content: links.content, restored: 0, unresolved: 0 };
-  const media = article ? renderSupplementalMedia(templates.content, article.image_occurrences || [], base) : { content: links.content, images: [] };
-  const content = media.content.replace(
-    "Missing introduction and reasons templates remain explicitly unresolved; no replacement prose has been invented.",
-    "The introduction and reasons sections are rendered from recovered historical templates."
-  );
-  return { article, content: addTableRowSummaries(article ? linkRawHeading(content) : content), links, sections, templates, media };
+export function recoveryGaps(html) {
+  return {
+    restoredTemplates: count(html, /<(?:span|div) class="wiki-template-expanded">/g),
+    unresolvedTemplates: count(html, /<span class="wiki-template-gap" role="note">/g),
+    unresolvedLinks: count(html, /<small>\[unresolved link: /g),
+    unresolvedSections: count(html, /<small class="wiki-link-gap">\[section not recovered: /g),
+  };
 }

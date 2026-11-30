@@ -10,7 +10,7 @@ tableOfContents: false
 
 <figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d1327024849bbbc9afd1b71b09cde08430da903867c386d0113eb3b2e47ed423.jpg"><img alt="Teams.jpg" decoding="async" height="544" loading="lazy" src="../../media/wiki/d1327024849bbbc9afd1b71b09cde08430da903867c386d0113eb3b2e47ed423.jpg" width="960"></a><figcaption>Teams.jpg<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
-Bisq is a [FOSS](../foss/) project. Governance is decentralised through the <span class="wiki-link-gap">DAO <small>[unrecovered article: DAO]</small></span>. Work is coordinated through a number of teams with some core members and other external contributors working with a particular team on a project basis. There is no CEO. True Names are not required. Anonymous and pseudonymous contributors are welcome.
+Bisq is a [FOSS](../foss/) project. Governance is decentralised through the <a href="../decentralized-autonomous-organization/">DAO</a>. Work is coordinated through a number of teams with some core members and other external contributors working with a particular team on a project basis. There is no CEO. True Names are not required. Anonymous and pseudonymous contributors are welcome.
 
 <span class="wiki-legacy-anchor" id="List_of_Teams" aria-hidden="true">
 </span>
@@ -22,13 +22,13 @@ Bisq is a [FOSS](../foss/) project. Governance is decentralised through the <spa
 - 3\. [Support Team](../support-team/) is responsible for providing support for Bisq users.
 - 4\. [Growth Team](../growth-team/) focused on promoting and growing Bisq, engaging with current and potential users to improve Bisq.
 - 5\. [Security Team](../security-team/) is responsible for keeping an eye on Bisq\'s needs for security - hunt bugs, design counter measures.\..
-- 6\. <span class="wiki-link-gap">Infrastructure Team <small>[unrecovered article: Infrastructure Team]</small></span> is responsable for scaling infrastructure.
-- 7\. <span class="wiki-link-gap">Product Team <small>[unrecovered article: Product Team]</small></span> focused on launching new products, frontends, etc.
-- 8\. <span class="wiki-link-gap">UX Team <small>[unrecovered article: UX Team]</small></span> responsible for improving user experience and making Bisq easy to use.
-- 9\. <span class="wiki-link-gap">Projects Team <small>[unrecovered article: Projects Team]</small></span> coordinates projects developed by external contributors, creates bounties, etc.
-- 10\. <span class="wiki-link-gap">Decentralization Team <small>[unrecovered article: Decentralization Team]</small></span> guides the DAO to be more decentralised, guard against corporate capture, automate governance.
-- 11\. <span class="wiki-link-gap">Defense Team <small>[unrecovered article: Defense Team]</small></span> focused on legal, regulatory, privacy and other risks to contributors and the DAO.
-- 12\. <span class="wiki-link-gap">Financial Team <small>[unrecovered article: Financial Team]</small></span> is responsible for keeping the DAO profitable and markets liquid.
+- 6\. <span class="wiki-link-gap">Infrastructure Team <small>[unresolved link: Infrastructure Team]</small></span> is responsable for scaling infrastructure.
+- 7\. <span class="wiki-link-gap">Product Team <small>[unresolved link: Product Team]</small></span> focused on launching new products, frontends, etc.
+- 8\. <span class="wiki-link-gap">UX Team <small>[unresolved link: UX Team]</small></span> responsible for improving user experience and making Bisq easy to use.
+- 9\. <span class="wiki-link-gap">Projects Team <small>[unresolved link: Projects Team]</small></span> coordinates projects developed by external contributors, creates bounties, etc.
+- 10\. <span class="wiki-link-gap">Decentralization Team <small>[unresolved link: Decentralization Team]</small></span> guides the DAO to be more decentralised, guard against corporate capture, automate governance.
+- 11\. <span class="wiki-link-gap">Defense Team <small>[unresolved link: Defense Team]</small></span> focused on legal, regulatory, privacy and other risks to contributors and the DAO.
+- 12\. <span class="wiki-link-gap">Financial Team <small>[unresolved link: Financial Team]</small></span> is responsible for keeping the DAO profitable and markets liquid.
 
 <span class="wiki-legacy-anchor" id="Limits_on_growth" aria-hidden="true">
 </span>
@@ -42,7 +42,7 @@ To avoid the bureaucratic decay that many startups and FOSS projects fall into o
 
 ## Privacy and security {#privacy-and-security}
 
-Anonymity and pseudonymity are welcome at Bisq. Bisq is global and many countries have unfriendly regulations for Bitcoin, exchanges, DEX, FOSS, etc. Many countries do not respect <span class="wiki-link-gap">Free Speech <small>[unrecovered article: Free Speech]</small></span> or <span class="wiki-link-gap">Private Property <small>[unrecovered article: Private Property]</small></span>. Contributors should be able to work for the Bisq DAO without requiring to endanger their privacy. This is another important reason to decentralise work and rely on external contributors that can complete a project, get paid and leave. <span class="wiki-link-gap">Proof of work <small>[unrecovered article: Proof of work]</small></span> should be the standard for compensation and merit.
+Anonymity and pseudonymity are welcome at Bisq. Bisq is global and many countries have unfriendly regulations for Bitcoin, exchanges, DEX, FOSS, etc. Many countries do not respect <span class="wiki-link-gap">Free Speech <small>[unresolved link: Free Speech]</small></span> or <span class="wiki-link-gap">Private Property <small>[unresolved link: Private Property]</small></span>. Contributors should be able to work for the Bisq DAO without requiring to endanger their privacy. This is another important reason to decentralise work and rely on external contributors that can complete a project, get paid and leave. <span class="wiki-link-gap">Proof of work <small>[unresolved link: Proof of work]</small></span> should be the standard for compensation and merit.
 
 <span class="wiki-legacy-anchor" id="Control" aria-hidden="true">
 </span>

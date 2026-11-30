@@ -152,8 +152,9 @@ export function sectionAnchors(wikitext) {
 }
 
 /**
- * Gap markers in the rendered articles: links to articles the snapshot did not
- * contain, sections missing from a restored article, images and templates.
+ * Gap markers in the articles: links to articles the snapshot did not contain
+ * ("unresolved link", "unrecovered article" before the recovery's link repairs were
+ * written into the files), sections missing from a restored article, images and templates.
  */
 export function readGapMarkers(root = ".") {
     const dir = join(root, "src/content/docs/wiki");
@@ -162,9 +163,9 @@ export function readGapMarkers(root = ".") {
     for (const file of readdirSync(dir).filter((name) => name.endsWith(".md")).sort()) {
         const slug = file.slice(0, -3);
         const body = readFileSync(join(dir, file), "utf8");
-        for (const match of body.matchAll(/\[(unrecovered article|section not recovered): ([^\]]*)\]/g)) {
+        for (const match of body.matchAll(/\[(unrecovered article|unresolved link|section not recovered): ([^\]]*)\]/g)) {
             const before = body.slice(Math.max(0, match.index - 800), match.index);
-            if (match[1] === "unrecovered article") {
+            if (match[1] !== "section not recovered") {
                 const open = before.lastIndexOf('<span class="wiki-link-gap">');
                 markers.push({ slug, kind: "article", target: decodeXml(match[2]).trim(), label: open >= 0 ? plain(before.slice(open)) : "" });
             } else {

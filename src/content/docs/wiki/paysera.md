@@ -15,7 +15,7 @@ Paysera is a multi-currency mobile payment provider and web app based in Lithuan
 - Currencies accepted: AUD, BGN, BYN, CAD, CHF, CNY, CZK, DKK, EUR, GBP, GEL, HKD, HRK, HUF, ILS, INR, JPY, KZT, MXN, NOK, NZD, PHP, PLN, RON, RSD, RUB, SEK, SGD, THB, TRY, USD, ZAR
 - Trade window: 24 hours
 - Signing required: No
-- Bisq Limits: eg <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+- Bisq Limits: eg <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
 
 Paysera is an established multi-currency payment service that provides users with the option to trade in multiple currencies instantly for low fees with the functionality of a mobile and banking app.
 
@@ -60,7 +60,7 @@ The maximum trade time is 1 day. Generally Paysera transfers will be completed i
 
 ## What is the maximum BTC limit for an Paysera trade? {#what-is-the-maximum-btc-limit-for-an-paysera-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
 
 <span class="wiki-legacy-anchor" id="Is_Paysera_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -139,7 +139,7 @@ Paysera offers four levels of identification. The levels determine how much you 
 | 3 | In addition to Level 2 services, add the option of opening a Paysera Visa card or business account, transfer to international accounts and take care of e-commerce up to a currency equivalent of 1,480 euros daily, 1,480 euros monthly and 17,760 euros annually |
 | 4 | Take advantage of services offered at all levels with no limits on how much you can send or receive |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Level !! Description
 |-
@@ -172,6 +172,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

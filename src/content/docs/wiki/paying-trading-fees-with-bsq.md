@@ -26,7 +26,7 @@ For traders, BSQ offers discounted trading fees. This article covers how to buy 
 
 ## Acquire BSQ {#acquire-bsq}
 
-Although BSQ is <span class="wiki-link-gap">BSQ technically bitcoin <small>[unrecovered article: BSQ technically bitcoin]</small></span>, it’s [colored bitcoin](https://en.bitcoin.it/wiki/Colored_Coins) that must be kept in a Bisq wallet, separate from plain bitcoin.
+Although BSQ is <a href="../bsq/">BSQ technically bitcoin</a>, it’s [colored bitcoin](https://en.bitcoin.it/wiki/Colored_Coins) that must be kept in a Bisq wallet, separate from plain bitcoin.
 
 To help you do this, and to avoid mistakes, Bisq automatically generates a separate BSQ wallet with addresses prefixed with a <code class="wiki-source-code" id="source-code-1">B</code>—so you can be sure when you’re sending or receiving from a BSQ address.
 
@@ -44,7 +44,7 @@ You can find your BSQ wallet address in <code class="wiki-source-code" id="sourc
 
 ### Create BSQ payment account {#create-bsq-payment-account}
 
-To trade BSQ on Bisq, you need to set up an altcoin account using your BSQ address. If you\'re curious about Instant trades, check out <span class="wiki-link-gap">Altcoins Instant this article <small>[unrecovered article: Altcoins Instant this article]</small></span>.
+To trade BSQ on Bisq, you need to set up an altcoin account using your BSQ address. If you\'re curious about Instant trades, check out <a href="../altcoins-instant/">Altcoins Instant this article</a>.
 
 <figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/9f7c07914e1b088185664e869acafd502dbfbcd77804a648bbddecaaf2653e84.png"><img alt="Use your BSQ address to create a BSQ payment account." decoding="async" height="710" loading="lazy" src="../../media/wiki/9f7c07914e1b088185664e869acafd502dbfbcd77804a648bbddecaaf2653e84.png" width="1200"></a><figcaption>Use your BSQ address to create a BSQ payment account.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
 

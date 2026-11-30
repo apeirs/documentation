@@ -50,7 +50,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1.
 </thead>
 <tbody>
 <tr>
-<td><span class="wiki-link-gap">ACH <small>[unrecovered article: ACH]</small></span>*</td>
+<td><a href="../ach-transfer/">ACH</a>*</td>
 <td>USA</td>
 <td>5 days</td>
 <td>0.0624</td>
@@ -408,7 +408,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1.
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
 |+ Supported Fiat Payment Methods (Bisq v1)
 |-
 ! Payment Method [* = Signing Not Required] !! Region !! Trading Period !! Per-Trade Limit (BTC) !! Notes
@@ -524,7 +524,7 @@ Because cryptocurrency transfers are generally irreversible and fast, altcoin tr
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |+ Supported Altcoin Payment Methods (Bisq v1)
 |-
 ! Payment Method !! Trading Period !! Per-Trade Limit (BTC)

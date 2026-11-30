@@ -46,7 +46,7 @@ If you are not prepared to follow these rules, do not trade using USPMO on Bisq.
 
 ### Step 1: Set Up Your Payment Account {#step-1-set-up-your-payment-account}
 
-First, you need to <span class="wiki-link-gap">set up a USPMO payment account <small>[unrecovered article: Create a payment account]</small></span> in the Bisq UI. It is important to distinguish between the **Account Information** used within the software and the **Physical Information** used on the money order and envelope.
+First, you need to <a href="../creating-a-payment-account/">set up a USPMO payment account</a> in the Bisq UI. It is important to distinguish between the **Account Information** used within the software and the **Physical Information** used on the money order and envelope.
 
 <span class="wiki-legacy-anchor" id="Account_Information_in_Bisq_UI" aria-hidden="true">
 </span>
@@ -103,7 +103,7 @@ While your Bisq UI profile can be anonymous, the physical instrument has strict 
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |+ USPMO Issuing Fees
 |-
 ! Dollar Amount !! Fee
@@ -158,7 +158,7 @@ Sellers should verify the authenticity of the USPMO before releasing bitcoin.
 
 #### Red, Blue, & Red Design (2025/2026 Standard) {#red-blue-red-design-2025-2026-standard}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/8d17b34c242625740ec4cbd1a317d366940fd097105716fad6fb5e6c0b79d0ff.jpg"><img alt="Current Design" decoding="async" height="162" loading="lazy" src="../../media/wiki/8d17b34c242625740ec4cbd1a317d366940fd097105716fad6fb5e6c0b79d0ff.jpg" width="350"></a><figcaption>Current Design<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg"><img alt="Current Design" decoding="async" height="364" loading="lazy" src="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg" width="786"></a><figcaption>Current Design<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
 - **Watermarks:** Hold to light to see a **Pony Express® rider** on the left and \"United States Postal Service\" in a box on the right.
 - **Security Thread:** A vertical thread to the right of the rider watermark with \"USPS\" repeating in alternating directions.
