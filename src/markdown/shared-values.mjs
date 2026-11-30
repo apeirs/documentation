@@ -80,16 +80,23 @@ export function codeDepthChange(html) {
   return depth;
 }
 
-/** Replace each invocation in a piece of HTML that starts outside code, leaving code and pre alone. */
+const TAG = /<[^>]*>/g;
+
+/**
+ * Replace each invocation in a piece of HTML that starts outside code. Only text between tags
+ * changes: code and pre elements, and anything inside a tag (an alt or title attribute, say),
+ * stay as they are.
+ */
 export function replaceInHtml(html, replace) {
   let depth = 0;
   let result = "";
   let last = 0;
-  for (const match of html.matchAll(CODE_TAG)) {
+  for (const match of html.matchAll(TAG)) {
     const piece = html.slice(last, match.index);
     result += depth > 0 ? piece : piece.replace(INVOCATION, (all, name, parameters) => replace(name, parameters));
     result += match[0];
-    depth = Math.max(0, depth + (match[1] ? -1 : 1));
+    const code = /^<(\/?)(code|pre)\b/i.exec(match[0]);
+    if (code) depth = Math.max(0, depth + (code[1] ? -1 : 1));
     last = match.index + match[0].length;
   }
   const rest = html.slice(last);
@@ -112,16 +119,18 @@ export function invocationsIn(markdown) {
       return;
     }
     if (opening) { fence = opening[1]; return; }
-    // Code spans first, then HTML code and pre elements, which may span lines.
+    // Code spans first, then HTML tags (whose attributes are left alone) and code and pre
+    // elements, which may span lines.
     const text = line.replace(/(`+)[\s\S]*?\1/g, (span) => " ".repeat(span.length));
     let last = 0;
     const visit = (piece) => {
       if (depth > 0) return;
       for (const match of piece.matchAll(INVOCATION)) found.push({ name: match[1], parameters: match[2], line: index + 1 });
     };
-    for (const match of text.matchAll(CODE_TAG)) {
+    for (const match of text.matchAll(TAG)) {
       visit(text.slice(last, match.index));
-      depth = Math.max(0, depth + (match[1] ? -1 : 1));
+      const code = /^<(\/?)(code|pre)\b/i.exec(match[0]);
+      if (code) depth = Math.max(0, depth + (code[1] ? -1 : 1));
       last = match.index + match[0].length;
     }
     visit(text.slice(last));
