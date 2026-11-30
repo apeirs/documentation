@@ -51,7 +51,7 @@ The maximum trade time is 1 day. Generally Strike transfers will be completed in
 
 ## What is the maximum BTC limit for an Strike trade? {#what-is-the-maximum-btc-limit-for-an-strike-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Strike_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

@@ -33,7 +33,7 @@ Wise itself is a web- and app-based money transfer service supporting multiple c
   - [Sending US dollars to countries outside the US](https://wise.com/help/articles/2946451/sending-usd-to-countries-outside-the-us)
   - [What countries can I send USD to?](https://wise.com/help/articles/2974947/what-countries-can-i-send-usd-to)
 - **Maximum Trade Duration:** 4 days.
-- **Maximum BTC Limit (Bisq v1):** <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+- **Maximum BTC Limit (Bisq v1):** {{MaxTradeSizeBisq1}}.
 - **[Account Signing](../account-limits/) Required:** No.
 
 <span class="wiki-legacy-anchor" id="Setup" aria-hidden="true">

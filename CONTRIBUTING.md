@@ -33,7 +33,7 @@ Without the button, open the form directly and link the section yourself: the li
 ### Edit it yourself
 
 1. **Open the article's file.** **Suggest an edit → Edit it myself** opens it in GitHub's editor. If you cannot write to the repository, GitHub first offers to fork it: accept. (The article at `/wiki/<name>/` is the file `src/content/docs/wiki/<name>.md`, and `https://github.com/bisq-network/documentation/edit/main/src/content/docs/wiki/<name>.md` opens it, for example [the Wallet article](https://github.com/bisq-network/documentation/edit/main/src/content/docs/wiki/wallet.md).)
-2. **Change only the wording.** Text, links, bold and italic, paragraphs and list items can change. Leave the rest as it is: the lines between the two `---` at the top, the "On this page" list, each heading with its `{#id}`, the `<span class="wiki-legacy-anchor" …>` lines and the HTML of figures. The restored text writes apostrophes as `\'`; leave those, and type a plain `'` in new text. Tables, code blocks, image descriptions and captions can change as well; mention it in the pull request, so the reviewer looks at them. A new section or image is more than a wording change: open an issue about it first, and [propose a new article](#propose-a-new-article) with its own form. **Preview** shows the result.
+2. **Change only the wording.** Text, links, bold and italic, paragraphs and list items can change. Leave the rest as it is: the lines between the two `---` at the top, the "On this page" list, each heading with its `{#id}`, the `<span class="wiki-legacy-anchor" …>` lines, shared values written `{{Name}}` ([below](#change-a-shared-value)) and the HTML of figures. The restored text writes apostrophes as `\'`; leave those, and type a plain `'` in new text. Tables, code blocks, image descriptions and captions can change as well; mention it in the pull request, so the reviewer looks at them. A new section or image is more than a wording change: open an issue about it first, and [propose a new article](#propose-a-new-article) with its own form. **Preview** shows the result.
 3. **Propose it.** Click **Commit changes…**. Reviewers and maintainers see "You can't commit to main because it is a protected branch": keep **Create a new branch for this commit and start a pull request** with GitHub's branch name (`<login>-patch-<n>`). Everyone else commits to their fork. Click **Propose changes**.
 4. **Open the pull request.** On the next page, click **Create pull request** and fill in the template:
    - **Title:** describe the change plainly, for example "Wallet: link the seed backup article". It is how the change appears in the article's history.
@@ -42,6 +42,12 @@ Without the button, open the form directly and link the section yourself: the li
    Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` within a minute (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
 
 Keep one article, or a few closely related ones, per pull request.
+
+### Change a shared value
+
+Some text appears in many articles: trade limits, for example, or the list of Bisq's data directories. It is kept once, in [`src/data/shared-values.yaml`](src/data/shared-values.yaml), and an article shows it by its name in double braces, as the old wiki's templates did: `{{MaxTradeSizeBisq1}}`. Short values are written in that file; longer blocks are HTML files in `src/data/shared-blocks/`, and some take parameters after the name: `{{Run with command line options|[OPTIONS]}}`.
+
+To change a value, edit its entry in GitHub's editor, as you would an article, and say in the pull request why and from which source. The change reaches every article that uses it; the `check` log lists them under "Shared values", and GitHub asks the documentation reviewers to review it. To show a value in another place, write its name the same way. `check` fails for a name that is not in the list, a wrong number of parameters, or an entry that no article uses. Inside code (`` `{{Name}}` ``, `<code>`, code blocks) double braces stay as they are.
 
 ### Propose a new article
 

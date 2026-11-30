@@ -18,7 +18,7 @@ Capitual operate in 48+ countries (unfortunately US residents are excluded). Cur
 - Cryptos supported: Bitcoin, Litecoin, Dash, Ethereum, USDT, BUSD, USDC, DAI
 - Trade window: 24 hours
 - Signing required: No
-- Bisq buy/sell limits: <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>
+- Bisq buy/sell limits: {{MaxTradeSizeBisq1}}
 
 <span class="wiki-legacy-anchor" id="Where_can_I_find_out_more_about_Capitual?" aria-hidden="true">
 </span>
@@ -72,7 +72,7 @@ The maximum trade time is 1 day. Generally Capitual transfers will be completed 
 
 ## What is the maximum BTC limit for an Capitual trade? {#what-is-the-maximum-btc-limit-for-an-capitual-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Capitual_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

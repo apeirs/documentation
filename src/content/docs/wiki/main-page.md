@@ -17,7 +17,7 @@ Bisq offers two software versions providing different trading experiences:
 
 ## Bisq 1 {#bisq-1}
 
-[Bisq 1](../bisq-1/) is the original, well-established peer-to-peer exchange platform launched in 2016 (initially as BitSquare). It allows users to trade Bitcoin for fiat currencies and various altcoins using a robust [multisig deposit system](../security-deposit/) for security between strangers. Individual trade sizes on Bisq 1 can reach up to <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span> for fiat trades and <span class="wiki-template-expanded">0.50 BTC<sup><a href="../../wiki-source/archive-templates/645.wiki.txt" aria-label="Historical template source for MaxTradeSizeAltcoin, 14 October 2026">2026 source</a></sup></span> for altcoin trades.
+[Bisq 1](../bisq-1/) is the original, well-established peer-to-peer exchange platform launched in 2016 (initially as BitSquare). It allows users to trade Bitcoin for fiat currencies and various altcoins using a robust [multisig deposit system](../security-deposit/) for security between strangers. Individual trade sizes on Bisq 1 can reach up to {{MaxTradeSizeBisq1}} for fiat trades and {{MaxTradeSizeAltcoin}} for altcoin trades.
 
 **[Learn more about Bisq 1](../bisq-1/)**
 
@@ -28,7 +28,7 @@ Bisq offers two software versions providing different trading experiences:
 
 Launched in 2024, [Bisq 2](../bisq-2/) is the next-generation platform designed to support multiple [trade protocols](../trade-protocols/). The first, and currently primary, protocol available is [Bisq Easy](../bisq-easy/).
 
-[Bisq Easy](../bisq-easy/) facilitates peer-to-peer Bitcoin-fiat trades with security based on seller [reputation](../reputation/), rather than deposits. It features no trading fees and no deposit requirements, making it accessible for smaller trades up to the equivalent of 600 USD (or <span class="wiki-template-expanded">the equivalent of 600 USD<sup><a href="../../wiki-source/archive-templates/643.wiki.txt" aria-label="Historical template source for MaxBisqEasyTrade, 14 October 2026">2026 source</a></sup></span>). It is positioned as a simpler alternative for users, especially those new to Bisq or making smaller fiat trades.
+[Bisq Easy](../bisq-easy/) facilitates peer-to-peer Bitcoin-fiat trades with security based on seller [reputation](../reputation/), rather than deposits. It features no trading fees and no deposit requirements, making it accessible for smaller trades up to the equivalent of 600 USD (or {{MaxBisqEasyTrade}}). It is positioned as a simpler alternative for users, especially those new to Bisq or making smaller fiat trades.
 
 **[Learn more about Bisq 2 & Bisq Easy](../bisq-2/)**
 

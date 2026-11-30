@@ -41,7 +41,7 @@ Zelle allows users to easily send and receive money using only the recipient’s
 
 - **Spending Limits:** Zelle limits (daily, weekly, monthly) vary significantly between banks and credit unions. **Buyers are responsible for checking their own Zelle sending limits** (usually visible within their banking app) before starting a trade.
 - **Maximum Trade Duration:** 4 days.
-- **Maximum BTC per Trade:** <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span> (This is the standard [Bisq v1](../bisq-1/) limit).
+- **Maximum BTC per Trade:** {{MaxTradeSizeBisq1}} (This is the standard [Bisq v1](../bisq-1/) limit).
 - **Account Signing:** Yes, Zelle accounts **require [signing](../account-limits/)** in [Bisq v1](../bisq-1/). In Bisq 1 v1.10.11, the unsigned BTC-buying allowance is 0.002 BTC; higher buying limits phase in after eligible signing. Selling is governed by the method\'s applicable maximum.
 
 <span class="wiki-legacy-anchor" id="Setting_Up_Your_Zelle_Account_in_Bisq" aria-hidden="true">

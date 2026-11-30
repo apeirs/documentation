@@ -50,14 +50,14 @@ The maximum trade time is 6 days. Generally, SEPA payments will be completed wit
 
 ## What is the maximum BTC limit for a SEPA trade? {#what-is-the-maximum-btc-limit-for-a-sepa-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_SEPA_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
 
 ## Is SEPA a payment method that can be signed? {#is-sepa-a-payment-method-that-can-be-signed}
 
-Yes, SEPA payment accounts on Bisq require [signing](../account-limits/) to lift limits to above <span class="wiki-template-expanded">.002 BTC<sup><a href="../../wiki-source/archive-templates/641.wiki.txt" aria-label="Historical template source for MaxTradeSizeUnsigned, 14 October 2026">2026 source</a></sup></span>.
+Yes, SEPA payment accounts on Bisq require [signing](../account-limits/) to lift limits to above {{MaxTradeSizeUnsigned}}.
 
 <span class="wiki-legacy-anchor" id="How_do_I_set_up_a_SEPA_account?" aria-hidden="true">
 </span>

@@ -17,7 +17,7 @@ Paxum to Paxum transfers are instant.
 - Currencies accepted; USD, CAD, EUR, DKK, CZK, AUD, ZAR, THB, CHF, SEK, RON, PLN, NZD, NOK, INR, IDR, HUF, GBP
 - Trade window: 24 hours
 - Signing required: No
-- Bisq buy/sell Limits: <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+- Bisq buy/sell Limits: {{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Where_can_I_find_out_more_about_Paxum?" aria-hidden="true">
 </span>
@@ -60,7 +60,7 @@ The maximum trade time is 1 day. Generally Paxum transfers will be completed ins
 
 ## What is the maximum BTC limit for an Paxum trade? {#what-is-the-maximum-btc-limit-for-an-paxum-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Paxum_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
