@@ -213,7 +213,6 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
   border-radius: var(--bd-radius-sm);
   padding: var(--bd-space-4) var(--bd-space-4);
 }
-.sl-markdown-content .wiki-source-provenance,
 .sl-markdown-content .wiki-source-toc,
 .sl-markdown-content .wiki-table-source {
   border: 1px solid var(--sl-color-gray-5);
@@ -225,7 +224,6 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
   overflow-wrap: anywhere;
   background: var(--sl-color-gray-6);
 }
-.sl-markdown-content .wiki-source-provenance code,
 .sl-markdown-content .wiki-source-markup { overflow-wrap: anywhere; }
 .sl-markdown-content pre { max-width: 100%; overflow-x: auto; }
 

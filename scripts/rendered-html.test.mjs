@@ -85,7 +85,8 @@ test("only an article's own file publishes at its route, with known front matter
 });
 
 test("public/ holds only known entries and no HTML", () => {
-  assert.deepEqual(publicFileProblems(["favicon.ico", "fonts/x.woff2", "media/wiki/a.png", "wiki-source/teams.json"]), []);
+  assert.deepEqual(publicFileProblems(["favicon.ico", "fonts/x.woff2", "media/wiki/a.png"]), []);
+  assert.match(publicFileProblems(["wiki-source/teams.json"])[0], /not under a known public entry/);
   // The confirmed attack: public/Teams/index.html replaced the old wiki address /Teams/.
   assert.match(publicFileProblems(["Teams/index.html"])[0], /public\/Teams\/index\.html is not under a known public entry/);
   assert.match(publicFileProblems(["media/x/index.html"])[0], /not a file type public\/media may hold/);
