@@ -12,7 +12,7 @@ Bisq is a decentralized bitcoin exchange network best understood through its maj
 
 1. Bisq is primarily a cross-platform **desktop application** (currently [Bisq 2](../bisq-2/)) that allows anyone to buy and sell bitcoin for national currencies or other cryptocurrencies, supporting multiple trading protocols.
 2. Bisq provides **trading protocols** (like the classic v1 protocol and [Bisq Easy](../bisq-easy/)) that enable individuals to exchange directly with one another over the internet, eliminating the need for trusted third-party exchange services.
-3. Bisq operates on a **<span class="wiki-link-gap">peer-to-peer network <small>[unrecovered article: P2P Network]</small></span>** formed by Bisq applications discovering, connecting to, and working with one another. The Bisq network is fully peer-to-peer, requires no centrally-controlled servers, and has no single points of failure.
+3. Bisq operates on a **<span class="wiki-link-gap">peer-to-peer network <small>[unresolved link: P2P Network]</small></span>** formed by Bisq applications discovering, connecting to, and working with one another. The Bisq network is fully peer-to-peer, requires no centrally-controlled servers, and has no single points of failure.
 
 Bisq is not a company—it is **free/libre software** released under version 3 of the GNU Affero General Public License (AGPLv3). Bisq is built by individuals around the world who choose to work together, organized as a [decentralized autonomous organization](../decentralized-autonomous-organization/) (DAO). It is used by individuals globally who prefer trading directly with peers instead of using centralized bitcoin exchanges.
 
@@ -102,7 +102,7 @@ Mechanisms vary by protocol, but core principles include:
 ### How Bisq keeps data private {#how-bisq-keeps-data-private}
 
 - **No Registration/KYC:** Using Bisq requires no identity verification or account registration with a central entity.
-- **Tor Network:** All peer-to-peer network communication runs over the <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span> network by default, masking IP addresses.
+- **Tor Network:** All peer-to-peer network communication runs over the <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span> network by default, masking IP addresses.
 - **No Central Servers:** Bisq has no central databases storing user or trade data.
 - **Encrypted Communication:** Trade details are end-to-end encrypted between the trading counterparties.
 
@@ -112,7 +112,7 @@ Mechanisms vary by protocol, but core principles include:
 ### How Bisq resists censorship {#how-bisq-resists-censorship}
 
 - **Distributed P2P Network:** The network consists of users running the software globally, making it difficult for any single entity to shut down.
-- **Built on Tor:** Inherits <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span>\'s own censorship resistance properties.
+- **Built on Tor:** Inherits <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span>\'s own censorship resistance properties.
 - **Code, Not a Company:** Bisq is open-source software developed by a DAO, not a legal corporate entity that can be easily targeted or shut down by regulators.
 
 </div>

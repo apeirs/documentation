@@ -1,17 +1,14 @@
 import { recoveredCategoryRoutes } from "./recovered-categories.mjs";
 import { buildRecoveredAliasRoutes } from "./recovered-link-aliases.mjs";
 import { buildLegacyRoutes, buildPublicLegacyRoutes, normalizeFragment } from "./legacy-routes.mjs";
-import { loadEditedRouteAliases } from "./edited-route-aliases.mjs";
 
 /**
- * Build the browser's versioned lookup from the existing legacy and edited-guide
- * aliases. Preserve ambiguous choices, add canonical article paths, and intern
+ * Build the browser's versioned lookup from the old wiki addresses. Preserve ambiguous choices, add canonical article paths, and intern
  * repeated destinations to keep the static payload small. Duplicate paths fail
  * the build. Only titles, routes and section metadata leave the build process.
  */
 export function buildSavedWikiLinks(articles, headingsByRoute = new Map()) {
     const legacy = buildPublicLegacyRoutes(articles, headingsByRoute);
-    const edited = loadEditedRouteAliases(articles);
     const pages = Object.create(null);
     const routes = Object.create(null);
     const records = [];
@@ -33,7 +30,7 @@ export function buildSavedWikiLinks(articles, headingsByRoute = new Map()) {
         if (Object.hasOwn(routes, path)) throw new Error(`Duplicate saved-link path: ${path}`);
         routes[path] = interned.get(key);
     };
-    for (const entry of [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...edited, ...recoveredCategoryRoutes()]) add(entry.path, entry);
+    for (const entry of [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes()]) add(entry.path, entry);
     for (const article of articles) {
         const sections = Object.create(null);
         for (const heading of article.headings || []) sections[heading.anchor] = heading.text;

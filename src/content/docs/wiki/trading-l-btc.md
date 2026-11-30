@@ -26,7 +26,7 @@ All addresses in Liquid are blinded by default using Confidential Transactions. 
 
 ## Selling L-BTC {#selling-l-btc}
 
-Selling L-BTC is like selling any other <span class="wiki-link-gap">altcoin <small>[unrecovered article: altcoin]</small></span>. It just requires an [L-BTC payment account](../creating-a-payment-account/#creating-an-altcoin-account) in Bisq.
+Selling L-BTC is like selling any other <span class="wiki-link-gap">altcoin <small>[unresolved link: altcoin]</small></span>. It just requires an [L-BTC payment account](../creating-a-payment-account/#creating-an-altcoin-account) in Bisq.
 
 <span class="wiki-legacy-anchor" id="Buying_L-BTC" aria-hidden="true">
 </span>

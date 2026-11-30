@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)). It has been developed from the ground up to allow for multiple trade protocols to be accessed via a single decentralized exchange platform, and it also sports a proper mobile version, <span class="wiki-link-gap">Bisq 2 mobile <small>[unrecovered article: Bisq 2 mobile]</small></span>.
+Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)). It has been developed from the ground up to allow for multiple trade protocols to be accessed via a single decentralized exchange platform, and it also sports a proper mobile version, <a href="../bisq-2-mobile-applications/">Bisq 2 mobile</a>.
 
 At the initial launch of Bisq 2 will support only one trading protocol \'[Bisq Easy](../bisq-easy/)\'. Over time more trading protocols will be added.
 
