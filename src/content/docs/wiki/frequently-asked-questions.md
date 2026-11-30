@@ -171,7 +171,7 @@ The classic protocol requires 4 on-chain transactions (3 paid by taker, 1 by mak
 
 #### What are trading limits? How much can I trade at once? {#what-are-trading-limits-how-much-can-i-trade-at-once}
 
-Maximum BTC per trade varies by [payment method](../payment-methods/) based on perceived risk (especially chargeback risk). For example, methods like Zelle or SEPA often have lower limits (e.g., {{MaxTradeSizeBisq1}}) than less reversible methods. Altcoin trades generally have higher limits (0.25 BTC in v1) as chargebacks aren\'t possible. Check the [Payment methods](../payment-methods/) page for current limits per method. Also see [Account limits](../account-limits/) regarding initial limits for new accounts.
+Maximum BTC per trade varies by [payment method](../payment-methods/) based on perceived risk (especially chargeback risk). For example, methods like Zelle or SEPA often have lower limits (e.g., {{MaxTradeSizeBisq1}}) than less reversible methods. Altcoin trades generally have higher limits ({{MaxTradeSizeAltcoin}} in v1) as chargebacks aren\'t possible. Check the [Payment methods](../payment-methods/) page for current limits per method. Also see [Account limits](../account-limits/) regarding initial limits for new accounts.
 
 <span class="wiki-legacy-anchor" id="Which_payment_methods_are_available?" aria-hidden="true">
 </span>
