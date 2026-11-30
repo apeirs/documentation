@@ -125,8 +125,15 @@ Never confirm on a screenshot or a transaction ID alone. Confirm only when the r
 
 ### Making offers {#making-offers}
 
-- Keep the buyer's security deposit at the minimum if new traders should be able to take your offer.
-- An offer priced as a percentage of the market price keeps following BTC/USD even when the coin loses its peg. Bisq does not deactivate it. Watch the coin and deactivate your offers if it trades away from 1 USD.
+Keep the buyer's security deposit at the minimum if new traders should be able to take your offer.
+
+<aside class="wiki-admonition" role="note">
+
+**Warning**
+
+An offer priced as a percentage of the market price keeps following BTC/USD even when the coin loses its peg, and Bisq does not deactivate it. If the coin falls below 1 USD, a seller still receives the same number of coins, now worth less. Watch the coin, and deactivate your offers as soon as it trades away from 1 USD.
+
+</aside>
 
 ## Before you send or confirm {#before-you-send-or-confirm}
 
@@ -158,7 +165,7 @@ If something goes wrong, open [mediation](../dispute-resolution-in-bisq-1/) in t
 
 ### The seller's details are not for this payment method {#the-sellers-details-are-not-for-this-payment-method}
 
-If the trade screen says the seller's payment details are not for the payment method of the trade, do not send anything. Open mediation once the trade period has ended.
+Bisq checks that the seller's payment account is for the coin and network of the trade. If it is not, the buyer's trade screen shows no payment details, only the message "The payment account details from the BTC seller are not for the payment method of this trade, so payment cannot be started here." Do not send anything. Open mediation once the trade period has ended.
 
 ### Amounts shown in USD {#amounts-shown-in-usd}
 
