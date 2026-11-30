@@ -1,8 +1,8 @@
-// After `astro build`: tie what the site publishes to what the fidelity gate checked.
+// After `astro build`: check that the site publishes each article as rendered.
 //
-// - The gate renders articles offline with scripts/lib/render-markdown.mjs (it uses
-//   Astro internals). Compare that with the HTML the build itself rendered for every
-//   wiki article, read from the build's content store.
+// - The build checks render articles offline with scripts/lib/render-markdown.mjs (it
+//   uses Astro internals). Compare that with the HTML the build itself rendered for
+//   every wiki article, read from the build's content store.
 // - Each built article page must show exactly that render after the page's string
 //   replacements (scripts/lib/article-page.mjs), and its article's IDs must be unique
 //   on the page. What runs or loads outside the content must be the same on every
@@ -86,7 +86,7 @@ try {
   }
   differ.push(...pageChromeProblems(pages));
   if (differ.length) {
-    console.error(`Rendered articles FAILED (${differ.length}): the site does not publish the articles as the fidelity gate checked them. If a Markdown setting changed, remove node_modules/.astro and build again; otherwise the renderer (scripts/lib/render-markdown.mjs, Astro internals) or the page needs fixing.\n${differ.map((line) => `- ${line}`).join("\n")}`);
+    console.error(`Rendered articles FAILED (${differ.length}): the site does not publish the articles as the offline renderer renders them. If a Markdown setting changed, remove node_modules/.astro and build again; otherwise the renderer (scripts/lib/render-markdown.mjs, Astro internals) or the page needs fixing.\n${differ.map((line) => `- ${line}`).join("\n")}`);
     process.exitCode = 1;
   } else {
     console.log(`Rendered articles: the offline renderer matches the build, and each built page shows the checked article with unique IDs and the same surroundings, for all ${files.length} wiki articles; ${entries.length} docs entries keep their routes, and no other file takes a page's place.`);

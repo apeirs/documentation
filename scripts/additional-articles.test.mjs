@@ -4,10 +4,10 @@ import { readFileSync } from "node:fs";
 import { additionalArticles, verifyAdditionalArticles } from "./lib/additional-articles.mjs";
 import { collectGuides, loadIntegration, sections } from "./lib/documentation.mjs";
 
-test("additional historical sources retain raw, rendered and media receipts", () => {
+test("additional historical articles keep their raw sources and media; their wording may change", () => {
   assert.equal(verifyAdditionalArticles().length, 3);
   for (const item of additionalArticles) {
-    assert.throws(() => verifyAdditionalArticles((path) => path === item.file ? Buffer.from("changed warning") : readFileSync(path)), /rendered article drift/);
+    assert.equal(verifyAdditionalArticles((path) => path === item.file ? Buffer.from("changed wording") : readFileSync(path)).length, 3);
     assert.throws(() => verifyAdditionalArticles((path) => path === `public${item.source_download}` ? Buffer.from("changed source") : readFileSync(path)), /raw source drift/);
   }
 });

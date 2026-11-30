@@ -1,5 +1,5 @@
-// Checks on the built site that tie each published article page to what the fidelity
-// gate checked (scripts/check-rendered-articles.mjs runs them after astro build).
+// Checks on the built site that tie each published article page to its rendered
+// article (scripts/check-rendered-articles.mjs runs them after astro build).
 import { createHash } from "node:crypto";
 import { attributeValue, classes, elementsOf, serialize, startTag, textContent } from "./rendered-html.mjs";
 

@@ -24,7 +24,7 @@ test("articles are the Markdown files in src/content/docs/wiki/, and each opens 
     assert.ok(file, `src/content/docs/wiki/${name} is an article the button covers`);
     assert.ok(existsSync(new URL(editUrl(file.path)).pathname.replace("/bisq-network/documentation/edit/main/", "")));
   }
-  // The additional historical articles get only the issue form; they are articles all the same.
+  // The additional historical articles are articles like any other.
   for (const item of JSON.parse(readFileSync("migration/additional-articles.json", "utf8")).items) {
     assert.equal(articleFile(`src/content/docs/wiki/${item.slug}.md`)?.slug, item.slug);
   }

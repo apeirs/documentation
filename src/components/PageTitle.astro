@@ -5,7 +5,7 @@ import AboutPage from "./AboutPage.astro";
 import SuggestEdit from "./SuggestEdit.astro";
 import { collectGuides, loadIntegration, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
-import { acceptedEditsFor, pullRequestLabel } from "../../scripts/lib/accepted-edits.mjs";
+import { articleHistoryUrl, editedSinceRestoration } from "../../scripts/lib/article-edits.mjs";
 import notes from "../../migration/source-review-notes.json";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
@@ -13,7 +13,7 @@ const article = loadIntegration().find((item) => item.route === `/${id}/`);
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
 const section = sections.find((item) => item.directory === guide?.directory);
 const products = article ? productEvidence(article) : [];
-const edits = article ? acceptedEditsFor(article.slug) : [];
+const edited = article ? editedSinceRestoration(article.slug) : false;
 const checks = article ? notes.items.filter((note) => note.source_slugs.includes(article.slug)).length : 0;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const revisionDate = article?.revision_timestamp ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(article.revision_timestamp)) : "Date not recorded";
@@ -30,7 +30,7 @@ const revisionDate = article?.revision_timestamp ? new Intl.DateTimeFormat("en-G
       <p class="article-meta-info">
         {/* A chip only where the article names a product; no chip is shown without that evidence. */}
         {products.map((product) => <span class="docs-chip product" title={product.basis}>{product.label}</span>)}
-        {edits.length ? <span>Edited after restoration: {edits.map((edit, index) => <>{index > 0 && ", "}<a href={edit.pull_request}>{pullRequestLabel(edit.pull_request)}</a></>)}</span> : <span>Original wiki wording</span>}
+        {edited ? <span><a href={articleHistoryUrl(article.slug)}>Edited after restoration</a></span> : <span>Original wiki wording</span>}
         <span class="revision-stamp">rev {article.revision_id} · {revisionDate}</span>
       </p>
       <div class="article-meta-actions">

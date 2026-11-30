@@ -120,7 +120,9 @@ export PANDOC="$PWD/../pandoc-3.13/bin/pandoc"
 Check that the environment reproduces the snapshot. All 209 articles, their
 source files, their restoration and formatting records, `migration/articles.json`
 and `migration/title-route-map.json` must be byte-identical; the command exits with status 1 otherwise and lists the
-differences in `tmp/wiki-converter/comparison.json`:
+differences in `tmp/wiki-converter/comparison.json`. An article changed after restoration by an approved pull
+request is listed there too; its history (`git log -- src/content/docs/wiki/<slug>.md`) shows the merged change.
+A difference that no merged pull request explains is a real mismatch:
 
 ```sh
 ../venv-migrate/bin/python scripts/migrate-wiki.py
@@ -163,10 +165,8 @@ differs) and, for the articles in `migration/source-formatting.json`, newline
 entities turned into line breaks where the line does not end blank or in
 whitespace. The converter applies both steps.
 
-Before the first source update, maintainers have to decide how one is
-recorded: `check-source-fidelity.mjs` binds every article to the 18 October
-snapshot (whole-snapshot hash and per-article baseline receipts), so a
-newer revision fails that check by design, like a wording change.
+A source update is a change to the article like any other: a documentation
+reviewer approves it before it merges.
 
 Not covered: the three additional articles (`migration/additional-articles.json`)
 have their own layout. The intake leaves them out of `newer-revisions.jsonl`; a
@@ -204,6 +204,5 @@ Order of review: articles with a source update first, then `safety` (wallet
 recovery, keys and payouts, disputes, payment methods), then the remaining
 articles that have open proposals, then the rest.
 
-A wording correction still needs an accepted-change policy before it can merge:
-the fidelity check rejects any change to article wording by design (see
-`CONTRIBUTING.md`). That policy is a maintainer decision.
+A wording correction merges once a documentation reviewer approves its pull
+request (see `CONTRIBUTING.md`).

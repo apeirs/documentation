@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-// Additions have their own source/render receipts. The original restoration
-// manifest remains immutable and continues to protect all 209 original files.
+// The three additional historical articles, recovered from other sources than the
+// snapshot. Their raw sources, metadata and images are checked against these records;
+// their wording, like every article's, changes through a reviewer-approved pull request
+// (output_sha256 records the restored file: scripts/lib/article-edits.mjs).
 export const additionalManifest = JSON.parse(readFileSync("migration/additional-articles.json", "utf8"));
 export const additionalArticles = additionalManifest.items;
 const expectedSlugs = ["bitcointalk-moderator", "emergency-multisig-payout-tool", "running-bisq-in-china-sstap"];
@@ -21,8 +23,7 @@ export function verifyAdditionalArticles(read = (path) => readFileSync(path)) {
     assert.equal(item.source_metadata, `/wiki-source/${item.slug}.json`);
     assert.equal(item.historical_only, true);
     assert(item.recovery_note && item.snapshot_label);
-    const rendered = read(item.file);
-    assert.equal(digest(rendered), item.output_sha256, `additional rendered article drift: ${item.slug}`);
+    assert.match(item.output_sha256, /^[a-f0-9]{64}$/);
     assert.equal(digest(read(`public${item.source_download}`)), item.wikitext_sha256, `additional raw source drift: ${item.slug}`);
     const metadataBytes = read(`public${item.source_metadata}`);
     assert.equal(digest(metadataBytes), item.source_metadata_sha256, `additional metadata drift: ${item.slug}`);

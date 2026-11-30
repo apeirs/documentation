@@ -55,7 +55,7 @@ test("a changed article is a wording proposal, an added one a new article", asyn
   assert.deepEqual(await labelsFor([{ filename: wiki("wallet-2"), previous_filename: wiki("wallet"), status: "renamed" }]), ["wording-proposal"]);
   assert.deepEqual(await labelsFor([{ filename: wiki("new"), previous_filename: "drafts/new.md", status: "renamed" }]), ["new-article"]);
   assert.deepEqual(await labelsFor([{ filename: wiki("wallet"), status: "removed" }]), []);
-  assert.deepEqual(await labelsFor([{ filename: "migration/accepted-edits/wallet.pr-7.json", status: "added" }, { filename: "src/content/docs/review.md", status: "modified" }, { filename: "src/content/docs/wiki/sub/page.md", status: "added" }]), []);
+  assert.deepEqual(await labelsFor([{ filename: "migration/articles.json", status: "added" }, { filename: "src/content/docs/review.md", status: "modified" }, { filename: "src/content/docs/wiki/sub/page.md", status: "added" }]), []);
   assert.deepEqual(await labelsFor([{ filename: wiki("wallet"), status: "modified" }], ["wording-proposal"]), [], "a label already there is not added again");
 });
 
