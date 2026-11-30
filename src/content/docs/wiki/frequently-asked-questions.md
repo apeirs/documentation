@@ -40,7 +40,7 @@ With Bisq you\'re always the owner:
 
 - Bisq does **not** hold your bitcoin. Trading funds (in the classic v1 protocol) are held in **2-of-2 multisignature addresses** controlled solely by you and your trading peer.
 - Bisq does **not** hold your national currency. Fiat transfers happen directly between traders using external payment services.
-- All data travels over Bisq\'s secure <span class="wiki-link-gap">peer-to-peer network <small>[unrecovered article: P2P Network]</small></span> built on <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span>—no central servers means **no data honeypots** vulnerable to large-scale hacks.
+- All data travels over Bisq\'s secure <span class="wiki-link-gap">peer-to-peer network <small>[unresolved link: P2P Network]</small></span> built on <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span>—no central servers means **no data honeypots** vulnerable to large-scale hacks.
 - Bisq requires **no registration or KYC**, protecting your privacy. Data about who trades with whom is not stored.
 - Bisq is code, not a company, governed by its [DAO](../decentralized-autonomous-organization/).
 
@@ -124,7 +124,7 @@ Yes, the classic Bisq v1 trading protocol requires a small amount of BTC for [se
 Here are ways to get your first small amount of BTC:
 
 - See suggestions on the [Funding your wallet](../funding-your-wallet/#how-to-obtain-your-first-bitcoin) page (e.g., friends, Bitcoin ATMs, earning BTC).
-- Visit the \`Get your first BTC\` room on [Matrix](https://bisq.chat) to potentially arrange small, informal trades (<span class="wiki-link-gap">details here <small>[unrecovered article: Informal Market for Small BTC Trades]</small></span>).
+- Visit the \`Get your first BTC\` room on [Matrix](https://bisq.chat) to potentially arrange small, informal trades (<a href="../getting-your-first-btc/">details here</a>).
 - Use the **[Bisq Easy](../bisq-easy/)** trading protocol available in [Bisq 2](../bisq-2/), which does **not** require a security deposit, making it ideal for first-time buyers.
 
 <span class="wiki-legacy-anchor" id="Trading_(Classic_v1_Protocol)" aria-hidden="true">
@@ -208,7 +208,7 @@ Check the [Payment methods](../payment-methods/) page for the maximum trading pe
 
 - Bisq is standalone software, not a website logging your activity.
 - Payment information is stored locally and only shared with your direct trading peer (and potentially dispute resolution agents if needed).
-- All P2P network communication uses <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span> for IP address anonymization.
+- All P2P network communication uses <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span> for IP address anonymization.
 - All data exchanged between users is end-to-end encrypted.
 - No registration or KYC is required.
 

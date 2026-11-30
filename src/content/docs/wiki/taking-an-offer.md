@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-After setting up a <span class="wiki-link-gap">payment account <small>[unrecovered article: Create a payment account]</small></span> you\'re ready to take your first offer.
+After setting up a <a href="../creating-a-payment-account/">payment account</a> you\'re ready to take your first offer.
 
 <span class="wiki-legacy-anchor" id="Select_an_offer" aria-hidden="true">
 </span>
@@ -35,7 +35,7 @@ You can have your new payment account signed by selecting an offer to buy bitcoi
 
 When taking an offer, Bisq creates a special trade wallet to hold your [security deposit](../security-deposit/) and [fees](../trading-costs/). This wallet will be used to pay your taker fee, and will then be used to transfer your security deposit into a multisig escrow transaction together with the seller’s security deposit and the bitcoin being traded.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/b2782501f26f46cb3c7cd5b5c07b391a8c7188c94733ab6e886de65c98ca5d15.png"><img alt="FundTrade.png" decoding="async" height="611" loading="lazy" src="../../media/wiki/b2782501f26f46cb3c7cd5b5c07b391a8c7188c94733ab6e886de65c98ca5d15.png" width="1000"></a><figcaption>FundTrade.png<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/20c8cc96ba59e3a9738320bb51946eea85090d4240223a05bdce4945ea812349.png"><img alt="FundTrade.png" decoding="async" height="737" loading="lazy" src="../../media/wiki/20c8cc96ba59e3a9738320bb51946eea85090d4240223a05bdce4945ea812349.png" width="1206"></a><figcaption>FundTrade.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
 \
 Once you and the seller have completed your ends of the trade, you’ll receive the bitcoin you bought along with your security deposit.
@@ -114,7 +114,7 @@ When the seller receives your payment, they’ll mark it as received in Bisq. Bi
 
 You can keep your new bitcoin in your built-in Bisq wallet by clicking Move Funds to Bisq Wallet or send it elsewhere by clicking Withdraw to External Wallet.
 
-<figure class="wiki-source-image" id="source-image-7"><a href="../../media/wiki/b497349c15a78678d7480d1467170443c255f116d14ab1939ab8c951fcb24ee9.png"><img alt="Movefundsaftertrade.png" decoding="async" height="323" loading="lazy" src="../../media/wiki/b497349c15a78678d7480d1467170443c255f116d14ab1939ab8c951fcb24ee9.png" width="1000"></a><figcaption>Movefundsaftertrade.png<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-7"><a href="../../media/wiki/54674cb0498a841ebd356b2ad55a7b7eb497b182b2bb3b068bbc02adc380952e.png"><img alt="Movefundsaftertrade.png" decoding="async" height="392" loading="lazy" src="../../media/wiki/54674cb0498a841ebd356b2ad55a7b7eb497b182b2bb3b068bbc02adc380952e.png" width="1213"></a><figcaption>Movefundsaftertrade.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
 \
 Congratulations. You’ve just completed your first trade on Bisq!

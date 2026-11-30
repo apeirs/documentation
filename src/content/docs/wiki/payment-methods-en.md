@@ -63,7 +63,7 @@ Below is a list of fiat payment methods Bisq currently supports. The BTC amounts
 | Western Union | Global | 4 days | 0.50 BTC | |
 | Zelle | USA | 4 days | 0.25 BTC | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
 |-
 ! Payment Method !! Region !! Trading Period !! Per-Trade Limit !! Notes
 |-
@@ -122,7 +122,7 @@ Below is a list of fiat payment methods Bisq currently supports. The BTC amounts
 
 ## Altcoin payment methods {#altcoin-payment-methods}
 
-Bisq also supports a [variety](https://bisq.network/markets/) of cryptocurrencies for buying and selling bitcoin, like <span class="wiki-link-gap">XMR <small>[unrecovered article: XMR]</small></span>, <span class="wiki-link-gap">ETH <small>[unrecovered article: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unrecovered article: ZEC]</small></span>, <span class="wiki-link-gap">L-BTC <small>[unrecovered article: L-BTC]</small></span> or <span class="wiki-link-gap">LTC <small>[unrecovered article: LTC]</small></span>.
+Bisq also supports a [variety](https://bisq.network/markets/) of cryptocurrencies for buying and selling bitcoin, like <a href="../trading-monero/">XMR</a>, <span class="wiki-link-gap">ETH <small>[unresolved link: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unresolved link: ZEC]</small></span>, <a href="../trading-l-btc/">L-BTC</a> or <span class="wiki-link-gap">LTC <small>[unresolved link: LTC]</small></span>.
 
 Because altcoin transfers are irreversible and relatively quick, altcoin trades can be up to 2 BTC in size right away (no need to wait for account aging or account signing).
 
@@ -131,7 +131,7 @@ Because altcoin transfers are irreversible and relatively quick, altcoin trades 
 | Altcoins | 1 day | 2.00 BTC |
 | Altcoins Instant | 1 hour | 2.00 BTC |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Payment Method !! Trading Period !! Per-Trade Limit
 |-

@@ -274,4 +274,4 @@ if (article) {
 }
 
 // Recovery markers inside the article read as text (src/scripts/wiki-residue.ts).
-if (article?.querySelector(".wiki-link-gap, .wiki-markup-gap, .wiki-template-expanded")) enhanceResidue(article);
+if (article?.querySelector(".wiki-link-gap, .wiki-markup-gap")) enhanceResidue(article);

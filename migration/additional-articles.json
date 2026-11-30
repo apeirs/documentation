@@ -27,7 +27,7 @@
       "original_redirect_directive": null,
       "slug": "emergency-multisig-payout-tool",
       "route": "/wiki/emergency-multisig-payout-tool/",
-      "output_sha256": "53036190745a027e92355d9204739ac93b3b746f5be3e7c975d6b8b0c8798a64",
+      "output_sha256": "c3801c796d6e95803cd9b6761e1b7d5635d6d8538ee8886640c4c4bcce941a55",
       "rendered_html_sha256": "4a9a914a65efd4824b0d3d8e52d2793e27e9c76f71731e641ef8e59b6102d325",
       "directory": "wallet",
       "headings": [
@@ -183,7 +183,7 @@
       "original_redirect_directive": "#REDIRECT [[Community_Manager]]",
       "slug": "bitcointalk-moderator",
       "route": "/wiki/bitcointalk-moderator/",
-      "output_sha256": "9a87ad46607aef59ced80d3e9440ff0df27fe3ce4ed6e18bb007147bc9fcfec9",
+      "output_sha256": "2906fc7ea53a1fe7f4a5e3acde2d6be9f1ec3c2133b700a64268f98012c83889",
       "rendered_html_sha256": "1eb937ac04f338bf7affb3ce7bba955929133410a1ebd64af94cad0043208109",
       "directory": "contribute",
       "headings": [

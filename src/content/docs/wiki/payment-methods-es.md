@@ -63,7 +63,7 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 | Western Union | Global | 4 días | 0.50 BTC | |
 | Zelle | USA | 4 días | 0.25 BTC | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
 |-
 ! Méotodo de pago !! Región !! Periodo de intercambio !! Límite por intercambio !! Notas
 |-
@@ -122,7 +122,7 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 
 ## Métodos de pago altcoin {#metodos-de-pago-altcoin}
 
-Bisq también sporta una [variedad (eng)](https://bisq.network/markets/) de criptomonedas para comprar y vender bitcoin, como <span class="wiki-link-gap">XMR <small>[unrecovered article: XMR]</small></span>, <span class="wiki-link-gap">ETH <small>[unrecovered article: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unrecovered article: ZEC]</small></span>, <span class="wiki-link-gap">L-BTC <small>[unrecovered article: L-BTC]</small></span> or <span class="wiki-link-gap">LTC <small>[unrecovered article: LTC]</small></span>.
+Bisq también sporta una [variedad (eng)](https://bisq.network/markets/) de criptomonedas para comprar y vender bitcoin, como <a href="../trading-monero/">XMR</a>, <span class="wiki-link-gap">ETH <small>[unresolved link: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unresolved link: ZEC]</small></span>, <a href="../trading-l-btc/">L-BTC</a> or <span class="wiki-link-gap">LTC <small>[unresolved link: LTC]</small></span>.
 
 Debido a que las transferencias altcoin son reversibles y relativamente rápidas, los intercambios de altcoin pueden ser hasta de 2BTC desde el inicio (no es necesario esperar al envejecimiento o firmado de la cuenta).
 
@@ -131,7 +131,7 @@ Debido a que las transferencias altcoin son reversibles y relativamente rápidas
 | Altcoins | 1 día | 2.00 BTC |
 | Altcoins Instant | 1 hora | 2.00 BTC |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Método de pago !! Periodo de intercambio !! Límite por intercambio
 |-

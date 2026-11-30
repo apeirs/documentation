@@ -17,7 +17,7 @@ For this reason, you should keep your Bisq wallet\'s seed words safe and [encryp
 
 ## Write down your seed words {#write-down-your-seed-words}
 
-<p>With your wallet seed words and date, you can recover your Bisq wallet and funds if the wallet is ever lost, destroyed, or corrupted.</p>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_date_explainer]</strong> <code>{{Wallet_date_explainer}}</code></span>
+<p>With your wallet seed words and date, you can recover your Bisq wallet and funds if the wallet is ever lost, destroyed, or corrupted.</p>&#10;{{Wallet_date_explainer}}
 
 You can find your wallet\'s seed words in <code class="wiki-source-code" id="source-code-1">Account</code> > <code class="wiki-source-code" id="source-code-2">Wallet seed</code>. If you\'ve encrypted your wallet, you\'ll need to enter the password before you can see your seed words.
 
@@ -35,6 +35,6 @@ Backing up a Bisq wallet\'s seed words only ensures that you will always have ac
 **All other Bisq data must be backed up separately.** Keys used for signing P2P messages (trade-related messages such as acknowledging payment sending/receiving, trader chat, dispute resolution, etc), Tor keys, payment account details, and more must be backed up separately.
 
 <span class="wiki-legacy-anchor" id="Wallet_derivation_paths" aria-hidden="true">
-</span><h2 id="wallet-derivation-paths"> Wallet derivation paths </h2>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet derivation paths]</strong> <code>{{Wallet derivation paths}}</code></span>
+</span><h2 id="wallet-derivation-paths"> Wallet derivation paths </h2>&#10;{{Wallet derivation paths}}
 
 </div>

@@ -9,7 +9,7 @@
     {
       "slug": "ach-transfer",
       "html_file_sha256": "4ee056657d84492a1968de1a8b6bd36f50f3a1353a963095c04ab1b290a4c235",
-      "markdown_file_sha256": "e690df0e24d6998d9d8e8fc2fc4bdecb4a59b7d2e323937a28a068dcf6e7b51b"
+      "markdown_file_sha256": "484d7d53e1c395f9c8cfc208576c1559b5122794d0b97f1d471fd2f86687d3b0"
     },
     {
       "slug": "altcoins",
@@ -29,12 +29,12 @@
     {
       "slug": "arbitration",
       "html_file_sha256": "db59bfbc21c2b984df655edb59e5a7f564e8f5c5eb35539e4548e97ed3c15bd4",
-      "markdown_file_sha256": "b8f57c55c35f3be4a4b71c598a0f23ff07ff8fe17e12f370f26777bf556f47df"
+      "markdown_file_sha256": "a4222a46b623b5b0701294f00cac89919cec4d6597b9834bc2643de5e7a110d9"
     },
     {
       "slug": "arbitrator",
       "html_file_sha256": "3fc7b5b1165d62d394908f8b3baefd3844421633b283dd2e177d13a87bb3ddae",
-      "markdown_file_sha256": "5578681675fb02f944116ee92f204bc664084d668d1b60ec38906e6e46601165"
+      "markdown_file_sha256": "833536369b3429df7355fedc9a3a09bec1e93ebf472f8d1b20869af8f89e49ed"
     },
     {
       "slug": "atomic-swap",
@@ -44,7 +44,7 @@
     {
       "slug": "automatic-backup",
       "html_file_sha256": "e317582b8a502dc4da62c31867e1d407b1395bdc62b5ae1ef589471dde3196e2",
-      "markdown_file_sha256": "aca275d548654d3538480eff745a2fb284d35a3b3a0eeaedbd7e60b628d1d6ad"
+      "markdown_file_sha256": "94f50924146c946067cae38c5e35c40162e40748ec0fa239199764fc38659fe2"
     },
     {
       "slug": "automatic-backup-script",
@@ -59,7 +59,7 @@
     {
       "slug": "backing-up-your-wallet-seed",
       "html_file_sha256": "e949a876f4ca58e9f60173df724331740790abc5d8c2fcb70fa94dc1f1f0f50d",
-      "markdown_file_sha256": "67773bc1b8aedba72e52ff33487d6cf628c21a7d68cf6746c3ab7c3ea133f5b8"
+      "markdown_file_sha256": "481eee20f13cb177fe4260b41e37cca788612971a87ce3eb295b5fcfcebac2b8"
     },
     {
       "slug": "backup",
@@ -69,12 +69,12 @@
     {
       "slug": "bisq-1",
       "html_file_sha256": "6e1e2c760271db9989ade9888645d4bf33849c9cccf8996236af2ac036c0299a",
-      "markdown_file_sha256": "06174bfc8b5aaa86f2bac5ce68f0bba15fc55bde8bfad573114ce4c0433fafa3"
+      "markdown_file_sha256": "509fea022dfddb38d4e523e75777bb402be377b8d96ded5cb84ddc466e6d7550"
     },
     {
       "slug": "bisq-2",
       "html_file_sha256": "4ba18036998bf88d99937e3dbf653aa4c2ebbf2d5eaa69c55b862d3e0ee37109",
-      "markdown_file_sha256": "17e99613d33f4e87d387fc4b174c98cdb654ca4a68df8d522af501a68b5564bb"
+      "markdown_file_sha256": "422de76f77ea955c057ba7bf8600a5716db9b69add483f1669567fe959cea527"
     },
     {
       "slug": "bisq-2-mobile-applications",
@@ -94,7 +94,7 @@
     {
       "slug": "bisq-easy",
       "html_file_sha256": "5acac7ad2f5db3345e90f23b35f5260adc40bc5f52e78d9910a24197f6f861b8",
-      "markdown_file_sha256": "340cbfd6ff480921e7a43e77ecba4768a3ad0fad3ea98bdb99c67915893cc7fc"
+      "markdown_file_sha256": "1fbad447c88936e876dcf4f7ebfe8065d53ba7b7c74db7b497d7cc75b7ea5b89"
     },
     {
       "slug": "bisq-maintainer",
@@ -104,7 +104,7 @@
     {
       "slug": "bisq-price-indices",
       "html_file_sha256": "b0fc34642e1642bebc6be1511f92f3bd501f1c7843070d7707dda29b36a98a8c",
-      "markdown_file_sha256": "f978ac206a709d72298a1755074006ec6ef628671f1b24102b7ff178dd041347"
+      "markdown_file_sha256": "93e7f18164958f115cfb98fa9f4560c20a5619bdb182560e96ba7eaab094f3c7"
     },
     {
       "slug": "bisqpro",
@@ -119,7 +119,7 @@
     {
       "slug": "bitcoin-units",
       "html_file_sha256": "f3330a36ba5baa2cbe5639c84d45ef1dc5ce2d8f49e4bfdfbdb0293b5b0c2299",
-      "markdown_file_sha256": "aec079825eda2c960a2d3e47f1a8221856fde73196a19a0ebe2c150f17714592"
+      "markdown_file_sha256": "109c642b655c4ae91bd329e29c902106c36273f59d8dfaa21c55fd0593ba80d0"
     },
     {
       "slug": "bizum",
@@ -129,12 +129,12 @@
     {
       "slug": "bsq",
       "html_file_sha256": "b6cebb2befd174b8b684c91329cb1fa210e449aa5c261e7e1acad77bbeab42b9",
-      "markdown_file_sha256": "b46885e1a3d3b983b995e55862b9666c0b3258d6a0da112f0a1eb9819040f775"
+      "markdown_file_sha256": "19f4436ee1aa39fdb101029efd6690e38996317cd73fdf785eeddda7f31a3d77"
     },
     {
       "slug": "bsq-swaps",
       "html_file_sha256": "a161491ecf5e2e408ab1849ad2bab8b13927381d0de98f0a470296d3e17a8957",
-      "markdown_file_sha256": "f3b901aca1a755c33aafe0209eb9a66b6d6951f107b3133bc755ba98d12bff59"
+      "markdown_file_sha256": "837dd17d74ca4179ff3867da9a13cb3a56c176459129d99d4d17c048ad86391e"
     },
     {
       "slug": "burning-men",
@@ -149,17 +149,17 @@
     {
       "slug": "capitual",
       "html_file_sha256": "689023c4c569c7e38aaab425c28277768e115deefc61c9fd95f2221fd31c5287",
-      "markdown_file_sha256": "f6448c985688c9864e38b35b6b94136375a8676dc1def69b00b0a0487d204865"
+      "markdown_file_sha256": "3fe05602eb2840c1a2067b75b77b39e8a8a25d38d0b37b4cfe961285de17aa2c"
     },
     {
       "slug": "cash-by-mail",
       "html_file_sha256": "065a2c79f22c46ef18c437d1225a49e21455f2957774e86abf328084ef8dd953",
-      "markdown_file_sha256": "0a0d95e4f064b1cc730b89298aabed3d444bf784c4d0d605ad848c1d201387ab"
+      "markdown_file_sha256": "4969e37838789e3e44dcc32de2c2c33289e6a5b7f4cbd2798363ff59b5b53ea7"
     },
     {
       "slug": "cbdc",
       "html_file_sha256": "c82148fedb01c4a0bd96871e9982a3cc766f4d18db2a233f45b85f263152df21",
-      "markdown_file_sha256": "791a62923c49116dbdd90b65578c30564fb2835f2d4acb887b22d66097c98756"
+      "markdown_file_sha256": "23ac66545222cd4cf1fd2fc2a38c1d803b419eca5b0fa86a5f889763a9b32422"
     },
     {
       "slug": "celpay",
@@ -169,7 +169,7 @@
     {
       "slug": "changing-your-onion-address",
       "html_file_sha256": "028c4718ff12349a919398de31a3295595d4ef7983240065f7809b962f0bbad4",
-      "markdown_file_sha256": "548e30db95600daa41218787ee27a24498289746c1a0e894e7633342af4afa01"
+      "markdown_file_sha256": "3a79362125dba6b26e68d3e6fd717a4b0da2e12dfa4ca35fa3bb3079b0a5cf29"
     },
     {
       "slug": "cloning-an-offer",
@@ -194,7 +194,7 @@
     {
       "slug": "compensation-maintainer",
       "html_file_sha256": "90b0bebbf95bbf9316d4423f678daa074c4af858a7201a3e5efcd0ef535c2a22",
-      "markdown_file_sha256": "8b6828eb25dabcc127b193d733e6be0f7a385a5df54072310d966b8d15fcb34d"
+      "markdown_file_sha256": "c868f58c1395d113d6739fc967bf7890135880bf26a5f8f88456e37bf848d6ad"
     },
     {
       "slug": "connecting-to-your-own-bitcoin-node",
@@ -209,7 +209,7 @@
     {
       "slug": "contributor-privacy-and-opsec",
       "html_file_sha256": "149bdc9b869033f0665143e186fbb2aa0878d2b2fd1b85a51385b2dcac1e1bc4",
-      "markdown_file_sha256": "a7f18f9b983ce485d6fab4950a68a5954874c224506b8fae1a8752282cf5f7a8"
+      "markdown_file_sha256": "808ec976f1fb16a6d56d6bd1125c30631560f1fa5c8fd5f015e730e8aea1029c"
     },
     {
       "slug": "create-a-new-wallet-for-your-data-directory",
@@ -219,12 +219,12 @@
     {
       "slug": "creating-a-payment-account",
       "html_file_sha256": "aec86592ad8b4dbaddb7502fe78911b12430a991ef64e1836481fffde8b89582",
-      "markdown_file_sha256": "827094c25172d1a7479243e9856d50fbab8571f51cdc7c397fb2eeeffee473af"
+      "markdown_file_sha256": "4c304d6776778d0c8b11d71b347ba377c92be1c7eea436cccb646a6c94371349"
     },
     {
       "slug": "critical-bugs",
       "html_file_sha256": "c535ea27eb13130cb89e5678ef2d82321cec037d1399c2483f17b89d118ed65f",
-      "markdown_file_sha256": "6074ca913bdaec61e239249aba16856bbb222242719038ecf7a3b7490e6c7add"
+      "markdown_file_sha256": "eb9510e6d3f9da93b2227796fb13a19813924c75e75963654b5f991bd32da468"
     },
     {
       "slug": "dao-technical-overview",
@@ -239,7 +239,7 @@
     {
       "slug": "data-directory",
       "html_file_sha256": "b5d755818ec4a46f69ea2429e9af130b6b94faa7bfa30aac87765bee12a328dd",
-      "markdown_file_sha256": "777c964c337af3045b5d2e6dabef60580a0523548679ef517a21177fc5973d5f"
+      "markdown_file_sha256": "3120526e3febaf2653ab9ba7fa28e360ed1146398abdb420f2e17a9a961bb5cb"
     },
     {
       "slug": "data-privacy",
@@ -259,7 +259,7 @@
     {
       "slug": "deposit-transaction",
       "html_file_sha256": "20b47761a4cc0d13b0c7ee5c9f0d79994d45b81d4c1951392864f69c4c173077",
-      "markdown_file_sha256": "2fa12b23d0616ec749dca33d8b67da6f25fe392518f1dc697940faed74ce299e"
+      "markdown_file_sha256": "1d2aae9149f56a41b8ebde2c6970304f8a0fb8067bc08458b0e89b0eda6c856f"
     },
     {
       "slug": "deposit-transaction-pending-in-mempool-and-cpfp",
@@ -279,7 +279,7 @@
     {
       "slug": "dispute-resolution-in-bisq-1",
       "html_file_sha256": "2bff7253e6420ca3ddea6a59690016e4dfe87966989a69d0bddb3dec617da70d",
-      "markdown_file_sha256": "a858f66cf15953e32d03f7324a804dec98cdb014b93b1c4ce215e9bad4417996"
+      "markdown_file_sha256": "3fa7048bc004c3df2760bdd1819201edee9316c6d22ee85fa1ff458737c9f303"
     },
     {
       "slug": "dispute-resolution-in-bisq-2",
@@ -289,7 +289,7 @@
     {
       "slug": "domestic-wire-transfer",
       "html_file_sha256": "a310c4c839143faa44d9db040575696607845186adba052f6299e2bec88d1ff5",
-      "markdown_file_sha256": "53b1d86372ce00ed7af2cc8aa5d8b2d6faf2403bb455c7a37bf681a7d8bf6441"
+      "markdown_file_sha256": "956b78a2e8e31da77155ad2ed2a964b87e0f44d5eed7183625dd6a403ebc1bbe"
     },
     {
       "slug": "donation-address-owner",
@@ -304,12 +304,12 @@
     {
       "slug": "dumping-delayed-payout-transactions",
       "html_file_sha256": "6a0519fb499c73bcd02ecbcd06dc3429cc3242732a58274387b0888fd3ebac52",
-      "markdown_file_sha256": "a97ad94dc766540d5c0c9f4d6ca923e44cbeb522140e662463433fd135eaf887"
+      "markdown_file_sha256": "99f61a74c17d56146fa3061fd8a6642ce8db77f61c03f3478895f05797a2c4a2"
     },
     {
       "slug": "emergency-wallet",
       "html_file_sha256": "7c28cf0defe1b3479c542a07b2eb2a99fcd6d9bd4e0c8810977e08ab64619e6d",
-      "markdown_file_sha256": "1c6bde1ad8d152d2b10cf1087dd0046c746c590aa61e8225299fac15d9ae1930"
+      "markdown_file_sha256": "90c6600a6c7fe43317adc25135031d62728900704aed3eec90a7c29f8d6672a4"
     },
     {
       "slug": "encrypting-your-wallet",
@@ -329,17 +329,17 @@
     {
       "slug": "failed-trades-reimbursement-of-trade-fees-and-miner-fees",
       "html_file_sha256": "8aa3a2a269f9533eb5e62313fae656a67d51863cd7878baf58fe2cfde3cfa7d5",
-      "markdown_file_sha256": "60e6fcccbb54a55fb10bcb7c42fe448160fa87f8b874ed0af7feb57d03fac647"
+      "markdown_file_sha256": "7e68f5cbfa7616e219388261e39834ca450a8d0307426f211370b64832808e00"
     },
     {
       "slug": "faster-payments",
       "html_file_sha256": "925a5167d50ac4c7cbcceaa0a917c907c7efefd09f49d4efc4e03bbf7ce7a8dc",
-      "markdown_file_sha256": "ec605cb7f6d58a84f660f86b2895045d7fa0572616feea14e9376c2cc18b3d6b"
+      "markdown_file_sha256": "86390b1b32bb9e3d627ad792697eecd779caa7360250fe851a3bf28b298442e9"
     },
     {
       "slug": "faster-payments-system-sbp",
       "html_file_sha256": "81619c385f344a5f682d3a2d110f9bb414650c50cbc18da34fe03e2dc4de7030",
-      "markdown_file_sha256": "c7d314b45b1f0447a58ce3f48b146c5ed3ab751369f121bde1caad3e7ea84613"
+      "markdown_file_sha256": "8628408841b33999101a2f6637ef50ef5b31241a7a01172492ac9560ef5998db"
     },
     {
       "slug": "fee-reimbursement-agent",
@@ -354,7 +354,7 @@
     {
       "slug": "finding-your-arbitrator",
       "html_file_sha256": "a35c29a7e5f8804fa27080a2626e3a4bc1a014a291e094d73080191bc5eb29de",
-      "markdown_file_sha256": "10f2aa2f7674d04f71dbd6bcae761baa0adc98fb9f74ad2d8d5f35e1f1fe36e4"
+      "markdown_file_sha256": "0ed5b0a1db5d75a7a5d8e16e7702d2635f0962195a1adce6cd1e6c5b4c3ed2b4"
     },
     {
       "slug": "finding-your-mediator",
@@ -369,7 +369,7 @@
     {
       "slug": "foss",
       "html_file_sha256": "6898b8f35bbfd575e191b01ad66206bd59db10c1dea5d5beffd6eeb22b5c955a",
-      "markdown_file_sha256": "614af876fc084af9c4a928f69289e62b8320c63e8d47f584e68167af978ab5c6"
+      "markdown_file_sha256": "f443309f0423cc5dfe82761a08fe696077b2bf3f29b364bd6807677c37241f03"
     },
     {
       "slug": "frequently-asked-questions",
@@ -379,7 +379,7 @@
     {
       "slug": "funding-your-wallet",
       "html_file_sha256": "5d84b1ddd13a25344be49b886370dc3aba36987d348eabf58b7232286d7d6006",
-      "markdown_file_sha256": "773d49ad0670d7819cee853986bb9037e46cb61a95539a181e3cdcb264cc3f47"
+      "markdown_file_sha256": "844f44711268f6d08c0eae00ddbccbffcfe17d565c26c3cccfc6960ecd3b588d"
     },
     {
       "slug": "getting-your-first-btc",
@@ -394,12 +394,12 @@
     {
       "slug": "growth-team",
       "html_file_sha256": "682b6ae2e54233adf487f661ab50f62e31c844ef04524f2219c3bca91f2bd0a3",
-      "markdown_file_sha256": "b3bb57df80f83d07a6b51a85dd48f821b9d6a5e94a6a532983da5eb86a285276"
+      "markdown_file_sha256": "2f1c470d0c1bda6c44d293c719acbe46609b2b414c94ce47289ba1ae77fd964c"
     },
     {
       "slug": "how-do-i-send-fiat-to-bisq",
       "html_file_sha256": "b01892ffbfcd64d6c57c7da325dc2b9aeea64dde2565dcda969394e83504ee5a",
-      "markdown_file_sha256": "86e0cbd5975256f16ecec9529154a4bd8fd148139fd35c6a7b1679667db9ce1f"
+      "markdown_file_sha256": "b5cf109f927645733f2b96716f392043743f0d4ebbf388a345c4f3fb80341279"
     },
     {
       "slug": "how-to-back-up-your-bisq-wallet-seed",
@@ -429,7 +429,7 @@
     {
       "slug": "how-to-buy-usdt-on-bisq",
       "html_file_sha256": "c25b76905ee0119956669e784f7445402b8821910ea800f1b4f77a7cf203ecf7",
-      "markdown_file_sha256": "3cab64bf97c5d94a6bd85d85d8c76bb9c10a63d6961706f1648acbe094169a22"
+      "markdown_file_sha256": "6e87326b396339fccb070adb6a7b7698ca371a9b7f2d1d559e26226db7aec4ba"
     },
     {
       "slug": "how-to-create-an-offer-to-buy-btc-with-eur",
@@ -439,7 +439,7 @@
     {
       "slug": "how-to-create-an-offer-to-sell-btc-with-eur",
       "html_file_sha256": "b59ef0b01be9a80b44e41ed5eed0ecdda278a7684ac0fbcc8ec9ab4533f12449",
-      "markdown_file_sha256": "7852642b1946ba28fcf96680568315a609a70944d49c033d16076dc8e9e07f6a"
+      "markdown_file_sha256": "d7464608a4878b4bb906d57c01422184c5484205e07d80b772374b5fb617e847"
     },
     {
       "slug": "how-to-do-arbitrage-on-bisq",
@@ -454,7 +454,7 @@
     {
       "slug": "how-to-run-pricenode",
       "html_file_sha256": "9c05699d0e4d8d832414a92fd107717a863d64ecc5c88920d9a508623ea573ba",
-      "markdown_file_sha256": "e75f3bba4258ea480c979cfb44b0cbfdb0c44caee820944a6b671b759e78e4c7"
+      "markdown_file_sha256": "9a4d9e6f00cad2c7792546587c0d9d76096be12a292271b36ab8a217ededf16d"
     },
     {
       "slug": "how-to-run-seednode",
@@ -469,7 +469,7 @@
     {
       "slug": "howto",
       "html_file_sha256": "56c29dd734b51a01953310053c2036a3e32eac03f04879bde67d301184bc2b3f",
-      "markdown_file_sha256": "0aa91cface80cdce5f0e0775c6789b919cb59fcb241bd4c21ee9b74f57a170a7"
+      "markdown_file_sha256": "f1e6f5a1a86dc9ba8bd19362cb4c4fdfda97bc728ff9b581821e83e220fdbed7"
     },
     {
       "slug": "identity",
@@ -494,12 +494,12 @@
     {
       "slug": "introduction",
       "html_file_sha256": "fcd1f73177bd2682382c985334694accba6e4f3584e6e1ccacc59bca60a87563",
-      "markdown_file_sha256": "9e5c5d7897b0473b8508a659a4f28b1c55f1d5a6f58ba71c6c45661b9ebbaa50"
+      "markdown_file_sha256": "1cb5d35e1b41755946b2b82d8e92fa9e86c2a9d41cf64307ae8250995e4e292b"
     },
     {
       "slug": "introduction-to-the-dao",
       "html_file_sha256": "38e1c2c414008800b51e7f326ec4d1e4d059e21597ad9212405a3284e45e1a73",
-      "markdown_file_sha256": "e33977cae43acd6e2a1a0fb71bfde35c7625662de570cdff1d84d22fbdac75df"
+      "markdown_file_sha256": "3ce05a9664ca0d663a41715cf6025d082a7b9bfa6645fd50a006d5b2a2fd9d41"
     },
     {
       "slug": "issues-with-fiat-payments",
@@ -524,17 +524,17 @@
     {
       "slug": "main-page",
       "html_file_sha256": "f3723b84e2f37e0eeb8699ce4630d0399ae099a27ae3264d39cb76a4ab79cf65",
-      "markdown_file_sha256": "b70d6a0aed7bbac20ee9f8c91bac37a84b88d74f185a9a27e1fbd174752799ed"
+      "markdown_file_sha256": "c0ea8b206aaf9c754c58cbdab8c77789f56d8b3bb2812f8b5b3a81bfb2deb22c"
     },
     {
       "slug": "making-a-compensation-request",
       "html_file_sha256": "a965e7f08fb733d8fdab407fad9d7a0dd377af770edd1a2702e7b7fcab14e4e0",
-      "markdown_file_sha256": "13e563f54b3940281a6e8c9cebf48bed5e2885ad5239b92d5d792cb9340904c1"
+      "markdown_file_sha256": "123d6bb6a7362607fc1694182b57c361f8bbb5a348cffe7f2439cc06bb598f0f"
     },
     {
       "slug": "making-a-reimbursement-request",
       "html_file_sha256": "1f43e6f192663c612085337a71e61f4635d08e23120efd7e7ea86f0a86e175d3",
-      "markdown_file_sha256": "641a65180b7047aad1cceab264a62159be2ea95e63c3f9514bc5e6bd27f5ecef"
+      "markdown_file_sha256": "76f91ae87166e9d168533ec3d87e58cd78661fb75d3072a38dcd3915ad3b85ce"
     },
     {
       "slug": "manual-payout",
@@ -549,7 +549,7 @@
     {
       "slug": "matrix-bisq-chat",
       "html_file_sha256": "0ce4fad792465c3d0d6e5b274d6f92fd1fc4d8f7f6e9edc2ca903cbe0a05014c",
-      "markdown_file_sha256": "c3afee9c890183862bd936cf1730dae10851beaf2dd234a2314949b473d7adb7"
+      "markdown_file_sha256": "d1011be94412455e8c6e285bb50b54f0cb82bd36ae4f70ccdd6b562f4a82aec7"
     },
     {
       "slug": "mediation",
@@ -559,7 +559,7 @@
     {
       "slug": "mediator",
       "html_file_sha256": "99984d2f97bcc41de48242f49746467ae8c1240ac28a16540757b95c07c941e7",
-      "markdown_file_sha256": "417b7e6260db66be7f0578a03d18b2ecff9b6d0d123c25dff0a7e5a341f2b88d"
+      "markdown_file_sha256": "97926115faa02acd47f191dbc0c2dfad3b9bcd5c71f248754743e9e96619f9ad"
     },
     {
       "slug": "mempool-explorer-operator",
@@ -584,7 +584,7 @@
     {
       "slug": "monese",
       "html_file_sha256": "66c19b16c69634ae7b0185391fb1be84f57cb0cdebac22ca6bdac17728b5867f",
-      "markdown_file_sha256": "39a22854ede854f93978f9dd96b176b1f18a797b36fc789ae1226710d73fdf90"
+      "markdown_file_sha256": "1dc7ae2a7a340823c46f4548d6cc939681e62d6272f51bf7ed0f9538627a07fb"
     },
     {
       "slug": "musig-tradelimits",
@@ -599,7 +599,7 @@
     {
       "slug": "nequi",
       "html_file_sha256": "b05726a11c98198244445e32a411f6d6ae9804f424c257635ca056cab90efb55",
-      "markdown_file_sha256": "0ec1a732a3346fc4d53a689b203cc87b6b6a08beed6a311b948775b1c32c676e"
+      "markdown_file_sha256": "7ce35c98207484b833f4cb6d097f15fb01a82281973d37836c6b82fc19ced7f7"
     },
     {
       "slug": "network-status-indicator",
@@ -609,12 +609,12 @@
     {
       "slug": "ops-team",
       "html_file_sha256": "dce25e927655765eed11138f063d2d0369d7dac2124f7ad220f14ef69964706f",
-      "markdown_file_sha256": "0947c3e44be8ffa12b48e658ac96e7bc77dd3cf5bf2182fb538eca84d6382da0"
+      "markdown_file_sha256": "bfb0ff4c7df08f3b52f3e459aa599a9276c450ab6d305edcd3a256fe7ea06bfa"
     },
     {
       "slug": "participating-in-a-dao-voting-cycle",
       "html_file_sha256": "c870356018b370f96c5a297cd072b671de2fbec5754f150bab70103e3f06d35b",
-      "markdown_file_sha256": "58368c9425d0bfece06a156daccae99ace83f5e471ba0a219bb5e2bbfa072532"
+      "markdown_file_sha256": "98d60fd72f7c07f4044117e15510aa5dfe905fb93de453107000217df0715ec1"
     },
     {
       "slug": "paxum",
@@ -689,12 +689,12 @@
     {
       "slug": "project-management",
       "html_file_sha256": "ebbc215a14be632816701c6634dd526b660427c2ee72403be7fe17a901c3066d",
-      "markdown_file_sha256": "32e4971315081c7f71f6a135c43f91642bbef693c099447675923d16ad245d81"
+      "markdown_file_sha256": "43857ce20f6e203322ec77002fab14de898d4693fb87e18d533e0c067cd471c8"
     },
     {
       "slug": "proposals",
       "html_file_sha256": "0ff38a8ddbbde57da64d3b7f146e6b1627dea2376eea3ad0e2ddf02c45660de9",
-      "markdown_file_sha256": "257da9ec5b096919e3c18e964c854e267dd5b5b2bd89310ed37e6e6c921f9fca"
+      "markdown_file_sha256": "2afc691b42d1ca4ba306038cc4401870f61ac62f171dbf0b99833be7bcb34784"
     },
     {
       "slug": "proposals-maintainer",
@@ -704,7 +704,7 @@
     {
       "slug": "reducing-memory-usage",
       "html_file_sha256": "9144bc84d82198c9c88de6b833d16f7be932df7def643772e3b2a3a56b5b9f50",
-      "markdown_file_sha256": "5d8ccb6d0dd558ce0c5b5518a8a5bdda37a3df03a3db1ed08c0332f00a3dedee"
+      "markdown_file_sha256": "93412e8bc2140d7b1981304f0011f4ada0d87e24dad4b3064690ec24dc6f9dd0"
     },
     {
       "slug": "remote-control-via-web-browser-using-xpra",
@@ -729,7 +729,7 @@
     {
       "slug": "restoring-your-wallet-from-seed",
       "html_file_sha256": "de2408741e5bd6c8000d18d331dcda09ee27e8370c61a270dab523ca6aea8395",
-      "markdown_file_sha256": "74f96c0775b28b47f6077b4902a5bd82d95e5433c9538245e8c83cef97980d33"
+      "markdown_file_sha256": "8ce7c62b6f85d6c050eacb358fc5952caf3224ad5623dc82ef81169818112312"
     },
     {
       "slug": "resyncing-spv-file",
@@ -739,7 +739,7 @@
     {
       "slug": "revolut",
       "html_file_sha256": "8960486877f091859591c0bd05248d0b592a56e59cd2f1c5ccd271f6767a826b",
-      "markdown_file_sha256": "0df1ef7c4711a2217ece68e38d734d3e4d4a8ec03f37d8105ae2ee20fbbde3e9"
+      "markdown_file_sha256": "c958d8ccb278300e266cf5301f5dc7905cb31c3500608e26961fe1066c4ef365"
     },
     {
       "slug": "roles",
@@ -779,12 +779,12 @@
     {
       "slug": "running-from-the-command-line",
       "html_file_sha256": "2a4f134f47983aa5397e10588497db94ea65f41b650ad26272dc35b0092c82ee",
-      "markdown_file_sha256": "d8583553002dccfa445492ca6af91df73e8c9b776f13c49d231519adfe6f4e69"
+      "markdown_file_sha256": "cf85d0e22778f6805b71ba0f7a053a927f1dbebca899deafef808af4c6ba6f34"
     },
     {
       "slug": "running-on-hidpi-screen",
       "html_file_sha256": "f7d115bf153aec6903f1a26f545b5ede0355477aedac29d82de9e1b1d427c5ae",
-      "markdown_file_sha256": "57c8a3501d7975d1235aadf91b203e5ab55a850edac065d0c3a6ae6a63f62a4f"
+      "markdown_file_sha256": "20e88dfa82ec9c4b5c549150ae4a940099a9f4c28a2cad8d750d4ecd9f21b3e3"
     },
     {
       "slug": "satispay",
@@ -794,7 +794,7 @@
     {
       "slug": "security-deposit",
       "html_file_sha256": "1fc6b76c1241012456b01fdee63db52a62bb6f247c18fcd1a03838cdb7e5739d",
-      "markdown_file_sha256": "48007e41effd3358df80d6e36dd6ad9c0e3062b89fded5f4af44d5c243711292"
+      "markdown_file_sha256": "d7f17850b3ddc69022938f425d755f38bb1eb50d29d0bc60362d17bb2bc11d1d"
     },
     {
       "slug": "security-team",
@@ -804,12 +804,12 @@
     {
       "slug": "security-team-lead",
       "html_file_sha256": "7ef515f3c62144cb4860074757e2465fb310a01739b45cac0049ba54eccc474e",
-      "markdown_file_sha256": "9650d8a6ba25a3e37e1eeed6f6796169e50ff35ee62227512280a3231cd5c388"
+      "markdown_file_sha256": "f56c2a50d302d3bc0e6a780e16ebc699ac61aee2576cca7864ee3c9f5696b429"
     },
     {
       "slug": "sepa-instant",
       "html_file_sha256": "320e73d8a54e1e0b3b0ba13ac6153f9c7b87113b7fcfbf5524ec9350a759c7ea",
-      "markdown_file_sha256": "c6f1d327fd512340da62682c3183df7f9e370823906e5b0bc6f299933cf0fed5"
+      "markdown_file_sha256": "5dd541c8352fb39b1ef438a3d91d007e78a27c567d501dabf6b417f402e7ac30"
     },
     {
       "slug": "sepa-p550",
@@ -819,7 +819,7 @@
     {
       "slug": "sepa-p551",
       "html_file_sha256": "4fda06c719f51cc999b928098d9a678626bdc5a12b5db01044a7c1d825dd80a5",
-      "markdown_file_sha256": "22f0c9c5838005d3d49bef263c0647f83ee402af440eda5dedb2548171ecdb7e"
+      "markdown_file_sha256": "4052815a4911b1ef4ea9e5348736b3ec251f0b09d690953783e409f21c5f8286"
     },
     {
       "slug": "set-up-a-revolut-payment-account",
@@ -854,7 +854,7 @@
     {
       "slug": "support-agent",
       "html_file_sha256": "0bcf80ec47a7806cf34506351bff28654ca6ed19d30cb3426a558d7a5e241759",
-      "markdown_file_sha256": "f61cdc98055d962c96dbb0a225ec2d9b57e2bfcc8bfaf8d65603720bcae77a9a"
+      "markdown_file_sha256": "6c685bf4c9d45424ab6f1269e9ae58e38d1b3e49761343cf4648900dfe8945f8"
     },
     {
       "slug": "support-agent-knowledge-base",
@@ -864,12 +864,12 @@
     {
       "slug": "support-team",
       "html_file_sha256": "91e0158f8589fe642f6f0a168ae56b7aa98a649a13203d1d35f6a2e5bfc0b6d9",
-      "markdown_file_sha256": "e76c6d8f9febfd5972bb2e874964d98cb4e72cfcd56ee990a98c2c257b2295bc"
+      "markdown_file_sha256": "f8a6891ef6a412b658a2317e3c975fab6592880468784f74ba9731f040053e28"
     },
     {
       "slug": "support-team-lead",
       "html_file_sha256": "75f848c04ab51e142e07ce0e0ce5008f1517d019132cc930899acd278fbdcd2a",
-      "markdown_file_sha256": "a07fa3cc0a96a55d912a572021eb807e70e6b64f07a723e96db58d22c49dba14"
+      "markdown_file_sha256": "b5d0809c88b6de8100a04e37bd272d5793fd838a55f9d447ab071e88eca8e9cd"
     },
     {
       "slug": "swift",
@@ -879,27 +879,27 @@
     {
       "slug": "switching-to-a-new-data-directory",
       "html_file_sha256": "111d49be5235888a11bf1510cbe032bb3329f869651e7238621342aa1591f44b",
-      "markdown_file_sha256": "2c108da994a000ebffb36411eb57f4678117c59fb684e7c43f201c607aa4b5b5"
+      "markdown_file_sha256": "e952b8cf949b59d2ef97f76297619aee8a2af7509dcf334f2dd2508455c6f84c"
     },
     {
       "slug": "table-of-penalties",
       "html_file_sha256": "5f6d3b02f520127ad02367055cfc3496b7b2dddae24a0e60c5a74be74a3ac31f",
-      "markdown_file_sha256": "d4ef1a1305a0df10ea3da9b1753e2e9b9fe2b8d68f078c31fcc80cf904f499d5"
+      "markdown_file_sha256": "8219757f8341c289b1935a79b7cfe81f0ebf8aba41181a983315669ab5947ee9"
     },
     {
       "slug": "taking-an-offer",
       "html_file_sha256": "eca6e1a7f61cb4b6413adafdd20207a70744e5b5542f5cdc737c204b186553f5",
-      "markdown_file_sha256": "84be047989eb3886ec7f67f14145d11ca80f437f2dfe71dabb900b030e1d299b"
+      "markdown_file_sha256": "cbd1568e58be0d4783a0233b97bdcbc6c78e3ca97a0825dbaeb9249452ce4363"
     },
     {
       "slug": "teams",
       "html_file_sha256": "0ee964964a6c6e58d9042181b33fd79239c10e98ef65caefcbe893534f9700a8",
-      "markdown_file_sha256": "d3ab7c7bae76cbc10642bf5d02c785fe264606be6a5c7da02075f796c33be0ed"
+      "markdown_file_sha256": "4809fe01424767b5fce20a8b200093720251a27dc5bfabaccf86541f4bf57a8b"
     },
     {
       "slug": "templates-as-macros",
       "html_file_sha256": "ebbceda27101ecd31c5a6a3d93473a859db2f5cc9aacc975a4c5129f25f73dc6",
-      "markdown_file_sha256": "d06ec9c70990a0ea2860e6b5e32afda347ece47a581a68db6a3414b89f0434fb"
+      "markdown_file_sha256": "49c4d340d89b5fe9aca37c8bd2a932d3f64f79109743420eccf933a618418f53"
     },
     {
       "slug": "tikkie",
@@ -929,17 +929,17 @@
     {
       "slug": "trading-fees",
       "html_file_sha256": "f04033f51a444aafca015bf7f2d542dcdd4da1bb2836c1341b19652305c86680",
-      "markdown_file_sha256": "7d68c22bbf3efb289c49f950c78bfa7ffd022545965a708f8e26c5210208f47a"
+      "markdown_file_sha256": "999df8e19f04397444e81af3df6baddb62b596cf1aaa80612a27f3b0908ea0c7"
     },
     {
       "slug": "trading-grin",
       "html_file_sha256": "8a10508cf64f68d6557db86aef3d5bf2630cdf05840e15f969691e51eadbd315",
-      "markdown_file_sha256": "080b809d46e4f6cdcda87cdd67c1be14116ce040d898fe3f5dcf2943a0ce1280"
+      "markdown_file_sha256": "701b11a78a0558675363e48b205193a18b138301ff1629d5ff75bdd49cce28e2"
     },
     {
       "slug": "trading-l-btc",
       "html_file_sha256": "5790ea8fa7485ad99ad1f5ceeeb75626f43e80b922cf216941380f3ea914ff01",
-      "markdown_file_sha256": "791cd4c63281bb958c07138b3ad5122fa9e03c8f21cc28c215aa11278430ddef"
+      "markdown_file_sha256": "02e7ebd1a716feac1b9128d82740e10aa6f4e9ef171c1caf7b61f1423efd6c44"
     },
     {
       "slug": "trading-monero",
@@ -949,7 +949,7 @@
     {
       "slug": "trading-rules",
       "html_file_sha256": "32b7cbf791374ead4310d72d6274158cf902290747c9347f5bb6c037fb685285",
-      "markdown_file_sha256": "7bd4d724e45af2807d3b5b024eb264160527a2a5603311ec3c09a9fa8e22f6c6"
+      "markdown_file_sha256": "d67f7912d34d5f8c5e0abb708ef81410e5e863758a0050b382cedf76864c0ebd"
     },
     {
       "slug": "translation",
@@ -959,12 +959,12 @@
     {
       "slug": "troubleshooting",
       "html_file_sha256": "6b76ed85e24b882e64340871796a42f8cb5961548e31d2f6b0f29aa58f75768f",
-      "markdown_file_sha256": "99a8360e99bc537df37e4c5a6f9a96e00ad092fd058367ce4976f0272f165ecd"
+      "markdown_file_sha256": "b6b538c0c57d8f877e9de50648b2b57347099a1a03a6de9091d8125d57d38351"
     },
     {
       "slug": "troubleshooting-network-issues",
       "html_file_sha256": "10a3f452409c01c3e18bcaf40824b591fc88ad65a339ca15edbffeeb39fd3153",
-      "markdown_file_sha256": "14ed958c245563560e3c9f6e127ef42b8a47b9858fde84fba6b3380514c75c98"
+      "markdown_file_sha256": "1ff71dcef7438b607bf355050240f7422e82f22841e19189d4149451e4cde97d"
     },
     {
       "slug": "troubleshooting-wallet-issues",
@@ -974,7 +974,7 @@
     {
       "slug": "ubiquitous-law-enforcement",
       "html_file_sha256": "329ce0aed5c0e6ab529b56399f78033d14d9f0991085df8fd15be56cdfb60a63",
-      "markdown_file_sha256": "fc2be7ed25f6132dc95709ed60ab70a602e091eecc9864f762745ba277780a99"
+      "markdown_file_sha256": "a4ac15ebedabc04400584a70713ff77aec070d1e198b28d508613db738907d55"
     },
     {
       "slug": "updating-bisq",
@@ -989,7 +989,7 @@
     {
       "slug": "upi",
       "html_file_sha256": "0f8788cacb601d4d4d5a0bb62e5f03dfc8b6b12ff043574a73f11502203cce87",
-      "markdown_file_sha256": "7c216faa25fe98e28341aabbad516e3768e683adfa7b81bc0c20c38ba70d6585"
+      "markdown_file_sha256": "76aa041e256d4ea46dd43237ed4811abdd2c2124c9edfa75a9307bc4659eba8d"
     },
     {
       "slug": "us-postal-money-order",
@@ -999,7 +999,7 @@
     {
       "slug": "user-support",
       "html_file_sha256": "590412fd86047b39a631397a12c739e0a76ce44d128512204403357696fd8e91",
-      "markdown_file_sha256": "68060641418631f3e98f816b9b162050cd44de3141890d27716e8b87292ef78a"
+      "markdown_file_sha256": "e26b43d878547996a8997484ff2362d1c94da02328c2ba5576a5e3621496f856"
     },
     {
       "slug": "verse",
@@ -1009,12 +1009,12 @@
     {
       "slug": "wallet",
       "html_file_sha256": "d10f560c352f3d0705be58b6994432c01626406028162cff3e29925cc2d0808d",
-      "markdown_file_sha256": "087c5c0487f7d17f8c9b3446ff98fcb7cae72a44817358e6f674178251a4caed"
+      "markdown_file_sha256": "34c98741e2e34d6f1c7f0f0ed68866d08c802e66c7e38c0c86816674a1e56445"
     },
     {
       "slug": "watch-keys",
       "html_file_sha256": "18020435c2b358d318cd02d15889d734ccec791dafac6898f6d16d6298956063",
-      "markdown_file_sha256": "37d92bf91c83fed33a5b2abff05e794d7a30b4fcf79446394cbca6c17ec760c0"
+      "markdown_file_sha256": "e409797311622e6c6dfde84af015407d65a863ad73ae8a90065e004c97e2dc00"
     },
     {
       "slug": "wiki-operator",
@@ -1024,7 +1024,7 @@
     {
       "slug": "wiki-style-guidelines",
       "html_file_sha256": "80bc1666aa60d1ea28f432a044c91d9f47d91f98be9d1b607084654616fdda9d",
-      "markdown_file_sha256": "30898397bda8f225437b3c4328ee58d05f07abcc9b35f3ac39a1d30b3180efa0"
+      "markdown_file_sha256": "7634ae3b990d36f8841d8be537f3556fe03924cac1097febe4a2cdaddeaeeaa9"
     },
     {
       "slug": "wise",
@@ -1034,7 +1034,7 @@
     {
       "slug": "wise-usd",
       "html_file_sha256": "305dfaa40d248b248a39fdd884d386b2c5f839d1f3e178c699ce8f005476fa5f",
-      "markdown_file_sha256": "393ca7fa23a64cd0e30ce39a27cd3a35c04d49a24f66e3977af6ba72d7704f6c"
+      "markdown_file_sha256": "cef0790b9a446d0a906c515b28d81a371ea4a92e8df1aef022d04858c9090507"
     },
     {
       "slug": "youtube-admin",

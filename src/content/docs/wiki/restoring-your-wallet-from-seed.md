@@ -24,7 +24,7 @@ To restore a wallet using seed words, go to <code class="wiki-source-code" id="s
 <dl>
 <dt></dt>
 <dd>
-<em><span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_date_explainer]</strong> <code>{{Wallet_date_explainer}}</code></span></em>
+<em>{{Wallet_date_explainer}}</em>
 </dd>
 </dl>
 
@@ -42,6 +42,6 @@ Things to know:
 
 <span class="wiki-legacy-anchor" id="Restoring_to_a_non-Bisq_wallet" aria-hidden="true">
 </span><h2 id="restoring-to-a-non-bisq-wallet"> Restoring to a non-Bisq wallet </h2>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_derivation_paths]</strong> <code>{{Wallet_derivation_paths}}</code></span>
+{{Wallet_derivation_paths}}
 
 </div>

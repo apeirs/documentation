@@ -111,7 +111,7 @@ As of rev 4155 · 30 Jun 2026. Role holders change: before you write to anyone l
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Mediator
 ! TorV3 Address
 ! GitHub Handle

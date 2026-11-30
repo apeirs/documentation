@@ -17,7 +17,7 @@ A **deposit transaction** is created when an offer is taken—this transaction i
 
 1\. Go to the <code class="wiki-source-code" id="source-code-1">Open Trades</code> or <code class="wiki-source-code" id="source-code-2">Failed</code> tab and click on the <code class="wiki-source-code" id="source-code-3">i</code> icon next to trade ID.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/c80ebc03c1277058e9b8ed9b22cb22136ed3dbd1874567e795f4353e36b9778c.png"><img alt="failed_trade_tab.png" decoding="async" height="290" loading="lazy" src="../../media/wiki/c80ebc03c1277058e9b8ed9b22cb22136ed3dbd1874567e795f4353e36b9778c.png" width="1000"></a><figcaption>failed_trade_tab.png<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/df374fe70d3255827aad21ac772314b702f5c8147ba089f2f50b6e28b9c84d40.png"><img alt="failed_trade_tab.png" decoding="async" height="347" loading="lazy" src="../../media/wiki/df374fe70d3255827aad21ac772314b702f5c8147ba089f2f50b6e28b9c84d40.png" width="1196"></a><figcaption>failed_trade_tab.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 
 \
 2\. Find the <code class="wiki-source-code" id="source-code-4">Deposit transaction ID</code>

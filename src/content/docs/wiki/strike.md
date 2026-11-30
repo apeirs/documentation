@@ -51,7 +51,7 @@ The maximum trade time is 1 day. Generally Strike transfers will be completed in
 
 ## What is the maximum BTC limit for an Strike trade? {#what-is-the-maximum-btc-limit-for-an-strike-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Strike_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -216,6 +216,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

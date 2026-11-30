@@ -46,7 +46,7 @@ tableOfContents: false
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 | '''Chargeback risk''' || Low
 |-
@@ -98,7 +98,7 @@ Amazon eGift Cards are available in the following regions:
 | Turkey | TRY | [https://www.amazon.com.tr](https://www.amazon.com.tr) |
 | United States | USD | [https://www.amazon.com](https://www.amazon.com) |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Country !! Currency !! Website
 |-
@@ -175,7 +175,7 @@ It\'s recommended to customize the eGift Card to reduce the chances the gift car
 - **To**: eGift recipient information as prompted in the Bisq trade.
 - **Message**: This should be left blank. If you would like to use anything other than a blank message make sure to use trader chat to confirm it with your trading peer. If not a message has been confirmed please leave blank.\'\'\'
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/fbd6ff92660396a436d835b364a58dfea7914b2256e0d994daa700634358c846.png"><img alt="Customize your gift card." decoding="async" height="809" loading="lazy" src="../../media/wiki/fbd6ff92660396a436d835b364a58dfea7914b2256e0d994daa700634358c846.png" width="1600"></a><figcaption>Customize your gift card.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/119abb0fb00ece2bf393b57ade1e2d0b0813ec8568988ef98a6eba91b1c52caf.png"><img alt="Customize your gift card." decoding="async" height="964" loading="lazy" src="../../media/wiki/119abb0fb00ece2bf393b57ade1e2d0b0813ec8568988ef98a6eba91b1c52caf.png" width="1906"></a><figcaption>Customize your gift card.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
 <p><br>
 </p>
 

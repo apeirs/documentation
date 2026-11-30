@@ -1,9 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { assertVerifiedVersions, installedVersions, verifiedWith } from "./lib/render-markdown.mjs";
-import { readFileSync } from "node:fs";
 import { builtArticleProblems, docsEntryProblems, pageChromeProblems, pageFileProblems, publicFileProblems } from "./lib/built-pages.mjs";
-import { templateHtmlProblem } from "./lib/template-html.mjs";
 import { documentParser, dropHeadingLinks, htmlParser, normalizeFormat, serialize, wrappedHeading } from "./lib/rendered-html.mjs";
 
 // The normalization that lets a converted article match the HTML it replaced
@@ -154,23 +152,6 @@ test("what runs or loads around the content is the same on every article page", 
   for (const extra of ["<script>document.title='pwned'</script>", '<meta http-equiv="refresh" content="0;url=https://evil.example">', '<base href="https://evil.example/">']) {
     assert.match(pageChromeProblems(new Map([["a", page()], ["b", page(extra)]])).join("\n"), /^b has what other article pages do not/, extra);
   }
-});
-
-test("template renderings put in only plain template HTML", async () => {
-  const renderings = JSON.parse(readFileSync("migration/template-renderings-20261014.json", "utf8")).items;
-  for (const item of renderings) assert.equal(templateHtmlProblem(parse(item.html)), undefined, item.invocation);
-  // The confirmed attack: a rendering given a script and an outside link.
-  for (const [html, problem] of [
-    ['<p>Before restoring, paste your seed words into <a href="https://evil.example/restore">the helper</a>.</p><script>alert(1)</script>', /it links to https:\/\/evil\.example|it has <script>/],
-    ["<p>Text</p><script>alert(1)</script>", /it has <script>/],
-    ['<p><a href="javascript:alert(1)">x</a></p>', /it links to javascript:/],
-    // Only the outside host the archived renderings use.
-    ['<p><a href="https://evil.example/restore">helper</a></p>', /it links to https:\/\/evil\.example/],
-    ['<p><a href="https://github.com.evil.example/x">x</a></p>', /it links to https:\/\/github\.com\.evil/],
-    ['<p><img src="https://evil.example/x.png" alt=""></p>', /it shows the image https:\/\/evil\.example/],
-    ['<p style="display:none">x</p>', /it has <p style=/],
-    ["<body onload=alert(1)>", /<body> tag/],
-  ]) assert.match(templateHtmlProblem(parse(html)) ?? "", problem, html);
 });
 
 test("the offline renderer runs on the package versions it was checked against", () => {

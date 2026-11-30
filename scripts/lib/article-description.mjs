@@ -12,6 +12,8 @@ export function plainText(markdown) {
     .replace(/\\\n/g, " ")
     // Recovery markers: keep a lost link's words, drop unsupported-markup and template notes.
     .replace(/<span class="wiki-(?:markup|template)-gap"[^>]*>[\s\S]*?<\/span>/g, "")
+    // Shared values ({{Name}}, src/data/shared-values.yaml) are left out, as template notes were.
+    .replace(/\{\{[^{}\n]*\}\}/g, "")
     .replace(/\[Unresolved template:[^\]]*\]/g, "")
     .replace(/<small>\[(?:unrecovered article|unresolved link|section not recovered)[^\]]*\]<\/small>/g, "")
     .replace(/<sup>[\s\S]*?<\/sup>/g, "")

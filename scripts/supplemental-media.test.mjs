@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import supplement from "../recovery-evidence/supplemental-media.json" with { type: "json" };
 import articles from "../migration/articles.json" with { type: "json" };
-import { renderSupplementalMedia } from "./lib/supplemental-media.mjs";
+import { articleImages } from "./lib/supplemental-media.mjs";
 
 test("supplemental originals match their hashes and preserve baseline bytes", () => {
   assert.equal(supplement.items.length, 26);
@@ -14,19 +14,18 @@ test("supplemental originals match their hashes and preserve baseline bytes", ()
   }
 });
 
-test("partial and missing figures retain IDs and captions at project base", () => {
+test("articles show the full-size files in place of the thumbnails and gaps, keeping figure IDs", () => {
   for (const slug of ["account-limits", "failed-trades-reimbursement-of-trade-fees-and-miner-fees", "automatic-backup"]) {
-    const article = articles.items.find(x => x.slug === slug);
-    const file = `src/content/docs/wiki/${slug}.md`;
-    const before = readFileSync(file, "utf8");
-    const result = renderSupplementalMedia(before, article.image_occurrences, "/bisq-docs/");
-    for (const image of result.images.filter(x => supplement.items.some(y => y.canonical_filename === x.canonical_filename))) {
-      const fig = result.content.match(new RegExp(`<figure[^>]*id="${image.element_id}"[^>]*>[\\s\\S]*?<\\/figure>`))?.[0];
-      assert.ok(fig?.includes(`/bisq-docs/${image.asset_path}`));
-      assert.ok(fig?.includes("<img"));
+    const article = articles.items.find((item) => item.slug === slug);
+    const file = readFileSync(`src/content/docs/wiki/${slug}.md`, "utf8");
+    const replaced = articleImages(article.image_occurrences).filter((image) => supplement.items.some((item) => item.canonical_filename === image.canonical_filename));
+    assert.ok(replaced.length, slug);
+    for (const image of replaced) {
+      const figure = file.match(new RegExp(`<figure[^>]*id="${image.element_id}"[^>]*>[\\s\\S]*?<\\/figure>`))?.[0];
+      assert.ok(figure?.includes(`../../${image.asset_path}`), `${slug} ${image.element_id}`);
+      assert.ok(figure.includes("<img"));
       assert.equal(image.status, "original");
     }
-    if (slug.startsWith("failed-trades")) assert.ok(result.content.includes("This shows where you can find your miner fees on a blockchain explorer such as mempool.space"));
-    assert.equal(readFileSync(file, "utf8"), before);
+    if (slug.startsWith("failed-trades")) assert.ok(file.includes("This shows where you can find your miner fees on a blockchain explorer such as mempool.space"));
   }
 });

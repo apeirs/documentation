@@ -10,7 +10,7 @@ tableOfContents: false
 
 <aside role="note">
 
-Legacy portal layout adapted into sequential sections and lists. Missing introduction and reasons templates remain explicitly unresolved; no replacement prose has been invented.
+Legacy portal layout adapted into sequential sections and lists. The introduction and reasons sections are rendered from recovered historical templates.
 
 </aside>
 
@@ -19,14 +19,14 @@ Legacy portal layout adapted into sequential sections and lists. Missing introdu
 
 ## Bisq{#bisq}
 
-<div id="mp-tfa">&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MainPage_Intro]</strong> <code>{{MainPage_Intro}}</code></span>&#10;</div>
+<div id="mp-tfa">&#10;{{MainPage_Intro}}&#10;</div>
 
 <span id="mp-dyk-h2">
 </span><span class="wiki-legacy-anchor" id="Why?" aria-hidden="true"></span>
 
 ## Why?{#why}
 
-<div id="mp-dyk">&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MainPage_Reasons]</strong> <code>{{MainPage_Reasons}}</code></span>&#10;</div>
+<div id="mp-dyk">&#10;{{MainPage_Reasons}}&#10;</div>
 
 <span id="mp-otd-h2">
 </span><span class="wiki-legacy-anchor" id="Using_Bisq" aria-hidden="true"></span>
@@ -40,11 +40,11 @@ Legacy portal layout adapted into sequential sections and lists. Missing introdu
 - **[Take a tour](https://www.youtube.com/watch?v=HDkzUl9wibc)** — get acquainted with the interface
 - **[Payment methods](../payment-methods/)** — supported payment methods and limitations
 - **[Trading fees](../trading-fees/)** — competitive rates for unparalleled privacy
-- **<span class="wiki-link-gap">Dispute resolution <small>[unrecovered article: Dispute resolution]</small></span>** — what happens when a trade doesn\'t go smoothly
-- **<span class="wiki-link-gap">Support <small>[unrecovered article: Support]</small></span>** — where to go when you need support
+- **<a href="../dispute-resolution-in-bisq-1/">Dispute resolution</a>** — what happens when a trade doesn\'t go smoothly
+- **<a href="../user-support/">Support</a>** — where to go when you need support
 - **[Installing your own Bitcoin node](../installing-your-own-bitcoin-node/)** — take the next step in Bitcoin self sovereignty
 - **[Troubleshooting](../troubleshooting/)** — solutions to known issues
-- **Tips and Tricks** — how to get the most out of Bisq ([performance](../performance-tips/) + <span class="wiki-link-gap">privacy <small>[unrecovered article: Privacy Tips]</small></span>)
+- **Tips and Tricks** — how to get the most out of Bisq ([performance](../performance-tips/) + <span class="wiki-link-gap">privacy <small>[unresolved link: Privacy Tips]</small></span>)
 
 <span id="mp-otd-h2-source-2">
 </span><span class="wiki-legacy-anchor" id="Contributing" aria-hidden="true"></span>

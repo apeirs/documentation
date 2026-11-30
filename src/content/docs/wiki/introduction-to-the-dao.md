@@ -44,7 +44,7 @@ The Bisq DAO forgoes a system where governance is dictated by the rigid rules of
 It achieves this by introducing a unit of value called the **BSQ token** that enables Bisq stakeholders—contributors, traders, or anyone who owns BSQ—to make subjective value judgments. This token underlies all actions in the DAO.
 
 <a href="https://www.youtube.com/watch?v=pNvOZlIDYEQ&amp;feature=emb_logo" rel="noopener noreferrer">
-Click here for a quick introductory video on the what &amp; why of the Bisq DAO</a>&#10;<span class="wiki-legacy-anchor" id="BSQ_token" aria-hidden="true"></span><h3 id="bsq-token"> BSQ token </h3>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: BSQ_Token_Intro]</strong> <code>{{BSQ_Token_Intro}}</code></span>
+Click here for a quick introductory video on the what &amp; why of the Bisq DAO</a>&#10;<span class="wiki-legacy-anchor" id="BSQ_token" aria-hidden="true"></span><h3 id="bsq-token"> BSQ token </h3>&#10;{{BSQ_Token_Intro}}
 
 <span class="wiki-legacy-anchor" id="Overview" aria-hidden="true">
 </span>

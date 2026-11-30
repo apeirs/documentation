@@ -195,7 +195,7 @@ If, however, you have a trade not in mediation but would like to know your assig
 [Arbitration](../arbitration/) is the final tier of dispute resolution on Bisq. It\'s designed to be rare, and its measures are intended for extreme situations. [Arbitration](../arbitration/) is only available when:
 
 - One or both traders reject a [mediator\'s](../mediator/) proposed solution.
-- The <a href="../arbitration/">time-locked transaction</a> <small class="wiki-link-gap">[section not recovered: Time-Locked Payout Transaction]</small> (the delayed payout transaction created at the trade\'s start) is published by one of the traders.
+- The <a href="../arbitration/#time-locked-delayed-payout-payout-transaction">time-locked transaction</a> (the delayed payout transaction created at the trade\'s start) is published by one of the traders.
 
 This transaction sends **all** funds in the multisig escrow (both traders\' funds) to the [Burning Men](../burning-men/).
 
@@ -222,7 +222,7 @@ Practically, here\'s how [arbitration](../arbitration/) works:
 <li>The <a href="../arbitrator/">arbitrator</a> will then request reimbursement from the <a href="../dao-user-reference/#bisq-dao">Bisq DAO</a> for the reimbursements they've paid. This isn't something you need to worry about as a trader, but it's good to know how the process works on both sides.</li>
 <li><a href="../arbitrator/">Arbitrators</a> are required to respond to messages within 5 days, so it may take a bit longer for them to respond than mediators (you should still respond to messages within 2 days).</li>
 </ol>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: ArbitrationCompensationTable]</strong> <code>{{ArbitrationCompensationTable}}</code></span>
+{{ArbitrationCompensationTable}}
 
 <span class="wiki-legacy-anchor" id="How_to_find_your_arbitrator_?" aria-hidden="true">
 </span>

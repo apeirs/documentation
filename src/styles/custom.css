@@ -549,8 +549,6 @@ body { font-size: var(--bd-fs-ui); }
 .lost-link-button::before { content: ""; width: 0.875rem; height: 0.875rem; background: currentColor; mask: var(--bd-icon-unlink) center / contain no-repeat; }
 .lost-link-button:hover { border-color: var(--bd-gap-ink); }
 .lost-link-tip { margin-inline-start: var(--bd-space-1); color: var(--bd-gap-ink); font-size: var(--bd-fs-sm); }
-.column-source-mark { margin-inline-start: var(--bd-space-1); color: var(--sl-color-gray-2); }
-.column-source-note { margin-top: calc(-1 * var(--bd-space-2)); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
 .language-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2); max-width: 34rem; margin: 0 0 var(--bd-space-5); font-size: var(--bd-fs-sm); color: var(--sl-color-gray-2); }
 .language-switch ul { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); margin: 0; padding: 0; list-style: none; }
 .language-switch li + li::before { content: "·"; content: "·" / ""; margin-inline-end: var(--bd-space-2); color: var(--sl-color-gray-3); }

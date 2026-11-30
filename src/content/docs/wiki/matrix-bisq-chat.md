@@ -45,7 +45,7 @@ Click *continue* and many Matrix clients will be displayed. Select Element, whic
 Once the matrix.org hosting account has been created, you\'ll see the [General](https://matrix.to/#/#bisq-general:matrix.org) and [Support](https://matrix.to/#/#bisq-support:matrix.org) channel.\
 Click on the *+* sign on *Rooms* and then *Explore rooms* to join other channels.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/10abbdcc5123fabf2acc8e8079236daeae2ac9fd466e73c88a161131419bac4a.png"><img alt="Matrix web main screen.png" decoding="async" height="684" loading="lazy" src="../../media/wiki/10abbdcc5123fabf2acc8e8079236daeae2ac9fd466e73c88a161131419bac4a.png" width="1000"></a><figcaption>Matrix web main screen.png<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/baff38587ac72c9d7de2addcb3ce60c0424c05369bf38e943c5044db5937d902.png"><img alt="Matrix web main screen.png" decoding="async" height="821" loading="lazy" src="../../media/wiki/baff38587ac72c9d7de2addcb3ce60c0424c05369bf38e943c5044db5937d902.png" width="1200"></a><figcaption>Matrix web main screen.png<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
 
 Alternatively, after selecting Bisq space icon in the leftmost column, click on the Bisq dropdown and choose *Explore rooms*.
 

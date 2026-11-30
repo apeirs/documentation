@@ -10,6 +10,10 @@ test("the first sentence of the first paragraph, as plain text", () => {
   assert.equal(articleDescription(article("<span class=\"wiki-legacy-anchor\" id=\"A\" aria-hidden=\"true\">\n</span>\n\n## A {#a}\n\nWon\\'t start (e.g. Bisq.old) is fine.")), "Won't start (e.g. Bisq.old) is fine.");
 });
 
+test("shared values are left out of the description", () => {
+  assert.equal(articleDescription(article("Some users may want to reduce memory usage.\n{{Run_with_Java_options|-XX:MaxRAM=4g|Reduce memory}}")), "Some users may want to reduce memory usage.");
+});
+
 test("labels, figures and recovery notes are skipped; lost links keep their words", () => {
   assert.equal(articleDescription(article("<aside class=\"wiki-admonition\" role=\"note\">\n\n**Warning**\n\nThe role is retired.\n\n</aside>")), "The role is retired.");
   assert.equal(articleDescription(article("<figure class=\"wiki-source-image\"><img alt=\"x\"></figure>\n\nBisq is a <span class=\"wiki-link-gap\">DAO <small>[unrecovered article: DAO]</small></span> project.")), "Bisq is a DAO project.");

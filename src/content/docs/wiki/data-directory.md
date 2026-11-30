@@ -32,7 +32,7 @@ Notable items typically found within the main Bisq data directory:
 - \`btc_mainnet/\` - The primary subdirectory containing most network-specific operational data.
   - \`keys/\` - Stores cryptographic keys used for signing P2P network messages and for [signing and aging](../account-limits/) payment accounts (in Bisq v1).
   - \`db/\` - Contains various user data (e.g., closed trades, DAO state) and network data. **It is strongly discouraged to manually edit any files in this directory.**
-  - \`tor/\` - Holds state data for the built-in <span class="wiki-link-gap">Tor <small>[unrecovered article: Tor]</small></span> connection. The \`hiddenservice/\` folder within this directory contains the keys determining your Bisq [onion address](../changing-your-onion-address/).
+  - \`tor/\` - Holds state data for the built-in <span class="wiki-link-gap">Tor <small>[unresolved link: Tor]</small></span> connection. The \`hiddenservice/\` folder within this directory contains the keys determining your Bisq [onion address](../changing-your-onion-address/).
   - \`wallet/\` - Contains your BTC and [BSQ](../bsq/) wallet files (\`bisq_BTC.wallet\`, \`bisq_BSQ.wallet\`), rolling backups, and the SPV chain file (\`[bisq.spvchain](../resyncing-spv-file/)\`).
 
 <span class="wiki-legacy-anchor" id="Default_locations" aria-hidden="true">
@@ -40,7 +40,7 @@ Notable items typically found within the main Bisq data directory:
 
 ## Default locations {#default-locations}
 
-<p>The default location of the main Bisq data directory varies by operating system. The exact path can usually be found easily from within the application itself (see below), but the standard defaults are listed by the template:</p>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Default_data_directory_locations]</strong> <code>{{Default_data_directory_locations}}</code></span>
+<p>The default location of the main Bisq data directory varies by operating system. The exact path can usually be found easily from within the application itself (see below), but the standard defaults are listed by the template:</p>&#10;{{Default_data_directory_locations}}
 
 <span class="wiki-legacy-anchor" id="Opening_Directory_from_Bisq" aria-hidden="true">
 </span>

@@ -41,7 +41,7 @@ The maximum trade time is 1 day. Generally Satispay transfers are instant.
 
 ## What is the maximum BTC limit for an Satispay trade? {#what-is-the-maximum-btc-limit-for-an-satispay-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Satispay_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -55,7 +55,7 @@ No, Satispay accounts do not require signing.
 
 ## How do I set up a Satispay account? {#how-do-i-set-up-a-satispay-account}
 
-Download the <span class="wiki-link-gap">Satispay app <small>[unrecovered article: satispay.com/it-it/privati/]</small></span> and get started.
+Download the <a href="https://satispay.com/it-it/privati/" rel="noopener noreferrer">Satispay app</a> and get started.
 
 The provider\'s signup guidance requires an identity document and an eligible IBAN; it specifies an Italian tax code when using an Italian IBAN. Check the current accepted-country exceptions before signing up.
 
@@ -159,6 +159,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>
