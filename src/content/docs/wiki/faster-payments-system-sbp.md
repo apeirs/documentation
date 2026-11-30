@@ -49,7 +49,7 @@ The maximum trade time is 1 day. Generally Faster payments will be completed wit
 
 ## What is the maximum BTC limit for a SBP trade? {#what-is-the-maximum-btc-limit-for-a-sbp-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_SBP_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -163,6 +163,6 @@ In case of a failed or returned payment, the mediator may ask the BTC Seller to 
 
 In case of BTC Buyer making the payment late, or of another amount, the mediator may ask to confirm account details of the payment.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

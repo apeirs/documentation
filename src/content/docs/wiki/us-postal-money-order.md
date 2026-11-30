@@ -46,7 +46,7 @@ If you are not prepared to follow these rules, do not trade using USPMO on Bisq.
 
 ### Step 1: Set Up Your Payment Account {#step-1-set-up-your-payment-account}
 
-First, you need to <span class="wiki-link-gap">set up a USPMO payment account <small>[unrecovered article: Create a payment account]</small></span> in the Bisq UI. It is important to distinguish between the **Account Information** used within the software and the **Physical Information** used on the money order and envelope.
+First, you need to <a href="../creating-a-payment-account/">set up a USPMO payment account</a> in the Bisq UI. It is important to distinguish between the **Account Information** used within the software and the **Physical Information** used on the money order and envelope.
 
 <span class="wiki-legacy-anchor" id="Account_Information_in_Bisq_UI" aria-hidden="true">
 </span>
@@ -67,9 +67,9 @@ Similar to \"Cash by Mail,\" the name you enter into your Bisq payment account d
 
 While your Bisq UI profile can be anonymous, the physical instrument has strict requirements:
 
-- **Never Use Fake Info:** Writing a fake name or a pseudonym on a US Postal Money Order is a federal offense.
+- **Never Use Fake Info:** Complete the money order accurately with the USPS retail associate and follow the current USPS instructions; this guide does not establish a categorical criminal-law rule about pseudonyms.
 - **For the Seller:** To cash the money order, the \"To\" field must match your legal photo ID.
-- **For the Buyer:** You must decide between using your **real name** in the \"From\" field (best for seller\'s bank compliance) or leaving it **blank** (best for your privacy). Do **not** use your Bisq pseudonym on the physical document.
+- **For the Buyer:** Follow USPS and the cashing institution\'s current purchaser-field requirements. Do not assume that leaving the physical document blank is accepted merely because a Bisq account label can be pseudonymous.
 
 <span class="wiki-legacy-anchor" id="Step_2:_Purchase_the_Money_Order" aria-hidden="true">
 </span>
@@ -78,7 +78,7 @@ While your Bisq UI profile can be anonymous, the physical instrument has strict 
 
 - **Amount Limit:** Up to **$1,000** per money order. Multiple orders are allowed for larger trades.
 - **Payment Method:** It is **highly recommended** to use cash. Paying with a debit card creates a data trail; credit cards are not accepted.
-- **Fees:** As of January 2026, the fees are:
+- **Fees:** USPS lists the following fees, checked 8 November 2026; confirm them again before purchase:
 
 <table>
 <caption>USPMO Issuing Fees</caption>
@@ -91,19 +91,19 @@ While your Bisq UI profile can be anonymous, the physical instrument has strict 
 <tbody>
 <tr>
 <td>$0.01 to $500.00</td>
-<td>$2.55</td>
+<td>$2.65</td>
 </tr>
 <tr>
 <td>$500.01 to $1,000.00</td>
-<td>$3.60</td>
+<td>$3.75</td>
 </tr>
 <tr>
 <td>Postal Military Money Orders</td>
-<td>$0.84</td>
+<td>$0.85</td>
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |+ USPMO Issuing Fees
 |-
 ! Dollar Amount !! Fee
@@ -129,10 +129,10 @@ Because many banks now flag \"Same-to-Same\" transfers (where the same name is i
 
 #### Filling out the \"From\" Section {#filling-out-the-from-section}
 
-The \"To\" field must always be the Seller\'s legal name. For the \"From\" field, you have two choices:
+The \"To\" field must always be the Seller\'s legal name. For the \"From\" field, confirm the purchaser information required by USPS and the cashing institution before considering the options discussed below:
 
 1. **Your Information:** Most secure for the seller\'s bank deposits.
-2. **Leave Blank:** Provides maximum privacy for the buyer, but some banks may refuse to accept the deposit if the sender information is missing.
+2. **Leave Blank:** Ask the USPS associate and recipient\'s cashing institution what purchaser information is required; do not rely on this old option as general completion guidance.
 
 <span class="wiki-legacy-anchor" id="Mandatory_Video_Proof" aria-hidden="true">
 </span>
@@ -158,7 +158,7 @@ Sellers should verify the authenticity of the USPMO before releasing bitcoin.
 
 #### Red, Blue, & Red Design (2025/2026 Standard) {#red-blue-red-design-2025-2026-standard}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/8d17b34c242625740ec4cbd1a317d366940fd097105716fad6fb5e6c0b79d0ff.jpg"><img alt="Current Design" decoding="async" height="162" loading="lazy" src="../../media/wiki/8d17b34c242625740ec4cbd1a317d366940fd097105716fad6fb5e6c0b79d0ff.jpg" width="350"></a><figcaption>Current Design<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg"><img alt="Current Design" decoding="async" height="364" loading="lazy" src="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg" width="786"></a><figcaption>Current Design</figcaption></figure>
 
 - **Watermarks:** Hold to light to see a **Pony Express® rider** on the left and \"United States Postal Service\" in a box on the right.
 - **Security Thread:** A vertical thread to the right of the rider watermark with \"USPS\" repeating in alternating directions.
@@ -172,7 +172,7 @@ Sellers should verify the authenticity of the USPMO before releasing bitcoin.
 
 #### Green & Purple Design (Legacy) {#green-purple-design-legacy}
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg"><img alt="Legacy Design" decoding="async" height="366" loading="lazy" src="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg" width="786"></a><figcaption>Legacy Design<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg"><img alt="Legacy Design" decoding="async" height="366" loading="lazy" src="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg" width="786"></a><figcaption>Legacy Design</figcaption></figure>
 
 - **Watermarks:** A U.S. Mail eagle in the center and Benjamin Franklin watermarks on the left side.
 - **Security Thread:** A vertical, multicolored security thread weaving in and out of the paper.

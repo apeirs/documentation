@@ -1,0 +1,219 @@
+{
+  "_about": "Articles grouped under Bisq 1 or Bisq 2 during the migration, from their titles and opening text. An article gets a product label from its title, its headings or this list (scripts/lib/product-evidence.mjs), and the saved browse addresses /browse/bisq-1/ and /browse/bisq-2/ list them. A group can refer to historical material; it does not certify current product applicability.",
+  "items": [
+    {
+      "title": "ACH Transfer",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Backup",
+      "topics": [
+        "bisq-1",
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Bisq 1",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Bisq 2",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Bisq 2 Roles",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Bisq 2 Wallet",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Bisq 2 mobile applications",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Bisq Easy",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Bizum",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Capitual",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "CelPay",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Cloning an offer",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Dispute Resolution in Bisq 1",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Dispute Resolution in Bisq 2",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Domestic Wire Transfer",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Downloading and installing",
+      "topics": [
+        "bisq-1",
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Frequently asked questions",
+      "topics": [
+        "bisq-1",
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "IMPS",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Identity",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Monese",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "NEFT",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Nequi",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "PayTM",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Payment methods",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "RTGS",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Reputation",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Reputation2",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Running Bisq in China",
+      "topics": [
+        "bisq-1",
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "Satispay",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Strike",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Tikkie",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Trade Protocols",
+      "topics": [
+        "bisq-2"
+      ]
+    },
+    {
+      "title": "UPI",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Wise-USD",
+      "topics": [
+        "bisq-1"
+      ]
+    },
+    {
+      "title": "Zelle",
+      "topics": [
+        "bisq-1"
+      ]
+    }
+  ]
+}

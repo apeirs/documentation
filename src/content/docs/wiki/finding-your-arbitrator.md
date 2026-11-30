@@ -81,7 +81,7 @@ This is the onion address of the arbitrator for your trade.
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Arbitrator &#10;! TorV3 Address
 ! GitHub Handle
 ! Matrix Handle
