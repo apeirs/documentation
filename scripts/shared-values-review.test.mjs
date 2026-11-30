@@ -77,6 +77,8 @@ test("the review summary shows each sentence with the new value and the old one"
   assert.match(summary, /- Account limits, line 5: Day 30 \| \*\*0\.07 BTC\*\* \(was 0\.0624 BTC\)/);
   assert.match(summary, /### `\{\{MinBisqEasyTrade\}\}` \(new\): \*\*6 USD\*\*\n\nAbout MinBisqEasyTrade\.\n\n- Not used in any article yet\./);
   assert.equal(reviewSummary([], after, articles), "");
+  const answer = [{ title: "CelPay", text: "## What is the maximum BTC limit for a CelPay trade? {#limit}\n\n{{MaxTradeSizeBisq1}}." }];
+  assert.match(reviewSummary(changes, after, answer), /- CelPay, line 3 \(under “What is the maximum BTC limit for a CelPay trade\?”\): \*\*0\.07 BTC\*\* \(was 0\.0624 BTC\)\./);
 });
 
 test("the values page lists each value with its articles, a block's excerpt and old checks", () => {

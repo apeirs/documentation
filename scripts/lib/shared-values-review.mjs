@@ -178,6 +178,15 @@ export function sentencesWith(line, key, values) {
   });
 }
 
+/** The text of the nearest heading above a line (without its {#id}), or "". */
+function headingAbove(lines, line) {
+  for (let index = line - 2; index >= 0; index -= 1) {
+    const heading = /^#{1,6}\s+(.*?)\s*(?:\{#[^}]*\})?\s*$/.exec(lines[index]);
+    if (heading) return plainText(heading[1]);
+  }
+  return "";
+}
+
 /** The review summary, in Markdown, of the entries a pull request adds or changes. */
 export function reviewSummary(changes, values, articles) {
   if (!changes.length) return "";
@@ -193,7 +202,9 @@ export function reviewSummary(changes, values, articles) {
         if (normalizeName(name) !== key) continue;
         for (const sentence of entry.value === undefined ? [] : sentencesWith(articleLines[line - 1], key, values)) {
           const filled = sentence.split(MARK).join(before ? `**${now}** (was ${shownText(before)})` : `**${now}**`);
-          places.push(`- ${article.title}, line ${line}: ${filled}`);
+          // A sentence that is little more than the value ("0.0624 BTC.") answers the heading above it.
+          const context = sentence.replace(MARK, "").replace(/[^\p{L}]+/gu, " ").trim().split(" ").filter(Boolean).length < 3 ? headingAbove(articleLines, line) : "";
+          places.push(`- ${article.title}, line ${line}${context ? ` (under “${context}”)` : ""}: ${filled}`);
         }
         if (entry.value === undefined) places.push(`- ${article.title}, line ${line} (text block)`);
       }
