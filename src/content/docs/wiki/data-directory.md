@@ -50,7 +50,7 @@ Notable items typically found within the main Bisq data directory:
 <p>This folder could be hidden and not normally accessible on Macs, check the documentation by Apple to see how to be able to work with it.</p>
 <h3 id="tpl-313-3"> Linux </h3>
 <p><code>/home/&lt;username&gt;/.local/share/Bisq/</code></p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/313.wiki.txt">source</a></small></p></div>
+</div>
 
 <span class="wiki-legacy-anchor" id="Opening_Directory_from_Bisq" aria-hidden="true">
 </span>
@@ -63,7 +63,7 @@ The easiest way to find and open your specific data directory is directly throug
 2. Select the \`Backup\` sub-tab.
 3. Click the button labeled **\`OPEN DIRECTORY\`**.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/fae5ef7e526b9c28081cfb4c30b9df56f1c75b39f5edbaf3512aec689ecacfc5.png"><img alt="Clicking the 'OPEN DIRECTORY' button on the Account &gt; Backup screen." decoding="async" height="2590" loading="lazy" src="../../media/wiki/fae5ef7e526b9c28081cfb4c30b9df56f1c75b39f5edbaf3512aec689ecacfc5.png" width="4320"></a><figcaption>Clicking the 'OPEN DIRECTORY' button on the Account &gt; Backup screen.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/fae5ef7e526b9c28081cfb4c30b9df56f1c75b39f5edbaf3512aec689ecacfc5.png"><img alt="Clicking the 'OPEN DIRECTORY' button on the Account &gt; Backup screen." decoding="async" height="2590" loading="lazy" src="../../media/wiki/fae5ef7e526b9c28081cfb4c30b9df56f1c75b39f5edbaf3512aec689ecacfc5.png" width="4320"></a><figcaption>Clicking the 'OPEN DIRECTORY' button on the Account &gt; Backup screen.</figcaption></figure>&#10;<div>&#10;</div>
 
 This will open your system\'s file explorer directly to the Bisq data directory, bypassing the need to manually navigate hidden folders or different paths depending on your OS.
 

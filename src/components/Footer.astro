@@ -16,9 +16,8 @@ const github = config.social?.find((link: { icon: string }) => link.icon === "gi
   {(route.editUrl || route.lastUpdated) && <div class="docs-page-meta"><EditLink /><LastUpdated /></div>}
   <Pagination />
   <div class="docs-site-footer">
-    <p><span>The Bisq wiki, restored</span> · <span>checked against its full backup of 19 October 2026</span></p>
+    <p><span>The Bisq wiki</span></p>
     <ul>
-      <li><a href={`${base}/recovery-status/`}>Recovery status</a></li>
       <li><a href={`${base}/review/`}>Contribute</a></li>
       {github && <li><a href={github}>GitHub</a></li>}
       <li><a href="https://bisq.network/">bisq.network</a></li>

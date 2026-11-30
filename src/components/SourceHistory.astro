@@ -8,11 +8,9 @@ import { collectGuides, sections, loadIntegration } from "../../scripts/lib/docu
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
 import { beforeYouStartFor } from "../../scripts/lib/before-you-start.mjs";
 import notes from "../../migration/source-review-notes.json";
-import backupCheck from "../data/backup-check.json";
 import navigation from "../data/navigation.json";
-import { articleHistoryUrl, editedSinceRestoration } from "../../scripts/lib/article-edits.mjs";
-import { articlePageContent, recoveryGaps } from "../../scripts/lib/article-page.mjs";
-import { articleImages } from "../../scripts/lib/supplemental-media.mjs";
+import { articlePageContent } from "../../scripts/lib/article-page.mjs";
+import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
 const route = id ? `/${id}/` : "/";
@@ -31,20 +29,10 @@ const products = article ? productEvidence(article) : [];
 // The page shows the rendered article as its file has it, plus hidden table rows for search
 // (scripts/lib/article-page.mjs); scripts/check-rendered-articles.mjs checks the built pages against it.
 const content = articlePageContent(await Astro.slots.render("default"));
-const found = recoveryGaps(content);
-// Recovery gaps as a short list: only the kinds the article has, each with its own plural.
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const gaps = [
-  found.restoredTemplates > 0 && count(found.restoredTemplates, "restored historical template", "restored historical templates"),
-  found.unresolvedTemplates > 0 && count(found.unresolvedTemplates, "unresolved template", "unresolved templates"),
-  found.unresolvedLinks > 0 && count(found.unresolvedLinks, "unresolved article link", "unresolved article links"),
-  found.unresolvedSections > 0 && count(found.unresolvedSections, "unresolved section", "unresolved sections"),
-].filter(Boolean);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
-const images = article ? articleImages(article.image_occurrences || []) : [];
-const edited = article ? editedSinceRestoration(article.slug) : false;
-const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
+// Every article from the wiki ends with where it comes from, linking to its file's history.
+const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${article.slug}.md` : undefined;
 ---
 {languages && <nav class="language-switch" aria-label="Language versions" data-pagefind-ignore>
   <span>Also in</span>
@@ -73,24 +61,5 @@ const inBackup = article ? backupCheck.matches.includes(article.slug) : false;
 <Default><Fragment set:html={content} /></Default>
 {["browse", "browse/all"].includes(id) && <SavedWikiLink id="browse" />}
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
-{article && <section class="source-history" data-pagefind-ignore aria-labelledby="docs-source-history">
-  <h2 id="docs-source-history">Source and history</h2>
-  <p>{edited
-    ? "This article was changed after restoration; its history on GitHub lists each change, and the original wikitext keeps the earlier wording."
-    : "This article keeps its recovered wording, headings, step order and available images."} Formatting and links are adapted for this site. {article.recovery_note || (inBackup ? "The restored revision is identical to the latest revision in the wiki's full backup of 19 October 2026." : "")}</p>
-  <dl>
-    <dt>Original page</dt><dd><a href={article.original_url}>{article.title}</a></dd>
-    <dt>Revision</dt><dd><a href={article.original_revision_url}>{article.revision_id}</a> · {date(article.revision_timestamp)}</dd>
-    <dt>Last recorded editor</dt><dd>{article.available_attribution?.username || "Not recorded"} <span class="source-note-origin">(not a complete author list)</span></dd>
-    <dt>Snapshot</dt><dd>{article.snapshot_label || "18 October 2026"}</dd>
-    {/* src/data/backup-check.json: the restored revision checked against the wiki's full backup. */}
-    <dt>Full wiki backup</dt><dd>{inBackup ? "Matches the latest revision (19 October 2026 backup, checked 20 November 2026)" : "Not in the 19 October 2026 backup; recovered from another source"}</dd>
-    {edited && <><dt>Edited after restoration</dt><dd><a href={articleHistoryUrl(article.slug)}>Changes on GitHub</a></dd></>}
-    <dt>Source files</dt><dd><a href={`${base}${article.source_download}`}>Original wikitext</a> · <a href={`${base}${article.source_metadata}`}>Revision metadata</a></dd>
-    {images.length > 0 && <><dt>Image references</dt><dd>{images.filter((image) => image.asset_path).length} recovered, {images.filter((image) => !image.asset_path).length} missing{images.some((image) => image.status === "partial") && ` (${images.filter((image) => image.status === "partial").length} recovered as thumbnails or partial files)`} · <a href={`${base}/recovered-media/`}>Media catalogue</a></dd></>}
-    <dt>Recovery gaps</dt><dd>{gaps.length ? gaps.join(" · ") : "None"}</dd>
-  </dl>
-  <p><a href={`${base}/recovery-status/`}>How the wiki was recovered and checked</a></p>
-</section>}
-{article && <script type="application/json" id="article-media-data" set:html={JSON.stringify(images.map((image) => ({ id: image.element_id, status: image.status, width: image.width, height: image.height }))).replace(/</g, "\\u003c")} />}
+{article && <p class="article-origin" data-pagefind-ignore><a href={history}>Originally published on the Bisq wiki</a></p>}
 {article && <ArticleScripts />}

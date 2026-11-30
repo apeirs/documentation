@@ -73,7 +73,7 @@ If you wish to request compensation for the current cycle, please make a compens
 
 ### 1. Open a new issue {#1-open-a-new-issue}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/97ce0d71a8383aa03a8469f9f8f4f2c9a60135e8c68dbbd1891f808c687ea285.png"><img alt="Opening a new compensation request issue on GitHub." decoding="async" height="1295" loading="lazy" src="../../media/wiki/97ce0d71a8383aa03a8469f9f8f4f2c9a60135e8c68dbbd1891f808c687ea285.png" width="1384"></a><figcaption>Opening a new compensation request issue on GitHub.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/97ce0d71a8383aa03a8469f9f8f4f2c9a60135e8c68dbbd1891f808c687ea285.png"><img alt="Opening a new compensation request issue on GitHub." decoding="async" height="1295" loading="lazy" src="../../media/wiki/97ce0d71a8383aa03a8469f9f8f4f2c9a60135e8c68dbbd1891f808c687ea285.png" width="1384"></a><figcaption>Opening a new compensation request issue on GitHub.</figcaption></figure>
 
 The issue should go in the [bisq-network/compensation repository](https://github.com/bisq-network/compensation/issues), and it should be titled in the following format:
 
@@ -154,7 +154,7 @@ Once a team lead has given you the go-ahead, it\'s time to submit your request t
 
 In Bisq, go to <code class="wiki-source-code" id="source-code-7">DAO</code> > <code class="wiki-source-code" id="source-code-8">Governance</code> > <code class="wiki-source-code" id="source-code-9">Make Proposal</code>.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/f05d18fb043b3949ce5b7870927fd2ba002eab0f5531a2380d4f8fdfce9b31e2.png"><img alt="Submitting a compensation request to the DAO." decoding="async" height="1420" loading="lazy" src="../../media/wiki/f05d18fb043b3949ce5b7870927fd2ba002eab0f5531a2380d4f8fdfce9b31e2.png" width="2410"></a><figcaption>Submitting a compensation request to the DAO.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/f05d18fb043b3949ce5b7870927fd2ba002eab0f5531a2380d4f8fdfce9b31e2.png"><img alt="Submitting a compensation request to the DAO." decoding="async" height="1420" loading="lazy" src="../../media/wiki/f05d18fb043b3949ce5b7870927fd2ba002eab0f5531a2380d4f8fdfce9b31e2.png" width="2410"></a><figcaption>Submitting a compensation request to the DAO.</figcaption></figure>
 
 1. Select \"Compensation request\" in the dropdown menu
 2. Specify your GitHub handle, exactly like it is on GitHub

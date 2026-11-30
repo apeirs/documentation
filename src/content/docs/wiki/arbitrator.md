@@ -21,7 +21,7 @@ An **arbitrator** resolves disputes that could not be resolved by traders on the
 <p>This change is necessary for the security of the new protocol.</p>
 <p><strong>Arbitration should be seen as a last resort</strong>. All efforts should be made by traders to come to an agreement during mediation.</p>
 </aside>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/675.wiki.txt">source</a></small></p></div>
+</div>
 
 <span class="wiki-legacy-anchor" id="Role_Notes" aria-hidden="true">
 </span>

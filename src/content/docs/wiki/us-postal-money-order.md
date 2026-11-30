@@ -158,7 +158,7 @@ Sellers should verify the authenticity of the USPMO before releasing bitcoin.
 
 #### Red, Blue, & Red Design (2025/2026 Standard) {#red-blue-red-design-2025-2026-standard}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg"><img alt="Current Design" decoding="async" height="364" loading="lazy" src="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg" width="786"></a><figcaption>Current Design<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg"><img alt="Current Design" decoding="async" height="364" loading="lazy" src="../../media/wiki/d058ee0569e1db8bbcae4d113ccd98f06b16bd7cac89b3d56a59fd570b0a0ab5.jpg" width="786"></a><figcaption>Current Design</figcaption></figure>
 
 - **Watermarks:** Hold to light to see a **Pony Express® rider** on the left and \"United States Postal Service\" in a box on the right.
 - **Security Thread:** A vertical thread to the right of the rider watermark with \"USPS\" repeating in alternating directions.
@@ -172,7 +172,7 @@ Sellers should verify the authenticity of the USPMO before releasing bitcoin.
 
 #### Green & Purple Design (Legacy) {#green-purple-design-legacy}
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg"><img alt="Legacy Design" decoding="async" height="366" loading="lazy" src="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg" width="786"></a><figcaption>Legacy Design<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg"><img alt="Legacy Design" decoding="async" height="366" loading="lazy" src="../../media/wiki/d058835625e80b3770ce938e2c1c8a0e80b6d3aee35e9b84303f441083622678.jpg" width="786"></a><figcaption>Legacy Design</figcaption></figure>
 
 - **Watermarks:** A U.S. Mail eagle in the center and Benjamin Franklin watermarks on the left side.
 - **Security Thread:** A vertical, multicolored security thread weaving in and out of the paper.

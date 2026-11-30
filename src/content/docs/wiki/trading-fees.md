@@ -45,6 +45,6 @@ Trading fee rates and absolute minimums are DAO parameters that [must be propose
 
 Traders choose how they\'d prefer to pay trading fees while making or taking an offer. BSQ and BTC amounts (and fiat equivalents) are shown.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/47c712c2701a0c712b2c1edd8a22a906e9f47e560cf2d81c255774ae959ae50b.png"><img alt="Pick how to pay trade fees on this screen while making or taking an offer." decoding="async" height="710" loading="lazy" src="../../media/wiki/47c712c2701a0c712b2c1edd8a22a906e9f47e560cf2d81c255774ae959ae50b.png" width="1200"></a><figcaption>Pick how to pay trade fees on this screen while making or taking an offer.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/47c712c2701a0c712b2c1edd8a22a906e9f47e560cf2d81c255774ae959ae50b.png"><img alt="Pick how to pay trade fees on this screen while making or taking an offer." decoding="async" height="710" loading="lazy" src="../../media/wiki/47c712c2701a0c712b2c1edd8a22a906e9f47e560cf2d81c255774ae959ae50b.png" width="1200"></a><figcaption>Pick how to pay trade fees on this screen while making or taking an offer.</figcaption></figure>&#10;<div>&#10;</div>
 
 </div>

@@ -47,7 +47,7 @@ The maximum trade time is X days. Generally RTGS transfers will be completed wit
 
 ## What is the maximum BTC limit for an RTGS trade? {#what-is-the-maximum-btc-limit-for-an-rtgs-trade}
 
-<span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+<span class="wiki-template-expanded">0.0624 BTC</span>.
 
 <span class="wiki-legacy-anchor" id="Is_RTGS_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>

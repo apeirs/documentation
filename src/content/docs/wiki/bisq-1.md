@@ -1,5 +1,6 @@
 ---
 title: "Bisq 1"
+description: "Bisq is a decentralized bitcoin exchange network that enables secure, private and censorship-resistant exchange of bitcoin for national currencies and…"
 slug: "wiki/bisq-1"
 tableOfContents: false
 ---
@@ -8,22 +9,16 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-<aside role="note">
-
-Legacy portal layout adapted into sequential sections and lists. The introduction and reasons sections are rendered from recovered historical templates.
-
-</aside>
-
 <span id="mp-tfa-h2">
 </span><span class="wiki-legacy-anchor" id="Bisq" aria-hidden="true"></span>
 
 ## Bisq{#bisq}
 
-<div id="mp-tfa">&#10;<div class="wiki-template-expanded"><figure class="template-historical-image" id="tpl-168-source-image-1"><a href="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png"><img alt="Bisq logo" decoding="async" height="234" loading="lazy" src="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png" width="216"/></a><figcaption>Bisq logo<br/><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<div id="mp-tfa">&#10;<div class="wiki-template-expanded"><figure class="template-historical-image" id="tpl-168-source-image-1"><a href="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png"><img alt="Bisq logo" decoding="async" height="234" loading="lazy" src="../../media/wiki/02050897c13cd9db223d04692787e416d6e4207bf0af4ec3f6581aad7b50e40a.png" width="216"/></a><figcaption>Bisq logo</figcaption></figure>
 <p><span><strong>Bisq</strong></span> is a decentralized bitcoin exchange network that enables secure, private and censorship-resistant exchange of bitcoin for national currencies and other cryptocurrencies over the internet.</p>
 <p>The Bisq application forms a <strong>peer-to-peer network</strong> by discovering, connecting to, and working with one another to implement the Bisq trading protocol. The Bisq network is <em>fully</em> peer-to-peer in that it requires no centrally-controlled servers and has no single points of failure.</p>
 <p>See more details in the <a href="../introduction/">introduction</a>.</p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/168.wiki.txt">source</a></small></p></div>&#10;</div>
+</div>&#10;</div>
 
 <span id="mp-dyk-h2">
 </span><span class="wiki-legacy-anchor" id="Why?" aria-hidden="true"></span>
@@ -41,7 +36,7 @@ Legacy portal layout adapted into sequential sections and lists. The introductio
 <li>Do not want to forfeit control or privacy to a central authority in order to trade with other individuals.</li>
 <li>Regard financial transactions as a form of private speech that should be protected from surveillance by banks, governments, and other institutions.</li>
 </ul>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/169.wiki.txt">source</a></small></p></div>&#10;</div>
+</div>&#10;</div>
 
 <span id="mp-otd-h2">
 </span><span class="wiki-legacy-anchor" id="Using_Bisq" aria-hidden="true"></span>

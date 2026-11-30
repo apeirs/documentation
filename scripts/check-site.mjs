@@ -4,7 +4,6 @@ import { collectGuides, loadIntegration } from "./lib/documentation.mjs";
 import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
 import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "./lib/recovered-link-aliases.mjs";
 import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
-import { loadEditedRouteAliases } from "./lib/edited-route-aliases.mjs";
 
 const root = resolve(process.env.DOCS_DIST || "dist");
 const base = `/${(process.env.DOCS_BASE || "/").replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "");
@@ -80,7 +79,7 @@ for (const article of migration) {
 }
 validateRecoveredAliases();
 const originals = buildPublicLegacyRoutes(migration);
-const legacy = [...originals, ...buildRecoveredAliasRoutes(migration, originals), ...loadEditedRouteAliases(migration), ...recoveredCategoryRoutes()];
+const legacy = [...originals, ...buildRecoveredAliasRoutes(migration, originals), ...recoveredCategoryRoutes()];
 for (const route of legacy) {
   const html = await documentForRoute(`/${route.path}/`);
   if (!html || !html.includes('id="legacy-destination"') || !html.includes("data-pagefind-ignore")) failures.push(`missing compatibility route: ${route.path}`);

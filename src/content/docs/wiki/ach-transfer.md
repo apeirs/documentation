@@ -18,7 +18,7 @@ tableOfContents: false
 - **Supported Countries:** United States only.
 - **Supported Currencies:** USD only.
 - **Maximum Trade Duration:** 5 days (though most complete within 1–2 business days).
-- **Trade Limits:** <span class="wiki-template-expanded">0.0624 BTC<sup><a href="../../wiki-source/archive-templates/644.wiki.txt" aria-label="Historical template source for MaxTradeSizeBisq1, 14 October 2026">2026 source</a></sup></span>.
+- **Trade Limits:** <span class="wiki-template-expanded">0.0624 BTC</span>.
 - **Account Signing:** Not required.
 
 <div>

@@ -17,7 +17,7 @@ tableOfContents: false
 
 Before creating a national currency account, notice that we cannot take any offers. The buttons to take offers are disabled, and if we try to click any of them, Bisq will tell us we need to create a payment account first.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/ac4951d4e10bd9ad03dd284a8b475e00018ff41ed51bea312de8989925d765b7.png"><img alt="BuyBitcoinscreen.png" decoding="async" height="559" loading="lazy" src="../../media/wiki/ac4951d4e10bd9ad03dd284a8b475e00018ff41ed51bea312de8989925d765b7.png" width="942"></a><figcaption>BuyBitcoinscreen.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/ac4951d4e10bd9ad03dd284a8b475e00018ff41ed51bea312de8989925d765b7.png"><img alt="BuyBitcoinscreen.png" decoding="async" height="559" loading="lazy" src="../../media/wiki/ac4951d4e10bd9ad03dd284a8b475e00018ff41ed51bea312de8989925d765b7.png" width="942"></a><figcaption>BuyBitcoinscreen.png</figcaption></figure>
 
 \
 You can create a new national currency account in <code class="wiki-source-code" id="source-code-1">Account</code> > <code class="wiki-source-code" id="source-code-2">National Currency Accounts</code>. Pick the payment account type from the drop-down and fill out the form. For more details on the various payment methods Bisq offers, see [Payment methods](../payment-methods/).
@@ -34,14 +34,14 @@ Also: once you’ve created an account, you cannot edit its details (if you need
 
 </aside>
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e9337d10a4354a502d789e2310f0c3e78dc24c5c83adbf078f5b186070ecf489.png"><img alt="Accountsetup.png" decoding="async" height="562" loading="lazy" src="../../media/wiki/e9337d10a4354a502d789e2310f0c3e78dc24c5c83adbf078f5b186070ecf489.png" width="944"></a><figcaption>Accountsetup.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e9337d10a4354a502d789e2310f0c3e78dc24c5c83adbf078f5b186070ecf489.png"><img alt="Accountsetup.png" decoding="async" height="562" loading="lazy" src="../../media/wiki/e9337d10a4354a502d789e2310f0c3e78dc24c5c83adbf078f5b186070ecf489.png" width="944"></a><figcaption>Accountsetup.png</figcaption></figure>
 
 \
 You don’t need to edit the Salt field. Account name is a label you can set to make it easier to distinguish between other payment accounts you set up; only you will ever see, so there’s no right or wrong value for it.
 
 Once you\'re done, click <code class="wiki-source-code" id="source-code-3">Save New Account</code>. Go back to the <code class="wiki-source-code" id="source-code-4">Buy BTC</code> screen and you\'ll see that offers requiring the payment method you just configured will now be enabled:
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/b438c0e73f171e2e1c5cfe2bdb92e4c166f8b1dd0bdd67c718662d3a64a75510.png"><img alt="BuyBTC-accountenabled.png" decoding="async" height="558" loading="lazy" src="../../media/wiki/b438c0e73f171e2e1c5cfe2bdb92e4c166f8b1dd0bdd67c718662d3a64a75510.png" width="940"></a><figcaption>BuyBTC-accountenabled.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<p><br>&#10;</p>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/b438c0e73f171e2e1c5cfe2bdb92e4c166f8b1dd0bdd67c718662d3a64a75510.png"><img alt="BuyBTC-accountenabled.png" decoding="async" height="558" loading="lazy" src="../../media/wiki/b438c0e73f171e2e1c5cfe2bdb92e4c166f8b1dd0bdd67c718662d3a64a75510.png" width="940"></a><figcaption>BuyBTC-accountenabled.png</figcaption></figure>&#10;<p><br>&#10;</p>
 
 <span class="wiki-legacy-anchor" id="Notes" aria-hidden="true">
 </span>
@@ -73,6 +73,6 @@ Some altcoins have specific requirements. Monero, for example, requires that sel
 
 By default, all altcoins trades on Bisq have trade periods of 1 day, but you can set up an Altcoins Instant account on Bisq for 1-hour trade periods. Just check the box in the payment account creation process.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/3a6e08a4c4719b4e26b41ee020ef0ba76fa5eb5c0bd0cc953c53bd046ce74136.png"><img alt="Check this box to set up an Altcoins Instant account." decoding="async" height="710" loading="lazy" src="../../media/wiki/3a6e08a4c4719b4e26b41ee020ef0ba76fa5eb5c0bd0cc953c53bd046ce74136.png" width="1200"></a><figcaption>Check this box to set up an Altcoins Instant account.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/3a6e08a4c4719b4e26b41ee020ef0ba76fa5eb5c0bd0cc953c53bd046ce74136.png"><img alt="Check this box to set up an Altcoins Instant account." decoding="async" height="710" loading="lazy" src="../../media/wiki/3a6e08a4c4719b4e26b41ee020ef0ba76fa5eb5c0bd0cc953c53bd046ce74136.png" width="1200"></a><figcaption>Check this box to set up an Altcoins Instant account.</figcaption></figure>
 
 </div>

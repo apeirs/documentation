@@ -39,7 +39,7 @@ There are many options you can specify – [see the source code for a full list]
 <h3 id="tpl-314-3"> Linux </h3>
 <p>In a new terminal window, run the following command:</p>
 <p><code>/opt/bisq/bin/Bisq [OPTIONS]</code></p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/314.wiki.txt">source</a></small></p></div>
+</div>
 
 <span class="wiki-legacy-anchor" id="Alternative:_Persistent_Options" aria-hidden="true">
 </span>

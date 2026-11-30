@@ -19,7 +19,7 @@ With the BSQ swap protocol, BSQ and BTC can be traded in a single transaction wi
 
 From a user\'s perspective, the process is rather seamless. No special payment accounts need to be created. The offer maker creates the offer (BSQ is default trade currency).
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/184734951a7552a4f27f9701f136fbacb7ff4b4eef71713c8be92ac21eb7177f.png"><img alt="Creating a BSQ swap offer." decoding="async" height="1438" loading="lazy" src="../../media/wiki/184734951a7552a4f27f9701f136fbacb7ff4b4eef71713c8be92ac21eb7177f.png" width="2504"></a><figcaption>Creating a BSQ swap offer.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/184734951a7552a4f27f9701f136fbacb7ff4b4eef71713c8be92ac21eb7177f.png"><img alt="Creating a BSQ swap offer." decoding="async" height="1438" loading="lazy" src="../../media/wiki/184734951a7552a4f27f9701f136fbacb7ff4b4eef71713c8be92ac21eb7177f.png" width="2504"></a><figcaption>Creating a BSQ swap offer.</figcaption></figure>
 
 As long as the offer maker has enough of what they want to trade in their wallet (either BTC or BSQ), the offer will be live and visible on the network. If the relevant wallet balance ever goes below the amount required to complete the swap, the swap offer automatically deactivates.
 

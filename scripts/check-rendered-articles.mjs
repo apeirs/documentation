@@ -27,7 +27,6 @@ import { pathToFileURL } from "node:url";
 import { articlePageContent } from "./lib/article-page.mjs";
 import { builtArticleProblems, docsEntryProblems, pageChromeProblems, pageFileProblems, publicFileProblems } from "./lib/built-pages.mjs";
 import { loadIntegration } from "./lib/documentation.mjs";
-import { loadEditedRouteAliases } from "./lib/edited-route-aliases.mjs";
 import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
 import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
 import { buildRecoveredAliasRoutes } from "./lib/recovered-link-aliases.mjs";
@@ -51,7 +50,7 @@ try {
   const parseFrontmatter = await loadFrontmatterParser();
   const integration = loadIntegration();
   const originals = buildPublicLegacyRoutes(integration);
-  const reserved = [...originals, ...buildRecoveredAliasRoutes(integration, originals), ...loadEditedRouteAliases(integration), ...recoveredCategoryRoutes()].map((route) => route.path);
+  const reserved = [...originals, ...buildRecoveredAliasRoutes(integration, originals), ...recoveredCategoryRoutes()].map((route) => route.path);
   const entries = [...docs.values()].map((entry) => ({ id: entry.id, filePath: entry.filePath, ...parseFrontmatter(readFileSync(entry.filePath, "utf8")) }));
   const stored = new Set(entries.map((entry) => entry.filePath));
   for (const file of filesBelow("src/content/docs").map((path) => relative(".", path)).sort()) {

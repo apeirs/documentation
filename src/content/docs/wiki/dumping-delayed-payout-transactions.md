@@ -27,7 +27,7 @@ The instructions below contain specific commands for each of the major desktop o
 <h3 id="tpl-314-3"> Linux </h3>
 <p>In a new terminal window, run the following command:</p>
 <p><code>/opt/bisq/bin/Bisq --dumpDelayedPayoutTxs=true</code></p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/314.wiki.txt">source</a></small></p></div>
+</div>
 
 <span class="wiki-legacy-anchor" id="Where_to_find_the_delayed_payout_files" aria-hidden="true">
 </span>
@@ -51,7 +51,7 @@ Shortly after running one of the commands above, you will find 3 newly-created f
 <p>This folder could be hidden and not normally accessible on Macs, check the documentation by Apple to see how to be able to work with it.</p>
 <h3 id="tpl-313-3"> Linux </h3>
 <p><code>/home/&lt;username&gt;/.local/share/Bisq/</code></p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/313.wiki.txt">source</a></small></p></div>
+</div>
 
 <span class="wiki-legacy-anchor" id="Next_steps" aria-hidden="true">
 </span>

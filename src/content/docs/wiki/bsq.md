@@ -18,7 +18,7 @@ tableOfContents: false
 <li>the owner of the satoshis is endowed with power to participate in various Bisq <a href="../introduction-to-the-dao/">governance functions</a></li>
 </ul>
 <p>Technical details of BSQ tokens are available <a href="../dao-technical-overview/">in this document</a>.</p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/447.wiki.txt">source</a></small></p></div>
+</div>
 
 <span class="wiki-legacy-anchor" id="BSQ_vs_BTC" aria-hidden="true">
 </span>

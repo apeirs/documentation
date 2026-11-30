@@ -5,7 +5,6 @@ import AboutPage from "./AboutPage.astro";
 import SuggestEdit from "./SuggestEdit.astro";
 import { collectGuides, loadIntegration, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
-import { articleHistoryUrl, editedSinceRestoration } from "../../scripts/lib/article-edits.mjs";
 import notes from "../../migration/source-review-notes.json";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
@@ -13,25 +12,21 @@ const article = loadIntegration().find((item) => item.route === `/${id}/`);
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
 const section = sections.find((item) => item.directory === guide?.directory);
 const products = article ? productEvidence(article) : [];
-const edited = article ? editedSinceRestoration(article.slug) : false;
 const checks = article ? notes.items.filter((note) => note.source_slugs.includes(article.slug)).length : 0;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const revisionDate = article?.revision_timestamp ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(article.revision_timestamp)) : "Date not recorded";
 ---
 {article ? <>
   <nav class="article-crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
     <ol><li><a href={`${base}/`}>Docs</a></li>{section && <li><a href={`${base}/browse/${section.directory}/`}>{section.label}</a></li>}</ol>
   </nav>
   <h1 id="_top" lang={article.source_language || undefined}>{article.title}</h1>
-  {/* The title block lines up with the reading column: where the wording comes from on the left,
-      the page's actions on the right. */}
+  {/* The title block lines up with the reading column: the products the article names on the
+      left, the page's actions on the right. */}
   <div class="article-title-context" data-pagefind-ignore>
     <div class="article-meta">
       <p class="article-meta-info">
         {/* A chip only where the article names a product; no chip is shown without that evidence. */}
         {products.map((product) => <span class="docs-chip product" title={product.basis}>{product.label}</span>)}
-        {edited ? <span><a href={articleHistoryUrl(article.slug)}>Edited after restoration</a></span> : <span>Original wiki wording</span>}
-        <span class="revision-stamp">rev {article.revision_id} · {revisionDate}</span>
       </p>
       <div class="article-meta-actions">
         <button type="button" class="docs-icon-button" data-copy-page hidden aria-label="Copy link to this page" title="Copy link to this page"><Icon name="link" size={18} /></button>

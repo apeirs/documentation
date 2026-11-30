@@ -22,6 +22,6 @@ tableOfContents: false
 <p><code>chmod +x /opt/bisq/Bisq-runner.sh</code></p>
 <p>3. Edit the launcher file (<code class="wiki-source-code" id="tpl-472-source-code-5">/opt/bisq/Bisq.desktop</code> and/or <code class="wiki-source-code" id="tpl-472-source-code-6">/usr/share/applications/Bisq.desktop</code>) by opening it in a text editor and modifying the <code class="wiki-source-code" id="tpl-472-source-code-7">Exec</code> line like follows:</p>
 <p><code>Exec=/opt/bisq/Bisq-runner.sh</code></p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/472.wiki.txt">source</a></small></p></div>
+</div>
 
 </div>

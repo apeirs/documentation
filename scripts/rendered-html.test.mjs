@@ -48,8 +48,8 @@ test("a built article page must show exactly the checked article, with IDs uniqu
   const page = (content, extra = "") => parseDocument(`<!doctype html><html><head></head><body><main><div class="sl-markdown-content">${content}</div>${extra}</main></body></html>`);
   assert.deepEqual(builtArticleProblems(page(article), nodes(article)), []);
   assert.deepEqual(builtArticleProblems(page(article.replace("Text", "Other text")), nodes(article)), ["the page does not show the article as the gate checked it"]);
-  // An article ID the page's own script data uses (src/scripts/article-experience.ts reads #article-media-data).
-  assert.deepEqual(builtArticleProblems(page(article.replace('id="note"', 'id="article-media-data"'), '<script type="application/json" id="article-media-data">[]</script>'), nodes(article.replace('id="note"', 'id="article-media-data"'))), ["IDs used more than once on the page: #article-media-data"]);
+  // An article ID the page's own scripts use (src/pages/[...legacy].astro reads #legacy-destination).
+  assert.deepEqual(builtArticleProblems(page(article.replace('id="note"', 'id="legacy-destination"'), '<script type="application/json" id="legacy-destination">[]</script>'), nodes(article.replace('id="note"', 'id="legacy-destination"'))), ["IDs used more than once on the page: #legacy-destination"]);
   assert.deepEqual(pageFileProblems(["404.astro", "[...legacy].astro", "saved-wiki-links.json.ts"]), []);
   assert.match(pageFileProblems(["wiki/teams/index.html"])[0], /src\/pages\/wiki\/teams\/index\.html is not a known page file/);
 });

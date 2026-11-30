@@ -21,7 +21,7 @@ You can see the required deposits for an offer by clicking on the <code class="w
 
 <p><br>
 </p>
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/466e439c3c5dd9053960ac93166bb6776e2e7ad0678c7bf796f28f1873452c6e.png"><img alt="See-offer-details.png" decoding="async" height="112" loading="lazy" src="../../media/wiki/466e439c3c5dd9053960ac93166bb6776e2e7ad0678c7bf796f28f1873452c6e.png" width="1148"></a><figcaption>See-offer-details.png<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/466e439c3c5dd9053960ac93166bb6776e2e7ad0678c7bf796f28f1873452c6e.png"><img alt="See-offer-details.png" decoding="async" height="112" loading="lazy" src="../../media/wiki/466e439c3c5dd9053960ac93166bb6776e2e7ad0678c7bf796f28f1873452c6e.png" width="1148"></a><figcaption>See-offer-details.png</figcaption></figure>
 <p><br>
 </p>
 
@@ -57,7 +57,7 @@ How much do you need? In addition to covering a security deposit (as described a
 
 Here are some ideas for how to do that.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/a932d114e6f8d5865b3445197d3b7562e402bae63ce2761c56e2dc0cbd58211c.png"><img alt="A graphical overview of how to get your first bitcoin privately." decoding="async" height="2011" loading="lazy" src="../../media/wiki/a932d114e6f8d5865b3445197d3b7562e402bae63ce2761c56e2dc0cbd58211c.png" width="801"></a><figcaption>A graphical overview of how to get your first bitcoin privately.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/a932d114e6f8d5865b3445197d3b7562e402bae63ce2761c56e2dc0cbd58211c.png"><img alt="A graphical overview of how to get your first bitcoin privately." decoding="async" height="2011" loading="lazy" src="../../media/wiki/a932d114e6f8d5865b3445197d3b7562e402bae63ce2761c56e2dc0cbd58211c.png" width="801"></a><figcaption>A graphical overview of how to get your first bitcoin privately.</figcaption></figure>
 <ul>
 <li><strong><a href="../bisq-easy/">Bisq Easy</a></strong>. Bisq Easy is a trade protocol for Bisq 2 that allows users to buy bitcoin with no trade fees and no security deposit. Bisq Easy is a social trade protocol. It is meant for bitcoin buyers with limited experience using peer to peer software to purchase no KYC bitcoin and to be smoothly on-boarded by experienced and helpful bitcoin sellers.</li>
 <li><a href="../getting-your-first-btc/"><p><strong>Matrix room</strong></p>
@@ -87,6 +87,6 @@ You might see many addresses listed. Pick the address on the bottom next to the 
 
 <figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/19fc8857a9c53082d01b92c6da7dbd1284e37561a6f2226206f57a18efd5ce08.png"><img alt="Find your Bisq wallet's receiving address. &#10;Check or uncheck Native segwit format (Bech32) to receive funds to a legacy address." decoding="async" height="768" loading="lazy" src="../../media/wiki/19fc8857a9c53082d01b92c6da7dbd1284e37561a6f2226206f57a18efd5ce08.png" width="1366"></a><figcaption><p>Find your Bisq wallet's receiving address.<br>
 Check or uncheck <em>Native segwit format (Bech32)</em> to receive funds to a legacy address.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 
 </div>

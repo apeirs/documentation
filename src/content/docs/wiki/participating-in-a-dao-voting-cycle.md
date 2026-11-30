@@ -30,7 +30,7 @@ This governance model is composed of voting cycles: periods of 4,679 blocks (app
 
 You can see approximate start and end dates for the current voting cycle at <code class="wiki-source-code" id="source-code-1">DAO</code> > <code class="wiki-source-code" id="source-code-2">Governance</code> > <code class="wiki-source-code" id="source-code-3">Dashboard</code>.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/42c952ca3375198b29a7d8d330eacc49b724c2fd982a27b19172957a85ccc9d1.png"><img alt="DAO blocks and estimated calendar times." decoding="async" height="1389" loading="lazy" src="../../media/wiki/42c952ca3375198b29a7d8d330eacc49b724c2fd982a27b19172957a85ccc9d1.png" width="2400"></a><figcaption>DAO blocks and estimated calendar times.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/42c952ca3375198b29a7d8d330eacc49b724c2fd982a27b19172957a85ccc9d1.png"><img alt="DAO blocks and estimated calendar times." decoding="async" height="1389" loading="lazy" src="../../media/wiki/42c952ca3375198b29a7d8d330eacc49b724c2fd982a27b19172957a85ccc9d1.png" width="2400"></a><figcaption>DAO blocks and estimated calendar times.</figcaption></figure>
 <div>
 </div>
 
@@ -88,7 +88,7 @@ Beware that proposals cannot be edited after being submitted. If you need to mak
 
 Here\'s how making a generic proposal can look:
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/7f7f9b6fb5ee9c0554f1a417b06b46eefbcc482c2acaa79f28d32e90955314c4.png"><img alt="Submit a generic proposal for DAO voting." decoding="async" height="1420" loading="lazy" src="../../media/wiki/7f7f9b6fb5ee9c0554f1a417b06b46eefbcc482c2acaa79f28d32e90955314c4.png" width="2410"></a><figcaption>Submit a generic proposal for DAO voting.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/7f7f9b6fb5ee9c0554f1a417b06b46eefbcc482c2acaa79f28d32e90955314c4.png"><img alt="Submit a generic proposal for DAO voting." decoding="async" height="1420" loading="lazy" src="../../media/wiki/7f7f9b6fb5ee9c0554f1a417b06b46eefbcc482c2acaa79f28d32e90955314c4.png" width="2410"></a><figcaption>Submit a generic proposal for DAO voting.</figcaption></figure>
 <div>
 </div>
 
@@ -103,7 +103,7 @@ You can see all proposals in the current voting cycle in <code class="wiki-sourc
 
 Click through each proposal to see more details, and then vote—it’s strongly recommended that you only accept or reject proposals you know well and have a strong opinion about.
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/aedc2d277b0573b0f6c253a7f440f64358facffd16b1ef7f80a87f125b170c1f.png"><img alt="Cast votes for proposals during the blind voting phase." decoding="async" height="640" loading="lazy" src="../../media/wiki/aedc2d277b0573b0f6c253a7f440f64358facffd16b1ef7f80a87f125b170c1f.png" width="888"></a><figcaption>Cast votes for proposals during the blind voting phase.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/aedc2d277b0573b0f6c253a7f440f64358facffd16b1ef7f80a87f125b170c1f.png"><img alt="Cast votes for proposals during the blind voting phase." decoding="async" height="640" loading="lazy" src="../../media/wiki/aedc2d277b0573b0f6c253a7f440f64358facffd16b1ef7f80a87f125b170c1f.png" width="888"></a><figcaption>Cast votes for proposals during the blind voting phase.</figcaption></figure>
 <div>
 </div>
 
@@ -114,7 +114,7 @@ Click through each proposal to see more details, and then vote—it’s strongly
 
 When you’re done selecting your votes, you will need to submit your votes.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/121d495dc99f76bf055473c89a6175b58dac4dca88298f0dccef2697a50cac43.png"><img alt="Select voting weight and submit all votes." decoding="async" height="512" loading="lazy" src="../../media/wiki/121d495dc99f76bf055473c89a6175b58dac4dca88298f0dccef2697a50cac43.png" width="809"></a><figcaption>Select voting weight and submit all votes.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/121d495dc99f76bf055473c89a6175b58dac4dca88298f0dccef2697a50cac43.png"><img alt="Select voting weight and submit all votes." decoding="async" height="512" loading="lazy" src="../../media/wiki/121d495dc99f76bf055473c89a6175b58dac4dca88298f0dccef2697a50cac43.png" width="809"></a><figcaption>Select voting weight and submit all votes.</figcaption></figure>
 
 All votes are submitted in a single ballot. Casting a ballot currently costs 2 BSQ + mining fees.
 
@@ -158,7 +158,7 @@ Once the vote reveal phase is over, results are calculated and the next voting c
 
 You can see results of the last voting cycle in <code class="wiki-source-code" id="source-code-14">DAO</code> > <code class="wiki-source-code" id="source-code-15">Governance</code> > <code class="wiki-source-code" id="source-code-16">Vote Results</code>.
 
-<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/153abbc447ab34ed713dbdffb3324a59bfbf67ee82e28f190cddd58ddf4cc2cb.png"><img alt="Submit a generic proposal for DAO voting." decoding="async" height="708" loading="lazy" src="../../media/wiki/153abbc447ab34ed713dbdffb3324a59bfbf67ee82e28f190cddd58ddf4cc2cb.png" width="1196"></a><figcaption>Submit a generic proposal for DAO voting.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/153abbc447ab34ed713dbdffb3324a59bfbf67ee82e28f190cddd58ddf4cc2cb.png"><img alt="Submit a generic proposal for DAO voting." decoding="async" height="708" loading="lazy" src="../../media/wiki/153abbc447ab34ed713dbdffb3324a59bfbf67ee82e28f190cddd58ddf4cc2cb.png" width="1196"></a><figcaption>Submit a generic proposal for DAO voting.</figcaption></figure>
 <div>
 </div>
 
@@ -173,7 +173,7 @@ Hence [BSQ block explorers](https://explorer.bisq.network). Whenever you do a Bi
 
 Here’s a screenshot of the past few BSQ transactions that took place at the end of Cycle 23:
 
-<figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/f56b43d7ac309a65ad2a36b3327b6f5dde0298a9fa40a3724efca6bf7f5b6136.png"><img alt="A listing of Bisq DAO transactions on mempool.space." decoding="async" height="1946" loading="lazy" src="../../media/wiki/f56b43d7ac309a65ad2a36b3327b6f5dde0298a9fa40a3724efca6bf7f5b6136.png" width="2834"></a><figcaption>A listing of Bisq DAO transactions on mempool.space.<br><small>Full-size historical file recovered from the 14 October 2026 archive. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/f56b43d7ac309a65ad2a36b3327b6f5dde0298a9fa40a3724efca6bf7f5b6136.png"><img alt="A listing of Bisq DAO transactions on mempool.space." decoding="async" height="1946" loading="lazy" src="../../media/wiki/f56b43d7ac309a65ad2a36b3327b6f5dde0298a9fa40a3724efca6bf7f5b6136.png" width="2834"></a><figcaption>A listing of Bisq DAO transactions on mempool.space.</figcaption></figure>
 <div>
 </div>
 

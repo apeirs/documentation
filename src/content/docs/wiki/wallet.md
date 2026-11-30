@@ -55,7 +55,7 @@ If you navigate to the tab called Funds in the Bisq wallet you will notice that 
 <div class="wiki-template-expanded"><p>Bisq’s built-in bitcoin wallet is based on BIP-44. BTC segwit addresses have a <code class="wiki-source-code" id="tpl-261-source-code-1">m/44'/0'/1'</code> derivation path and legacy addresses have a <code class="wiki-source-code" id="tpl-261-source-code-2">m/44'/0'/0'</code> derivation path. BSQ wallets have a <code class="wiki-source-code" id="tpl-261-source-code-3">m/44'/142'/0'</code> derivation path.</p>
 <p>The same seed phrase is used for BTC and BSQ wallets.</p>
 <p><strong>Please do not try to send BSQ to a non-Bisq wallet, or to otherwise create your own BSQ transactions.</strong> The rules to form a valid BSQ transaction are rather complex, and even the slightest error can result in invalid BSQ. Bisq will NOT provide support for any such cases.</p>
-<p><small>Historical template from the 14 October 2026 archive · <a href="../../wiki-source/archive-templates/261.wiki.txt">source</a></small></p></div>
+</div>
 
 [Watch keys](../watch-keys/) can be used to see balance from an external wallet.
 
