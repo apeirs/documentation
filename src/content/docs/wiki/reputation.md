@@ -23,7 +23,7 @@ Reputation is a cornerstone of the security model in **[Bisq Easy](../bisq-easy/
 
 </aside>
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/bc9d43f3ea31feccaece81b71a83d09bae88a4c99c08bc11b6b5be24ff1ee3ea.png"><img alt="The 'Build reputation' screen in Bisq 2 (accessed via 'Reputation' on the left menu), showing the four methods available." decoding="async" height="2560" loading="lazy" src="../../media/wiki/bc9d43f3ea31feccaece81b71a83d09bae88a4c99c08bc11b6b5be24ff1ee3ea.png" width="4096"></a><figcaption>The 'Build reputation' screen in Bisq 2 (accessed via 'Reputation' on the left menu), showing the four methods available.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/bc9d43f3ea31feccaece81b71a83d09bae88a4c99c08bc11b6b5be24ff1ee3ea.png"><img alt="The 'Build reputation' screen in Bisq 2 (accessed via 'Reputation' on the left menu), showing the four methods available." decoding="async" height="2560" loading="lazy" src="../../media/wiki/bc9d43f3ea31feccaece81b71a83d09bae88a4c99c08bc11b6b5be24ff1ee3ea.png" width="4096"></a><figcaption>The 'Build reputation' screen in Bisq 2 (accessed via 'Reputation' on the left menu), showing the four methods available.</figcaption></figure>
 <p><br>
 </p>
 
@@ -48,8 +48,8 @@ Starting with **[Bisq 2](../bisq-2/) version 2.1.1**, several important rules li
 - **Minimum Score Setting Removed:** The previous option for buyers to set a specific minimum required reputation score for sellers (formerly defaulted to 30000) was removed in v2.1.1. The system now relies on the direct link between reputation and the allowed trade amount as a better way to handle risk.
 
 <figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/874ce21a59286f634d28b4917da11e9aa40fc159122654178590bbd7b18870da.png"><img alt="General Bisq Easy trade limits are 6 USD to 600 USD (or fiat equivalent). A seller's specific maximum offer size within this range depends on their reputation." decoding="async" height="1596" loading="lazy" src="../../media/wiki/874ce21a59286f634d28b4917da11e9aa40fc159122654178590bbd7b18870da.png" width="2136"></a><figcaption><p>General <a href="../bisq-easy/">Bisq Easy</a> trade limits are 6 USD to 600 USD (or fiat equivalent). A seller's specific maximum offer size within this range depends on their reputation.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/aba76dfb345273634505845f61e2f1cc7f91adac7962130de89e2398ad6ce590.png"><img alt="Previously, Bisq warned if trading below a set minimum score; this setting was removed in v2.1.1." decoding="async" height="1596" loading="lazy" src="../../media/wiki/aba76dfb345273634505845f61e2f1cc7f91adac7962130de89e2398ad6ce590.png" width="2136"></a><figcaption>Previously, Bisq warned if trading below a set minimum score; this setting was removed in v2.1.1.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/aba76dfb345273634505845f61e2f1cc7f91adac7962130de89e2398ad6ce590.png"><img alt="Previously, Bisq warned if trading below a set minimum score; this setting was removed in v2.1.1." decoding="async" height="1596" loading="lazy" src="../../media/wiki/aba76dfb345273634505845f61e2f1cc7f91adac7962130de89e2398ad6ce590.png" width="2136"></a><figcaption>Previously, Bisq warned if trading below a set minimum score; this setting was removed in v2.1.1.</figcaption></figure>
 <p><br>
 </p>
 
@@ -60,7 +60,7 @@ Starting with **[Bisq 2](../bisq-2/) version 2.1.1**, several important rules li
 
 To make reputation easy to compare quickly, [Bisq Easy](../bisq-easy/) displays scores using a simple **0 to 5 star system**.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png"><img alt="Historical star display. In v2.1.15, stars correspond to fixed score bands, while rank is relative to other scored users." decoding="async" height="598" loading="lazy" src="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png" width="1601"></a><figcaption>Historical star display. In v2.1.15, stars correspond to fixed score bands, while rank is relative to other scored users.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png"><img alt="Historical star display. In v2.1.15, stars correspond to fixed score bands, while rank is relative to other scored users." decoding="async" height="598" loading="lazy" src="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png" width="1601"></a><figcaption>Historical star display. In v2.1.15, stars correspond to fixed score bands, while rank is relative to other scored users.</figcaption></figure>
 
 - **How it Works (Fixed Score Bands):** In Bisq 2 v2.1.15, stars use fixed score bands: 0 below 1,200 points, then 0.5/1/1.5/2/2.5/3/3.5/4/4.5/5 stars at 1,200/5,000/15,000/20,000/25,000/30,000/35,000/40,000/60,000/100,000 points. The separate rank compares the profile with other scored users.
 - **Why Rank Changes:** Changes to the set of active users can affect relative rank. They do not move the fixed star-score thresholds in v2.1.15.
@@ -113,7 +113,7 @@ You permanently **burn** [BSQ](../introduction-to-the-dao/) tokens to gain reput
 - **Oracle Publishing:** Data about burned [BSQ](../introduction-to-the-dao/) is automatically published by the [oracle](../bisq-2-roles/).
 
 <figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/9a32933305126ddcb0b9f53b2d74b681c3b434bb9d707930f73b17315e38e130.png"><img alt="Burning BSQ in Bisq 1 requires your Bisq 2 Profile ID as the 'pre-image'." decoding="async" height="377" loading="lazy" src="../../media/wiki/9a32933305126ddcb0b9f53b2d74b681c3b434bb9d707930f73b17315e38e130.png" width="568"></a><figcaption><p>Burning <a href="../introduction-to-the-dao/">BSQ</a> in <a href="../bisq-1/">Bisq 1</a> requires your <a href="../bisq-2/">Bisq 2</a> Profile ID as the 'pre-image'.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 <p><br>
 </p>
 
@@ -142,7 +142,7 @@ You lock up [BSQ](../introduction-to-the-dao/) tokens for a set period (minimum 
 - **Oracle Publishing:** Data about bonded [BSQ](../introduction-to-the-dao/) is automatically published by the [oracle](../bisq-2-roles/).
 
 <figure class="wiki-source-image" id="source-image-6"><a href="../../media/wiki/6e8ca2d1433888fd629fda4cefbd424c457f469368701baf5034a6fe3f4f9679.png"><img alt="Bonding BSQ in Bisq 1 uses your Bisq 2 Profile ID as the 'salt'." decoding="async" height="386" loading="lazy" src="../../media/wiki/6e8ca2d1433888fd629fda4cefbd424c457f469368701baf5034a6fe3f4f9679.png" width="567"></a><figcaption><p>Bonding <a href="../introduction-to-the-dao/">BSQ</a> in <a href="../bisq-1/">Bisq 1</a> uses your <a href="../bisq-2/">Bisq 2</a> Profile ID as the 'salt'.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 <p><br>
 </p>
 
@@ -171,7 +171,7 @@ Leverage the history of your fiat accounts from [Bisq 1](../bisq-1/). The older 
 - **Limitation:** Account age alone is usually **not enough** for significant reputation; combine with other methods.
 
 <figure class="wiki-source-image" id="source-image-7"><a href="../../media/wiki/80e4d249850288f1032f7ebdb76bbab9c2ee2c7664a488783e836d4357904490.png"><img alt="Importing account age involves exporting proof from Bisq 1." decoding="async" height="427" loading="lazy" src="../../media/wiki/80e4d249850288f1032f7ebdb76bbab9c2ee2c7664a488783e836d4357904490.png" width="560"></a><figcaption><p>Importing account age involves exporting proof from <a href="../bisq-1/">Bisq 1</a>.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 <p><br>
 </p>
 
@@ -201,7 +201,7 @@ Leverage the history of fiat accounts that completed the older signing process i
 - **Limitation:** Signed account age alone may **not be enough** for higher reputation tiers; combine with other methods.
 
 <figure class="wiki-source-image" id="source-image-8"><a href="../../media/wiki/78698c9a25c9567a9d4149ae4b02fb46e383726530c4810e31ecd798b027a64d.png"><img alt="Importing signed account age involves exporting proof from a signed Bisq 1 account." decoding="async" height="399" loading="lazy" src="../../media/wiki/78698c9a25c9567a9d4149ae4b02fb46e383726530c4810e31ecd798b027a64d.png" width="565"></a><figcaption><p>Importing signed account age involves exporting proof from a signed <a href="../bisq-1/">Bisq 1</a> account.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 <p><br>
 </p>
 
@@ -215,9 +215,9 @@ Deciding how much [BSQ](../introduction-to-the-dao/) to burn or bond can be comp
 Find this tool within the **\`Reputation\`** section (accessible from the main left-hand menu). It helps visualize the immediate score increase and the potential score after the first year\'s doubling effect (for BSQ methods) or based on account age.
 
 <figure class="wiki-source-image" id="source-image-9"><a href="../../media/wiki/be25fd666501baad767340bb00772d8ba76d6ccb6fc5ff59e3045b1af3419f43.png"><img alt="Simulating the reputation gained from burning BSQ." decoding="async" height="1348" loading="lazy" src="../../media/wiki/be25fd666501baad767340bb00772d8ba76d6ccb6fc5ff59e3045b1af3419f43.png" width="1924"></a><figcaption><p>Simulating the reputation gained from burning <a href="../introduction-to-the-dao/">BSQ</a>.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 <figure class="wiki-source-image" id="source-image-10"><a href="../../media/wiki/6dbd80620dc007b503fea291e4c92125c216b1045dadea66df2fc5da4c5156b4.png"><img alt="Simulating the reputation gained from bonding BSQ." decoding="async" height="1348" loading="lazy" src="../../media/wiki/6dbd80620dc007b503fea291e4c92125c216b1045dadea66df2fc5da4c5156b4.png" width="1912"></a><figcaption><p>Simulating the reputation gained from bonding <a href="../introduction-to-the-dao/">BSQ</a>.</p>
-<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+</figcaption></figure>
 <p><br>
 </p>
 

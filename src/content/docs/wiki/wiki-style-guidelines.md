@@ -101,7 +101,7 @@ Please try to use the following conventions where appropriate:
 
 It would be extra nice (but not required) to use the following conventions for **marking** images:
 
-- Use <span class="wiki-link-gap">this arrow <small>[unrecovered article: images/9/99/Arrow-screenshot.png]</small></span>
+- Use <a href="../../media/wiki/f8fee4411f67f16a31ddd69712275e9ecdf1356a32aeccb3d9ddbb87f924c575.png">this arrow</a>
 - Make any markup 6px wide in the <code class="wiki-source-code" id="source-code-8">#ff0000</code> color
 
 <span class="wiki-legacy-anchor" id="Use_admonition_blocks_for_stand-out_warnings_and_notes" aria-hidden="true">

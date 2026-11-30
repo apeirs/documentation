@@ -49,7 +49,7 @@ The maximum trade time is 1 day. Generally, Faster Payments will be completed wi
 
 ## What is the maximum limit for BTC in a Faster Payments trade? {#what-is-the-maximum-limit-for-btc-in-a-faster-payments-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Faster_Payments_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -161,6 +161,6 @@ If a dispute arises, the mediator may ask the buyer to provide information provi
 
 Similarly, the mediator may request the seller to furnish evidence verifying their account details are accurate, or in the case of the BTC Buyer making a payment late, or of the incorrect amount.
 
-For further details, please refer to <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For further details, please refer to <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

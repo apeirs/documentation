@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { additionalArticles } from "./additional-articles.mjs";
 
-const navigation = JSON.parse(readFileSync("migration/nav-groups.json", "utf8"));
+const navigation = JSON.parse(readFileSync("src/data/article-groups.json", "utf8"));
 const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 34, 9];
 
 // The approved handoff lists are authoritative; no product classification is inferred.
@@ -47,7 +47,7 @@ if (placementByTitle.size !== 209 + additionalArticles.length) throw new Error("
 
 /** Load original and separately verified additional article metadata. */
 export function loadIntegration() {
-  const articles = JSON.parse(readFileSync("migration/articles.json", "utf8")).items;
+  const articles = JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items;
   if (articles.length !== 209 || new Set(articles.map((a) => a.slug)).size !== 209) throw new Error("Expected all 209 original wiki articles.");
   return [...articles, ...additionalArticles].map((article) => {
     if (article.route !== `/wiki/${article.slug}/`) throw new Error(`Unexpected original route: ${article.title}`);
