@@ -48,7 +48,7 @@ The maximum trade time is 1 day. Generally IMPS transfers are instant.
 
 ## What is the maximum BTC limit for an IMPS trade? {#what-is-the-maximum-btc-limit-for-an-imps-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_IMPS_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -159,7 +159,7 @@ Please note some banks have different limits for their customers.
 
 ## Are there any limits for me to be aware of when using my IMPS account? {#are-there-any-limits-for-me-to-be-aware-of-when-using-my-imps-account}
 
-Maximum of 200,000 INR can be sent per transaction.
+NPCI raised the IMPS per-transaction ceiling to 500,000 INR for channels other than SMS and IVR. Your bank can apply its own available limit; check it before accepting an offer.
 
 Maximum of 1,000,000 INR can be sent per day.
 
@@ -183,6 +183,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

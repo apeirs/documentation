@@ -30,7 +30,7 @@ The payment methods vary in chargeback risk, regional availability, transaction 
 
 We welcome suggestions for new payment methods on Bisq, especially for those that enable new markets. Documentation on the criteria and process for adding new payment methods is [forthcoming](https://github.com/bisq-network/bisq-docs/issues/172). For now, feel free to make suggestions by reaching out on [Keybase](https://keybase.io/team/bisq).
 
-Below is a list of fiat payment methods Bisq currently supports.
+Below is a list of fiat payment methods Bisq currently supports. The BTC amounts in this source table are historical reference figures, not a universal allowance for a current account. Bisq 1 v1.10.11 calculates method and account limits from protocol/DAO parameters and clamps its maximum at 0.25 BTC; confirm the amount shown by the client.
 
 *Note: The maximum trade sizes listed below are not available for most newly-created payment accounts. Please refer to [Account signing](https://bisq.wiki/Account_signing) for details on how to enable larger trade sizes for your payment accounts.*
 
@@ -63,7 +63,7 @@ Below is a list of fiat payment methods Bisq currently supports.
 | Western Union | Global | 4 days | 0.50 BTC | |
 | Zelle | USA | 4 days | 0.25 BTC | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
 |-
 ! Payment Method !! Region !! Trading Period !! Per-Trade Limit !! Notes
 |-
@@ -99,7 +99,7 @@ Below is a list of fiat payment methods Bisq currently supports.
 | Western Union || Global || 4 days  || 0.50 BTC || &#10;|-
 | Zelle || USA || 4 days  || 0.25 BTC || &#10;|}</code></pre></details>
 
-<code class="wiki-source-code" id="source-code-1">\*</code> These payment methods do not need to be signed to lift the 0.01 BTC buying limit (see [account signing](https://bisq.wiki/Account_signing) for more details).
+<code class="wiki-source-code" id="source-code-1">\*</code> These payment methods do not need to be signed to lift the {{MaxTradeSizeUnsigned}} buying limit (see [account signing](https://bisq.wiki/Account_signing) for more details).
 
 <span class="wiki-legacy-anchor" id="Payment_method_guides" aria-hidden="true">
 </span>
@@ -108,10 +108,10 @@ Below is a list of fiat payment methods Bisq currently supports.
 
 <div>
 <li>
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png"><img alt="EUR payment methods overview." decoding="async" height="1958" loading="lazy" src="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png" width="1046"></a><figcaption>EUR payment methods overview.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png"><img alt="EUR payment methods overview." decoding="async" height="1958" loading="lazy" src="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png" width="1046"></a><figcaption>EUR payment methods overview.</figcaption></figure>
 </li>
 <li>
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png"><img alt="USD payment methods overview." decoding="async" height="1956" loading="lazy" src="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png" width="1046"></a><figcaption>USD payment methods overview.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png"><img alt="USD payment methods overview." decoding="async" height="1956" loading="lazy" src="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png" width="1046"></a><figcaption>USD payment methods overview.</figcaption></figure>
 </li>
 </div>
 <div>
@@ -122,7 +122,7 @@ Below is a list of fiat payment methods Bisq currently supports.
 
 ## Altcoin payment methods {#altcoin-payment-methods}
 
-Bisq also supports a [variety](https://bisq.network/markets/) of cryptocurrencies for buying and selling bitcoin, like <span class="wiki-link-gap">XMR <small>[unrecovered article: XMR]</small></span>, <span class="wiki-link-gap">ETH <small>[unrecovered article: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unrecovered article: ZEC]</small></span>, <span class="wiki-link-gap">L-BTC <small>[unrecovered article: L-BTC]</small></span> or <span class="wiki-link-gap">LTC <small>[unrecovered article: LTC]</small></span>.
+Bisq also supports a [variety](https://bisq.network/markets/) of cryptocurrencies for buying and selling bitcoin, like <a href="../trading-monero/">XMR</a>, <span class="wiki-link-gap">ETH <small>[unresolved link: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unresolved link: ZEC]</small></span>, <a href="../trading-l-btc/">L-BTC</a> or <span class="wiki-link-gap">LTC <small>[unresolved link: LTC]</small></span>.
 
 Because altcoin transfers are irreversible and relatively quick, altcoin trades can be up to 2 BTC in size right away (no need to wait for account aging or account signing).
 
@@ -131,7 +131,7 @@ Because altcoin transfers are irreversible and relatively quick, altcoin trades 
 | Altcoins | 1 day | 2.00 BTC |
 | Altcoins Instant | 1 hour | 2.00 BTC |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Payment Method !! Trading Period !! Per-Trade Limit
 |-

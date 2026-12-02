@@ -37,7 +37,7 @@ This means that all payment accounts that deal in currencies not listed above do
 
 ## Account aging {#account-aging}
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/25f04503efcdd64391a303b87743e84351e627547fcb43c334cba05a65f70e1b.png"><img alt="See account age in the offer book." decoding="async" height="341" loading="lazy" src="../../media/wiki/25f04503efcdd64391a303b87743e84351e627547fcb43c334cba05a65f70e1b.png" width="800"></a><figcaption>See account age in the offer book.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/e440c3faab16325d2eeda99b9b50b6e88cded41b61a3477a1e9d1e18b564f2ff.png"><img alt="See account age in the offer book." decoding="async" height="1168" loading="lazy" src="../../media/wiki/e440c3faab16325d2eeda99b9b50b6e88cded41b61a3477a1e9d1e18b564f2ff.png" width="2740"></a><figcaption>See account age in the offer book.</figcaption></figure>
 
 Account age is no longer used to determine trade size limits for most payment methods. It is still measured, however, and you can see a payment account\'s age in the offer book before taking an offer, but we caution against using it as a measure of integrity. Older accounts are not *necessarily* safer.
 
@@ -52,29 +52,29 @@ If you\'re interested, details on the <code class="wiki-source-code" id="source-
 
 ## Account signing {#account-signing}
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png"><img alt="A graphical overview of account signing." decoding="async" height="2150" loading="lazy" src="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png" width="854"></a><figcaption>A graphical overview of account signing.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png"><img alt="A graphical overview of account signing." decoding="async" height="2150" loading="lazy" src="../../media/wiki/1be765ad80e6dae205db776fcb67830b4135a48c2a6f5ff73dee0802ea36220b.png" width="854"></a><figcaption>A graphical overview of account signing.</figcaption></figure>
 
-Account signing limits *buying* limits of risky fiat payment methods to <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> until the trader has bought bitcoin from a seller with a signed payment account, and then gradually phases in full buying limits. Selling limits are unaffected.
+Account signing limits *buying* limits of risky fiat payment methods to {{MaxTradeSizeUnsigned}} until the trader has bought bitcoin from a seller with a signed payment account, and then gradually phases in full buying limits. Selling limits are unaffected.
 
 In a nutshell, this is how it works:
 
 - Payment account is created in Bisq for risky payment method
-  - Buying is limited to <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> BTC per trade until account is signed (see how [below](../account-limits/#how-to-get-an-account-signed))
+  - Buying is limited to {{MaxTradeSizeUnsigned}} per trade until account is signed (see how [below](../account-limits/#how-to-get-an-account-signed))
 - 30 days after signing, buying limits are increased to 50% of maximum
 - 60 days after signing, maximum trade size is allowed
 
-Let\'s see how this works in practice by looking at an example. SEPA has a maximum trade size of 0.0624 BTC, and it requires account signing in order for to enable full trade limits.
+Let\'s see how this works in practice by looking at an example. SEPA has a maximum trade size of {{MaxTradeSizeBisq1}}, and it requires account signing in order for to enable full trade limits.
 
-First let\'s observe what happens if a new SEPA account is never signed. Notice how buying limits never increase beyond <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span>, but selling 0.0624 BTC is allowed from day 0.
+First let\'s observe what happens if a new SEPA account is never signed. Notice how buying limits never increase beyond {{MaxTradeSizeUnsigned}}, but selling {{MaxTradeSizeBisq1}} is allowed from day 0.
 
 | Time Since Creating SEPA Payment Account (Never Signed) | Maximum Trade Size (Buy) | Maximum Trade Size (Sell) |
 | --- | --- | --- |
-| Day 0 | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
-| Day 30 | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
-| Day 60 | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
-| Day 90 | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
+| Day 0 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 30 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 60 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 90 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Time Since Creating SEPA Payment Account (Never Signed)
 ! Maximum Trade Size (Buy) &#10;! Maximum Trade Size (Sell) &#10;|-
 | Day 0 &#10;| {{MaxTradeSizeUnsigned}} &#10;| 0.0624 BTC &#10;|-
@@ -82,16 +82,16 @@ First let\'s observe what happens if a new SEPA account is never signed. Notice 
 | Day 60 &#10;| {{MaxTradeSizeUnsigned}} &#10;| 0.0624 BTC &#10;|-
 | Day 90 &#10;| {{MaxTradeSizeUnsigned}} &#10;| 0.0624 BTC &#10;|}</code></pre></details>
 
-If that SEPA account manages to get signed on the same day it\'s created, it will see its <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> limit increased on Day 30. Selling limits are unaffected.
+If that SEPA account manages to get signed on the same day it\'s created, it will see its {{MaxTradeSizeUnsigned}} limit increased on Day 30. Selling limits are unaffected.
 
 | Time Since Creating SEPA Payment Account | Maximum Trade Size (Buy) | Maximum Trade Size (Sell) |
 | --- | --- | --- |
-| Day 0 - Account Signed | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
-| Day 30 | 0.03125 BTC | 0.0624 BTC |
-| Day 60 | 0.0624 BTC | 0.0624 BTC |
-| Day 90 | 0.0624 BTC | 0.0624 BTC |
+| Day 0 - Account Signed | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 30 | {{MaxTradeSizeBisq1Half}} | {{MaxTradeSizeBisq1}} |
+| Day 60 | {{MaxTradeSizeBisq1}} | {{MaxTradeSizeBisq1}} |
+| Day 90 | {{MaxTradeSizeBisq1}} | {{MaxTradeSizeBisq1}} |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Time Since Creating SEPA Payment Account &#10;! Maximum Trade Size (Buy) &#10;! Maximum Trade Size (Sell) &#10;|-
 | Day 0 - Account Signed &#10;| {{MaxTradeSizeUnsigned}} &#10;| 0.0624 BTC &#10;|-
 | Day 30 &#10;| 0.03125 BTC &#10;| 0.0624 BTC &#10;|-
@@ -102,12 +102,12 @@ But if that SEPA account isn\'t signed until Day 30, it won\'t see its limits li
 
 | Time Since Creating SEPA Payment Account | Maximum Trade Size (Buy) | Maximum Trade Size (Sell) |
 | --- | --- | --- |
-| Day 0 | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
-| Day 30 - Account Signed | <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> | 0.0624 BTC |
-| Day 60 | 0.0325 BTC | 0.0624 BTC |
-| Day 90 | 0.0624 BTC | 0.0624 BTC |
+| Day 0 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 30 - Account Signed | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 60 | {{MaxTradeSizeBisq1Half}} | {{MaxTradeSizeBisq1}} |
+| Day 90 | {{MaxTradeSizeBisq1}} | {{MaxTradeSizeBisq1}} |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Time Since Creating SEPA Payment Account &#10;! Maximum Trade Size (Buy) &#10;! Maximum Trade Size (Sell) &#10;|-
 | Day 0 &#10;| {{MaxTradeSizeUnsigned}} &#10;| 0.0624 BTC &#10;|-
 | Day 30 - Account Signed &#10;| {{MaxTradeSizeUnsigned}}
@@ -120,7 +120,7 @@ But if that SEPA account isn\'t signed until Day 30, it won\'t see its limits li
 
 ### How to get an account signed {#how-to-get-an-account-signed}
 
-Payment accounts that require signing cannot buy more than <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> until 30 days *after* they are signed. Accounts can be signed with the following two methods.
+Payment accounts that require signing cannot buy more than {{MaxTradeSizeUnsigned}} until 30 days *after* they are signed. Accounts can be signed with the following two methods.
 
 <span class="wiki-legacy-anchor" id="Buying_BTC" aria-hidden="true">
 </span>
@@ -129,7 +129,7 @@ Payment accounts that require signing cannot buy more than <span class="wiki-tem
 
 To sign your account you have to buy BTC following these requirements:
 
-- trade amount is greater than or equal to <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MinTradeSizeToBeSigned]</strong> <code>{{MinTradeSizeToBeSigned}}</code></span> BTC and lesser than or equal to <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span>
+- trade amount is greater than or equal to {{MinTradeSizeToBeSigned}} BTC and lesser than or equal to {{MaxTradeSizeUnsigned}}
 - offer must be in a market that requires signing (USD, EUR, CAD, GBP, AUD, BRL)
 - seller\'s account must have been signed for over 30 days at the time of the signing trade
 
@@ -137,15 +137,15 @@ Through taking an offer you can make sure that the offer fulfills the requiremen
 
 The Bisq interface makes it easy to determine if an offer can help you get signed: simply **look for buy offers with a check mark badge**:
 
-<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png"><img alt="Top offer won't get you signed. Bottom offer will get you signed." decoding="async" height="88" loading="lazy" src="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png" width="904"></a><figcaption>Top offer won't get you signed. Bottom offer will get you signed.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-3"><a href="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png"><img alt="Top offer won't get you signed. Bottom offer will get you signed." decoding="async" height="88" loading="lazy" src="../../media/wiki/be63e50c9318adf644108e184bd7c0f9b62ce6670037ae1b39a6b9df7ef0fb29.png" width="904"></a><figcaption>Top offer won't get you signed. Bottom offer will get you signed.</figcaption></figure>
 <div>
 </div>
 
-In the image above, the offer on top does not have a check mark, but the offer on the bottom does. And it\'s a valid size (i.e., between <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MinTradeSizeToBeSigned]</strong> <code>{{MinTradeSizeToBeSigned}}</code></span> BTC and <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span>), so taking that offer and successfully completing the trade will result in a signed account.
+In the image above, the offer on top does not have a check mark, but the offer on the bottom does. And it\'s a valid size (i.e., between {{MinTradeSizeToBeSigned}} BTC and {{MaxTradeSizeUnsigned}}), so taking that offer and successfully completing the trade will result in a signed account.
 
 You can see your payment account\'s limits and signing status at <code class="wiki-source-code" id="source-code-2">Accounts</code> > <code class="wiki-source-code" id="source-code-3">National Currency Accounts</code>. Pick an account and look toward the bottom:
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png"><img alt="Where to see your payment account's limits and signing status." decoding="async" height="93" loading="lazy" src="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png" width="611"></a><figcaption>Where to see your payment account's limits and signing status.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png"><img alt="Where to see your payment account's limits and signing status." decoding="async" height="93" loading="lazy" src="../../media/wiki/2dfd8690c9302008f5ee6b2738b1150f373b145fe67663822d018d669f4f7cc0.png" width="611"></a><figcaption>Where to see your payment account's limits and signing status.</figcaption></figure>
 <div>
 </div>
 
@@ -158,7 +158,7 @@ Once you have a signed and fully matured payment account, any new payment accoun
 
 Payment account types that don\'t require your full name cannot be self-signed (e.g. Revolut, which only requires an email address) and they cannot self-sign other payment accounts.
 
-Self-signed accounts are immediately signed, but limits are not immediately lifted. This is because they have an age of 0 days, so 30 days must pass for the <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeUnsigned]</strong> <code>{{MaxTradeSizeUnsigned}}</code></span> limit to be lifted, and another 30 days must pass for full trading ability to take effect (see tables above).
+Self-signed accounts are immediately signed, but limits are not immediately lifted. This is because they have an age of 0 days, so 30 days must pass for the {{MaxTradeSizeUnsigned}} limit to be lifted, and another 30 days must pass for full trading ability to take effect (see tables above).
 
 <span class="wiki-legacy-anchor" id="Backing_up_and_restoring_payment_accounts" aria-hidden="true">
 </span>
@@ -176,7 +176,7 @@ To reduce trades into arbitration for new users unfamiliar with Bisq, new users 
 
 To access this limit go to Settings > Preferences
 
-<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png"><img alt="Trade limit setting in Bisq that can opted out of or changed at any time" decoding="async" height="109" loading="lazy" src="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png" width="550"></a><figcaption>Trade limit setting in Bisq that can opted out of or changed at any time<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-5"><a href="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png"><img alt="Trade limit setting in Bisq that can opted out of or changed at any time" decoding="async" height="109" loading="lazy" src="../../media/wiki/e038ab3456091cd92c043d43c5dee7aaacbe4edaf5f5a6d20d58bc7c3252ae4e.png" width="550"></a><figcaption>Trade limit setting in Bisq that can opted out of or changed at any time</figcaption></figure>
 
 Shown above is the trade limit setting in Bisq that can opted out of or edited higher or lower at any time.
 
@@ -188,7 +188,7 @@ If you opt of of this limit you will be given a pop up message informing you.\..
 
 Trading limits are set to reduce risk of costly disputes and losing funds for new users. Raise trading limits at your own risk. Every trader has their own pace, but it\'s recommended to complete at least 5 trades before raising trade limits.
 
-By raising trading limits you acknowledge to be familiar with the basic use of Bisq, like [backing up your data](../backing-up-application-data/), <span class="wiki-link-gap">trading rules <small>[unrecovered article: rading rules]</small></span>, <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: Dispute resolution]</small></span>, [penalties](../table-of-penalties/) and [where to find support](../user-support/).
+By raising trading limits you acknowledge to be familiar with the basic use of Bisq, like [backing up your data](../backing-up-application-data/), <a href="../trading-rules/">trading rules</a>, <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>, [penalties](../table-of-penalties/) and [where to find support](../user-support/).
 
 </aside>
 
