@@ -7,25 +7,28 @@
   --bd-on-accent:#0b2310;
   --sl-color-text-accent:oklch(0.80 0.15 145);
   --sl-color-accent-low:oklch(0.27 0.05 145);
-  --sl-color-bg:oklch(0.175 0.005 150);
-  --sl-color-bg-nav:oklch(0.175 0.005 150);
-  --sl-color-bg-sidebar:oklch(0.20 0.006 150);
-  --bd-raised:oklch(0.225 0.007 150);
-  --sl-color-bg-inline-code:oklch(0.245 0.007 150);
-  --sl-color-hairline-light:oklch(0.30 0.008 150);
-  --sl-color-hairline:oklch(0.40 0.01 150);
-  --bd-control-line:oklch(0.52 0.01 150);
-  --sl-color-white:oklch(0.935 0.006 145);
-  --sl-color-text:oklch(0.935 0.006 145);
-  --sl-color-gray-2:oklch(0.78 0.01 145);
-  --sl-color-gray-3:oklch(0.70 0.01 145);
-  /* Starlight's other greys, on the same green-tinted ramp (its defaults are blue-grey). */
-  --sl-color-gray-1:oklch(0.88 0.008 145);
-  --sl-color-gray-4:oklch(0.52 0.01 150);
-  --sl-color-gray-5:oklch(0.36 0.009 150);
-  --sl-color-gray-6:oklch(0.255 0.008 150);
-  --sl-color-gray-7:oklch(0.215 0.007 150);
-  --sl-color-black:oklch(0.175 0.005 150);
+  /* Dark ground: bisq.network's neutral #151515 and a neutral grey ramp (chroma 0); green is kept for
+     the accent, links, the primary action and the reader's place. */
+  --sl-color-bg:oklch(0.196 0 0);
+  --sl-color-bg-nav:oklch(0.196 0 0);
+  --sl-color-bg-sidebar:oklch(0.222 0 0);
+  --bd-raised:oklch(0.239 0 0);
+  --sl-color-bg-inline-code:oklch(0.269 0 0);
+  --sl-color-hairline-light:oklch(0.293 0 0);
+  --sl-color-hairline:oklch(0.40 0 0);
+  /* Field and button borders: 0.53, not 0.52, keeps them at 3:1 on raised surfaces on this ground. */
+  --bd-control-line:oklch(0.53 0 0);
+  --sl-color-white:oklch(0.964 0 0);
+  --sl-color-text:oklch(0.964 0 0);
+  --sl-color-gray-2:oklch(0.78 0 0);
+  --sl-color-gray-3:oklch(0.70 0 0);
+  /* Starlight's other greys, on the same neutral ramp (its defaults are blue-grey). */
+  --sl-color-gray-1:oklch(0.88 0 0);
+  --sl-color-gray-4:oklch(0.52 0 0);
+  --sl-color-gray-5:oklch(0.36 0 0);
+  --sl-color-gray-6:oklch(0.255 0 0);
+  --sl-color-gray-7:oklch(0.215 0 0);
+  --sl-color-black:oklch(0.196 0 0);
   --bd-warn-bg:oklch(0.26 0.04 75);
   --bd-warn-ink:oklch(0.86 0.11 85);
   --bd-warn-line:oklch(0.52 0.09 75);
