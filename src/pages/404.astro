@@ -27,7 +27,7 @@ const urgent = urgentTasks();
       <button class="not-found-field" type="button" data-docs-search="" data-not-found-search aria-haspopup="dialog" hidden>
         <Icon name="search" size={18} /><span data-not-found-words>Search the documentation</span>
       </button>
-      <div class="not-found-try" data-search-controls hidden><span>Try</span>{tryQueries.map((query) => <button type="button" data-docs-search={query}>{query}</button>)}</div>
+      <div class="home-try not-found-try" data-search-controls hidden><span>Try</span>{tryQueries.map((query) => <button type="button" data-docs-search={query}>{query}</button>)}</div>
     </div>
     <section class="not-found-urgent" aria-labelledby="not-found-urgent">
       <h2 id="not-found-urgent">Something is wrong right now</h2>

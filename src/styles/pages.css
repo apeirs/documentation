@@ -69,7 +69,7 @@
   font-size: var(--bd-fs-ui);
 }
 :is(.directory-tools, .topic-tools, .pm-tools) input::placeholder { color: var(--sl-color-gray-3); }
-:is(.directory-products, .directory-letters, .pm-tools, .not-found-try) button {
+:is(.directory-products, .directory-letters, .pm-tools) button {
   display: inline-flex;
   align-items: center;
   gap: var(--bd-space-1);
@@ -87,7 +87,7 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-:is(.directory-products, .directory-letters, .pm-tools, .not-found-try) button:hover { border-color: var(--bd-control-line); color: var(--sl-color-white); }
+:is(.directory-products, .directory-letters, .pm-tools) button:hover { border-color: var(--bd-control-line); color: var(--sl-color-white); }
 :is(.directory-products, .directory-letters, .pm-tools) button[aria-pressed="true"] { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); color: var(--sl-color-white); }
 .directory-products [data-filter-count]:not(:empty)::before, .pm-tools .bd-count:not(:empty)::before { content: "· "; content: "· " / ""; }
 :is(.directory-products [data-filter-count], .pm-tools .bd-count) { color: var(--sl-color-gray-3); }
@@ -203,8 +203,9 @@
 .not-found-field { display: flex; align-items: center; gap: calc(2.5 * var(--bd-space-1)); width: min(100%, 26.25rem); min-height: 2.75rem; padding: 0 var(--bd-space-3); border: 1px solid var(--bd-control-line); border-radius: var(--bd-page-card); background: var(--bd-raised); color: var(--sl-color-gray-2); font-size: var(--bd-fs-ui); text-align: start; cursor: text; }
 .not-found-field:hover { color: var(--sl-color-white); }
 .not-found-field > svg { flex: none; color: var(--sl-color-text-accent); }
-.not-found-try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--bd-space-2); color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); }
-.not-found-try button { letter-spacing: 0; text-transform: none; }
+/* The Try suggestions are the home page's chips (.home-try, src/styles/custom.css), as the home boards
+   draw them, centred and wrapping here at every width. */
+.not-found .not-found-try { flex-wrap: wrap; justify-content: center; margin: 0; padding-block: 0; overflow: visible; }
 :is(.not-found-field, .not-found-try)[hidden] { display: none; }
 .not-found-urgent { display: grid; gap: var(--bd-space-3); width: 100%; text-align: start; }
 .not-found .not-found-urgent h2 { color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); font-weight: 400; letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }

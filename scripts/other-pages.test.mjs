@@ -104,6 +104,14 @@ test("topic pages list their articles from the data; long topics get a filter", 
   assert.match(readFileSync("src/components/SourceHistory.astro", "utf8"), /\{id\.startsWith\("browse\/"\) && !\["browse\/all", "browse\/payments", "browse\/payment-methods"\]\.includes\(id\) && <TopicArticles \/>\}/);
 });
 
+test("the 404 page: old-link box first, then search with the home page's Try chips, then the urgent tasks", () => {
+  const page = readFileSync("src/pages/404.astro", "utf8");
+  const order = ['class="not-found-intro"', 'class="not-found-saved"', 'class="not-found-field"', 'class="home-try not-found-try"', 'class="not-found-urgent"'].map((part) => page.indexOf(part));
+  assert.ok(order.every((at) => at > 0), "every part is there");
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.match(page, /tryQueries\.map/, "the same suggestions as the home page (src/data/shortcuts.mjs)");
+});
+
 test("the hub keeps the hooks its filter and PR 6's Flip use", () => {
   const hub = readFileSync("src/components/PaymentMethodsHub.astro", "utf8");
   for (const hook of ["data-pm-hub", 'id="pm-filter"', "data-pm-product=", 'class="pm-tiles"', "data-pm-tile", "data-pm-count", 'class="pm-letters"', "data-pm-empty"]) assert.ok(hub.includes(hook), hook);
