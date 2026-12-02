@@ -28,7 +28,7 @@ Why the hard security deposit requirement? Bisq never custodies your funds, and 
 
 ## Recommended amounts {#recommended-amounts}
 
-Bisq allows offer makers to choose a security deposit percentage: **minimum is 15%** of trade amount and **maximum is 50%** of trade amount (absolute minimum in Bisq 1 v1.10.11 is 0.0003 BTC). The offer taker must deposit the same amount as the offer maker.
+Bisq allows offer makers to choose a security deposit percentage: **minimum is 15%** of trade amount and **maximum is 50%** of trade amount (absolute minimum is 0.0003 BTC). The offer taker must deposit the same amount as the offer maker.
 
 When creating an offer, Bisq recommends a security deposit based on recent volatility of the asset being traded: **the higher the volatility, the higher the recommended security deposit**. Using the recommended amount helps prevent trades from becoming future trades where the BTC buyer only sends payment to settle the trade if the BTC price has not fallen enough to compensate for losing the security deposit.
 

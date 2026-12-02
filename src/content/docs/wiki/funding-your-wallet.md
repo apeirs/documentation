@@ -30,14 +30,14 @@ You can see the required deposits for an offer by clicking on the <code class="w
 
 ### For Buyers {#for-buyers}
 
-Buyers need to post a deposit of at least 15% of the trade amount, with an absolute minimum of 0.0003 BTC in Bisq 1 v1.10.11. The maximum possible deposit for a buyer is 50% of the trade amount. The offer maker sets this percentage when creating an offer.
+Buyers need to post a deposit of at least 15% of the trade amount, with an absolute minimum of 0.0003 BTC. The maximum possible deposit for a buyer is 50% of the trade amount. The offer maker sets this percentage when creating an offer.
 
 <span class="wiki-legacy-anchor" id="For_Sellers" aria-hidden="true">
 </span>
 
 ### For Sellers {#for-sellers}
 
-In Bisq 1 v1.10.11, the seller posts the same security-deposit percentage as the buyer, with an absolute minimum of 0.0003 BTC, in addition to 100% of the bitcoin being sold.
+The seller posts the same security-deposit percentage as the buyer, with an absolute minimum of 0.0003 BTC, in addition to 100% of the bitcoin being sold.
 
 <span class="wiki-legacy-anchor" id="Notes_for_Buyers_and_Sellers" aria-hidden="true">
 </span>
