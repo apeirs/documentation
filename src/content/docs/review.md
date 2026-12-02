@@ -25,6 +25,10 @@ Read an article alongside the current application and official sources. Please i
 
 A useful report names the product and version you checked, quotes the current sentence, gives the wording you would use, and links a supporting source or describes what you saw in the application. Never make a funded trade or an irreversible change, such as restoring a wallet, just to check an article.
 
+## Shared values
+
+Trade limits, fee rates and some longer passages appear in several articles, but are kept in one place. [Shared values](../shared-values/) lists each with the articles that use it and a link to change it.
+
 ## Which Bisq is this about?
 
 Article pages show a Bisq 1 or Bisq 2 label only where the article names that product in its title, a section heading or its migration grouping. An article without a label may concern either product, and a label does not mean that the instructions are current. The [browse page](../browse/all/) can filter articles by the product they name.
