@@ -94,6 +94,8 @@
 /* The menu for a page without Starlight's sidebar (a splash page), as Starlight's menu works. */
 .frame-menu-button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--sl-menu-button-size); height: var(--sl-menu-button-size); padding: 0; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-md); background: transparent; color: var(--sl-color-white); cursor: pointer; }
 .frame-menu-button:has(+ :popover-open) { background: var(--sl-color-bg-sidebar); }
+/* Its display above overrides Starlight's md:sl-hidden, so it hides itself from 800 px. */
+@media (min-width: 50rem) { .frame-menu-button { display: none; } }
 .frame-menu-button:has(+ :popover-open) .frame-menu-open, .frame-menu-button:not(:has(+ :popover-open)) .frame-menu-close { display: none; }
 .frame-menu-pane { position: fixed; inset: var(--sl-nav-height) 0 0; width: 100%; height: auto; margin: 0; padding: 0; border: 0; background: var(--sl-color-black); color: inherit; overflow-y: auto; }
 .frame-menu-content { display: flex; flex-direction: column; gap: var(--bd-space-4); min-height: 100%; padding: var(--bd-space-2) var(--sl-sidebar-pad-x) var(--bd-space-4); }
