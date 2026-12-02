@@ -38,10 +38,12 @@ test("values, inline and block entries and parameters render; mistakes are refus
 test("double braces inside code stay as they are", () => {
   const replace = (name) => `[${name}]`;
   assert.equal(replaceInHtml("<p>{{A}} <code>{{B}}</code> <pre><code>{{C}}</code></pre> {{D}}</p>", replace), "<p>[A] <code>{{B}}</code> <pre><code>{{C}}</code></pre> [D]</p>");
+  assert.equal(replaceInHtml('<img alt="{{A}} to {{B}}" src="x.png"><figcaption>{{A}}</figcaption>', replace), '<img alt="{{A}} to {{B}}" src="x.png"><figcaption>[A]</figcaption>');
   assert.equal(codeDepthChange('<code class="x">'), 1);
   assert.equal(codeDepthChange("</code>"), -1);
   const markdown = "A {{One}}.\n\n`{{Two}}` and <code>{{Three}}</code>\n\n```\n{{Four}}\n```\n\n<pre><code>{{Five}}\n{{Six}}</code></pre>\n\n| {{Seven|x}} |";
   assert.deepEqual(invocationsIn(markdown).map((item) => item.name), ["One", "Seven"]);
+  assert.deepEqual(invocationsIn('<img alt="{{Eight}}"> {{Nine}}').map((item) => item.name), ["Nine"]);
 });
 
 test("an article shows the value in text, tables and HTML, and code keeps the braces", async () => {
@@ -57,8 +59,8 @@ test("an article shows the value in text, tables and HTML, and code keeps the br
   ].join("\n"), path);
   assert.match(html, /Up to <span class="wiki-template-expanded">0\.0624 BTC<\/span> per trade/);
   assert.match(html, /<code[^>]*>\{\{MaxTradeSizeBisq1\}\}<\/code> or <code>\{\{MaxTradeSizeBisq1\}\}<\/code>/);
-  assert.match(html, /<td><span class="wiki-template-expanded">\.002 BTC<\/span><\/td>/);
-  assert.match(html, /Raw: <span class="wiki-template-expanded">the equivalent of 600 USD<\/span> <code>\{\{MaxBisqEasyTrade\}\}<\/code>/);
+  assert.match(html, /<td><span class="wiki-template-expanded">0\.002 BTC<\/span><\/td>/);
+  assert.match(html, /Raw: <span class="wiki-template-expanded">600 USD<\/span> <code>\{\{MaxBisqEasyTrade\}\}<\/code>/);
   await assert.rejects(renderArticle("Unknown {{NoSuchValue}}.", path), /NoSuchValue/);
 });
 
