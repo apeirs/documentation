@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { collectGuides, loadIntegration } from "./lib/documentation.mjs";
+import { containsGsap, firstLoadScripts } from "./lib/first-load-scripts.mjs";
 import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
 import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "./lib/recovered-link-aliases.mjs";
 import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
@@ -60,6 +62,29 @@ for (const [file, html] of documents) {
     }
   }
 }
+// GSAP loads only when a reader acts (loadGsap() and loadFlip() in src/scripts/motion.ts): no page
+// may run it, or fetch it through a static import, on load.
+const scriptOnLoad = firstLoadScripts((url) => {
+  const { pathname } = new URL(url);
+  const target = resolve(root, `.${decodeURIComponent(pathname.slice(base.length))}`);
+  if (!pathname.startsWith(`${base}/`) || !target.startsWith(root + sep)) return null;
+  try { return readFileSync(target, "utf8"); } catch { return null; }
+});
+const scriptProblems = new Map();
+let pagesWithScripts = 0;
+for (const [file, html] of documents) {
+  const page = file.slice(root.length + 1).split(sep).join("/");
+  const scripts = scriptOnLoad(html, `https://local.invalid${base}/${page.replace(/index\.html$/, "")}`);
+  if (scripts.length) pagesWithScripts += 1;
+  for (const { url, code } of scripts) {
+    const name = new URL(url).pathname + new URL(url).hash;
+    const problem = code === null ? `loads ${name}, which is not in the build`
+      : containsGsap(code) ? `loads GSAP up front in ${name}; get it with loadGsap() or loadFlip() from src/scripts/motion.ts when the reader acts` : null;
+    if (problem) scriptProblems.set(problem, [...scriptProblems.get(problem) ?? [], page]);
+  }
+}
+for (const [problem, pages] of scriptProblems) failures.push(`${pages.length} page(s), such as ${pages[0]}: ${problem}`);
+if (!pagesWithScripts) failures.push("no page loads any script, so the check for GSAP on load saw nothing");
 const migration = loadIntegration();
 const guides = collectGuides();
 const searchable = new Set(["index.html", ...guides.map((guide) => `${guide.route.slice(1)}index.html`)]);
@@ -97,4 +122,4 @@ for (const route of legacy) {
   }
 }
 if (failures.length) { console.error([...new Set(failures)].join("\n")); process.exitCode = 1; }
-else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments.`);
+else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments, and that no page loads GSAP up front.`);

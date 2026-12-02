@@ -92,12 +92,14 @@
   --bd-space-6: 2rem;
   --bd-space-7: 3rem;
   --bd-space-8: 4rem;
-  /* Motion: only transform and opacity move; 400 ms is the ceiling. */
+  /* Motion: only transform and opacity move; 400 ms is the ceiling. Things leave on the exit curve.
+     src/scripts/motion.ts gives scripts the same values (scripts/motion.test.mjs compares them). */
   --bd-dur-fast: 150ms;
   --bd-dur-base: 240ms;
   --bd-dur-slow: 400ms;
   --bd-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --bd-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --bd-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
   /* Radius and elevation. */
   --bd-radius-full: 999px;
   --bd-shadow-overlay: 0 4px 24px #0003;
