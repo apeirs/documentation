@@ -9,7 +9,9 @@
   --sl-color-accent:#25b135;
   --bd-accent-hover:#39c34a;
   --bd-on-accent:#0b2310;
-  --sl-color-text-accent:oklch(0.80 0.15 145);
+  /* Green text (links, kickers, section numbers): the design canvas's #52d360, 9.4:1 on the ground and at
+     least 7:1 on every dark surface. */
+  --sl-color-text-accent:#52d360;
   --sl-color-accent-low:oklch(0.27 0.05 145);
   /* Dark ground: bisq.network's neutral #151515 and a neutral grey ramp (chroma 0); green is kept for
      the accent, links, the primary action and the reader's place. */

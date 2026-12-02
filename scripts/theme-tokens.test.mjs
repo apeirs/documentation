@@ -207,7 +207,6 @@ test("no contrast falls below what each pair had before the light palette and sh
       ["sl-color-text", "sl-color-bg", 16.4], ["sl-color-text", "sl-color-bg-inline-code", 13.6],
       ["sl-color-gray-2", "sl-color-bg", 9.1], ["sl-color-gray-2", "sl-color-bg-inline-code", 7.5],
       ["sl-color-gray-3", "sl-color-bg", 6.8], ["sl-color-gray-3", "sl-color-bg-inline-code", 5.6],
-      ["sl-color-text-accent", "sl-color-bg", 10.3], ["sl-color-text-accent", "sl-color-bg-inline-code", 8.5],
       ["bd-on-accent", "sl-color-accent", 5.8], ["bd-warn-ink", "bd-warn-bg", 10.1], ["bd-note-ink", "bd-note-bg", 10.1],
       ["bd-control-line", "bd-raised", 3.1], ["bd-control-line", "sl-color-bg-sidebar", 3.2],
     ],
@@ -226,6 +225,13 @@ test("no contrast falls below what each pair had before the light palette and sh
       const ratio = contrast(t[ink], t[surface]);
       assert.ok(ratio >= floor, `${theme}: --${ink} on --${surface} is ${ratio.toFixed(2)}:1, below ${floor}:1`);
     }
+  }
+  // Dark green text is the design canvas's #52d360, chosen on purpose although the earlier #7bd77f was
+  // brighter (10.3:1 on the ground, now 9.4:1). Its floor is AAA's 7:1 on every surface it sits on.
+  assert.equal(dark["sl-color-text-accent"], "#52d360");
+  for (const surface of ["sl-color-bg", "sl-color-bg-sidebar", "bd-raised", "sl-color-bg-inline-code", "sl-color-gray-6", "sl-color-accent-low", "bd-hover-band"]) {
+    const ratio = contrast(dark["sl-color-text-accent"], dark[surface]);
+    assert.ok(ratio >= 7, `dark: --sl-color-text-accent on --${surface} is ${ratio.toFixed(2)}:1, below 7:1`);
   }
   // The design's figures for the light palette.
   assert.equal(contrast(light["sl-color-text"], light["sl-color-bg"]).toFixed(1), "16.2");
