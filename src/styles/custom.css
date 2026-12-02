@@ -673,6 +673,8 @@ body { font-size: var(--bd-fs-ui); }
   /* Used until PR 1's --bd-shadow-raised is there. */
   --bd-shadow-box: inset 0 1px 0 #ffffff0a, 0 14px 32px #0006;
   --bd-shadow-toast: 0 12px 32px #00000080;
+  /* The article title from 1152 px: the Article board's display size. */
+  --bd-fs-article-title: 3.5rem;
   /* The reading column is 720 px, as on the board. */
   --bd-measure-article: 45rem;
   /* 14 px in the title block, 28 px between it, the boxes and the first section, 40 px above a section
@@ -716,6 +718,9 @@ body { font-size: var(--bd-fs-ui); }
 .article-kicker a { color: var(--bd-ink-green); text-decoration: none; }
 .article-kicker a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 [data-article] #_top { max-width: var(--bd-measure-article); margin: var(--bd-gap-head) 0 0; font-weight: 300; line-height: 1.1; letter-spacing: 0.01em; text-wrap: wrap; }
+/* From 1152 px the title is the Article board's 56 px display size (light, 0.009em, 1.05 line height);
+   below, the --bd-fs-h1 token (30 px on phones). Either way the page has one title size. */
+@media (min-width: 72rem) { [data-article] #_top { font-size: var(--bd-fs-article-title); line-height: 1.05; letter-spacing: 0.009em; } }
 [data-article] .article-title-context { display: grid; gap: var(--bd-gap-head); max-width: var(--bd-measure-article); margin-top: var(--bd-gap-head); }
 [data-article] .article-meta-info { gap: var(--bd-space-2); }
 [data-article] .article-meta .docs-chip { padding: calc(var(--bd-space-1) - 1px) calc(var(--bd-space-2) + 1px); border: 1px solid var(--sl-color-hairline); background: none; color: var(--sl-color-gray-1); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-weight: 400; line-height: var(--bd-lh-xs); letter-spacing: 0.04em; text-transform: uppercase; }

@@ -22,17 +22,22 @@ export function hasOverview(body = "") {
  * How an article's sections are numbered. The contents list's top entries are Overview, then the
  * h2 sections; they are numbered when there are two or more of them and no deeper heading comes
  * before the first h2, so a number means the same section in the article and in the list.
- * Overview takes 01 only when the article has an opening to put under it; otherwise the list's
- * Overview entry (the title) has no number and the first h2 is 01.
- * headings: [{ depth }] in page order (Starlight's route headings); overview: hasOverview(body).
+ * Overview takes 01 only when the article has an opening to put under it and no section of its own
+ * called Overview (two Overview headings would read as a mistake); otherwise the list's Overview
+ * entry (the title) has no number and the first h2 is 01.
+ * headings: [{ depth, text }] in page order (Starlight's route headings); opening: hasOverview(body).
  * Returns { numbered, overview, count }: count is the number of numbered sections.
  */
-export function sectionNumbering(headings, overview) {
+export function sectionNumbering(headings, opening) {
+  const overview = opening && !headings.some((heading) => heading.depth === 2 && /^overview$/i.test(String(heading.text ?? "").trim()));
   const levels = headings.map((heading) => heading.depth).filter((depth) => depth >= 2);
   const count = (overview ? 1 : 0) + levels.filter((depth) => depth === 2).length;
   const numbered = count >= 2 && levels[0] === 2;
   return numbered ? { numbered, overview, count } : { numbered: false, overview: false, count: 0 };
 }
+
+/** The id of the Overview heading above an article's opening; no article heading uses it (a test checks). */
+export const OVERVIEW_ID = "article-overview";
 
 /** The numbering of a page from its Starlight route data; pages outside wiki/ are not numbered. */
 export function routeSectionNumbering({ entry, headings }) {

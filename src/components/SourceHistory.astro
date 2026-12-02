@@ -11,7 +11,7 @@ import notes from "../data/source-code-checks.json";
 import navigation from "../data/navigation.json";
 import { articlePageContent } from "../../scripts/lib/article-page.mjs";
 import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
-import { routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
+import { OVERVIEW_ID, routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
 const route = id ? `/${id}/` : "/";
@@ -60,8 +60,9 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
   </section>)}
 </aside>}
 {/* An article that opens with text before its first section shows that text as section 01,
-    Overview, as the contents list names it (scripts/lib/section-numbers.mjs). */}
-{numbering.overview && <h2 class="article-overview" data-pagefind-ignore>Overview</h2>}
+    Overview, as the contents list names it (scripts/lib/section-numbers.mjs). The heading is the
+    site's, not the article's: the file is unchanged and search does not index it. */}
+{numbering.overview && <h2 id={OVERVIEW_ID} class="article-overview" data-pagefind-ignore>Overview</h2>}
 {article && <>
   {topic && <span hidden data-pagefind-ignore data-pagefind-filter={`topic:${topic}`}></span>}
   {(products.length ? products : [{ label: "Product not stated" }]).map((product) => <span hidden data-pagefind-ignore data-pagefind-filter={`product:${product.label}`}></span>)}

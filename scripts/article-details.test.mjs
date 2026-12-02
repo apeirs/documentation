@@ -3,9 +3,9 @@
 // runs in the browser is checked by npm run design-check and the motion checks; these tests keep the
 // pieces wired as described.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { hasOverview, sectionNumbering } from "./lib/section-numbers.mjs";
+import { hasOverview, OVERVIEW_ID, sectionNumbering } from "./lib/section-numbers.mjs";
 
 const css = readFileSync("src/styles/custom.css", "utf8");
 const script = readFileSync("src/scripts/article-experience.ts", "utf8");
@@ -45,8 +45,19 @@ test("an article's opening is section 01, Overview, as the contents list names i
   assert.equal(hasOverview(opening("<!-- a comment --> &#10;")), false, "comments and entities are not text");
   assert.equal(hasOverview(opening("")), false, "the wiki's own contents box does not count");
   assert.equal(hasOverview("Text before\n<h2>A</h2>"), true, "an HTML heading ends the opening too");
-  // The heading above the opening, only when Overview is numbered.
-  const overviewHeading = history.indexOf('{numbering.overview && <h2 class="article-overview" data-pagefind-ignore>Overview</h2>}');
+  // An article with a section of its own called Overview keeps that one: no second Overview heading.
+  const own = [{ depth: 2, text: "Overview" }, { depth: 2, text: "Prerequisites" }];
+  assert.deepEqual(sectionNumbering(own, true), { numbered: true, overview: false, count: 2 });
+  assert.equal(sectionNumbering([{ depth: 2, text: "Problem" }, { depth: 2, text: " overview " }], true).overview, false);
+  // The heading's id is the site's own: no article heading or explicit anchor uses it, so it is unique.
+  const articles = [...JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items, ...JSON.parse(readFileSync("src/data/wiki-articles-historical.json", "utf8")).items];
+  assert.equal(OVERVIEW_ID, "article-overview");
+  assert.ok(articles.every((article) => article.headings.every((heading) => heading.anchor !== OVERVIEW_ID && heading.legacy_id !== OVERVIEW_ID)));
+  for (const file of readdirSync("src/content/docs/wiki")) assert.doesNotMatch(readFileSync(`src/content/docs/wiki/${file}`, "utf8"), /id="article-overview"|\{#article-overview\}/, file);
+  // The heading above the opening, only when Overview is numbered; rendered by the page, not stored in
+  // the article, and left out of search.
+  const overviewHeading = history.indexOf('{numbering.overview && <h2 id={OVERVIEW_ID} class="article-overview" data-pagefind-ignore>Overview</h2>}');
+  assert.notEqual(overviewHeading, -1);
   assert.ok(overviewHeading > history.indexOf("prominent-checks") && overviewHeading < history.indexOf("<Default>"), "after the boxes, right above the article");
   assert.match(css, /\.article-overview::before \{ content: "01"; content: "01" \/ ""; \}/);
   assert.match(css, /\[data-section-numbers="overview"\] \.wiki-recovered-article \{ counter-reset: bd-section 1; \}/, "then the first h2 is 02");

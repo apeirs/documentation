@@ -50,7 +50,10 @@ test("the title block is server-rendered: kicker, title, title row, meta row", (
   // Capitals and mono come from CSS, so the text reads normally.
   assert.match(css, /\.article-kicker \{[^}]*font-family: var\(--bd-font-meta, var\(--sl-font-system-mono\)\);[^}]*letter-spacing: 0\.08em; text-transform: uppercase; \}/);
   assert.match(css, /\.article-facts \{[^}]*font-family: var\(--bd-font-meta, var\(--sl-font-system-mono\)\);[^}]*letter-spacing: 0\.06em; text-transform: uppercase; \}/);
-  // The title stays on the seven-size scale (--bd-fs-h1 through h1's font size), set light.
+  // The title is the page's one display size: the Article board's 56 px from 1152 px, --bd-fs-h1 (h1's
+  // font size, 30 px on phones) below; light either way. Section headings stay on the scale (24 px).
   assert.match(css, /\[data-article\] #_top \{ max-width: var\(--bd-measure-article\); margin: var\(--bd-gap-head\) 0 0; font-weight: 300; line-height: 1\.1;/);
-  assert.doesNotMatch(css, /--bd-fs-title|--bd-fs-section/);
+  assert.match(css, /--bd-fs-article-title: 3\.5rem;/);
+  assert.match(css, /@media \(min-width: 72rem\) \{ \[data-article\] #_top \{ font-size: var\(--bd-fs-article-title\); line-height: 1\.05; letter-spacing: 0\.009em; \} \}/);
+  assert.doesNotMatch(css, /--bd-fs-section/);
 });
