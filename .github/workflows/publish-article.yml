@@ -1,0 +1,58 @@
+name: Publish an article from an issue
+
+# A documentation reviewer pastes an article into the "Publish an article" issue form
+# (.github/ISSUE_TEMPLATE/publish-article.yml). This workflow copies the text unchanged into a pull
+# request from branch publish-patch-issue-<number>: one commit with the article file and its entry in
+# src/data/new-articles.json (scripts/lib/publish-article.mjs says what it adds). Editing the issue
+# updates the pull request. Merging is publish-article-merge.yml's job, after a reviewer approves.
+#
+# Only issues whose title starts with the form's "Publish article: " run the job, and only the
+# users on the /src/content/docs/wiki/ line of .github/CODEOWNERS get a pull request; anyone else
+# gets one comment pointing to "Propose a new article". That list only cuts noise: main's rules
+# require a documentation reviewer's approval and a green `check` before anything merges.
+#
+# Pull requests and commits made with GITHUB_TOKEN start no workflows, except that `check`
+# (check.yml, pull_request) waits on the pull request until someone with write access clicks
+# "Approve workflows to run". label-pr.yml does not run, so the label is added here.
+#
+# Security: the job checks out main and runs main's scripts only. There is no shell step; the
+# script reads the issue through the API, never through `${{ }}` expressions.
+#
+# The branch name has "-patch-" in it on purpose. The "All branches" ruleset accepts changes only
+# through pull requests, which would refuse the bot's commits, and excludes *-patch-* so that GitHub's
+# web editor can commit its <login>-patch-<n> branches. The bot's branch falls under the same
+# exclusion; main's rules stay as they are. Without a slash: a ruleset's * does not match one.
+#
+# Repository setting this needs (Settings → Actions → General): "Allow GitHub Actions to create
+# and approve pull requests" on. This workflow opens the pull request; neither workflow approves.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+
+# One run per issue at a time; an edit made during a run is handled by the next run, which reads
+# the issue as it is then.
+concurrency:
+  group: publish-article-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: startsWith(github.event.issue.title, 'Publish article:')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { publishFromIssue } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/lib/publish-article-github.mjs`);
+            await publishFromIssue({ github, context, core, root: process.env.GITHUB_WORKSPACE });

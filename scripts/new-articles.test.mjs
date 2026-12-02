@@ -25,9 +25,14 @@ test("new articles get product labels from their title and headings", () => {
   const product = (headings) => productEvidence({ title: "A guide", headings: headings.map((text) => ({ text })) });
   assert.deepEqual(product(["Trading on Bisq 1"]), [{ label: "Bisq 1", basis: "Named in section headings" }]);
   assert.deepEqual(product(["Risks"]), []);
-  for (const article of newArticles) assert.ok(Array.isArray(article.headings) && article.headings.length > 0, `${article.slug} has headings`);
+  // Any listed article may be short and have no headings (an article published from an issue, say);
+  // the model article shows that headings are read from the file.
+  for (const article of newArticles) assert.ok(Array.isArray(article.headings), `${article.slug} has a headings list`);
   const stablecoins = newArticles.find((article) => article.slug === "stablecoin-payment-methods");
-  if (stablecoins) assert.deepEqual(productEvidence(stablecoins).map((entry) => entry.label), ["Bisq 1"]);
+  if (stablecoins) {
+    assert.ok(stablecoins.headings.length > 0);
+    assert.deepEqual(productEvidence(stablecoins).map((entry) => entry.label), ["Bisq 1"]);
+  }
 });
 
 test("new articles are checked against their files and the sidebar", () => {

@@ -1,0 +1,57 @@
+name: Publish an article (documentation reviewers)
+description: For the documentation reviewers. Paste a finished new article; a pull request publishes it once you approve it.
+title: "Publish article: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For the documentation reviewers. Everyone else, please use
+        [Propose a new article](https://github.com/bisq-network/documentation/issues/new?template=new-article.yml).
+
+        **Issues are public and stay visible.** Never include wallet seeds, private keys,
+        payment details or private trade conversations.
+
+        A bot copies the article into a pull request unchanged. It adds only the title and description
+        at the top, a `{#id}` on each heading that has none, and the entry in the list of new articles.
+        On the pull request, click **Approve workflows to run** and approve it, in either order: it then
+        merges itself once `check` passes, and the article is live a few minutes later.
+        To change the text, edit this issue.
+  - type: input
+    id: article-title
+    attributes:
+      label: Article title
+      description: What the article is called in the sidebar. Its address is made from it, for example /wiki/stablecoin-payment-methods/.
+      placeholder: "Stablecoin payment methods"
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Where in the sidebar it goes. New articles go at the end of the section.
+      options:
+        - Get started
+        - Trading
+        - Wallet, backup and recovery
+        - Disputes and support
+        - Troubleshooting
+        - Advanced setup
+        - DAO and BSQ
+        - Contributing
+        - Reference
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: One sentence for search results and link previews.
+    validations:
+      required: true
+  - type: textarea
+    id: article
+    attributes:
+      label: Article text
+      description: The article in Markdown, without the lines between --- at the top. Start each section with `## Heading`; a `{#id}` after a heading is kept. Link to other articles with `../<name>/`.
+    validations:
+      required: true

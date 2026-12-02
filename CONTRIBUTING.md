@@ -15,7 +15,7 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 | Who | Does what |
 | --- | --- |
 | Anyone with a GitHub account | Reports problems, proposes wording changes and new articles. |
-| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor) and [pazza83](https://github.com/pazza83) (team `documentation-reviewers`) | Review and approve changes to the articles. Nobody approves their own change (GitHub does not allow it), so a change by one reviewer is approved by the other. |
+| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor) and [pazza83](https://github.com/pazza83) (team `documentation-reviewers`) | Review and approve changes to the articles. Nobody approves their own change (GitHub does not allow it), so a change by one reviewer is approved by the other. The one exception: an article a reviewer [publishes with the issue form](#publish-your-own-article) is approved by that reviewer. |
 | Maintainers (the repository's administrators) | Start the checks for first-time contributors, review changes to the site, and merge. |
 
 ## Propose a change
@@ -88,13 +88,28 @@ Changes outside the articles (layout, scripts, workflows, these guides) are ordi
 
 ### Add a new article
 
-A new article is one that was not in the old wiki, for example a guide to a feature added since. It lives next to the recovered articles:
+A new article is one that was not in the old wiki, for example a guide to a feature added since. Documentation reviewers can publish one they wrote without these steps: [Publish your own article](#publish-your-own-article). It lives next to the recovered articles:
 
 1. Write it as `src/content/docs/wiki/<name>.md`: a `title` and a `description` between the two `---` at the top, a `{#id}` after each heading, and the text between `<div class="wiki-recovered-article" lang="en">` and `</div>`, as in [Stablecoin payment methods](src/content/docs/wiki/stablecoin-payment-methods.md). Link to other articles with `../<name>/`.
 2. List it in [`src/data/new-articles.json`](src/data/new-articles.json) with its `slug` (the `<name>`), `title`, sidebar section (`directory`, for example `trade`) and the date it is added (`added`). `check` fails for an article file that is not listed, and for a listed article whose file or title does not match.
 3. Open a pull request. GitHub labels it `new-article` by itself. A documentation reviewer approves it in the pull request, as every change under `src/content/docs/wiki/`.
 
 The page says it is a new article, not from the original wiki, and when it was added. A new article has no old wiki address; the recovered articles keep theirs.
+
+### Publish your own article
+
+For the documentation reviewers: publish a new article you wrote, with no branch or local copy.
+
+1. Open the [Publish an article](https://github.com/bisq-network/documentation/issues/new?template=publish-article.yml) issue form. Give the title, the sidebar section and a one-sentence description, and paste the article in Markdown: only the text, without the lines between `---` at the top and without the `<div class="wiki-recovered-article">` container. Start each section with `## Heading`, and link to other articles with `../<name>/`.
+2. Click **Create**. Within a minute a bot opens a pull request titled `New article: <title>` and links it in the issue. It copies your text unchanged and adds only the front matter and the container, a `{#id}` on each heading that has none (the pull request lists them), and the entry in `src/data/new-articles.json`. If something is wrong, for example the address is taken, the bot says why in the issue instead.
+3. On the pull request, in either order: click **Approve workflows to run** in the box at the bottom, so `check` runs, and approve the pull request (**Review changes → Approve**). A pull request a workflow opened runs its checks only after that first click.
+4. Once both are done and `check` is green, the pull request merges itself and starts the deployment. The article is live a few minutes later. The bot links the pull request in the issue and closes it. If it has not merged within half an hour of your approval, approve again.
+
+To change the text before it is published, edit the issue: the bot updates the pull request, GitHub dismisses your approval, and both steps are needed again. Once it is published, change it like any other article.
+
+This form is the one exception to "nobody approves their own change": an article a reviewer publishes with it is approved by that reviewer. Every other change still needs the other reviewer's approval. Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
+
+For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, and `.github/workflows/publish-article-merge.yml` merges it after the approval and starts the deployment. Both run `main`'s scripts with the workflow's own token; neither can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the branch. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
 
 ## Review and accept a change
 
