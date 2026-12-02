@@ -137,3 +137,10 @@ test("page titles and section headings are light, metadata is set in IBM Plex Mo
   assert.doesNotMatch(meta, /code|pre|kbd/, "code is not metadata");
   assert.match(css, /^\.revision-stamp \{ font-family: var\(--bd-font-meta\);/m);
 });
+
+test("green fills mark the primary action and the reader's place, not product labels", () => {
+  const chip = /^\.docs-chip\.product \{([^}]*)\}$/m.exec(css)?.[1];
+  assert.ok(chip, "custom.css styles the product chip");
+  assert.doesNotMatch(chip, /accent/, "a product label is not filled green");
+  for (const primary of [/^a\.sl-link-button\.primary \{\n  background: var\(--sl-color-accent\);/m, /^\.sidebar-content a\[aria-current="page"\] \{[^}]*background: var\(--sl-color-accent-low\);/m]) assert.match(css, primary);
+});
