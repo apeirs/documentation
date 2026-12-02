@@ -1,7 +1,8 @@
 // The site frame (src/components/Header.astro, Sidebar.astro, Footer.astro): what the header, the
 // topic rail, the phone menu and the footer show on a page, as the Claude Design canvas draws them
 // (Home and Article boards, and the state boards Header-States, Topic-Nav and Phone-Menu; design and
-// motion review, 2 Dec 2026). Built from Starlight's sidebar for the page
+// motion review, 2 Dec 2026). The rail and the phone menu both show six articles of the topic around
+// the current one; the topic's page (/browse/<topic>/) lists them all. Built from Starlight's sidebar for the page
 // (Astro.locals.starlightRoute.sidebar), whose top-level groups are the topics (astro.config.mjs).
 // Counts, topics and their parts come from that data; nothing here names a topic.
 
@@ -30,33 +31,12 @@ export function footerLinks({ base = "", github } = {}) {
   ];
 }
 
-/** A topic gets a filter field in the rail when it has more articles than this (Topic-Nav). */
-export const FILTER_FROM = 20;
-/** The phone menu lists this many of the topic's articles around the current one (Phone-Menu). */
+/** The rail and the phone menu list this many of the topic's articles around the current one. */
 export const AROUND = 6;
 
 /** Starlight's link entries under a sidebar entry, in order. */
 const linksOf = (entry) => (entry.type === "link" ? [entry] : entry.entries.flatMap(linksOf));
 const hasCurrent = (entry) => linksOf(entry).some((link) => link.isCurrent);
-
-/**
- * The rail's items for a list of sidebar entries: links, and groups with their own items. A topic's
- * parts (Starlight shows them open; Payment methods' "Overview and limits" and "Methods A to Z") and
- * folded near-duplicates (two pages listed once) both fold in the rail; the one holding the current
- * page is open. When nothing in the topic is current, its parts stay open.
- */
-function railItems(entries, anyCurrent) {
-  return entries.map((entry) => entry.type === "link"
-    ? { type: "link", label: entry.label, href: entry.href, current: Boolean(entry.isCurrent) }
-    : {
-      type: entry.collapsed ? "fold" : "part",
-      label: entry.label,
-      badge: entry.badge?.text,
-      count: linksOf(entry).length,
-      open: hasCurrent(entry) || (!anyCurrent && !entry.collapsed),
-      items: railItems(entry.entries, anyCurrent),
-    });
-}
 
 /** The rows of a topic in reading order, a folded pair counting once (as its current page, else its first). */
 function rows(entries) {
@@ -79,12 +59,10 @@ export function around(items, index, size = AROUND) {
  * - sidebar: Starlight's sidebar entries for the page; id: the page's entry id (pageId()); title: its title.
  * - sections: the topics (scripts/lib/documentation.mjs), for each topic's address and count.
  * - topicOfArticle(slug): the directory of an article the sidebar leaves out (a language version).
- * - hubs: directories of topics whose own page is a hub (src/data/navigation.json), so the rail ends
- *   with "<topic> hub →".
- * Returns the header's links, whether the page is an article, the article's topic with the rail's
- * items (and the phone menu's six), every topic, and the number of articles.
+ * Returns the header's links, whether the page is an article, the article's topic with its six
+ * articles around the current one, every topic, and the number of articles.
  */
-export function siteFrame({ sidebar, id, title = "", sections, base = "", topicOfArticle = () => undefined, hubs = [] }) {
+export function siteFrame({ sidebar, id, title = "", sections, base = "", topicOfArticle = () => undefined }) {
   const topics = sidebar.filter((entry) => entry.type === "group").map((group) => {
     const section = sections.find((item) => item.label === group.label);
     if (!section) throw new Error(`The sidebar group "${group.label}" is not a topic in scripts/lib/documentation.mjs`);
@@ -99,16 +77,12 @@ export function siteFrame({ sidebar, id, title = "", sections, base = "", topicO
   const browsed = !isArticle && id.startsWith("browse/") ? topics.find((topic) => topic.label === title) : undefined;
   let topic;
   if (page) {
-    const anyCurrent = hasCurrent(page.group);
     const list = rows(page.group.entries);
     topic = {
       label: page.label,
       directory: page.directory,
       count: page.count,
       href: page.href,
-      hub: hubs.includes(page.directory),
-      filter: page.count > FILTER_FROM,
-      items: railItems(page.group.entries, anyCurrent),
       around: around(list, list.findIndex((link) => link.isCurrent)).map((link) => ({ type: "link", label: link.label, href: link.href, current: Boolean(link.isCurrent) })),
     };
   }

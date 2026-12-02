@@ -1,19 +1,13 @@
 ---
-// One list in the topic rail (./Sidebar.astro): links, and groups that fold (the Topic-Nav board): a
-// topic's parts (Payment methods: "Overview and limits", "Methods A to Z") with their counts, and
-// folded near-duplicates. The group holding the current page is open. Items come from siteFrame() in
-// src/lib/site-frame.mjs.
+// One list of links in the topic rail and the phone menu (./Sidebar.astro): a topic's articles around
+// the current one, or the topics with their counts. Items come from siteFrame() in src/lib/site-frame.mjs.
 import Icon from "./Icon.astro";
 
 interface Item {
-  type: "link" | "part" | "fold";
   label: string;
-  href?: string;
+  href: string;
   current?: boolean;
   count?: number;
-  badge?: string;
-  open?: boolean;
-  items?: Item[];
 }
 interface Props {
   items: Item[];
@@ -28,10 +22,5 @@ interface Props {
 const { items, label, class: className, current = "page", counts = false } = Astro.props;
 ---
 <ul class:list={["frame-rail-list", className]} aria-label={label}>
-  {items.map((item) => item.type === "link"
-    ? <li><a href={item.href} aria-current={item.current ? current : undefined}><span>{item.label}</span>{counts && item.count !== undefined && <span class="frame-rail-count"><span class="sr-only">, </span>{item.current && current === "true" ? <><Icon name="check" size={16} /><span class="sr-only">{item.count}</span></> : item.count}<span class="sr-only"> articles</span></span>}</a></li>
-    : <li class={`frame-rail-${item.type}`}><details open={item.open}>
-        <summary><Icon name="chevronRight" size={16} /><span>{item.label}</span><span class="frame-rail-count"><span class="sr-only">, </span>{item.type === "fold" && item.badge ? item.badge : item.count}{item.type === "part" && <span class="sr-only"> articles</span>}</span></summary>
-        <Astro.self items={item.items ?? []} label={item.label} current={current} counts={counts} />
-      </details></li>)}
+  {items.map((item) => <li><a href={item.href} aria-current={item.current ? current : undefined}><span>{item.label}</span>{counts && item.count !== undefined && <span class="frame-rail-count"><span class="sr-only">, </span>{item.current && current === "true" ? <><Icon name="check" size={16} /><span class="sr-only">{item.count}</span></> : item.count}<span class="sr-only"> articles</span></span>}</a></li>)}
 </ul>

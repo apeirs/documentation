@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { AROUND, FILTER_FROM, NAV_LINKS, around, footerLinks, isHome, pageId, siteFrame } from "../src/lib/site-frame.mjs";
+import { AROUND, NAV_LINKS, around, footerLinks, isHome, pageId, siteFrame } from "../src/lib/site-frame.mjs";
 import { sections } from "./lib/documentation.mjs";
 
 // Starlight's sidebar entries, as Astro.locals.starlightRoute.sidebar gives them (astro.config.mjs).
@@ -25,8 +25,7 @@ const sidebarFor = (current) => [
   { type: "link", label: "Contribute", href: "/documentation/review/", isCurrent: current === "review", badge: undefined, attrs: {} },
 ];
 const fixtureSections = [{ label: "Payments", directory: "payments", count: 24 }, { label: "Wallet", directory: "wallet", count: 2 }];
-const frameFor = (current, id, extra = {}) => siteFrame({ sidebar: sidebarFor(current), id, sections: fixtureSections, base: "/documentation", hubs: ["payments"], ...extra });
-const labels = (items) => items.map((item) => (item.type === "link" ? item.label : `${item.label}${item.open ? "+" : "-"}[${labels(item.items).join(", ")}]`));
+const frameFor = (current, id, extra = {}) => siteFrame({ sidebar: sidebarFor(current), id, sections: fixtureSections, base: "/documentation", ...extra });
 
 test("page ids: the home page is index or the empty id, extensions are dropped", () => {
   assert.equal(pageId("wiki/zelle.md"), "wiki/zelle");
@@ -49,45 +48,36 @@ test("one header on every page: the four links, the current section underlined, 
   assert.deepEqual(current(frameFor("restore", "wiki/restore")), []);
 });
 
-test("the rail: the article's topic, its count and address, the current article marked", () => {
+test("the rail and the phone menu: the article's topic, its count and address, six articles around the current one", () => {
   const frame = frameFor("restore", "wiki/restore");
   assert.equal(frame.isArticle, true);
-  assert.deepEqual([frame.topic.label, frame.topic.count, frame.topic.href, frame.topic.hub, frame.topic.filter], ["Wallet", 2, "/documentation/browse/wallet/", false, false]);
-  assert.deepEqual(frame.topic.items, [
+  assert.deepEqual([frame.topic.label, frame.topic.count, frame.topic.href], ["Wallet", 2, "/documentation/browse/wallet/"]);
+  assert.deepEqual(frame.topic.around, [
     { type: "link", label: "Backup", href: "/documentation/wiki/backup/", current: false },
     { type: "link", label: "Restore", href: "/documentation/wiki/restore/", current: true },
   ]);
-});
-
-test("a long topic: its parts fold with the current one open, a filter above 20, its hub at the end", () => {
-  const { topic } = frameFor("zelle", "wiki/zelle");
-  assert.equal(topic.label, "Payments");
-  assert.deepEqual(labels(topic.items), ["Overview and limits-[Limits, Methods]", `Methods A to Z+[${methods.map((slug) => slug.toUpperCase()).join(", ")}, SEPA-[SEPA, SEPA], Zelle]`]);
-  assert.deepEqual(topic.items.map((item) => [item.type, item.count]), [["part", 2], ["part", 11]]);
-  assert.deepEqual([topic.items[1].items.at(-2).type, topic.items[1].items.at(-2).badge], ["fold", "2 pages"]);
-  assert.equal(topic.filter, 24 > FILTER_FROM);
-  assert.equal(topic.hub, true, "Payments' own page is a hub (src/data/navigation.json)");
-  // A folded pair opens around its current page.
-  assert.deepEqual(labels(frameFor("sepa-b", "wiki/sepa-b").topic.items)[1].includes("SEPA+"), true);
-  // An article the sidebar leaves out (a language version) gets its topic from its directory, with
-  // nothing marked and the parts open.
-  const left = frameFor(undefined, "wiki/methods-es", { topicOfArticle: (slug) => (slug === "methods-es" ? "payments" : undefined) });
-  assert.deepEqual(left.topic.items.map((item) => item.open), [true, true]);
-});
-
-test("the phone menu: six articles around the current one, a folded pair once", () => {
+  assert.deepEqual(Object.keys(frame.topic).sort(), ["around", "count", "directory", "href", "label"], "no full list, folds or filter: the topic page lists the whole topic");
   assert.equal(AROUND, 6);
   const letters = [..."abcdefghij"];
-  assert.deepEqual(around(letters, 5).join(""), "cdefgh", "three before, two after");
+  assert.deepEqual(around(letters, 5).join(""), "cdefgh", "three before, two after, as the board");
   assert.deepEqual(around(letters, 0).join(""), "abcdef");
   assert.deepEqual(around(letters, 9).join(""), "efghij");
   assert.deepEqual(around(letters, -1).join(""), "abcdef", "nothing current: the first six");
   assert.deepEqual(around(["a", "b"], 1), ["a", "b"]);
-  const zelle = frameFor("zelle", "wiki/zelle").topic.around;
-  assert.deepEqual(zelle.map((item) => item.label), ["REVOLUT", "STRIKE", "UPI", "WISE", "SEPA", "Zelle"]);
-  assert.deepEqual(zelle.filter((item) => item.current).map((item) => item.label), ["Zelle"]);
-  assert.ok(zelle.every((item) => item.type === "link"));
-  assert.deepEqual(frameFor("sepa-b", "wiki/sepa-b").topic.around.find((item) => item.current)?.href, "/documentation/wiki/sepa-b/");
+});
+
+test("a topic with parts and folded pairs: six around the current one in reading order, a pair once", () => {
+  const zelle = frameFor("zelle", "wiki/zelle").topic;
+  assert.equal(zelle.label, "Payments");
+  assert.deepEqual(zelle.around.map((item) => item.label), ["REVOLUT", "STRIKE", "UPI", "WISE", "SEPA", "Zelle"]);
+  assert.deepEqual(zelle.around.filter((item) => item.current).map((item) => item.label), ["Zelle"]);
+  assert.deepEqual(frameFor("limits", "wiki/limits").topic.around.map((item) => item.label), ["Limits", "Methods", "ACH", "BIZUM", "CASH", "PIX"], "across the parts");
+  assert.equal(frameFor("sepa-b", "wiki/sepa-b").topic.around.find((item) => item.current)?.href, "/documentation/wiki/sepa-b/", "the pair shows as its current page");
+  // An article the sidebar leaves out (a language version) gets its topic from its directory, with
+  // nothing marked.
+  const left = frameFor(undefined, "wiki/methods-es", { topicOfArticle: (slug) => (slug === "methods-es" ? "payments" : undefined) });
+  assert.equal(left.topic.label, "Payments");
+  assert.deepEqual(left.topic.around.filter((item) => item.current), []);
 });
 
 test("no topic (fallback): the rail lists the topics, with All N articles", () => {
@@ -123,11 +113,9 @@ test("the footer: Contribute, GitHub and bisq.network, as the Home board draws i
   assert.deepEqual(footerLinks().map((item) => item.label), ["Contribute", "bisq.network"]);
 });
 
-test("the site's topics, hub and header links lead to pages that exist", () => {
+test("the site's topics and header links lead to pages that exist", () => {
   assert.equal(new Set(sections.map((section) => section.label)).size, sections.length, "topics are matched by label");
   for (const section of sections) assert.ok(existsSync(`src/content/docs/browse/${section.directory}.md`), `browse page for ${section.label}`);
-  const hub = JSON.parse(readFileSync("src/data/navigation.json", "utf8")).paymentsHub.topic;
-  assert.ok(sections.some((section) => section.directory === hub && section.subgroups), "the hub's topic exists and has parts");
   for (const item of NAV_LINKS) {
     const page = item.path.replace(/^\/|\/$/g, "");
     assert.ok([".md", ".mdx"].some((extension) => existsSync(`src/content/docs/${page}${extension}`)), `page for ${item.label}`);
@@ -148,12 +136,13 @@ test("Starlight renders the frame: Header and Sidebar overrides, frame.css last"
   assert.match(social, /bisq\.network<span class="frame-external-mark" aria-hidden="true">↗<\/span>/);
   assert.match(social, /class="header-download" href=\{DOWNLOAD_BISQ\}>Download Bisq</);
   const sidebar = readFileSync("src/components/Sidebar.astro", "utf8");
-  assert.match(sidebar, /<button class="frame-topic-switch" type="button" popovertarget="frame-topics">/, "the switcher works without scripts");
+  assert.match(sidebar, /<button class="frame-topic-heading" type="button" popovertarget="frame-topics">\s*<span>In this topic<\/span><span aria-hidden="true"> · <\/span>/, "the board's heading opens the switcher, without scripts too");
+  assert.match(sidebar, /<button class="frame-topic-switch" type="button" popovertarget="frame-topics">/, "the phone menu's TOPIC button opens the same list");
   assert.match(sidebar, /class="frame-topics" id="frame-topics" popover/);
   assert.match(sidebar, /All \{frame\.total\} articles →/);
-  assert.match(sidebar, /placeholder=\{`Filter \$\{topic\.count\} articles`\}[^>]*hidden data-rail-filter/, "the filter shows only with scripts");
-  assert.match(sidebar, /\{topic\.label\} hub →/);
+  assert.match(sidebar, /<RailList items=\{topic\.around\}/);
   assert.match(sidebar, /All \{topic\.count\} in this topic ›/);
+  assert.doesNotMatch(sidebar, /data-rail-filter|<details/, "no filter or folds in the rail");
   assert.match(sidebar, /<ThemeSelect menu \/>/);
   assert.doesNotMatch(sidebar, /\b(212|213|45|Payment methods|Methods A to Z)\b/, "no counts or topic names in the component");
   const theme = readFileSync("src/components/ThemeSelect.astro", "utf8");
@@ -172,7 +161,7 @@ test("frame.css: the board's grid and breakpoints, no sidebar panel, PR 1's toke
   assert.match(css, /--bd-frame-edge: max\(2rem, \(100% - var\(--bd-frame-width\)\) \/ 2\);/, "96 px gutters at 1440, 32 px at 1024");
   assert.match(css, /@media \(min-width: 50rem\) and \(width < 72rem\) \{[\s\S]*?\.frame-external \{ display: none; \}/, "bisq.network leaves the header below 1152 px");
   assert.match(css, /\.sidebar-pane \{ inset-inline-start: var\(--bd-frame-edge\); width: var\(--bd-frame-rail\); border-inline-end: 0; background: transparent;/);
-  assert.match(css, /\.frame-rail-scroll \{ flex: 1 1 auto; min-height: 0;[^}]*overflow-y: auto;/, "a long topic scrolls in its own area under the switcher");
+  assert.match(css, /\.frame-topic-heading \{[^}]*min-height: 1\.5rem;[^}]*font-family: var\(--bd-frame-meta\); font-size: var\(--bd-fs-xs\); letter-spacing: 0\.06em;[^}]*text-transform: uppercase;/, "the heading keeps the board's mono label and is a 24 px target");
   assert.match(css, /\.frame-rail-list a\[aria-current\]::before \{[^}]*background: var\(--bd-frame-dot\);/);
   assert.match(css, /--bd-frame-focus: var\(--bd-focus-ring, var\(--sl-color-text-accent\)\);/);
   assert.match(css, /box-shadow: var\(--bd-shadow-raised, var\(--bd-shadow-overlay\)\);/);
