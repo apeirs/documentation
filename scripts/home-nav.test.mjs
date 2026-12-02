@@ -161,13 +161,13 @@ test("Which Bisq: the products' lines follow whatever the Bisq 2 article says", 
   assert.match(home, /const lines = productLines\(bisq2Article\(\)\);/);
   assert.doesNotMatch(home, /successor to the original Bisq/, "the earlier Bisq 2 line is gone");
   const frontMatter = '---\ntitle: "Bisq 2"\nslug: "wiki/bisq-2"\n---\n\n';
-  const sentenceWithLinks = "Bisq 2 is preparing to succeed [Bisq 1](../bisq-1/), and right now offers\n[Bisq Easy](../bisq-easy/) to introduce nocoiners to Bisq.";
+  const sentenceWithLinks = "Bisq 2 is preparing to be the successor to [Bisq 1](../bisq-1/), and right now offers\nthe [Bisq Easy](../bisq-easy/) protocol.";
   const cases = [
     // Neither: the sentence is the site's own wording, and Bisq 1's line has no "Bisq v1" clause.
     ["without the sentence or Bisq v1", `${frontMatter}Bisq 2 is the successor to the original [Bisq 1](../bisq-1/).`, false, false],
     // Today's article: "Bisq v1" (in a link), not the sentence.
     ["with Bisq v1 only", `${frontMatter}Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)).`, false, true],
-    // The reviewer's change: the sentence, with links and a line break, and no "Bisq v1".
+    // An article that says the sentence, with links and a line break, and no "Bisq v1".
     ["with the sentence only", `${frontMatter}<div class="wiki-recovered-article" lang="en">\n\n${sentenceWithLinks}\n\n</div>`, true, false],
     ["with both", `${frontMatter}${bisq2Sentence} Similar to Bisq v1, Bisq 2 will be a decentralized bitcoin exchange.`, true, true],
     // A version number is not the article's name for Bisq 1.

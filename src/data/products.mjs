@@ -3,8 +3,8 @@
 // never needs a change here.
 import { readFileSync } from "node:fs";
 
-/** Bisq 2's line, as the documentation reviewer worded it (suddenwhipvapor, 2 Dec 2026). */
-export const bisq2Sentence = "Bisq 2 is preparing to succeed Bisq 1, and right now offers Bisq Easy to introduce nocoiners to Bisq.";
+/** Bisq 2's line (2 Dec 2026, after the documentation reviewer's feedback). */
+export const bisq2Sentence = "Bisq 2 is preparing to be the successor to Bisq 1, and right now offers the Bisq Easy protocol.";
 export const bisq2Source = "From the article Bisq 2";
 
 /** The Bisq 2 article's Markdown source. */
