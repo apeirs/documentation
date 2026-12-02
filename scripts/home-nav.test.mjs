@@ -110,18 +110,26 @@ const contexts = (css, needle) => {
   return found;
 };
 
-test("home topics: a drawing each, the count in the metadata face, the redraw only where motion is welcome", () => {
+test("home topics: a card each with its drawing, the count in the metadata face, lift and redraw only where motion is welcome", () => {
   const home = readFileSync("src/components/DocsHome.astro", "utf8");
   assert.match(home, /<Drawing name=\{`topic-\$\{section\.directory\}`\} \/>/);
   assert.doesNotMatch(home, /icons\[section\.directory\]/, "no topic icons left");
+  // The count reads as words ("10 articles"); CSS sets it in capitals.
+  assert.match(home, /<span class="home-topic-count">\{section\.count\} articles<\/span>/);
+  assert.match(home, /All \{total\} articles <span aria-hidden="true">→<\/span><\/a>/);
   const css = readFileSync("src/styles/home-nav.css", "utf8");
-  assert.match(css, /\.home-topic-count \{[^}]*font-family: var\(--bd-font-meta, var\(--sl-font-system-mono\)\);/);
-  const motion = ["animation: bd-draw", ".home-topic-list a:is(:hover, :focus-visible) .bd-ill {", ".home-topic-list .bd-ill { transition"];
+  assert.match(css, /\.home-topic-count \{[^}]*font-family: var\(--bd-font-meta, var\(--sl-font-system-mono\)\);[^}]*text-transform: uppercase;/);
+  // Five cards to a row where the column has room (the design canvas's Home board at 1440).
+  assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 60rem)"]]);
+  const motion = ["animation: bd-draw", ".home-topic-list a { transition", ".home-topic-list a:hover { transform", ".home-topic-list a:focus-visible { transform"];
   for (const needle of motion) {
     const places = contexts(css, needle);
     assert.ok(places.length > 0, `${needle} is in home-nav.css`);
     for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), `${needle} only without reduced motion`);
   }
+  // The canvas's hover: a 2 px lift in 200 ms; the lines redraw in 450 ms (GSAP power2.out), 50 ms apart.
+  assert.match(css, /\.home-topic-list a:hover \{ transform: translateY\(-2px\); \}/);
+  assert.match(readFileSync("src/styles/drawings.css", "utf8"), /--bd-ease-draw: cubic-bezier\(0\.25, 0\.46, 0\.45, 0\.94\);/);
   // The redraw covers hover and keyboard focus alike.
-  assert.match(css, /\.home-topic-list a:is\(:hover, :focus-visible\) \.bd-ill-line \{[^}]*stroke-dasharray: 1;[^}]*animation: bd-draw var\(--bd-dur-slow\) var\(--bd-ease-standard\) both;[^}]*animation-delay: calc\(var\(--i, 0\) \* 50ms\);/);
+  assert.match(css, /\.home-topic-list a:is\(:hover, :focus-visible\) \.bd-ill-line \{[^}]*stroke-dasharray: 1;[^}]*animation: bd-draw 450ms var\(--bd-ease-draw\) both;[^}]*animation-delay: calc\(var\(--i, 0\) \* 50ms\);/);
 });

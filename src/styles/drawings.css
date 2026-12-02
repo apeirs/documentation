@@ -5,6 +5,8 @@
 :root {
   --bd-ill-fill: #0a0a0a;
   --bd-ill-line: #25b135;
+  /* How a line draws: the design canvas's GSAP power2.out. */
+  --bd-ease-draw: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 :root[data-theme="light"] {
   --bd-ill-fill: #fff;

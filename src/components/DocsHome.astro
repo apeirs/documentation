@@ -51,17 +51,21 @@ const products = [
       <ul class="home-rows">{products.map((product) => <li><a href={`${base}${product.route}`}><span class="home-row-text"><span class="home-row-label">{product.label}</span><span class="home-row-quote">{product.text}</span><small>{product.source}</small></span><Icon name="chevronRight" size={16} /></a></li>)}</ul>
     </section>
   </div>
+  {/* One card per topic: its drawing, name, what it covers and how many articles it has. */}
   <section class="home-topics-section" aria-labelledby="home-topics">
-    <div class="home-section-head"><h2 id="home-topics">Browse by topic</h2><a href={`${base}/browse/all/`}>All {total} articles</a></div>
+    <div class="home-section-head"><h2 id="home-topics">Browse by topic</h2><a href={`${base}/browse/all/`}>All {total} articles <span aria-hidden="true">→</span></a></div>
     <ul class="home-topic-list">{sections.map((section) => <li><a href={`${base}/browse/${section.directory}/`}>
       <Drawing name={`topic-${section.directory}`} />
-      <span class="home-row-text"><span class="home-row-label">{section.label}</span><small>{section.intro}</small></span>
-      <span class="home-topic-count"><span class="sr-only">, </span>{section.count}<span class="sr-only"> articles</span></span>
+      <span class="home-row-label">{section.label}</span>
+      <small>{section.intro}</small>
+      <span class="home-topic-count">{section.count} articles</span>
     </a></li>)}</ul>
   </section>
   <section class="home-help" aria-labelledby="home-help">
-    <h2 id="home-help">Old links and help</h2>
-    <p><a href={`${base}/review/`}>Help improve this documentation</a></p>
+    <div class="home-help-text">
+      <h2 id="home-help">Old links and help</h2>
+      <p><a href={`${base}/review/`}>Help improve this documentation</a></p>
+    </div>
     <SavedWikiLink id="home" />
   </section>
 </div>
