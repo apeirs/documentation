@@ -136,3 +136,78 @@ test("home topics: a card each with its drawing, the count in the metadata face,
   // The redraw covers hover and keyboard focus alike.
   assert.match(css, /\.home-topic-list a:is\(:hover, :focus-visible\) \.bd-ill-line \{[^}]*stroke-dasharray: 1;[^}]*animation: bd-draw 450ms var\(--bd-ease-draw\) both;[^}]*animation-delay: calc\(var\(--i, 0\) \* 50ms\);/);
 });
+
+// Which Bisq do you use? (design and motion review, 2 Dec 2026). The products list in DocsHome.astro,
+// evaluated with stand-ins for the imported screens.
+const home = readFileSync("src/components/DocsHome.astro", "utf8");
+const productsSource = home.match(/const products: Product\[\] = (\[[\s\S]*?\n\]);/)?.[1];
+const products = productsSource && new Function("bisq1Screen", "bisq2Screen", `return ${productsSource};`)("bisq1-door", "bisq2-door");
+const bisq2Sentence = "Bisq 2 is preparing to succeed Bisq 1, and right now offers Bisq Easy to introduce nocoiners to Bisq.";
+
+test("Which Bisq: Bisq 1 comes first, on the home page and wherever the two products sit side by side", () => {
+  assert.ok(products, "DocsHome.astro lists the products");
+  assert.deepEqual(products.map((product) => [product.label, product.route, product.screen]), [["Bisq 1", "/wiki/bisq-1/", "bisq1-door"], ["Bisq 2", "/wiki/bisq-2/", "bisq2-door"]]);
+  assert.deepEqual(products.map((product) => product.alt), ["Bisq 1 desktop app, Market offer book", "Bisq 2 desktop app, Bisq Easy getting started"]);
+  // The browse page's product filter follows the same order.
+  const directory = readFileSync("src/components/ArticleDirectory.astro", "utf8");
+  assert.ok(directory.indexOf('"Names Bisq 1"') > 0 && directory.indexOf('"Names Bisq 1"') < directory.indexOf('"Names Bisq 2"'));
+});
+
+test("Which Bisq: the products' lines follow the Bisq 2 article", () => {
+  const article = readFileSync("src/content/docs/wiki/bisq-2.md", "utf8");
+  const [bisq1, bisq2] = products;
+  assert.equal(bisq2.text, bisq2Sentence);
+  assert.doesNotMatch(home, /successor to the original Bisq/, "the earlier Bisq 2 line is gone");
+  // The sentence is quoted, with its source, only once the article says it (suddenwhipvapor's
+  // change, open on 2 Dec 2026); until then it is the site's own wording.
+  assert.equal(bisq2.source, article.includes(bisq2Sentence) ? "From the article Bisq 2" : undefined);
+  // Bisq 1's line names the article's "Bisq v1" only while the article uses it.
+  assert.equal(bisq1.text, article.includes("Bisq v1") ? "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article." : "The original Bisq desktop application.");
+  assert.equal(bisq1.source, undefined);
+  assert.match(home, /\{product\.source \? `“\$\{product\.text\}”` : product\.text\}/, "quote marks only with a source");
+  assert.match(home, /\{product\.source && <small>\{product\.source\}<\/small>\}/, "a source line only with a source");
+});
+
+test("Which Bisq: each door's screen comes through astro:assets with its size, loads lazily and shows the top left", () => {
+  assert.match(home, /^import \{ Image \} from "astro:assets";$/m);
+  for (const product of [1, 2]) {
+    assert.match(home, new RegExp(`^import bisq${product}Screen from "\\.\\./assets/screens/bisq${product}-door\\.png";$`, "m"));
+    // An imported file gives astro:assets its width and height, which it writes on the img.
+    const png = readFileSync(`src/assets/screens/bisq${product}-door.png`);
+    assert.equal(png.toString("latin1", 12, 16), "IHDR");
+    assert.equal(png.readUInt32BE(16), 1600, `bisq${product}-door.png is 1600 px wide`);
+  }
+  const image = home.match(/<Image [^>]*\/>/)?.[0] ?? "";
+  assert.match(image, /src=\{product\.screen\}/);
+  assert.match(image, /alt=\{product\.alt\}/);
+  assert.match(image, /loading="lazy"/);
+  assert.match(image, /decoding="async"/);
+  assert.match(image, /widths=\{screenWidths\} sizes=\{screenSizes\} format="webp"/);
+  assert.doesNotMatch(image, /\b(?:width|height|inferSize)=/, "width and height come from the file");
+  const widths = JSON.parse(home.match(/const screenWidths = (\[[\d, ]+\]);/)[1]);
+  assert.ok(widths.every((width) => width <= 1600), "no width above the source's");
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  // A fixed height, so the door keeps its size before the screen loads.
+  assert.match(css, /\.home-doors \.home-door-screen \{[^}]*height: 9\.375rem;[^}]*object-fit: cover; object-position: left top;/);
+});
+
+test("Something is wrong right now: cards in urgentTasks() order, the page's one shadow, a caution glyph", async () => {
+  const { urgentTasks } = await import("../src/data/shortcuts.mjs");
+  assert.deepEqual(urgentTasks().map((task) => task.label), [
+    "Contact the mediator for a trade",
+    "Recover data when Bisq won’t start",
+    "A deposit transaction is stuck",
+    "Restore funds from seed words",
+    "Fix connection problems",
+  ]);
+  assert.match(home, /const urgent = urgentTasks\(\);/);
+  assert.match(home, /<h2 id="home-urgent"><Icon name="triangleAlert" size=\{20\} \/>Something is wrong right now<\/h2>/);
+  assert.match(home, /<ul class="home-urgent-cards">\{urgent\.map\(\(\{ label, guide \}\) => <li><a href=\{`\$\{base\}\$\{guide\.route\}`\}><span class="home-row-label">\{label\}<\/span><span class="home-urgent-guide"><small>\{guide\.title\}<\/small>/);
+  const css = readFileSync("src/styles/home-nav.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  // The grid places the cards in source order: nothing reorders them.
+  const urgentRules = [...css.matchAll(/[^{}]*\.home-urgent-cards[^{]*\{[^}]*\}/g)].map(([rule]) => rule).join("\n");
+  assert.doesNotMatch(urgentRules, /\border:|dense|grid-row|grid-area/);
+  // The one shadow on the home page.
+  assert.deepEqual([...css.matchAll(/([^{}]+)\{[^}]*box-shadow:/g)].map(([, selector]) => selector.trim()), [".home-urgent-cards a"]);
+  assert.match(css, /\.home-urgent-cards a \{[^}]*background: var\(--bd-raised\);[^}]*box-shadow: var\(--bd-shadow-raised\);/);
+});

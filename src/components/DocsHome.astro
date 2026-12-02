@@ -1,19 +1,31 @@
 ---
+import { Image } from "astro:assets";
 import Drawing from "./Drawing.astro";
 import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import { sections } from "../../scripts/lib/documentation.mjs";
 import { setupTasks, tryQueries, urgentTasks } from "../data/shortcuts.mjs";
+import bisq1Screen from "../assets/screens/bisq1-door.png";
+import bisq2Screen from "../assets/screens/bisq2-door.png";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const urgent = urgentTasks();
 const setup = setupTasks();
 const total = sections.reduce((sum, section) => sum + section.count, 0);
-// Which Bisq: one row per product, each with the words that describe it and where they come from.
-const products = [
-  { route: "/wiki/bisq-2/", label: "Bisq 2", text: "“Bisq 2 is the successor to the original Bisq (Bisq v1).”", source: "From the article Bisq 2" },
-  { route: "/wiki/bisq-1/", label: "Bisq 1", text: "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article.", source: "About Bisq 1" },
+// Which Bisq: one door per product, Bisq 1 first (the documentation reviewers' order, 2 Dec 2026),
+// each with a screen of the app (captured 2 Dec 2026 from Bisq 1 v1.10.12 and Bisq 2 v2.1.16,
+// private details blacked out) and the words that describe it. A line quoted from an article sits in
+// quote marks with its `source`; a line without a source is the site's own wording.
+interface Product { route: string; label: string; text: string; source?: string; screen: ImageMetadata; alt: string }
+const products: Product[] = [
+  { route: "/wiki/bisq-1/", label: "Bisq 1", text: "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article.", screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
+  { route: "/wiki/bisq-2/", label: "Bisq 2", text: "Bisq 2 is preparing to succeed Bisq 1, and right now offers Bisq Easy to introduce nocoiners to Bisq.", screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
 ];
+// The doors sit below the first screen (at 1440×900 and on phones), so their screens load lazily.
+// Two doors share the content width (at most 27rem each); a phone shows one per row. The three
+// widths cover one to three device pixels per CSS pixel.
+const screenWidths = [480, 960, 1440];
+const screenSizes = "(min-width: 36rem) 27rem, calc(100vw - 2rem)";
 ---
 <div class="docs-home not-content">
   <section class="home-hero" aria-label="Search">
@@ -40,7 +52,7 @@ const products = [
   <div class="home-start">
     <section class="home-urgent" aria-labelledby="home-urgent">
       <h2 id="home-urgent"><Icon name="triangleAlert" size={20} />Something is wrong right now</h2>
-      <ul class="home-rows">{urgent.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span class="home-row-text"><span class="home-row-label">{label}</span><small>{guide.title}</small></span><Icon name="chevronRight" size={16} /></a></li>)}</ul>
+      <ul class="home-urgent-cards">{urgent.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span class="home-row-label">{label}</span><span class="home-urgent-guide"><small>{guide.title}</small><Icon name="chevronRight" size={16} /></span></a></li>)}</ul>
     </section>
     <section class="home-setup" aria-labelledby="home-setup">
       <h2 id="home-setup">Set up and trade</h2>
@@ -48,7 +60,10 @@ const products = [
     </section>
     <section class="home-products" aria-labelledby="home-products">
       <h2 id="home-products">Which Bisq do you use?</h2>
-      <ul class="home-rows">{products.map((product) => <li><a href={`${base}${product.route}`}><span class="home-row-text"><span class="home-row-label">{product.label}</span><span class="home-row-quote">{product.text}</span><small>{product.source}</small></span><Icon name="chevronRight" size={16} /></a></li>)}</ul>
+      <ul class="home-doors">{products.map((product) => <li><a href={`${base}${product.route}`}>
+        <Image class="home-door-screen" src={product.screen} alt={product.alt} widths={screenWidths} sizes={screenSizes} format="webp" quality={80} loading="lazy" decoding="async" />
+        <span class="home-row-text"><span class="home-row-label">{product.label}<Icon name="chevronRight" size={16} /></span><span class="home-row-quote">{product.source ? `“${product.text}”` : product.text}</span>{product.source && <small>{product.source}</small>}</span>
+      </a></li>)}</ul>
     </section>
   </div>
   {/* One card per topic: its drawing, name, what it covers and how many articles it has. */}

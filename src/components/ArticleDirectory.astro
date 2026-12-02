@@ -5,7 +5,7 @@ import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
 const sources = new Map([...loadIntegration(), ...newArticles].map((article) => [article.slug, article]));
 const articles = collectGuides().map((article) => ({ ...article, products: sources.has(article.slug) ? productEvidence(sources.get(article.slug)) : [] }));
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const productFilters = [["all", "Any product"], ["Bisq 2", "Names Bisq 2"], ["Bisq 1", "Names Bisq 1"], ["none", "Not stated"]];
+const productFilters = [["all", "Any product"], ["Bisq 1", "Names Bisq 1"], ["Bisq 2", "Names Bisq 2"], ["none", "Not stated"]];
 ---
 <div class="article-directory" data-article-directory>
   <p>Every restored article, by topic. Filter by title, topic or the product an article names.</p>
