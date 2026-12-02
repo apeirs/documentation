@@ -3,32 +3,7 @@ import { lightness, looksLikeProse } from "./article-repairs-helpers.mjs";
 
 const article = document.querySelector<HTMLElement>(".wiki-recovered-article");
 
-if (article) {
-  const progress = document.createElement("div");
-  progress.className = "reading-progress";
-  progress.setAttribute("aria-hidden", "true");
-  document.body.append(progress);
-  let scheduled = false;
-  /** Clamp reading progress to the article bounds, allowing for the fixed header. */
-  const updateProgress = () => {
-    const box = article.getBoundingClientRect();
-    const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-    const distance = Math.max(1, box.height - window.innerHeight + header);
-    const fraction = Math.max(0, Math.min(1, (header - box.top) / distance));
-    progress.style.transform = `scaleX(${fraction})`;
-    scheduled = false;
-  };
-  /** Coalesce scroll, resize and article-size changes into one animation frame. */
-  const requestProgress = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(updateProgress);
-  };
-  window.addEventListener("scroll", requestProgress, { passive: true });
-  window.addEventListener("resize", requestProgress);
-  new ResizeObserver(requestProgress).observe(article);
-  requestProgress();
-}
+// Reading progress and the contents marker are CSS (src/styles/custom.css), with no script.
 
 if (article) {
   const toast = document.createElement("div");
@@ -37,7 +12,8 @@ if (article) {
   toast.setAttribute("aria-live", "polite");
   toast.hidden = true;
   document.body.append(toast);
-  // Success is shown on the button itself ("Copied", src/styles/custom.css) and announced here.
+  // Success is shown on the button itself (a check draws in place of the link icon,
+  // src/styles/custom.css) and announced here.
   const status = document.createElement("p");
   status.className = "sr-only";
   status.setAttribute("role", "status");
@@ -60,7 +36,8 @@ if (article) {
       await navigator.clipboard.writeText(url.href);
       trigger.dataset.state = "copied";
       status.textContent = `Copied link to “${title}”`;
-      toastTimeout = setTimeout(() => { delete trigger.dataset.state; status.textContent = ""; }, 1600);
+      // The check draws in 0.37 s and holds 1.3 s before the link icon returns.
+      toastTimeout = setTimeout(() => { delete trigger.dataset.state; status.textContent = ""; }, 1700);
     } catch {
       toast.hidden = false;
       const label = document.createElement("label");

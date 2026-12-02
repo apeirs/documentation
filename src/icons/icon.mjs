@@ -15,12 +15,14 @@ const escapeAttribute = (value) => String(value).replaceAll("&", "&amp;").replac
 
 /**
  * An inline SVG for an icon body from ./lucide.mjs. Decorative unless `label` is given, in which
- * case it is an image with that accessible name.
+ * case it is an image with that accessible name. With `draw`, each path has pathLength="1", so CSS
+ * can draw its line with stroke-dasharray and stroke-dashoffset in fractions of the path.
  */
-export function icon(body, { size = 20, label, className } = {}) {
+export function icon(body, { size = 20, label, className, draw = false } = {}) {
   const name = label ? `role="img" aria-label="${escapeAttribute(label)}"` : 'aria-hidden="true" focusable="false"';
   const classes = className ? ` class="${escapeAttribute(className)}"` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg"${classes} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeFor(size)}" stroke-linecap="round" stroke-linejoin="round" ${name}>${body}</svg>`;
+  const lines = draw ? body.replaceAll("<path ", '<path pathLength="1" ') : body;
+  return `<svg xmlns="http://www.w3.org/2000/svg"${classes} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeFor(size)}" stroke-linecap="round" stroke-linejoin="round" ${name}>${lines}</svg>`;
 }
 
 /** The icons custom.css draws as masks: --bd-icon-<name>: [export in ./lucide.mjs, size in CSS px]. */

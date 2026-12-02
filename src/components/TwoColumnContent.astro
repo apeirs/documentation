@@ -3,8 +3,22 @@
 // 0.42.10) with the article first in the document: keyboard and screen reader users reach the
 // title and text before the contents rail. The rail still sits on the right (order: 2) and its
 // styles are Starlight's, unchanged.
+//
+// It holds both the article and its contents rail, so on articles it also carries what the two
+// share (src/styles/custom.css): data-article scopes the reading-progress timeline and the
+// contents marker, data-section-numbers numbers the sections in both places
+// (scripts/lib/section-numbers.mjs). The reading-progress line is drawn by CSS alone. It sits
+// outside .main-pane, whose isolation would put it under the phone's "On this page" bar.
+import { numberedSections } from "../../scripts/lib/section-numbers.mjs";
+
+const { entry, headings } = Astro.locals.starlightRoute;
+// Every page under wiki/ is an article (scripts/check-rendered-articles.mjs checks that each has
+// one article container).
+const article = entry.id.startsWith("wiki/");
+const numbered = article && numberedSections(headings);
 ---
-<div class="lg:sl-flex">
+<div class="lg:sl-flex" data-article={article ? "" : undefined} data-section-numbers={numbered ? "" : undefined}>
+	{article && <div class="reading-progress" aria-hidden="true"></div>}
 	<div class="main-pane"><slot /></div>
 	{Astro.locals.starlightRoute.toc && <aside class="right-sidebar-container print:hidden">
 		<div class="right-sidebar"><slot name="right-sidebar" /></div>
