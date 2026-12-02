@@ -192,7 +192,7 @@ A large number of governments around the world are working on developing a CBDC.
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |+ CBDC
 |-
 ! Country !! Stage !! Tech !! FOSS !! Privacy !! Transparency !! Issuance Limit !! Users (M) !! Name !! Dev. co !! DB leak !! Hacked

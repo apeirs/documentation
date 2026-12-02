@@ -13,7 +13,7 @@ Contributors can have many roles and therefore many teams.
 The Team will have a Leader who will be responsible to granting access to resources the contributor needs, as well as to add a layer of efficiency and trust into the decentralised project.
 <!-- recovered-category-source-end -->
 
-The original category also listed `Category:DAO` as its parent. [Download the original category wikitext](../../wiki-source/archive-categories/11.wiki.txt) and [view its recorded revision](https://bisq.wiki/index.php?oldid=1190).
+The original category also listed `Category:DAO` as its parent.
 
 ## Recovered members
 
@@ -25,4 +25,4 @@ These five recovered main-namespace articles explicitly name `Category:Teams`. T
 - [Security Team](../../wiki/security-team/)
 - [Support Team](../../wiki/support-team/)
 
-The archived `Category:Roles` source also names `Category:Teams` as its parent. [Download that subcategory's original wikitext](../../wiki-source/archive-categories/13.wiki.txt) or [view its recorded revision](https://bisq.wiki/index.php?oldid=1191). Its historical members have not been reconstructed here.
+The archived `Category:Roles` also names `Category:Teams` as its parent. Its historical members have not been reconstructed here.

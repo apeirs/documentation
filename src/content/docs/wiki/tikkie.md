@@ -31,14 +31,14 @@ Tikkie supports the following currencies;
 
 ## What is the maximum trading duration for Tikkie? {#what-is-the-maximum-trading-duration-for-tikkie}
 
-The maximum trade time is X days. Generally Tikkie transfers will be completed within X days.
+Bisq 1 v1.10.11 sets the Tikkie trade period to 1 day. This is the client deadline; provider processing and eligibility must be checked separately.
 
 <span class="wiki-legacy-anchor" id="What_is_the_maximum_BTC_limit_for_an_Tikkie_trade?" aria-hidden="true">
 </span>
 
 ## What is the maximum BTC limit for an Tikkie trade? {#what-is-the-maximum-btc-limit-for-an-tikkie-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Tikkie_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -120,6 +120,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>
