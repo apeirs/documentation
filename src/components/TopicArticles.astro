@@ -1,0 +1,31 @@
+---
+// A topic's page (/browse/<topic>/ and its earlier address) lists the whole topic: an article's rail
+// shows only the articles around it and links here. Every article in its parts, with the products it
+// names, in three columns (two from 600 px, one on phones), as Browse all lists a topic (the design
+// canvas's Other-Pages board). A topic of more than 20 articles gets a filter field (STATES.md §6); it
+// needs scripts (src/scripts/article-filter.ts), and without them the
+// list is whole. Payment methods has its hub instead (./PaymentMethodsHub.astro). Shown by
+// ./SourceHistory.astro on browse pages; nothing on the others.
+import ArticleList from "./ArticleList.astro";
+import { sections } from "../../scripts/lib/documentation.mjs";
+import { FILTER_FROM, articlesWithProducts, topicParts } from "../lib/article-lists.mjs";
+import { HUB_TOPIC, articles as count, topicOfPage } from "../lib/page-head.mjs";
+import { pageId } from "../lib/site-frame.mjs";
+
+const route = Astro.locals.starlightRoute;
+const found = topicOfPage({ id: pageId(route.entry.id), title: route.entry.data.title, sections });
+const topic = found && found.directory !== HUB_TOPIC ? found : undefined;
+const total = sections.reduce((sum, section) => sum + section.count, 0);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+{topic && <div class="topic-articles not-content" data-topic-articles data-pagefind-ignore>
+  {topic.count > FILTER_FROM && <div class="topic-tools" data-topic-tools hidden>
+    <label class="sr-only" for="topic-filter">Filter {count(topic.count)}</label>
+    <input id="topic-filter" type="search" placeholder={`Filter ${count(topic.count)}`} autocomplete="off" />
+    <p class="directory-count" role="status" aria-live="polite" data-topic-count></p>
+  </div>}
+  <ArticleList parts={topicParts(topic, articlesWithProducts())} level={2} />
+  <p class="topic-empty" data-topic-empty hidden>No article titles match. <a href={`${base}/browse/all/`}>Browse all {count(total)}</a></p>
+  <p class="topic-all"><a href={`${base}/browse/all/`}>All {count(total)} →</a></p>
+</div>}
+<script src="../scripts/article-filter.ts"></script>

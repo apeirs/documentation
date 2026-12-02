@@ -43,7 +43,7 @@ export default defineConfig({
       title: "Documentation",
       favicon: "/favicon.ico",
       logo: { src: "./src/assets/bisq-logo.svg", alt: "Bisq" },
-      customCss: ["./src/styles/custom.css", "./src/styles/article.css", "./src/styles/home-nav.css", "./src/styles/contribute.css", "./src/styles/search.css", "./src/styles/frame.css"],
+      customCss: ["./src/styles/custom.css", "./src/styles/article.css", "./src/styles/home-nav.css", "./src/styles/contribute.css", "./src/styles/search.css", "./src/styles/pages.css", "./src/styles/frame.css"],
       routeMiddleware: "./src/route-data.ts",
       components: {
         // The site frame (src/styles/frame.css): header, topic rail (Starlight's sidebar) and footer.

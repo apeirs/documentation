@@ -14,6 +14,11 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   if (id.startsWith("browse/") || ["browse", "review", "shared-values", "categories/teams"].includes(id)) {
     entry.data.pagefind = false;
   }
+  // Only articles have the topic rail (the design canvas's Other-Pages board, STATES.md §8). Every
+  // other page has no sidebar, as with Starlight's splash template, and src/styles/pages.css lays it
+  // out: without a contents list full width like the home page (browse pages, Shared values, 404),
+  // with one in the article's reading frame (Contribute). The header brings the phone menu.
+  if (!id.startsWith("wiki/")) route.hasSidebar = false;
   // The header shows the Bisq logo next to the site title "Documentation"; a browser tab or a link
   // preview has no logo, so there every page names Bisq: "<page> | Bisq documentation".
   for (const item of route.head) {

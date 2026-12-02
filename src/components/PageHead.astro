@@ -1,0 +1,25 @@
+---
+// The title of a page that is not an article (./PageTitle.astro shows articles' own title block): the
+// kicker, the title and, on topic pages, the lede and the topic's line drawing beside them (the
+// Other-Pages board; what it shows: src/lib/page-head.mjs; styles: src/styles/pages.css). The home
+// page keeps Starlight's plain title.
+//
+// The drawings are the design pass's set in src/drawings/, inlined by ./Drawing.astro; both arrive with
+// part 2 (the drawing set). Until that part is on the branch, topic pages show no drawing and the title
+// takes the full width.
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { sections } from "../../scripts/lib/documentation.mjs";
+import { pageHead } from "../lib/page-head.mjs";
+import { pageId } from "../lib/site-frame.mjs";
+
+const drawing = Object.values(import.meta.glob<{ default: any }>("./Drawing.astro", { eager: true }))[0]?.default;
+const route = Astro.locals.starlightRoute;
+const head = pageHead({ id: pageId(route.entry.id), title: route.entry.data.title, sections });
+const Drawing = head?.drawing ? drawing : undefined;
+---
+{head ? <div class:list={["page-head", { "page-head-drawn": Drawing, "page-head-centred": head.centred }]}>
+  <p class="page-kicker">{head.kicker}</p>
+  <h1 id="_top">{head.title}</h1>
+  {head.lede && <p class="page-lede">{head.lede}</p>}
+  {Drawing && <Drawing name={head.drawing} class="page-drawing" />}
+</div> : <Default />}
