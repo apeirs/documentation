@@ -1,8 +1,8 @@
-// The site's colour and type tokens in src/styles/custom.css: bisq.network's neutral dark ground, text
-// contrast in both themes, the toolbar colour, the light display weight and the metadata font.
+// The site's colour and type tokens in src/styles/custom.css: bisq.network's neutral dark ground, the light
+// palette, text contrast in both themes, the toolbar colour, the light display weight and the metadata font.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const css = readFileSync("src/styles/custom.css", "utf8");
 const config = readFileSync("astro.config.mjs", "utf8");
@@ -98,10 +98,10 @@ test("the browser toolbar takes each theme's page background", () => {
   for (const [scheme, t] of [["dark", dark], ["light", light]]) {
     const meta = new RegExp(`name: "theme-color", media: "\\(prefers-color-scheme: ${scheme}\\)", content: "(#[0-9a-f]{6})"`).exec(config)?.[1];
     assert.ok(meta, `astro.config.mjs has a ${scheme} theme-color`);
-    const off = rgb(meta).map((channel, index) => Math.abs(channel - rgb(t["sl-color-bg"])[index]));
-    assert.ok(Math.max(...off) <= 1, `${scheme} theme-color ${meta} is the page background ${hex(t["sl-color-bg"])}`);
+    assert.equal(meta, hex(t["sl-color-bg"]), `${scheme} theme-color is the page background`);
   }
   assert.match(config, /prefers-color-scheme: dark\)", content: "#151515"/);
+  assert.match(config, /prefers-color-scheme: light\)", content: "#fbfdfb"/);
 });
 
 test("page titles and section headings are light, metadata is set in IBM Plex Mono", () => {
@@ -143,4 +143,60 @@ test("green fills mark the primary action and the reader's place, not product la
   assert.ok(chip, "custom.css styles the product chip");
   assert.doesNotMatch(chip, /accent/, "a product label is not filled green");
   for (const primary of [/^a\.sl-link-button\.primary \{\n  background: var\(--sl-color-accent\);/m, /^\.sidebar-content a\[aria-current="page"\] \{[^}]*background: var\(--sl-color-accent-low\);/m]) assert.match(css, primary);
+});
+
+/** The site's own style sources: the stylesheets and the <style> blocks of components and pages. */
+const styleSources = ["src/styles", "src/components", "src/pages"].flatMap((dir) =>
+  readdirSync(dir, { recursive: true }).filter((file) => /\.(css|astro)$/.test(file)).map((file) => [`${dir}/${file}`, readFileSync(`${dir}/${file}`, "utf8")]));
+
+test("the light theme takes the design's light palette as written", () => {
+  for (const name of ["sl-color-bg", "sl-color-bg-nav", "sl-color-black"]) assert.equal(light[name], "#fbfdfb", `ground: --${name}`);
+  assert.equal(light["bd-raised"], "#ffffff", "raised");
+  assert.equal(light["sl-color-hairline-light"], "#dce1dc", "hairline");
+  for (const name of ["sl-color-text", "sl-color-white"]) assert.equal(light[name], "#1a201b", `text: --${name}`);
+  assert.equal(light["sl-color-gray-2"], "#4b524c", "muted");
+  assert.equal(light["sl-color-text-accent"], "#147628", "green text: links, kickers, focus");
+  assert.equal(light["bd-warn-ink"], "#6e4108", "caution ink");
+  assert.equal(light["bd-warn-bg"], "#fff2d6", "caution ground");
+  // The green fill is the same in both themes and always carries --bd-on-accent; as text it would be 2.8:1.
+  assert.equal(light["sl-color-accent"], "#25b135");
+  assert.equal(light["bd-on-accent"], "#0b2310");
+  assert.ok(contrast(light["sl-color-accent"], light["bd-raised"]) < 3, "#25b135 on white is too faint for text");
+  for (const [file, source] of styleSources) {
+    assert.doesNotMatch(source, /(?<![-\w])color:\s*var\(--sl-color-accent\)/, `${file} sets text in the green fill`);
+  }
+});
+
+test("no contrast falls below what each pair had before the light palette and shared tokens", () => {
+  // [ink, surface, the ratio before (rounded down)]: the lowest surface each ink is used on, plus the ground.
+  const floors = {
+    dark: [
+      ["sl-color-text", "sl-color-bg", 16.4], ["sl-color-text", "sl-color-bg-inline-code", 13.6],
+      ["sl-color-gray-2", "sl-color-bg", 9.1], ["sl-color-gray-2", "sl-color-bg-inline-code", 7.5],
+      ["sl-color-gray-3", "sl-color-bg", 6.8], ["sl-color-gray-3", "sl-color-bg-inline-code", 5.6],
+      ["sl-color-text-accent", "sl-color-bg", 10.3], ["sl-color-text-accent", "sl-color-bg-inline-code", 8.5],
+      ["bd-on-accent", "sl-color-accent", 5.8], ["bd-warn-ink", "bd-warn-bg", 10.1], ["bd-note-ink", "bd-note-bg", 10.1],
+      ["bd-control-line", "bd-raised", 3.1], ["bd-control-line", "sl-color-bg-sidebar", 3.2],
+    ],
+    light: [
+      ["sl-color-text", "sl-color-bg", 16.2], ["sl-color-text", "sl-color-gray-6", 13.5],
+      ["sl-color-gray-2", "sl-color-bg", 7.8], ["sl-color-gray-2", "sl-color-gray-6", 6.5],
+      ["sl-color-gray-3", "sl-color-bg", 5.3], ["sl-color-gray-3", "sl-color-bg-inline-code", 4.8],
+      ["sl-color-text-accent", "sl-color-bg", 5.6], ["sl-color-text-accent", "sl-color-gray-6", 4.6],
+      ["bd-on-accent", "sl-color-accent", 5.8], ["bd-warn-ink", "bd-warn-bg", 7.8], ["bd-note-ink", "bd-note-bg", 8.2],
+      ["bd-control-line", "bd-raised", 3.6], ["bd-control-line", "sl-color-bg-sidebar", 3.3],
+    ],
+  };
+  for (const [theme, pairs] of Object.entries(floors)) {
+    const t = theme === "dark" ? dark : light;
+    for (const [ink, surface, floor] of pairs) {
+      const ratio = contrast(t[ink], t[surface]);
+      assert.ok(ratio >= floor, `${theme}: --${ink} on --${surface} is ${ratio.toFixed(2)}:1, below ${floor}:1`);
+    }
+  }
+  // The design's figures for the light palette.
+  assert.equal(contrast(light["sl-color-text"], light["sl-color-bg"]).toFixed(1), "16.2");
+  assert.equal(contrast(light["sl-color-gray-2"], light["sl-color-bg"]).toFixed(1), "7.9");
+  assert.equal(contrast(light["sl-color-text-accent"], light["sl-color-bg"]).toFixed(1), "5.6");
+  assert.equal(contrast(light["bd-warn-ink"], light["bd-warn-bg"]).toFixed(1), "7.8");
 });

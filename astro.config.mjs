@@ -62,7 +62,7 @@ export default defineConfig({
       social: [{ icon: "github", label: "GitHub", href: `https://github.com/${repository}` }],
       head: [
         // The browser's toolbar colour follows the page background in each system theme.
-        { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#fbfcfb" } },
+        { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#fbfdfb" } },
         { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#151515" } },
       ],
       sidebar: [
