@@ -313,6 +313,8 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
 .article-title-context { max-width: 34rem; margin-top: var(--bd-space-3); }
 .article-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bd-space-3); }
 .article-meta-info { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); margin: 0; }
+/* The date a new article was added, in its title row (src/components/PageTitle.astro). */
+.revision-stamp { font-family: var(--sl-font-mono); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
 .article-meta-actions { display: flex; align-items: center; gap: var(--bd-space-2); }
 .article-crumbs { font-size: var(--bd-fs-sm); margin-bottom: var(--bd-space-3); }
 .article-crumbs ol { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); list-style: none; padding: 0; }

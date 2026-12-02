@@ -4,7 +4,7 @@ import SavedWikiLink from "./SavedWikiLink.astro";
 import PaymentMethodsHub from "./PaymentMethodsHub.astro";
 import ArticleScripts from "./ArticleScripts.astro";
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
-import { collectGuides, sections, loadIntegration } from "../../scripts/lib/documentation.mjs";
+import { collectGuides, sections, loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
 import { beforeYouStartFor } from "../../scripts/lib/before-you-start.mjs";
 import notes from "../data/source-code-checks.json";
@@ -15,6 +15,8 @@ import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
 const route = id ? `/${id}/` : "/";
 const article = loadIntegration().find((item) => item.target === route);
+const newArticle = article ? undefined : newArticles.find((item) => item.route === route);
+const newTopic = sections.find((section) => section.directory === newArticle?.directory)?.label;
 // Up to three sentences from a migration check, chosen in src/data/before-you-start.json; the
 // build fails if one is not an exact part of the check's text (scripts/lib/before-you-start.mjs).
 const callout = article ? beforeYouStartFor(article.slug) : undefined;
@@ -25,7 +27,7 @@ const prominent = article ? notes.items.filter((note) => note.display_priority =
 const languages = article ? navigation.languageVersions.find((group) => group.pages.some((page) => page.slug === article.slug)) : undefined;
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
 const topic = sections.find((section) => section.directory === guide?.directory)?.label;
-const products = article ? productEvidence(article) : [];
+const products = article ? productEvidence(article) : newArticle ? productEvidence(newArticle) : [];
 // The page shows the rendered article as its file has it, plus hidden table rows for search
 // (scripts/lib/article-page.mjs); scripts/check-rendered-articles.mjs checks the built pages against it.
 const content = articlePageContent(await Astro.slots.render("default"));
@@ -60,6 +62,11 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
 </>}
 <Default><Fragment set:html={content} /></Default>
 {["browse", "browse/all"].includes(id) && <SavedWikiLink id="browse" />}
+{newArticle && <>
+  {newTopic && <span hidden data-pagefind-ignore data-pagefind-filter={`topic:${newTopic}`}></span>}
+  {(products.length ? products : [{ label: "Product not stated" }]).map((product) => <span hidden data-pagefind-ignore data-pagefind-filter={`product:${product.label}`}></span>)}
+  <p class="article-origin" data-pagefind-ignore><a href={`${REPOSITORY}/commits/main/${newArticle.file}`}>Written for this site, added {date(`${newArticle.added}T00:00:00Z`)}</a></p>
+</>}
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
 {article && <p class="article-origin" data-pagefind-ignore><a href={history}>Originally published on the Bisq wiki</a></p>}
-{article && <ArticleScripts />}
+{(article || newArticle) && <ArticleScripts />}
