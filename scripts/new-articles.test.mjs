@@ -18,6 +18,7 @@ test("a listed new article gets its file and route", () => {
 test("headings are read from Markdown, without IDs and outside code blocks", () => {
   const text = "---\ntitle: T\n---\n\n## Using it on Bisq 1 {#using-it}\n\n```\n## Not a heading\n```\n\n~~~~\n```\n# Still code\n~~~~\n\n### Closed ###\n#NoSpace\n";
   assert.deepEqual(markdownHeadings(text), [{ text: "Using it on Bisq 1" }, { text: "Closed" }]);
+  assert.deepEqual(markdownHeadings(text.replaceAll("\n", "\r\n")), [{ text: "Using it on Bisq 1" }, { text: "Closed" }]);
 });
 
 test("new articles get product labels from their title and headings", () => {
@@ -51,6 +52,8 @@ test("front matter titles are read plain or quoted", () => {
   assert.equal(frontmatterTitle("---\ntitle: 'A guide'\ndescription: Text\n---\n"), "A guide");
   assert.equal(frontmatterTitle("---\ntitle: 'It''s here'\n---\n"), "It's here");
   assert.equal(frontmatterTitle("No front matter"), undefined);
+  assert.equal(frontmatterTitle('---\r\ntitle: "A guide"\r\n---\r\n'), "A guide");
+  assert.equal(frontmatterTitle("---\r\ntitle: Plain title\r\ndescription: Text\r\n---\r\nBody"), "Plain title");
 });
 
 test("the listed new articles appear once in the sidebar", () => {

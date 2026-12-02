@@ -10,9 +10,9 @@ export const newArticlesManifest = JSON.parse(readFileSync("src/data/new-article
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
-/** The title in a Markdown file's front matter, read as YAML (plain, single- or double-quoted). */
+/** The title in a Markdown file's front matter, read as YAML (plain, single- or double-quoted; LF or CRLF line ends). */
 export function frontmatterTitle(text) {
-  const block = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text)?.[1];
+  const block = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text)?.[1];
   if (block === undefined) return undefined;
   const title = parse(block)?.title;
   return typeof title === "string" ? title : undefined;
@@ -29,7 +29,7 @@ const isCalendarDate = (value) => typeof value === "string" && datePattern.test(
 export function markdownHeadings(text) {
   const headings = [];
   let fence;
-  for (const line of text.split("\n")) {
+  for (const line of text.split(/\r?\n/)) {
     const marker = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
     if (marker && (!fence || (marker[0] === fence[0] && marker.length >= fence.length))) {
       fence = fence ? undefined : marker;
