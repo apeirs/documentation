@@ -46,7 +46,7 @@ tableOfContents: false
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 | '''Chargeback risk''' || Low
 |-
@@ -86,7 +86,7 @@ Amazon eGift Cards are available in the following regions:
 
 | Country | Currency | Website |
 | --- | --- | --- |
-| Australia | AUS | [https://www.amazon.com.au](https://www.amazon.com.au) |
+| Australia | AUD | [https://www.amazon.com.au](https://www.amazon.com.au) |
 | Canada | CAD | [https://www.amazon.ca](https://www.amazon.ca) |
 | Europe | EUR | Multiple websites (.fr, .de, etc) |
 | United Kingdom | GBP | [https://www.amazon.co.uk](https://www.amazon.co.uk) |
@@ -98,7 +98,7 @@ Amazon eGift Cards are available in the following regions:
 | Turkey | TRY | [https://www.amazon.com.tr](https://www.amazon.com.tr) |
 | United States | USD | [https://www.amazon.com](https://www.amazon.com) |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Country !! Currency !! Website
 |-
@@ -147,7 +147,7 @@ You can fill in an email address or a phone number:
 1. Which one you pick (email address or phone number) only affects how the bitcoin seller will receive the eGift Card (i.e., via email or text message)
 2. The phone number or email address provided here does not need to be linked to your Amazon account. Once the bitcoin seller has received the eGift Card, they can add it to any Amazon account.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/fd78831e0e63f779e81e88b2f792d3c4cfce44d92358cbecd78e19fa3d16bc6b.png"><img alt="Creating an Amazon eGift card payment account in Bisq." decoding="async" height="522" loading="lazy" src="../../media/wiki/fd78831e0e63f779e81e88b2f792d3c4cfce44d92358cbecd78e19fa3d16bc6b.png" width="1906"></a><figcaption>Creating an Amazon eGift card payment account in Bisq.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/fd78831e0e63f779e81e88b2f792d3c4cfce44d92358cbecd78e19fa3d16bc6b.png"><img alt="Creating an Amazon eGift card payment account in Bisq." decoding="async" height="522" loading="lazy" src="../../media/wiki/fd78831e0e63f779e81e88b2f792d3c4cfce44d92358cbecd78e19fa3d16bc6b.png" width="1906"></a><figcaption>Creating an Amazon eGift card payment account in Bisq.</figcaption></figure>
 <p><br>
 </p>
 
@@ -175,7 +175,7 @@ It\'s recommended to customize the eGift Card to reduce the chances the gift car
 - **To**: eGift recipient information as prompted in the Bisq trade.
 - **Message**: This should be left blank. If you would like to use anything other than a blank message make sure to use trader chat to confirm it with your trading peer. If not a message has been confirmed please leave blank.\'\'\'
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/fbd6ff92660396a436d835b364a58dfea7914b2256e0d994daa700634358c846.png"><img alt="Customize your gift card." decoding="async" height="809" loading="lazy" src="../../media/wiki/fbd6ff92660396a436d835b364a58dfea7914b2256e0d994daa700634358c846.png" width="1600"></a><figcaption>Customize your gift card.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/119abb0fb00ece2bf393b57ade1e2d0b0813ec8568988ef98a6eba91b1c52caf.png"><img alt="Customize your gift card." decoding="async" height="964" loading="lazy" src="../../media/wiki/119abb0fb00ece2bf393b57ade1e2d0b0813ec8568988ef98a6eba91b1c52caf.png" width="1906"></a><figcaption>Customize your gift card.</figcaption></figure>
 <p><br>
 </p>
 
