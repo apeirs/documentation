@@ -4,6 +4,8 @@ import { test } from "node:test";
 import { collectGuides, sections } from "./lib/documentation.mjs";
 import { moreInSection, moreInSectionFrom, neighbours, sidebarRepresentative } from "./lib/more-in-section.mjs";
 import { bisq2Sentence, bisq2Source, plainText, productLines } from "../src/data/products.mjs";
+import { inlineDrawing } from "../src/drawings/drawing.mjs";
+import { titleWords } from "../src/lib/title-words.mjs";
 
 const letters = [..."abcdefghij"];
 
@@ -262,5 +264,83 @@ test("Set up and trade, then the doors; from 1152 px the doors beside the steps;
     const places = contexts(css, needle);
     assert.ok(places.length > 0, needle);
     for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), needle);
+  }
+});
+
+// The home moment (design and motion review, 2 Dec 2026): on load the title's words settle and the
+// hero network draws, once (src/components/PageTitle.astro, src/styles/home-nav.css, drawings.css).
+const pageTitle = readFileSync("src/components/PageTitle.astro", "utf8");
+// The title as PageTitle.astro renders it, and the text a browser, a screen reader or search reads from that.
+const renderTitle = (words) => words.map((word, index) => `${index > 0 ? " " : ""}<span class="bd-word" style="--i:${index}">${word}</span>`).join("");
+const textOf = (html) => html.replace(/<[^>]*>/g, "");
+
+test("home title: a span per word, on the home page only, keeping its id and its text", () => {
+  const title = "What do you need help with?";
+  assert.match(readFileSync("src/route-data.ts", "utf8"), /if \(id === "" \|\| id === "index"\) \{\n\s*entry\.data\.title = "What do you need help with\?";/);
+  assert.deepEqual(titleWords(title), ["What", "do", "you", "need", "help", "with?"]);
+  assert.equal(textOf(renderTitle(titleWords(title))), title);
+  // A title that splitting would change stays one piece.
+  for (const other of ["Two  spaces", " Leading", "Trailing ", "Tab\there", "Line\nbreak", ""]) {
+    assert.deepEqual(titleWords(other), [other]);
+    assert.equal(textOf(renderTitle(titleWords(other))), other);
+  }
+  // The home branch comes just before Starlight's own title, for the same pages route-data.ts names.
+  assert.match(pageTitle, /^const home = id === "" \|\| id === "index";$/m);
+  const h1 = pageTitle.match(/<\/> : home \? \([\s\S]*?\n {2}(<h1 [^\n]*<\/h1>)\n\) : <Default \/>\}/)?.[1];
+  assert.equal(h1, '<h1 id="_top" class="bd-home-title">{titleWords(Astro.locals.starlightRoute.entry.data.title).map((word, index) => <>{index > 0 && " "}<span class="bd-word" style={`--i:${index}`}>{word}</span></>)}</h1>');
+  // Articles keep their titles whole.
+  assert.equal(pageTitle.match(/bd-word/g).length, 1);
+  // It takes Starlight's title rule, in Starlight's layer; global, so nothing else here gets a scoping class.
+  const ours = pageTitle.match(/<style is:global>[\s\S]*?@layer starlight\.core \{\s*\.bd-home-title (\{[^}]*\})/)?.[1];
+  const starlight = readFileSync(new URL(import.meta.resolve("@astrojs/starlight/components/PageTitle.astro")), "utf8").match(/@layer starlight\.core \{\s*h1 (\{[^}]*\})/)?.[1];
+  const declarations = (block) => block.slice(1, -1).split(";").map((item) => item.trim().replace(/\s+/g, " ")).filter(Boolean).sort();
+  assert.ok(ours && starlight);
+  assert.deepEqual(declarations(ours), declarations(starlight));
+  assert.doesNotMatch(pageTitle, /<style>/);
+});
+
+test("home hero: the network drawing beside the search field, decorative, moving nothing else", () => {
+  const hero = home.match(/<section class="home-hero"[\s\S]*?<\/section>/)?.[0] ?? "";
+  // Last in the hero: the lede and search field come first.
+  assert.match(hero, /<Drawing name="hero-network" class="home-hero-drawing" \/>\n {2}<\/section>$/);
+  const svg = inlineDrawing(readFileSync("src/drawings/hero-network.svg", "utf8"), { className: "home-hero-drawing" });
+  assert.match(svg, /^<svg [^>]*class="bd-ill bd-net home-hero-drawing"[^>]* aria-hidden="true" focusable="false">/);
+  assert.doesNotMatch(svg, /<title|<desc|aria-label|role=/);
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  // Out of the flow, in the room the 40rem search field leaves at the column's full width; left out elsewhere.
+  assert.match(css, /^\.home-hero \{ position: relative; /m);
+  assert.match(css, /^\.home-hero-drawing \{ display: none; \}$/m);
+  assert.deepEqual(contexts(css, ".home-hero .home-hero-drawing {"), [["@container docs-home (min-width: 54rem)"]]);
+  assert.match(css, /\.home-hero \.home-hero-drawing \{ display: block; position: absolute; right: 0; bottom: var\(--bd-space-7\); width: 14rem; height: auto; pointer-events: none; \}/);
+  assert.match(readFileSync("src/styles/custom.css", "utf8"), /\.home-search-field \{[^}]*width: min\(100%, 40rem\);/, "54rem = 40rem field + 14rem drawing");
+});
+
+test("home moment: once, only without reduced motion, the title never below 0.4 opacity", () => {
+  const nav = readFileSync("src/styles/home-nav.css", "utf8");
+  const drawings = readFileSync("src/styles/drawings.css", "utf8");
+  // Every animation and line drawing of the moment is under prefers-reduced-motion: no-preference.
+  for (const [css, needles] of [[nav, ["animation: bd-settle"]], [drawings, ["stroke-dasharray: 1", "animation: bd-draw", "animation: bd-pop"]]]) {
+    for (const needle of needles) {
+      const places = contexts(css, needle);
+      assert.ok(places.length > 0, `${needle} is there`);
+      for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), `${needle} only without reduced motion`);
+    }
+  }
+  // Reduced motion also stops every animation on the site (custom.css), so the title and drawing show at rest.
+  assert.match(readFileSync("src/styles/custom.css", "utf8"), /@media \(prefers-reduced-motion: reduce\) \{\s*\*, \*::before, \*::after \{ animation: none !important;/);
+  // Nothing loops.
+  assert.doesNotMatch(nav + drawings, /infinite|animation-iteration-count|alternate/);
+  // The words start 0.875rem low at 0.4 opacity, never less, so the title (the page's LCP) reads from its first paint.
+  const keyframes = (css, name) => css.match(new RegExp(`@keyframes ${name} \\{\\n([\\s\\S]*?)\\n\\}`))?.[1];
+  assert.equal(keyframes(nav, "bd-settle").trim(), "from { opacity: 0.4; transform: translateY(0.875rem); }");
+  assert.match(nav, /\.bd-home-title \.bd-word \{\s*animation: bd-settle 420ms var\(--bd-ease-enter\) both;\s*animation-delay: calc\(40ms \+ var\(--i, 0\) \* 30ms\);\s*\}/);
+  // Only the hero's peers appear from opacity 0 (bd-pop); no text does.
+  assert.match(keyframes(drawings, "bd-pop"), /opacity: 0;/);
+  for (const [, selector] of drawings.matchAll(/([^{};/]+)\{[^}]*animation: bd-pop/g)) assert.match(selector.trim(), /^\.bd-net (?:\.bd-net-node|:is\(\.bd-net-ring, \.bd-net-you\))$/);
+  assert.doesNotMatch(nav, /bd-pop|opacity: 0[;\s]/);
+  // The network draws in file order: sphere, meridians, links, then the peers, the ring and your node.
+  assert.match(drawings, /\.bd-net :is\(\.bd-net-sphere, \.bd-net-meridian, \.bd-net-link\) \{ stroke-dasharray: 1; \}/);
+  for (const [part, start, step] of [["meridian", 300, 50], ["link", 500, 20], ["node", 560, 15]]) {
+    assert.match(drawings, new RegExp(`\\.bd-net \\.bd-net-${part} \\{[^}]*animation-delay: calc\\(${start}ms \\+ var\\(--i, 0\\) \\* ${step}ms\\);`), part);
   }
 });

@@ -5,9 +5,12 @@ import AboutPage from "./AboutPage.astro";
 import SuggestEdit from "./SuggestEdit.astro";
 import { collectGuides, loadIntegration, newArticles, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
+import { titleWords } from "../lib/title-words.mjs";
 import notes from "../data/source-code-checks.json";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
+// The home page (src/route-data.ts gives it the title "What do you need help with?").
+const home = id === "" || id === "index";
 const article = loadIntegration().find((item) => item.route === `/${id}/`);
 // An article written after the recovery (src/data/new-articles.json) has no source revision.
 const newArticle = article ? undefined : newArticles.find((item) => item.route === `/${id}/`);
@@ -62,4 +65,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </div>
     </div>
   </div>
-</> : <Default />}
+</> : home ? (
+  /* The home title's words settle into place on load (src/styles/home-nav.css). Each word is a
+     span; the spaces between them stay text, so the heading reads, searches and names the tab
+     exactly as Starlight's own title (<Default />) would. */
+  <h1 id="_top" class="bd-home-title">{titleWords(Astro.locals.starlightRoute.entry.data.title).map((word, index) => <>{index > 0 && " "}<span class="bd-word" style={`--i:${index}`}>{word}</span></>)}</h1>
+) : <Default />}
+
+<style is:global>
+  /* Starlight's title rule (its PageTitle.astro), in the same layer, for the home title this
+     component sets itself. Global, so the other elements here get no scoping class. */
+  @layer starlight.core {
+    .bd-home-title {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+  }
+</style>

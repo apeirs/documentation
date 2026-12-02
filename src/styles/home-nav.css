@@ -21,8 +21,24 @@
 @media (min-width: 37.5rem) { :root { --bd-home-section-gap: 3rem; } }
 @media (min-width: 72rem) { :root { --bd-home-card-inner: 0.625rem; --bd-home-card-gap: 0.875rem; --bd-home-card-pad: 1.125rem; --bd-home-head-gap: 1.125rem; --bd-home-section-gap: 4.5rem; } }
 .docs-home h2 { margin: 0; font-size: var(--bd-fs-h2); font-weight: 300; line-height: var(--bd-lh-h2); }
-.home-hero { padding-bottom: var(--bd-space-7); }
+.home-hero { position: relative; padding-bottom: var(--bd-space-7); }
 .home-hero .home-lede { margin: 0 0 var(--bd-space-5); }
+/* The home title's words (src/components/PageTitle.astro) are boxes of their own, so they can
+   settle into place on load (the motion block at the end of this file). */
+.bd-home-title .bd-word { display: inline-block; }
+/* The hero drawing, the peer network (src/drawings/hero-network.svg), sits in the room the 40rem
+   search field leaves at the column's full 54rem width, its bottom level with the Try row. It is placed
+   absolutely, so the title, lede and search field stay exactly where they are; a narrower column
+   has no room beside the search field, so the drawing is left out there. At 14rem it is drawn at
+   0.45 of its 500-unit grid; doubling the file's line widths renders them at about 1.3 px (sphere
+   and nodes), 1.1 px (links) and 0.9 px (meridians and the ring around your node). */
+.home-hero-drawing { display: none; }
+@container docs-home (min-width: 54rem) {
+  .home-hero .home-hero-drawing { display: block; position: absolute; right: 0; bottom: var(--bd-space-7); width: 14rem; height: auto; pointer-events: none; }
+  .home-hero-drawing :is(.bd-net-sphere, .bd-net-node) { stroke-width: 3; }
+  .home-hero-drawing .bd-net-link { stroke-width: 2.5; }
+  .home-hero-drawing :is(.bd-net-meridian, .bd-net-ring) { stroke-width: 2; }
+}
 .home-search-field > svg { flex: none; }
 /* The shortcut hint looks like the header search button's (Starlight's Search.astro); the script next
    to it shows ⌘ K on Apple platforms and Ctrl K elsewhere. */
@@ -270,4 +286,15 @@
     animation: bd-draw 450ms var(--bd-ease-draw) both;
     animation-delay: calc(var(--i, 0) * 50ms);
   }
+  /* The home page's one moment, once, on load: the title's words settle, 30 ms apart, while the
+     hero network draws (src/styles/drawings.css). A word starts 0.875rem low at 0.4 opacity, never
+     less, so the title reads from the first paint; all six are in place by about 0.6 s. Only
+     transform and opacity move. Reduced motion shows the title at rest. */
+  .bd-home-title .bd-word {
+    animation: bd-settle 420ms var(--bd-ease-enter) both;
+    animation-delay: calc(40ms + var(--i, 0) * 30ms);
+  }
+}
+@keyframes bd-settle {
+  from { opacity: 0.4; transform: translateY(0.875rem); }
 }

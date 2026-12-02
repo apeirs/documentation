@@ -24,3 +24,20 @@
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
+@keyframes bd-pop {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+/* The hero network draws once where it is shown (the home page): the sphere's outline, then the
+   meridians and the links between peers, file order setting each stagger (--i); the peers appear,
+   then the ring and your node, done by about 1.4 s. Nothing loops, and the text around it never
+   waits for it. Reduced motion shows the drawing complete. */
+@media (prefers-reduced-motion: no-preference) {
+  .bd-net :is(.bd-net-sphere, .bd-net-meridian, .bd-net-link) { stroke-dasharray: 1; }
+  .bd-net .bd-net-sphere { animation: bd-draw 900ms ease-in-out both; }
+  .bd-net .bd-net-meridian { animation: bd-draw 600ms var(--bd-ease-standard) both; animation-delay: calc(300ms + var(--i, 0) * 50ms); }
+  .bd-net .bd-net-link { animation: bd-draw 360ms var(--bd-ease-standard) both; animation-delay: calc(500ms + var(--i, 0) * 20ms); }
+  .bd-net :is(.bd-net-node, .bd-net-ring, .bd-net-you) { transform-box: fill-box; transform-origin: center; }
+  .bd-net .bd-net-node { animation: bd-pop 280ms var(--bd-ease-enter) both; animation-delay: calc(560ms + var(--i, 0) * 15ms); }
+  .bd-net :is(.bd-net-ring, .bd-net-you) { animation: bd-pop var(--bd-dur-slow) var(--bd-ease-enter) both; animation-delay: 1s; }
+}

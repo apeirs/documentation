@@ -52,6 +52,9 @@ const screenSizes = "(min-width: 36rem) 27rem, calc(100vw - 2rem)";
     </script>
     <div class="home-try" data-pagefind-ignore data-search-controls><span>Try</span>{tryQueries.map((query) => <button type="button" data-docs-search={query}>{query}</button>)}</div>
     <noscript><p><a href={`${base}/browse/all/`}>Browse all article titles</a></p></noscript>
+    {/* The peer network, drawn once on load beside the lede and search field where the column has
+        room for it (src/styles/home-nav.css); decorative. */}
+    <Drawing name="hero-network" class="home-hero-drawing" />
   </section>
   <div class="home-start">
     <section class="home-urgent" aria-labelledby="home-urgent">
