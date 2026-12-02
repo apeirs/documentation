@@ -72,8 +72,8 @@ const allArticles = `${base}/browse/all/`;
 </div>
 
 {/* Inline, so nothing loads before search opens:
-    - in the topic switcher, the arrow keys, Home and End move between the topics, and Tab from the
-      button enters the open list;
+    - in the topic switcher, the arrow keys, Home and End move between the topics, Tab from the button
+      enters the open list, and closing the list with focus inside it returns focus to its button;
     - when the menu closes with focus inside it (Esc), focus goes back to the menu button, also in
       browsers that do not do this for popovers themselves (Safari). */}
 <script is:inline>
@@ -88,7 +88,10 @@ const allArticles = `${base}/browse/all/`;
     const list = rail.querySelector("[data-topic-list]");
     if (!list) return;
     const links = [...list.querySelectorAll("a")];
-    const move = (event, from, opener) => {
+    const openers = [...rail.querySelectorAll("[popovertarget='frame-topics']")];
+    // The button that opened the list last (the rail's heading, or the phone menu's TOPIC button).
+    let opener = null;
+    const move = (event, from) => {
       const keys = { ArrowDown: from + 1, ArrowUp: from - 1, Home: 0, End: links.length - 1 };
       if (!(event.key in keys)) return;
       event.preventDefault();
@@ -96,10 +99,21 @@ const allArticles = `${base}/browse/all/`;
       links[(keys[event.key] + links.length) % links.length]?.focus();
     };
     list.addEventListener("keydown", (event) => move(event, links.indexOf(document.activeElement)));
-    rail.querySelectorAll("[popovertarget='frame-topics']").forEach((opener) => opener.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") move(event, Math.max(0, links.findIndex((link) => link.hasAttribute("aria-current"))) - (event.key === "ArrowDown" ? 1 : -1), opener);
-      // Tab goes into the open list, as Chromium does by itself.
-      if (event.key === "Tab" && !event.shiftKey && list.matches(":popover-open")) { event.preventDefault(); links[0]?.focus(); }
-    }));
+    openers.forEach((button) => {
+      button.addEventListener("click", () => { opener = button; });
+      button.addEventListener("keydown", (event) => {
+        opener = button;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") move(event, Math.max(0, links.findIndex((link) => link.hasAttribute("aria-current"))) - (event.key === "ArrowDown" ? 1 : -1));
+        // Tab goes into the open list, as Chromium does by itself.
+        if (event.key === "Tab" && !event.shiftKey && list.matches(":popover-open")) { event.preventDefault(); links[0]?.focus(); }
+      });
+    });
+    // When the list closes with focus inside it (Esc), focus goes back to the button that opened it.
+    // Browsers do this for a popover opened by its button, but not always for one inside the phone
+    // menu (itself a popover) or one opened by the arrow keys.
+    list.addEventListener("toggle", (event) => {
+      if (event.newState !== "closed" || !(list.contains(document.activeElement) || document.activeElement === document.body)) return;
+      (opener ?? openers.find((button) => button.checkVisibility()))?.focus();
+    });
   })();
 </script>
