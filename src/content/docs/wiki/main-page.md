@@ -28,7 +28,7 @@ Bisq offers two software versions providing different trading experiences:
 
 Launched in 2024, [Bisq 2](../bisq-2/) is the next-generation platform designed to support multiple [trade protocols](../trade-protocols/). The first, and currently primary, protocol available is [Bisq Easy](../bisq-easy/).
 
-[Bisq Easy](../bisq-easy/) facilitates peer-to-peer Bitcoin-fiat trades with security based on seller [reputation](../reputation/), rather than deposits. It features no trading fees and no deposit requirements, making it accessible for smaller trades up to the equivalent of 600 USD (or {{MaxBisqEasyTrade}}). It is positioned as a simpler alternative for users, especially those new to Bisq or making smaller fiat trades.
+[Bisq Easy](../bisq-easy/) facilitates peer-to-peer Bitcoin-fiat trades with security based on seller [reputation](../reputation/), rather than deposits. It features no trading fees and no deposit requirements, making it accessible for smaller trades up to the equivalent of {{MaxBisqEasyTrade}}. It is positioned as a simpler alternative for users, especially those new to Bisq or making smaller fiat trades.
 
 **[Learn more about Bisq 2 & Bisq Easy](../bisq-2/)**
 
