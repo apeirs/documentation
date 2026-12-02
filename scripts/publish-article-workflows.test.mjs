@@ -5,9 +5,12 @@ import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { BRANCH_PREFIX, FORM_FIELDS, FORM_TITLE_PREFIX, MANIFEST, parseIssueForm, planArticle } from "./lib/publish-article.mjs";
 import { BOT, approvedAt, mergeApprovedArticle, notArticleFiles, publishFromIssue, readMain } from "./lib/publish-article-github.mjs";
+import { CODEOWNERS, MODEL_ENTRY, PUBLISHED_ENTRY, mainWith } from "./publish-article-fixtures.mjs";
 
 // The two workflows that publish an article from an issue, and their script against a fake GitHub.
-const main = readMain(process.cwd());
+// Main's list already has an article an earlier issue published; the reviewers are the fixture's
+// (publish-article-fixtures.mjs), not whoever the live CODEOWNERS names.
+const main = mainWith({ items: [MODEL_ENTRY, PUBLISHED_ENTRY] });
 const TODAY = "2026-12-02";
 const SAMPLE = "Intro.\n\n## How it works\n\nText.\n\n### Seller's checklist\n\n- Check.\n\n## How it works\n\nAgain.\n\n## Fees {#fees}\n\nNone.";
 const formBody = ({ title = "Paying with gift cards", section = "Trading", description = "How to pay for bitcoin with a gift card.", text = SAMPLE } = {}) =>
@@ -132,9 +135,9 @@ const core = () => {
   const messages = [];
   return { messages, info: (text) => messages.push(text), notice: (text) => messages.push(text), warning: (text) => messages.push(`warning: ${text}`) };
 };
-const issue = (fields = {}, user = "suddenwhipvapor") => ({ number: 12, state: "open", title: `${FORM_TITLE_PREFIX}Paying with gift cards`, user: { login: user }, body: formBody(fields) });
-const issueContext = (action, sender = "suddenwhipvapor") => ({ repo: { owner, repo }, payload: { action, issue: { number: 12 }, sender: { login: sender } }, serverUrl: "https://github.com", runId: 7 });
-const publish = (fake, action = "opened", sender) => publishFromIssue({ github: fake.github, context: issueContext(action, sender), core: core(), root: process.cwd(), mainSha: MAIN_SHA, today: TODAY });
+const issue = (fields = {}, user = "reviewer-one") => ({ number: 12, state: "open", title: `${FORM_TITLE_PREFIX}Paying with gift cards`, user: { login: user }, body: formBody(fields) });
+const issueContext = (action, sender = "reviewer-one") => ({ repo: { owner, repo }, payload: { action, issue: { number: 12 }, sender: { login: sender } }, serverUrl: "https://github.com", runId: 7 });
+const publish = (fake, action = "opened", sender, onMain = main) => publishFromIssue({ github: fake.github, context: issueContext(action, sender), core: core(), main: onMain, mainSha: MAIN_SHA, today: TODAY });
 const kinds = (log) => log.map(([kind]) => kind);
 
 test("a reviewer's new issue becomes a branch, one commit, a labelled pull request and a comment", async () => {
@@ -144,7 +147,7 @@ test("a reviewer's new issue becomes a branch, one commit, a labelled pull reque
   assert.deepEqual(fake.log[0], ["branch", "refs/heads/publish-patch-issue-12", MAIN_SHA]);
   assert.deepEqual(fake.log[1][1], {
     headline: "Publish Paying with gift cards from issue #12",
-    body: "Text copied unchanged from issue #12, opened by suddenwhipvapor.",
+    body: "Text copied unchanged from issue #12, opened by reviewer-one.",
     additions: ["src/content/docs/wiki/paying-with-gift-cards.md", MANIFEST],
     deletions: [],
   });
@@ -154,11 +157,28 @@ test("a reviewer's new issue becomes a branch, one commit, a labelled pull reque
   const pull = fake.log[2][1];
   assert.equal(pull.title, "New article: Paying with gift cards");
   assert.deepEqual([pull.head, pull.base, pull.draft], ["publish-patch-issue-12", "main", false]);
-  for (const words of ["_Automated pull request", "copied unchanged from #12 by @suddenwhipvapor", "`how-it-works`, `sellers-checklist`, `how-it-works-2`", "Approve workflows to run", "in either order", "edit #12", "Closes #12"]) {
+  for (const words of ["_Automated pull request", "copied unchanged from #12 by @reviewer-one", "`how-it-works`, `sellers-checklist`, `how-it-works-2`", "Approve workflows to run", "in either order", "edit #12", "Closes #12"]) {
     assert.ok(pull.body.includes(words), words);
   }
   assert.deepEqual(fake.log[3], ["label", 50, ["new-article"]]);
   assert.match(fake.log[4][2], /^Opened #50 with this article\. On #50, in either order: click \*\*Approve workflows to run\*\*/);
+});
+
+test("readMain reads what the plan needs from the checkout", () => {
+  const live = readMain(process.cwd());
+  assert.deepEqual(Object.keys(live).sort(), ["codeowners", "files", "groups", "historical", "manifestText", "recovered"]);
+  for (const { slug } of JSON.parse(live.manifestText).items) assert.ok(live.files.includes(`${slug}.md`), slug);
+  assert.ok(live.codeowners.includes("/src/content/docs/wiki/"));
+});
+
+test("who may publish follows the CODEOWNERS that main has", async () => {
+  const other = mainWith({ items: [MODEL_ENTRY, PUBLISHED_ENTRY], codeowners: CODEOWNERS.replace("@Reviewer-One @reviewer-two", "@new-reviewer") });
+  const before = fakeGitHub({ issue: issue() });
+  await publish(before, "opened", undefined, other);
+  assert.deepEqual(kinds(before.log), ["comment"], "reviewer-one is no longer on the list");
+  const after = fakeGitHub({ issue: issue({}, "new-reviewer") });
+  await publish(after, "opened", "new-reviewer", other);
+  assert.deepEqual(kinds(after.log), ["branch", "commit", "pull", "label", "comment"]);
 });
 
 test("someone else's issue gets one comment pointing to Propose a new article, and an edit by someone else does nothing", async () => {
@@ -239,7 +259,7 @@ const botPull = (changes = {}) => ({
   head: { sha: HEAD, ref: "publish-patch-issue-12", repo: { full_name: `${owner}/${repo}` } }, ...changes,
 });
 const articleFiles = [{ filename: "src/content/docs/wiki/paying-with-gift-cards.md", status: "added" }, { filename: MANIFEST, status: "modified" }];
-const approval = (sha = HEAD, login = "pazza83", state = "APPROVED") => ({ user: { login }, state, commit_id: sha });
+const approval = (sha = HEAD, login = "reviewer-two", state = "APPROVED") => ({ user: { login }, state, commit_id: sha });
 const run = (status, conclusion, event = "pull_request") => ({ id: 9, status, conclusion, event, head_sha: HEAD, head_branch: "publish-patch-issue-12", created_at: "2026-12-02T10:00:00Z", html_url: "https://github.com/bisq-network/documentation/actions/runs/9" });
 
 function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval()], runs = [[run("completed", "success")]], job = "success", mergeError, dispatchError, deleteError, comments = [] } = {}) {
@@ -344,8 +364,8 @@ test("only the bot's article pull requests with an approval on their head merge"
     fakeMerge({ files: [{ filename: "src/content/docs/wiki/zelle.md", status: "modified" }, articleFiles[1]] }),
     fakeMerge({ files: [articleFiles[0]] }),
     fakeMerge({ reviews: [approval("1".repeat(40))] }),
-    fakeMerge({ reviews: [approval(), approval(HEAD, "pazza83", "CHANGES_REQUESTED")] }),
-    fakeMerge({ reviews: [approval(HEAD, "pazza83", "DISMISSED")] }),
+    fakeMerge({ reviews: [approval(), approval(HEAD, "reviewer-two", "CHANGES_REQUESTED")] }),
+    fakeMerge({ reviews: [approval(HEAD, "reviewer-two", "DISMISSED")] }),
   ];
   for (const [index, fake] of cases.entries()) {
     await merge(fake);
@@ -355,7 +375,7 @@ test("only the bot's article pull requests with an approval on their head merge"
   await merge(commented, { state: "commented" });
   assert.deepEqual(commented.log, []);
   assert.equal(notArticleFiles(articleFiles), undefined);
-  assert.ok(approvedAt([approval(HEAD, "pazza83", "CHANGES_REQUESTED"), approval()], HEAD), "a later approval counts");
+  assert.ok(approvedAt([approval(HEAD, "reviewer-two", "CHANGES_REQUESTED"), approval()], HEAD), "a later approval counts");
 });
 
 test("the branch is deleted only after the merge and the deployment's start, and a failed delete only warns", async () => {

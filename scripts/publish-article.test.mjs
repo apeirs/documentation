@@ -10,17 +10,11 @@ import {
 import { verifyNewArticles } from "./lib/new-articles.mjs";
 import { sections } from "./lib/documentation.mjs";
 import { createSiteMarkdownRenderer } from "./lib/render-markdown.mjs";
+import { CODEOWNERS, MODEL_ENTRY, PUBLISHED_ENTRY, mainWith, manifestText } from "./publish-article-fixtures.mjs";
 
-const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-// Main's files, as the publish workflow reads them from its checkout (scripts/lib/publish-article-github.mjs).
-const main = {
-  groups: json("src/data/article-groups.json").groups,
-  recovered: json("src/data/wiki-articles.json").items,
-  historical: json("src/data/wiki-articles-historical.json").items,
-  manifestText: readFileSync(MANIFEST, "utf8"),
-  files: readdirSync("src/content/docs/wiki"),
-  codeowners: readFileSync(".github/CODEOWNERS", "utf8"),
-};
+// Main with only the model article in the list (publish-article-fixtures.mjs): the live list grows
+// with every published article, so the tests don't read it.
+const main = mainWith();
 const TODAY = "2026-12-02";
 const SAMPLE = [
   "Gift cards can pay for bitcoin. See [Zelle](../zelle/) for another method.",
@@ -159,16 +153,42 @@ test("pasted front matter, the article container, an unknown section or a taken 
   assert.equal(renamed.removed, "src/content/docs/wiki/paying-with-gift-cards.md");
 });
 
+const GIFT_CARDS = { slug: "paying-with-gift-cards", title: "Paying with gift cards", directory: "trade", added: TODAY };
+
 test("the list gets one entry at the end, in the file's own format", () => {
-  const text = main.manifestText;
-  const entry = { slug: "paying-with-gift-cards", title: "Paying with gift cards", directory: "trade", added: TODAY };
-  const updated = appendManifestEntry(text, entry);
-  const lastLine = text.split("\n").find((line) => line.includes('"slug": "stablecoin-payment-methods"'));
-  assert.equal(updated, text.replace(lastLine, `${lastLine},\n    { "slug": "paying-with-gift-cards", "title": "Paying with gift cards", "directory": "trade", "added": "${TODAY}" }`));
-  assert.deepEqual(JSON.parse(updated).items.at(-1), entry);
-  const empty = '{\n  "_about": "x",\n  "items": []\n}\n';
-  assert.equal(appendManifestEntry(empty, entry), '{\n  "_about": "x",\n  "items": [\n    { "slug": "paying-with-gift-cards", "title": "Paying with gift cards", "directory": "trade", "added": "2026-12-02" }\n  ]\n}\n');
-  assert.equal(plan().manifest, updated, "a new article is added today");
+  for (const items of [[], [MODEL_ENTRY], [MODEL_ENTRY, PUBLISHED_ENTRY]]) {
+    assert.equal(appendManifestEntry(manifestText(items), GIFT_CARDS), manifestText([...items, GIFT_CARDS]), `${items.length} entries before`);
+  }
+  assert.equal(plan().manifest, manifestText([MODEL_ENTRY, GIFT_CARDS]), "a new article is added today");
+});
+
+test("the live list takes an entry in its own format, whatever it lists", () => {
+  const live = readFileSync(MANIFEST, "utf8");
+  const updated = appendManifestEntry(live, GIFT_CARDS);
+  assert.deepEqual(JSON.parse(updated), { ...JSON.parse(live), items: [...JSON.parse(live).items, GIFT_CARDS] });
+  const close = live.lastIndexOf("]");
+  const lastItem = live.slice(0, close).trimEnd();
+  assert.equal(updated, `${lastItem},\n    { "slug": "paying-with-gift-cards", "title": "Paying with gift cards", "directory": "trade", "added": "${TODAY}" }\n${live.slice(lastItem.length + 1)}`, "only the new line and a comma are added");
+});
+
+test("an article is planned against a list that already has several articles, including one an earlier issue published", () => {
+  const several = mainWith({ items: [MODEL_ENTRY, PUBLISHED_ENTRY] });
+  const first = planArticle(parseIssueForm(formBody()), { main: several, today: TODAY });
+  assert.deepEqual(JSON.parse(first.manifest).items, [MODEL_ENTRY, PUBLISHED_ENTRY, GIFT_CARDS]);
+  refusal(() => planArticle(parseIssueForm(formBody({ title: "Trial article one" })), { main: several, today: TODAY }), /\/wiki\/trial-article-one\/ is already taken by "Trial article one"/);
+  // main after the first one merged: its entry is the last line, as the bot wrote it.
+  const merged = mainWith({ manifest: first.manifest });
+  const second = planArticle(parseIssueForm(formBody({ title: "Paying with vouchers", section: "Reference" })), { main: merged, today: "2026-12-03" });
+  const items = JSON.parse(second.manifest).items;
+  assert.deepEqual(items, [MODEL_ENTRY, PUBLISHED_ENTRY, GIFT_CARDS, { slug: "paying-with-vouchers", title: "Paying with vouchers", directory: "reference", added: "2026-12-03" }]);
+  assert.equal(second.manifest, manifestText(items));
+  refusal(() => planArticle(parseIssueForm(formBody()), { main: merged, today: TODAY }), /\/wiki\/paying-with-gift-cards\/ is already taken/);
+  // Every listed article passes the new-article checks.
+  const files = new Map(items.map(({ slug, title }) => [`src/content/docs/wiki/${slug}.md`, articleFile({ title, slug, description: "D.", text: "Text." })]));
+  files.set(second.path, second.contents);
+  const recoveredSlugs = new Set([...merged.recovered, ...merged.historical].map((article) => article.slug));
+  const verified = verifyNewArticles(items, { recoveredSlugs, sections, read: (path) => files.get(path), exists: (path) => files.has(path) });
+  assert.deepEqual(verified.map(({ route }) => route), items.map(({ slug }) => `/wiki/${slug}/`));
 });
 
 test("the article file is front matter, the container and the text", () => {
@@ -187,8 +207,11 @@ test("CRLF in the pasted text becomes LF, and nothing else changes", () => {
   assert.equal(direct.contents, lf.contents);
 });
 
-test("an article made from an issue passes the new-article checks and renders with the site's pipeline", async () => {
-  const result = plan();
+test("an article made from an issue passes the new-article checks next to the live list, and renders with the site's pipeline", async () => {
+  // The live list and article folder, whatever they hold by now; the title is one no article has.
+  const live = { ...main, manifestText: readFileSync(MANIFEST, "utf8"), files: readdirSync("src/content/docs/wiki") };
+  const title = "Sample article from the publish tests";
+  const result = planArticle(parseIssueForm(formBody({ title })), { main: live, today: TODAY });
   const files = new Map([[result.path, result.contents]]);
   const recoveredSlugs = new Set([...main.recovered, ...main.historical].map((article) => article.slug));
   const verified = verifyNewArticles(JSON.parse(result.manifest).items, {
@@ -197,9 +220,10 @@ test("an article made from an issue passes the new-article checks and renders wi
     read: (path) => files.get(path) ?? readFileSync(path, "utf8"),
     exists: (path) => files.has(path) || existsSync(path),
   });
+  assert.equal(verified.length, JSON.parse(readFileSync(MANIFEST, "utf8")).items.length + 1);
   assert.deepEqual(verified.at(-1), {
-    slug: "paying-with-gift-cards", title: "Paying with gift cards", directory: "trade", added: TODAY,
-    file: result.path, route: "/wiki/paying-with-gift-cards/",
+    slug: "sample-article-from-the-publish-tests", title, directory: "trade", added: TODAY,
+    file: result.path, route: "/wiki/sample-article-from-the-publish-tests/",
     headings: [{ text: "How it works" }, { text: "Seller's checklist" }, { text: "How it works" }, { text: "Fees" }],
   });
   const { html } = await (await createSiteMarkdownRenderer())(result.contents, result.path);
@@ -209,9 +233,15 @@ test("an article made from an issue passes the new-article checks and renders wi
 });
 
 test("the people who may publish are the users on the articles' CODEOWNERS line", () => {
-  assert.deepEqual([...publishers(main.codeowners)].sort(), ["pazza83", "suddenwhipvapor"]);
+  assert.deepEqual([...publishers(CODEOWNERS)], ["reviewer-one", "reviewer-two"], "lower-case, without teams or other lines");
   assert.deepEqual([...publishers("/src/content/docs/wiki/ @Someone @org/team foo@example.com\n/public/media/ @other")], ["someone"]);
   assert.deepEqual([...publishers("# nothing\n")], []);
+});
+
+test("the live CODEOWNERS names at least one user on the articles' line", () => {
+  const live = [...publishers(readFileSync(".github/CODEOWNERS", "utf8"))];
+  assert.ok(live.length > 0, "someone may publish");
+  for (const login of live) assert.match(login, /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/);
 });
 
 test("the form: for reviewers, the sections new articles accept, the article last and shown as Markdown", () => {

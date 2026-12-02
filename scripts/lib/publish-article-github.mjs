@@ -74,7 +74,7 @@ export function pullRequestBody(plan, { issue, author }) {
  * Turn an issue made with the "Publish an article" form into a pull request, or update that pull
  * request after the issue was edited. Comments on the issue with the outcome or the reason it did not.
  */
-export async function publishFromIssue({ github, context, core, root = process.cwd(), mainSha, today = new Date().toISOString().slice(0, 10) }) {
+export async function publishFromIssue({ github, context, core, root = process.cwd(), main = readMain(root), mainSha, today = new Date().toISOString().slice(0, 10) }) {
   const { owner, repo } = context.repo;
   const number = context.payload.issue.number;
   const comment = (body) => github.rest.issues.createComment({ owner, repo, issue_number: number, body });
@@ -83,7 +83,6 @@ export async function publishFromIssue({ github, context, core, root = process.c
     core.info("Not an open issue from the Publish an article form; nothing to do.");
     return;
   }
-  const main = readMain(root);
   const allowed = publishers(main.codeowners);
   const author = issue.user.login;
   const sender = context.payload.sender?.login ?? author;
