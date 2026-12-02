@@ -96,7 +96,7 @@ Please also make sure you know how much miner fees you lost for a trade. This ca
 
 Please also make sure you know how much trade fees you lost for a trade. This will be a percentage of the trade amount and differs depending on whether you were the maker or taker or chose BTC or BSQ to pay the trade fees.
 
-- BTC trade fees are 0.15% of the trade amount for the maker and 1.15% of the trade amount for the taker.
+- BTC trade fees are {{TradeFeeBtcMaker}} of the trade amount for the maker and {{TradeFeeBtcTaker}} of the trade amount for the taker.
 - BSQ trade fees are 0.075% of the trade amount for the maker and 0.575% of the trade amount for the taker.
 
 You can check the latest trading fees [here](../trading-fees/).
