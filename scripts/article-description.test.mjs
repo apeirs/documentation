@@ -10,8 +10,9 @@ test("the first sentence of the first paragraph, as plain text", () => {
   assert.equal(articleDescription(article("<span class=\"wiki-legacy-anchor\" id=\"A\" aria-hidden=\"true\">\n</span>\n\n## A {#a}\n\nWon\\'t start (e.g. Bisq.old) is fine.")), "Won't start (e.g. Bisq.old) is fine.");
 });
 
-test("shared values are left out of the description", () => {
+test("shared values read as their text; blocks are left out", () => {
   assert.equal(articleDescription(article("Some users may want to reduce memory usage.\n{{Run_with_Java_options|-XX:MaxRAM=4g|Reduce memory}}")), "Some users may want to reduce memory usage.");
+  assert.equal(articleDescription(article("Traders get a discount of about {{BsqFeeDiscount}} on trading fees.")), "Traders get a discount of about 25% on trading fees.");
 });
 
 test("labels, figures and recovery notes are skipped; lost links keep their words", () => {

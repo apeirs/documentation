@@ -217,9 +217,9 @@ GPG will return \"This key is not certified with a trusted signature!\", this is
 
 To verify the installer against the signature:
 
-<code><code class="wiki-source-code" id="source-code-2">gpg -\-digest-algo SHA256 -\-verify BINARY{.asc\*,}</code></code>
+<code><code class="wiki-source-code" id="source-code-2">gpg -\-verify INSTALLER.asc INSTALLER</code></code>
 
-Replace BINARY with the name of the file you downloaded.
+Replace INSTALLER.asc with the exact matching detached-signature filename and INSTALLER with the exact installer filename. Require a good signature from the expected key; stop for bad signatures, a wrong signer, a missing key or unresolved expiry.
 
 In case you receive an error for an expired key, you can refresh the keys on your system from an official keyserver:
 

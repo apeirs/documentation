@@ -1,6 +1,14 @@
 // A page description for an article: its first sentence, as plain text, at most 155 characters.
 // src/route-data.ts puts it into the page's description meta tags at build time; the article
 // files stay as they are.
+import { INVOCATION, loadSharedValues, normalizeName } from "../../src/markdown/shared-values.mjs";
+
+let values;
+/** The text a shared value shows in a sentence, or "" for a block (src/data/shared-values.yaml). */
+const sharedText = (name) => {
+  values ??= loadSharedValues(`${process.cwd()}/src/data/`);
+  return values.get(normalizeName(name))?.value ?? "";
+};
 const blockStart = /^(?:<(?:figure|nav|table|details|div|span class="wiki-legacy-anchor"|\/div)|#|\||```|- |\* |\d+\. |>|---|\{)/;
 const maxLength = 155;
 
@@ -12,8 +20,8 @@ export function plainText(markdown) {
     .replace(/\\\n/g, " ")
     // Recovery markers: keep a lost link's words, drop unsupported-markup and template notes.
     .replace(/<span class="wiki-(?:markup|template)-gap"[^>]*>[\s\S]*?<\/span>/g, "")
-    // Shared values ({{Name}}, src/data/shared-values.yaml) are left out, as template notes were.
-    .replace(/\{\{[^{}\n]*\}\}/g, "")
+    // Shared values ({{Name}}, src/data/shared-values.yaml) read as their text; blocks are left out.
+    .replace(INVOCATION, (all, name) => sharedText(name))
     .replace(/\[Unresolved template:[^\]]*\]/g, "")
     .replace(/<small>\[(?:unrecovered article|unresolved link|section not recovered)[^\]]*\]<\/small>/g, "")
     .replace(/<sup>[\s\S]*?<\/sup>/g, "")

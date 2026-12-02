@@ -41,7 +41,7 @@ export function builtArticleProblems(page, expected) {
 
 // The docs entries that are MDX; every other docs entry is Markdown. MDX can import
 // components and run code, so a new MDX entry needs a deliberate change here.
-export const knownMdxEntries = ["src/content/docs/index.mdx", "src/content/docs/browse/all.mdx"];
+export const knownMdxEntries = ["src/content/docs/index.mdx", "src/content/docs/browse/all.mdx", "src/content/docs/shared-values.mdx"];
 // Front-matter fields docs entries may set. Starlight reads more (head adds tags to the
 // page's <head>, template, hero, banner, sidebar, pagefind…), which could change a page
 // outside its content; such a field needs a deliberate change here.

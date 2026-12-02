@@ -99,7 +99,7 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 | Western Union || Global || 4 días  || 0.50 BTC || &#10;|-
 | Zelle || USA || 4 días  || 0.25 BTC || &#10;|}</code></pre></details>
 
-<code class="wiki-source-code" id="source-code-1">\*</code> Estos métodos de pago no tienen que estar firmados para elevear el límite de compra de 0.01 BTC (ver [account signing](https://bisq.wiki/Account_signing) para más detalles).
+<code class="wiki-source-code" id="source-code-1">\*</code> Estos métodos de pago no tienen que estar firmados para elevear el límite de compra de {{MaxTradeSizeUnsigned}} (ver [account signing](https://bisq.wiki/Account_signing) para más detalles).
 
 <span class="wiki-legacy-anchor" id="Guías_de_métodos_de_pago" aria-hidden="true">
 </span>

@@ -8,7 +8,7 @@ The Bisq wiki, published at [bisq.wiki](https://bisq.wiki/): articles on Bisq 1,
 2. **Approve.** A documentation reviewer reads the change and approves the pull request.
 3. **Merge.** A maintainer merges it, and the site is published again within a few minutes.
 
-Text that several articles share, such as trade limits, is kept once in [`src/data/shared-values.yaml`](src/data/shared-values.yaml) and shown in an article as `{{Name}}`, as on the old wiki; changing it there changes every article that uses it.
+Text that several articles share, such as trade limits, is kept once in [`src/data/shared-values.yaml`](src/data/shared-values.yaml) and shown in an article as `{{Name}}`, as on the old wiki; changing it there changes every article that uses it. The site's [Shared values](https://bisq.wiki/shared-values/) page lists them with the articles that use each.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains each step, the checks, and how to review.
 
