@@ -23,13 +23,13 @@ The **Growth Team** focuses on increasing trading volume through community engag
 
 ## Roles {#roles}
 
-- <span class="wiki-link-gap">Growth Team Lead <small>[unrecovered article: Growth Team Lead]</small></span>
+- <span class="wiki-link-gap">Growth Team Lead <small>[unresolved link: Growth Team Lead]</small></span>
 - [Community Manager](../community-manager/)
 - [YouTube Admin](../youtube-admin/)
 - [Payment Method Maintainer](../payment-method-maintainer/)
-- <span class="wiki-link-gap">Twitter Admin <small>[unrecovered article: Twitter Admin]</small></span>
-- <span class="wiki-link-gap">Transifex Admin <small>[unrecovered article: Transifex Admin]</small></span>
-- <span class="wiki-link-gap">Website Operator/Maintainer <small>[unrecovered article: Website Operator/Maintainer]</small></span>
+- <span class="wiki-link-gap">Twitter Admin <small>[unresolved link: Twitter Admin]</small></span>
+- <span class="wiki-link-gap">Transifex Admin <small>[unresolved link: Transifex Admin]</small></span>
+- <span class="wiki-link-gap">Website Operator/Maintainer <small>[unresolved link: Website Operator/Maintainer]</small></span>
 
 <span class="wiki-legacy-anchor" id="Infrastructure" aria-hidden="true">
 </span>

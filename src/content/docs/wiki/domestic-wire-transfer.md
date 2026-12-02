@@ -10,7 +10,7 @@ tableOfContents: false
 
 **Domestic Wire Transfer** is a payment method added in Bisq v1.8.0.
 
-Domestic Wire Transfers are one of the two bank transfer payment method in the the US. The other being <span class="wiki-link-gap">ACH <small>[unrecovered article: ACH]</small></span>.
+Domestic Wire Transfers are one of the two bank transfer payment method in the the US. The other being <a href="../ach-transfer/">ACH</a>.
 
 <span class="wiki-legacy-anchor" id="What_countries_are_available_for_Domestic_Wire_Transfer?" aria-hidden="true">
 </span>
@@ -38,7 +38,7 @@ Domestic Wire Transfers are usually completed within 1 business day. Therefore, 
 
 ## What is the maximum BTC limit for an Domestic Wire Transfer trade? {#what-is-the-maximum-btc-limit-for-an-domestic-wire-transfer-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Domestic_Wire_Transfer_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -132,6 +132,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

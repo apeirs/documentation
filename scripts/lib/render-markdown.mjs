@@ -4,10 +4,10 @@
 // Expressive Code and src/markdown/wiki-markdown.mjs register their Markdown plugins
 // there), then uses the configured processor's renderer: the same call Astro's content
 // layer makes for every .md entry (its rendered.html). The result is the article HTML
-// before src/components/SourceHistory.astro post-processes it.
+// before src/components/SourceHistory.astro adds the hidden table rows for search.
 //
-// The fidelity gate checks wording on this output (scripts/check-source-fidelity.mjs),
-// so it must be exactly what the build renders. It uses Astro's internal modules
+// The build check works on this output (scripts/check-rendered-articles.mjs), so it must
+// be exactly what the build renders. It uses Astro's internal modules
 // (dist/core/...), which are not a public API. Two safeguards:
 // - verifiedWith pins the package versions it was checked with; any other installed
 //   version stops the gate until someone checks it again and updates the pin;
