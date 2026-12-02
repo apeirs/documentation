@@ -113,7 +113,7 @@ Regarding dispute resolution, please note:
 
 <ul>
 <li>Mediators can consider your case and make a suggestion, but they are NOT guaranteed to help.</li>
-<li>Rejecting a mediation suggestion does not by itself publish the delayed payout. Under Bisq 1 v1.10.11, opening eligible arbitration publishes that transaction and transfers the trade funds to the Burning Men, the owners of the <a href="../arbitration/#time-locked-delayed-payout-payout-transaction">Bisq 'donation' address</a>; direct reimbursement by a refund agent is discretionary, not guaranteed.</li>
+<li>Rejecting a mediation suggestion does not by itself publish the delayed payout. Opening eligible arbitration publishes that transaction and transfers the trade funds to the Burning Men, the owners of the <a href="../arbitration/#time-locked-delayed-payout-payout-transaction">Bisq 'donation' address</a>; direct reimbursement by a refund agent is discretionary, not guaranteed.</li>
 <li>If a trader rejects a mediation suggestion and opens arbitration, it could lead to lose both trading and deposit funds.</li>
 <li>Arbitrators will make a decision based on the evidence provided to them. Therefore, please follow and document the above processes to have evidence in case of dispute. For cash-by-mail trades, arbitrator decisions are final, meaning reimbursement requests to the Bisq DAO for any funds lost in cash-by-mail trades will NOT be considered.</li>
 </ul>

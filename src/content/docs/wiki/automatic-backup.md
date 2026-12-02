@@ -6,7 +6,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-Bisq 2 v2.1.15 automatically creates a backup whenever a data storage file is updated. Multiple writes in the same minute can replace that minute\'s copy. Recent backups are retained more densely, while older ones are gradually thinned out. This approach maintains a good balance between storage usage and ensuring that sufficiently recent backups are available when needed.
+Bisq 2 automatically creates a backup whenever a data storage file is updated. Multiple writes in the same minute can replace that minute\'s copy. Recent backups are retained more densely, while older ones are gradually thinned out. This approach maintains a good balance between storage usage and ensuring that sufficiently recent backups are available when needed.
 
 Backup snapshots are created on every write (the backup filename is the store filename plus the timestamp format <code class="wiki-source-code" id="source-code-1">yyyy-MM-dd_HHmm</code>) and are grouped by the store’s parent filename.
 

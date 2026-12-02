@@ -38,15 +38,15 @@ Seller\'s wanting to sell bitcoin on Bisq Easy should look to obtain a reputatio
 
 To make it easier for user\'s to compare the reputation scores of different traders, Bisq displays reputation scores as stars (0-5 stars).
 
-In Bisq 2 v2.1.15, stars use fixed score bands rather than normalizing the user\'s score against other users.
+Stars use fixed score bands rather than normalizing the user\'s score against other users.
 
-A score of at least 100,000 gives 5 stars; a score below 1,200 gives 0 stars in v2.1.15. Intermediate scores use the fixed bands implemented by ReputationService.
+A score of at least 100,000 gives 5 stars; a score below 1,200 gives 0 stars. Intermediate scores use the fixed bands implemented by ReputationService.
 
-The source described profiles disappearing after roughly two weeks of inactivity. In Bisq 2 v2.1.15, UserProfile declares a 15-day record TTL; that metadata alone does not guarantee a precise user-online or removal time. Changes to the observed profile set can affect relative rank, but do not cause another score to inherit the departed profile\'s star value: stars use fixed score bands.
+The source described profiles disappearing after roughly two weeks of inactivity. UserProfile declares a 15-day record TTL; that metadata alone does not guarantee a precise user-online or removal time. Changes to the observed profile set can affect relative rank, but do not cause another score to inherit the departed profile\'s star value: stars use fixed score bands.
 
 Stars represent fixed score bands; the separate ranking compares scores in the network.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png"><img alt="Historical star display. In Bisq 2 v2.1.15, fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles." decoding="async" height="300" loading="lazy" src="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png" width="815"></a><figcaption>Historical star display. In Bisq 2 v2.1.15, fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles.</figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png"><img alt="Historical star display. Fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles." decoding="async" height="300" loading="lazy" src="../../media/wiki/4a74e12672e9e100563425b1b93eb5454b96cd63d8dfabbf5c52728b5bac4263.png" width="815"></a><figcaption>Historical star display. Fixed score thresholds determine stars; the separate ranking compares sellers with other scored profiles.</figcaption></figure>
 
 \
 \
@@ -162,7 +162,7 @@ On the bisq 2 app you will find this same information under \'User Options\' > \
 
 <pre><code class="wiki-source-code" id="source-code-1">
 &#10;Burning BSQ has the highest impact on the reputation score.
-&#10;In Bisq 2 v2.1.15, each BSQ burned initially contributes 100 points; the event's score increases linearly to twice that value over its first 365 days. For example if a user burns 100 BSQ their reputation score will be increased by 10,000. Reputation obtained by burning will persist with that users profile.
+&#10;Each BSQ burned initially contributes 100 points; the event's score increases linearly to twice that value over its first 365 days. For example if a user burns 100 BSQ their reputation score will be increased by 10,000. Reputation obtained by burning will persist with that users profile.
 &#10;To increase their reputation further a user can burn multiple times. The scores received are cumulative.
 &#10;</code></pre>
 
@@ -212,7 +212,7 @@ On the bisq 2 app you will find this same information under \'User Options\' > \
 
 <pre><code class="wiki-source-code" id="source-code-2">
 Bonding BSQ has a high impact on the reputation score.
-&#10;In Bisq 2 v2.1.15, each BSQ bonded initially contributes 10 points; the event's score increases linearly to twice that value over its first 365 days while the bond remains locked. For example if a user bonds 1,000 BSQ their reputation score will be increased by 10,000. Reputation obtained from the bond persists only while the bond remains locked.
+&#10;Each BSQ bonded initially contributes 10 points; the event's score increases linearly to twice that value over its first 365 days while the bond remains locked. For example if a user bonds 1,000 BSQ their reputation score will be increased by 10,000. Reputation obtained from the bond persists only while the bond remains locked.
 &#10;To increase their reputation further a user can bond multiple times. The scores received are cumulative. &#10;
 Once the bond is unlocked the reputation score attributed to that bond is lost. &#10;</code></pre>
 
