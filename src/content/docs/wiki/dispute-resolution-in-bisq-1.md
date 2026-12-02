@@ -107,7 +107,7 @@ If issues persist after discussing them with the counterparty, you may need to i
 
 **[Mediation](../mediation/) can be initiated at any point during or after the trade period. To do this, select the trade from the \'Open Trades\' list and press \'Ctrl\' + \'O\'.**
 
-In Bisq 1 v1.10.11, Alt+O also opens this prompt (Option+O on macOS); Ctrl+O and the platform shortcut are accepted too.
+Alt+O also opens this prompt (Option+O on macOS); Ctrl+O and the platform shortcut are accepted too.
 
 <figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png"><img alt="Engage a mediator. This button only appears after the trade period has ended." decoding="async" height="695" loading="lazy" src="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png" width="681"></a><figcaption>Engage a mediator. This button only appears after the trade period has ended.</figcaption></figure>
 
