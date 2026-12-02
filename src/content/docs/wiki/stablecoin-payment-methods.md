@@ -63,9 +63,9 @@ Your payment account and the trade screen show the **token contract** of the coi
 ### Trade limits {#trade-limits}
 
 - Stablecoin payment methods are in the highest trade limit class, the same as altcoins. The limit is the same from your first trade, whatever the age or signing of your account.
-- Your default limit is **0.1 BTC** per trade. You can raise it up to the network maximum, currently **0.25 BTC**: go to **Settings → Preferences**, turn on **Increase Trade Limits** and set **Max. trade amount (BTC)**. Bisq recommends completing at least five trades first.
+- Your default limit is **0.1 BTC** per trade. You can raise it up to the network maximum, currently **{{MaxTradeSizeAltcoin}}**: go to **Settings → Preferences**, turn on **Increase Trade Limits** and set **Max. trade amount (BTC)**. Bisq recommends completing at least five trades first.
 
-For comparison, a new, unsigned buyer paying with Zelle can buy at most 0.002 BTC per trade. See [Account limits](../account-limits/).
+For comparison, a new, unsigned buyer paying with Zelle can buy at most {{MaxTradeSizeUnsigned}} per trade. See [Account limits](../account-limits/).
 
 ### Setting up your stablecoin account {#setting-up-your-stablecoin-account}
 
