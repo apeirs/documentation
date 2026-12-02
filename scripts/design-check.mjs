@@ -55,6 +55,7 @@ const keyPages = [
   ["browse-all", "browse/all/"],
   ["browse-payment-methods", "browse/payment-methods/"],
   ["review", "review/"],
+  ["shared-values", "shared-values/"],
   ["404", "design-check-missing-page/"],
 ];
 const searchQuery = "mediator";

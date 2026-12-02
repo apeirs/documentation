@@ -59,20 +59,20 @@ Account signing limits *buying* limits of risky fiat payment methods to {{MaxTra
 In a nutshell, this is how it works:
 
 - Payment account is created in Bisq for risky payment method
-  - Buying is limited to {{MaxTradeSizeUnsigned}} BTC per trade until account is signed (see how [below](../account-limits/#how-to-get-an-account-signed))
+  - Buying is limited to {{MaxTradeSizeUnsigned}} per trade until account is signed (see how [below](../account-limits/#how-to-get-an-account-signed))
 - 30 days after signing, buying limits are increased to 50% of maximum
 - 60 days after signing, maximum trade size is allowed
 
-Let\'s see how this works in practice by looking at an example. SEPA has a maximum trade size of 0.0624 BTC, and it requires account signing in order for to enable full trade limits.
+Let\'s see how this works in practice by looking at an example. SEPA has a maximum trade size of {{MaxTradeSizeBisq1}}, and it requires account signing in order for to enable full trade limits.
 
-First let\'s observe what happens if a new SEPA account is never signed. Notice how buying limits never increase beyond {{MaxTradeSizeUnsigned}}, but selling 0.0624 BTC is allowed from day 0.
+First let\'s observe what happens if a new SEPA account is never signed. Notice how buying limits never increase beyond {{MaxTradeSizeUnsigned}}, but selling {{MaxTradeSizeBisq1}} is allowed from day 0.
 
 | Time Since Creating SEPA Payment Account (Never Signed) | Maximum Trade Size (Buy) | Maximum Trade Size (Sell) |
 | --- | --- | --- |
-| Day 0 | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
-| Day 30 | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
-| Day 60 | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
-| Day 90 | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
+| Day 0 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 30 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 60 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 90 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
 
 <details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Time Since Creating SEPA Payment Account (Never Signed)
@@ -86,10 +86,10 @@ If that SEPA account manages to get signed on the same day it\'s created, it wil
 
 | Time Since Creating SEPA Payment Account | Maximum Trade Size (Buy) | Maximum Trade Size (Sell) |
 | --- | --- | --- |
-| Day 0 - Account Signed | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
-| Day 30 | 0.0312 BTC | 0.0624 BTC |
-| Day 60 | 0.0624 BTC | 0.0624 BTC |
-| Day 90 | 0.0624 BTC | 0.0624 BTC |
+| Day 0 - Account Signed | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 30 | {{MaxTradeSizeBisq1Half}} | {{MaxTradeSizeBisq1}} |
+| Day 60 | {{MaxTradeSizeBisq1}} | {{MaxTradeSizeBisq1}} |
+| Day 90 | {{MaxTradeSizeBisq1}} | {{MaxTradeSizeBisq1}} |
 
 <details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Time Since Creating SEPA Payment Account &#10;! Maximum Trade Size (Buy) &#10;! Maximum Trade Size (Sell) &#10;|-
@@ -102,10 +102,10 @@ But if that SEPA account isn\'t signed until Day 30, it won\'t see its limits li
 
 | Time Since Creating SEPA Payment Account | Maximum Trade Size (Buy) | Maximum Trade Size (Sell) |
 | --- | --- | --- |
-| Day 0 | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
-| Day 30 - Account Signed | {{MaxTradeSizeUnsigned}} | 0.0624 BTC |
-| Day 60 | 0.0312 BTC | 0.0624 BTC |
-| Day 90 | 0.0624 BTC | 0.0624 BTC |
+| Day 0 | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 30 - Account Signed | {{MaxTradeSizeUnsigned}} | {{MaxTradeSizeBisq1}} |
+| Day 60 | {{MaxTradeSizeBisq1Half}} | {{MaxTradeSizeBisq1}} |
+| Day 90 | {{MaxTradeSizeBisq1}} | {{MaxTradeSizeBisq1}} |
 
 <details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Time Since Creating SEPA Payment Account &#10;! Maximum Trade Size (Buy) &#10;! Maximum Trade Size (Sell) &#10;|-

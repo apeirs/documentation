@@ -99,7 +99,7 @@ Below is a list of fiat payment methods Bisq currently supports. The BTC amounts
 | Western Union || Global || 4 days  || 0.50 BTC || &#10;|-
 | Zelle || USA || 4 days  || 0.25 BTC || &#10;|}</code></pre></details>
 
-<code class="wiki-source-code" id="source-code-1">\*</code> These payment methods do not need to be signed to lift the 0.01 BTC buying limit (see [account signing](https://bisq.wiki/Account_signing) for more details).
+<code class="wiki-source-code" id="source-code-1">\*</code> These payment methods do not need to be signed to lift the {{MaxTradeSizeUnsigned}} buying limit (see [account signing](https://bisq.wiki/Account_signing) for more details).
 
 <span class="wiki-legacy-anchor" id="Payment_method_guides" aria-hidden="true">
 </span>

@@ -17,7 +17,7 @@ Traders incur **trading costs** to do trades using the Bisq trading protocol.
 
 [Trading fees](../trading-fees/) are paid to the Bisq DAO to fund development of the Bisq software.
 
-These fees are payable in BTC or BSQ, with BSQ fees targeted at offering a discount of 25% over BTC fees.
+These fees are payable in BTC or BSQ, with BSQ fees targeted at offering a discount of {{BsqFeeDiscount}} over BTC fees.
 
 <span class="wiki-legacy-anchor" id="Mining_fees" aria-hidden="true">
 </span>

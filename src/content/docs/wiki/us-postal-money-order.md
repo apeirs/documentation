@@ -12,7 +12,7 @@ tableOfContents: false
 
 - **Region:** United States only
 - **Maximum Trade Period:** 8 days
-- **Maximum Trade Size:** 0.0624 BTC
+- **Maximum Trade Size:** {{MaxTradeSizeBisq1}}
 
 This guide provides a complete overview of how to safely and privately use this payment method for buying and selling bitcoin on Bisq.
 

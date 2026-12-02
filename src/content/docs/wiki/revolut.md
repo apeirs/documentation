@@ -33,7 +33,7 @@ tableOfContents: false
 
 - **Availability:** Global (supports various currencies, heavily used in EUR market).
 - **Maximum Trade Duration:** 1 day.
-- **Maximum BTC Limit (for a fully-signed account):** 0.0624 BTC.
+- **Maximum BTC Limit (for a fully-signed account):** {{MaxTradeSizeBisq1}}.
 - **[Account Signing](../account-limits/) Required:** Yes.
 
 <span class="wiki-legacy-anchor" id="Trading_Limits" aria-hidden="true">
@@ -43,11 +43,11 @@ tableOfContents: false
 
 Because Revolut is a higher-risk payment method, it is subject to **[account signing](../account-limits/)** to raise trade limits. Your selling limit is unaffected and is always the maximum for the payment method.
 
-- **Unsigned Accounts:** When you first create a Revolut account in Bisq, your buy limit is restricted to **0.002 BTC**. This limit remains until the account is signed.
+- **Unsigned Accounts:** When you first create a Revolut account in Bisq, your buy limit is restricted to **{{MaxTradeSizeUnsigned}}**. This limit remains until the account is signed.
 - **Signed Accounts:** To get your account signed, you must successfully complete a trade with a peer whose own account has been signed for at least 30 days. After your account is signed, your buy limit increases over time:
-  - **First 30 days after signing:** Your buy limit remains at **0.002 BTC**.
-  - **30-60 days after signing:** Your buy limit increases to 50% of the maximum (**0.0312 BTC**).
-  - **After 60 days of signing:** Your buy limit increases to the full 100% (**0.0624 BTC**).
+  - **First 30 days after signing:** Your buy limit remains at **{{MaxTradeSizeUnsigned}}**.
+  - **30-60 days after signing:** Your buy limit increases to 50% of the maximum (**{{MaxTradeSizeBisq1Half}}**).
+  - **After 60 days of signing:** Your buy limit increases to the full 100% (**{{MaxTradeSizeBisq1}}**).
 
 <span class="wiki-legacy-anchor" id="Setup" aria-hidden="true">
 </span>
