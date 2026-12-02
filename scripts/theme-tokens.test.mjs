@@ -1,5 +1,5 @@
-// The site's colour tokens in src/styles/custom.css: bisq.network's neutral dark ground, text contrast in
-// both themes and the toolbar colour.
+// The site's colour and type tokens in src/styles/custom.css: bisq.network's neutral dark ground, text
+// contrast in both themes, the toolbar colour, the light display weight and the metadata font.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -102,4 +102,38 @@ test("the browser toolbar takes each theme's page background", () => {
     assert.ok(Math.max(...off) <= 1, `${scheme} theme-color ${meta} is the page background ${hex(t["sl-color-bg"])}`);
   }
   assert.match(config, /prefers-color-scheme: dark\)", content: "#151515"/);
+});
+
+test("page titles and section headings are light, metadata is set in IBM Plex Mono", () => {
+  const faces = [...css.matchAll(/@font-face \{ font-family: "([^"]+)"; src: url\("\.\.\/assets\/fonts\/([^"]+)"\) format\("woff2"\); font-style: normal; font-weight: (\d+); font-display: swap; \}/g)]
+    .map(([, family, file, weight]) => `${family} ${weight} ${file}`);
+  assert.deepEqual(faces, [
+    "IBM Plex Sans 300 ibm-plex-sans-300.woff2",
+    "IBM Plex Sans 400 ibm-plex-sans-regular.woff2",
+    "IBM Plex Sans 500 ibm-plex-sans-500.woff2",
+    "IBM Plex Sans 600 ibm-plex-sans-600.woff2",
+    "IBM Plex Mono 400 ibm-plex-mono-regular.woff2",
+  ]);
+  for (const face of faces) assert.ok(existsSync(`src/assets/fonts/${face.split(" ").at(-1)}`), face);
+  assert.equal((css.match(/@font-face/g) ?? []).length, faces.length, "every @font-face swaps and is listed here");
+  assert.ok(existsSync("public/fonts/OFL-IBM-Plex-Mono.txt"), "Plex Mono ships with its licence");
+  assert.match(readFileSync("public/fonts/OFL-IBM-Plex-Mono.txt", "utf8"), /SIL Open Font License, Version 1\.1/);
+  // No font is preloaded: the metadata font is small text and may arrive after the first paint.
+  assert.doesNotMatch(config, /rel: "preload"/);
+
+  assert.match(css, /^h1 \{ letter-spacing: 0\.01em; font-weight: 300; \}$/m, "titles: 300 with +0.01em");
+  assert.match(css, /^h1 \{ font-size: var\(--sl-text-h1\); font-weight: 300; \}$/m);
+  assert.match(css, /^\.sl-markdown-content h2 \{ font-weight: 300; \}$/m, "section headings: 300");
+  assert.match(css, /^\.wiki-recovered-article \.sl-heading-wrapper\.level-h2 \{ font-weight: 300; \}$/m, "the article h2 wrapper keeps the heading's weight");
+  assert.match(css, /^\.sl-markdown-content :is\(h3, h4\) \{ font-weight: 600; \}$/m, "h3 and h4 stay 600");
+  assert.doesNotMatch(css, /letter-spacing: -0\.02em/);
+
+  assert.equal(dark["bd-font-meta"], '"IBM Plex Mono", var(--sl-font-system-mono)');
+  assert.equal(dark["sl-font-mono"], "var(--sl-font-system-mono)", "code keeps the system monospace");
+  // Metadata keeps the sizes it had, so the font adds no size to the type scale.
+  const meta = /^:is\(([^)]*(?:\([^)]*\)[^)]*)*)\) \{ font-family: var\(--bd-font-meta\); \}$/m.exec(css)?.[1];
+  assert.ok(meta, "one rule lists the metadata set in Plex Mono");
+  for (const selector of [".home-topic-count", "[data-group-count]", "[data-filter-count]", ".bd-count", ".about-check-date"]) assert.ok(meta.includes(selector), selector);
+  assert.doesNotMatch(meta, /code|pre|kbd/, "code is not metadata");
+  assert.match(css, /^\.revision-stamp \{ font-family: var\(--bd-font-meta\);/m);
 });

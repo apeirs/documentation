@@ -1,6 +1,10 @@
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-300.woff2") format("woff2"); font-style: normal; font-weight: 300; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-500.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-600.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+/* IBM Plex Mono 400, Latin (@fontsource/ibm-plex-mono 5.3.0; licence in public/fonts/OFL-IBM-Plex-Mono.txt):
+   metadata only, through --bd-font-meta. Not preloaded; until it arrives the system monospace shows. */
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 :root {
   --sl-color-accent:#25b135;
   --bd-accent-hover:#39c34a;
@@ -39,9 +43,11 @@
   --bd-gap-line:oklch(0.50 0.07 300);
   --bd-mark-bg:oklch(0.36 0.07 105);
   --sl-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  /* Starlight reads --sl-font-mono only if it is set; set it, so the site's own monospace text (revision
-     stamps, saved-link results) gets the same system monospace as code. */
+  /* Starlight reads --sl-font-mono only if it is set; set it, so the site's own monospace text (saved-link
+     results) gets the same system monospace as code. */
   --sl-font-mono: var(--sl-font-system-mono);
+  /* Metadata (counts, dates, versions, section numbers) in IBM Plex Mono; code keeps the system monospace. */
+  --bd-font-meta: "IBM Plex Mono", var(--sl-font-system-mono);
   --sl-content-width: 54rem;
   --sl-color-accent-high: var(--sl-color-text-accent);
   --bd-radius-sm: 3px;
@@ -167,6 +173,7 @@ h1, h2, h3 { text-wrap: balance; }
    replaced (2.75rem tall, 3.1rem of line including the gap), so headings wrap, take the same height
    and every section anchor stays where it was. */
 .wiki-recovered-article .sl-heading-wrapper { font-weight: 600; }
+.wiki-recovered-article .sl-heading-wrapper.level-h2 { font-weight: 300; }
 .wiki-recovered-article .sl-heading-wrapper:is(.level-h1, .level-h2, .level-h3) { text-wrap: balance; }
 .wiki-recovered-article .sl-heading-wrapper > :first-child:not([hidden]) { padding-inline-end: var(--sl-anchor-icon-gap); }
 .wiki-recovered-article .sl-anchor-link {
@@ -180,7 +187,9 @@ h1, h2, h3 { text-wrap: balance; }
 .wiki-recovered-article .sl-anchor-icon > svg { transform: none; }
 /* The button got Starlight's content gap after a block-like last element (a <p> in a few headings). */
 .wiki-recovered-article .sl-heading-wrapper:has(> :first-child > :last-child:not(a, strong, em, del, span, input, code, br)) > .sl-anchor-link { margin-top: var(--sl-content-gap-y); }
-h1 { letter-spacing: -0.02em; font-weight: 600; }
+/* Display and page titles light with a little tracking, as on bisq.network; section headings (h2) light;
+   h3 and the interface's own headings stay 600 for scanning. */
+h1 { letter-spacing: 0.01em; font-weight: 300; }
 .sl-markdown-content { line-height: 1.7; }
 .sl-markdown-content a { text-underline-offset: 0.15em; }
 .action { border-radius: var(--bd-radius-sm) !important; }
@@ -247,8 +256,9 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
 :where(button, input, select, textarea) { font: inherit; }
 :where(button, summary, a) { touch-action: manipulation; }
 :where(h1, h2, h3, h4, h5, [tabindex]) { scroll-margin-top: calc(var(--sl-nav-height) + var(--bd-space-8)); }
-h1 { font-size: var(--sl-text-h1); font-weight: 600; }
-.sl-markdown-content :is(h2, h3, h4) { font-weight: 600; }
+h1 { font-size: var(--sl-text-h1); font-weight: 300; }
+.sl-markdown-content h2 { font-weight: 300; }
+.sl-markdown-content :is(h3, h4) { font-weight: 600; }
 .wiki-recovered-article { font-size: var(--bd-fs-body); line-height: 1.7; overflow-wrap: anywhere; }
 .wiki-recovered-article > :not(table, pre, figure, .table-wrap, .code-block) { max-width: 34rem; }
 .wiki-recovered-article :is(table, pre, figure) { max-width: 54rem; width: 100%; }
@@ -317,7 +327,11 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
 .article-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bd-space-3); }
 .article-meta-info { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); margin: 0; }
 /* The date a new article was added, in its title row (src/components/PageTitle.astro). */
-.revision-stamp { font-family: var(--sl-font-mono); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
+.revision-stamp { font-family: var(--bd-font-meta); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
+/* Metadata in IBM Plex Mono, at the size each already has: the counts beside home topics, browse groups and
+   filter chips, and the dates migration checks were made. Sentences and status lines stay in Plex Sans, and
+   code keeps the system monospace, so metadata never reads as code. */
+:is(.home-topic-count, [data-group-count], [data-filter-count], .bd-count, .about-facts dd:not(.about-checks-kind), .about-check-date) { font-family: var(--bd-font-meta); }
 .article-meta-actions { display: flex; align-items: center; gap: var(--bd-space-2); }
 .article-crumbs { font-size: var(--bd-fs-sm); margin-bottom: var(--bd-space-3); }
 .article-crumbs ol { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); list-style: none; padding: 0; }
@@ -509,7 +523,8 @@ h1 { line-height: 1.15; }
 details[open] > summary > .disclosure-icon { transform: rotate(90deg); }
 :is(.about-checks, .about-page-row) > summary::-webkit-details-marker { display: none; }
 
-/* Type: weights 400, 500 and 600 only; the wiki's bold (700, 900) shows as 600. */
+/* Type: weights 300 (page titles and section headings), 400, 500 and 600 only; the wiki's bold (700, 900)
+   shows as 600. */
 :where(b, strong, th) { font-weight: 600; }
 .wiki-recovered-article :is([style*="font-weight:bold"], [style*="font-weight: bold"]) { font-weight: 600 !important; }
 /* Search dialog: Pagefind's sizes on the same scale. */
