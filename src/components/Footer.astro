@@ -21,6 +21,6 @@ const github = config.social?.find((link: { icon: string }) => link.icon === "gi
   <Pagination />
   <div class="docs-site-footer">
     <p><span>The Bisq wiki</span></p>
-    <ul>{footerLinks({ base, github }).map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+    <ul>{footerLinks({ base, github }).map((link) => <li><a href={link.href}>{link.label}{link.mark && <span class="frame-footer-mark" aria-hidden="true">↗</span>}</a></li>)}</ul>
   </div>
 </footer>

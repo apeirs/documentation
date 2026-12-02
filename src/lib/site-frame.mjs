@@ -22,12 +22,15 @@ export const NAV_LINKS = [
 export const BISQ_NETWORK = "https://bisq.network/";
 export const DOWNLOAD_BISQ = "https://bisq.network/downloads/";
 
-/** The footer's links, as the Home board draws them. */
+/**
+ * The footer's links, as the Home board draws them. bisq.network carries the header's ↗ where it
+ * stands in for the header's link (800–1151 px, the Home-1024 board): `mark`.
+ */
 export function footerLinks({ base = "", github } = {}) {
   return [
     { label: "Contribute", href: `${base}/review/` },
     ...(github ? [{ label: "GitHub", href: github }] : []),
-    { label: "bisq.network", href: BISQ_NETWORK },
+    { label: "bisq.network", href: BISQ_NETWORK, mark: true },
   ];
 }
 

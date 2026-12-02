@@ -32,6 +32,9 @@
 .frame-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-gray-1); font-size: var(--bd-fs-ui); text-decoration: underline transparent; text-underline-offset: 6px; white-space: nowrap; }
 .frame-nav a:hover { color: var(--sl-color-white); text-decoration-color: var(--sl-color-gray-3); }
 .frame-nav a[aria-current="page"] { color: var(--sl-color-white); text-decoration: underline 2px var(--sl-color-accent); text-underline-offset: 6px; }
+/* Focus: a tight rounded ring around the link's words (Header-States), not the 44 px target around them. */
+.frame-nav a:focus-visible { outline: none; }
+.frame-nav a:focus-visible > span { border-radius: var(--bd-radius-sm); outline: 2px solid var(--bd-frame-focus); outline-offset: 2px; }
 :root[data-theme="light"] .frame-nav a[aria-current="page"] { text-decoration-color: var(--sl-color-text-accent); }
 .frame-header-end { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: calc(3.5 * var(--bd-space-1)); min-width: 0; }
 .frame-header-links { display: flex; align-items: center; gap: calc(3.5 * var(--bd-space-1)); }
@@ -178,7 +181,7 @@ body:has(#frame-menu:popover-open) { overflow: hidden; }
   .frame-menu { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--bd-space-1); }
   .frame-menu-nav { margin: 0; padding: 0; list-style: none; }
   .frame-menu-nav li { margin: 0; }
-  .frame-menu-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; border-bottom: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-white); font-size: var(--bd-fs-body); font-weight: 500; text-decoration: none; }
+  .frame-menu-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; border-bottom: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-white); font-size: var(--bd-fs-body); font-weight: 600; text-decoration: none; }
   .frame-menu-nav a > svg { color: var(--sl-color-gray-3); }
   .frame-menu-nav a[aria-current="page"] { text-decoration: underline 2px var(--sl-color-accent); text-underline-offset: 6px; }
   .frame-menu-end { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--bd-space-1); padding-top: var(--bd-space-5); }
@@ -219,5 +222,8 @@ body:has(#frame-menu:popover-open) { overflow: hidden; }
 .docs-site-footer p > span { white-space: nowrap; }
 .docs-site-footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--bd-space-5); margin: 0; padding: 0; list-style: none; }
 .docs-site-footer li { margin: 0; }
-.docs-site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-text-accent); text-decoration: none; }
+.docs-site-footer a { display: inline-flex; align-items: center; gap: var(--bd-space-1); min-height: 2.75rem; color: var(--sl-color-text-accent); text-decoration: none; }
+/* bisq.network's ↗ where it stands in for the header's link (800–1151 px, the Home-1024 board). */
+.frame-footer-mark { display: none; }
+@media (min-width: 50rem) and (width < 72rem) { .frame-footer-mark { display: inline; } }
 @media (max-width: 40rem) { .docs-site-footer ul { column-gap: var(--bd-space-4); } }

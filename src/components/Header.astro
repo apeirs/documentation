@@ -29,7 +29,7 @@ const logo = logos.dark;
       {logo && <img src={logo.src} width={logo.width} height={logo.height} alt="" />}
       <span class="frame-wordmark">Wiki</span>
     </a>
-    <nav class="frame-nav" aria-label="Site"><ul>{nav.map((link) => <li><a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</a></li>)}</ul></nav>
+    <nav class="frame-nav" aria-label="Site"><ul>{nav.map((link) => <li><a href={link.href} aria-current={link.current ? "page" : undefined}><span>{link.label}</span></a></li>)}</ul></nav>
   </div>
   <div class="frame-header-end print:hidden">
     <Search />

@@ -108,8 +108,11 @@ test("the footer: Contribute, GitHub and bisq.network, as the Home board draws i
   assert.deepEqual(footerLinks({ base: "/documentation", github: "https://github.com/bisq-network/documentation" }), [
     { label: "Contribute", href: "/documentation/review/" },
     { label: "GitHub", href: "https://github.com/bisq-network/documentation" },
-    { label: "bisq.network", href: "https://bisq.network/" },
+    { label: "bisq.network", href: "https://bisq.network/", mark: true },
   ]);
+  // bisq.network carries ↗ only where it stands in for the header's link, 800–1151 px (Home-1024).
+  assert.match(readFileSync("src/components/Footer.astro", "utf8"), /\{link\.mark && <span class="frame-footer-mark" aria-hidden="true">↗<\/span>\}/);
+  assert.match(readFileSync("src/styles/frame.css", "utf8"), /\.frame-footer-mark \{ display: none; \}\n@media \(min-width: 50rem\) and \(width < 72rem\) \{ \.frame-footer-mark \{ display: inline; \} \}/);
   assert.deepEqual(footerLinks().map((item) => item.label), ["Contribute", "bisq.network"]);
 });
 
@@ -129,6 +132,7 @@ test("Starlight renders the frame: Header and Sidebar overrides, frame.css last"
   const header = readFileSync("src/components/Header.astro", "utf8");
   assert.match(header, /aria-label="The Bisq wiki, home"/);
   assert.match(header, /<nav class="frame-nav" aria-label="Site">/);
+  assert.match(header, /aria-current=\{link\.current \? "page" : undefined\}><span>\{link\.label\}<\/span><\/a>/, "the words in a span, for the tight focus ring");
   assert.doesNotMatch(header, /frame\.topic|frame-header-topic/, "no topic in the header");
   assert.match(header, /<Search \/>\s*<div class="frame-header-links"><SocialIcons \/><\/div>\s*<ThemeSelect \/>/, "search, project links, theme");
   assert.match(header, /!route\.hasSidebar && <>[\s\S]*popovertarget="frame-menu"[\s\S]*<Sidebar \/>/, "pages without a sidebar keep a phone menu");
@@ -157,6 +161,8 @@ test("Starlight renders the frame: Header and Sidebar overrides, frame.css last"
 test("frame.css: the board's grid and breakpoints, no sidebar panel, PR 1's tokens with fallbacks", () => {
   const css = readFileSync("src/styles/frame.css", "utf8");
   assert.match(css, /--bd-frame-width: 78rem;/);
+  assert.match(css, /\.frame-nav a:focus-visible \{ outline: none; \}\n\.frame-nav a:focus-visible > span \{ border-radius: var\(--bd-radius-sm\); outline: 2px solid var\(--bd-frame-focus\); outline-offset: 2px; \}/, "a tight rounded ring around a link's words (Header-States)");
+  assert.match(css, /\.frame-menu-nav a \{[^}]*font-size: var\(--bd-fs-body\); font-weight: 600;/, "the phone menu's rows are bold (Phone-Menu)");
   assert.match(css, /--bd-frame-rail: 14\.5rem;/);
   assert.match(css, /--bd-frame-edge: max\(2rem, \(100% - var\(--bd-frame-width\)\) \/ 2\);/, "96 px gutters at 1440, 32 px at 1024");
   assert.match(css, /@media \(min-width: 50rem\) and \(width < 72rem\) \{[\s\S]*?\.frame-external \{ display: none; \}/, "bisq.network leaves the header below 1152 px");
