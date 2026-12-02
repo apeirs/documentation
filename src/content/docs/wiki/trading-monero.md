@@ -72,7 +72,7 @@ This feature is currently available for XMR trades where:
 
 Auto confirming works very well most of the time. However on some occasions users might be manually required to confirm payment, for example then the incorrect data is supplied by the BTC buyer.
 
-In Bisq 1 v1.10.11, XMR auto-confirmation is disabled by default. Check or change your saved setting in Settings > Preferences; an existing installation may retain different preferences.
+XMR auto-confirmation is disabled by default. Check or change your saved setting in Settings > Preferences; an existing installation may retain different preferences.
 
 <figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/b75fd0e6e142b52742239c81d39b9cbd745acb10a54024fffcaf8480e971cdca.png"><img alt="XMR auto confirm" decoding="async" height="318" loading="lazy" src="../../media/wiki/b75fd0e6e142b52742239c81d39b9cbd745acb10a54024fffcaf8480e971cdca.png" width="1456"></a><figcaption>XMR auto confirm</figcaption></figure>
 
@@ -124,7 +124,7 @@ If mediation or arbitration is open for a trade, auto-confirm will not confirm t
 
 On the Bisq settings screen, you can set:
 
-- Maximum amount of BTC that can be confirmed per trade (Bisq 1 v1.10.11 default: 0.125 BTC)
+- Maximum amount of BTC that can be confirmed per trade (default: {{XmrAutoConfirmDefaultLimit}})
 - Monero Explorer node address (default: nodes run by Bisq contributors; see [below](../trading-monero/#set-up-your-own-node) for how to run your own)
 - Number of required confirmations (default: 5)
 
