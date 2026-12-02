@@ -5,6 +5,7 @@ import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import { sections } from "../../scripts/lib/documentation.mjs";
 import { setupTasks, tryQueries, urgentTasks } from "../data/shortcuts.mjs";
+import { bisq2Article, productLines } from "../data/products.mjs";
 import bisq1Screen from "../assets/screens/bisq1-door.png";
 import bisq2Screen from "../assets/screens/bisq2-door.png";
 
@@ -14,12 +15,14 @@ const setup = setupTasks();
 const total = sections.reduce((sum, section) => sum + section.count, 0);
 // Which Bisq: one door per product, Bisq 1 first (the documentation reviewers' order, 2 Dec 2026),
 // each with a screen of the app (captured 2 Dec 2026 from Bisq 1 v1.10.12 and Bisq 2 v2.1.16,
-// private details blacked out) and the words that describe it. A line quoted from an article sits in
-// quote marks with its `source`; a line without a source is the site's own wording.
+// private details blacked out) and the words that describe it. The words follow the Bisq 2 article
+// (src/data/products.mjs): a line quoted from it sits in quote marks with its `source`; a line
+// without a source is the site's own wording.
 interface Product { route: string; label: string; text: string; source?: string; screen: ImageMetadata; alt: string }
+const lines = productLines(bisq2Article());
 const products: Product[] = [
-  { route: "/wiki/bisq-1/", label: "Bisq 1", text: "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article.", screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
-  { route: "/wiki/bisq-2/", label: "Bisq 2", text: "Bisq 2 is preparing to succeed Bisq 1, and right now offers Bisq Easy to introduce nocoiners to Bisq.", screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
+  { route: "/wiki/bisq-1/", label: "Bisq 1", ...lines.bisq1, screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
+  { route: "/wiki/bisq-2/", label: "Bisq 2", ...lines.bisq2, screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
 ];
 // The doors sit below the first screen (at 1440×900 and on phones), so their screens load lazily.
 // Two doors share the content width (at most 27rem each); a phone shows one per row. The three

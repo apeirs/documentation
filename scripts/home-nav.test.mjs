@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { collectGuides, sections } from "./lib/documentation.mjs";
 import { moreInSection, moreInSectionFrom, neighbours, sidebarRepresentative } from "./lib/more-in-section.mjs";
+import { bisq2Sentence, bisq2Source, plainText, productLines } from "../src/data/products.mjs";
 
 const letters = [..."abcdefghij"];
 
@@ -138,11 +139,11 @@ test("home topics: a card each with its drawing, the count in the metadata face,
 });
 
 // Which Bisq do you use? (design and motion review, 2 Dec 2026). The products list in DocsHome.astro,
-// evaluated with stand-ins for the imported screens.
+// evaluated with stand-ins for the imported screens and the lines a given Bisq 2 article gives.
 const home = readFileSync("src/components/DocsHome.astro", "utf8");
 const productsSource = home.match(/const products: Product\[\] = (\[[\s\S]*?\n\]);/)?.[1];
-const products = productsSource && new Function("bisq1Screen", "bisq2Screen", `return ${productsSource};`)("bisq1-door", "bisq2-door");
-const bisq2Sentence = "Bisq 2 is preparing to succeed Bisq 1, and right now offers Bisq Easy to introduce nocoiners to Bisq.";
+const productsFor = (article) => productsSource && new Function("bisq1Screen", "bisq2Screen", "lines", `return ${productsSource};`)("bisq1-door", "bisq2-door", productLines(article));
+const products = productsFor("");
 
 test("Which Bisq: Bisq 1 comes first, on the home page and wherever the two products sit side by side", () => {
   assert.ok(products, "DocsHome.astro lists the products");
@@ -153,17 +154,34 @@ test("Which Bisq: Bisq 1 comes first, on the home page and wherever the two prod
   assert.ok(directory.indexOf('"Names Bisq 1"') > 0 && directory.indexOf('"Names Bisq 1"') < directory.indexOf('"Names Bisq 2"'));
 });
 
-test("Which Bisq: the products' lines follow the Bisq 2 article", () => {
-  const article = readFileSync("src/content/docs/wiki/bisq-2.md", "utf8");
-  const [bisq1, bisq2] = products;
-  assert.equal(bisq2.text, bisq2Sentence);
+test("Which Bisq: the products' lines follow whatever the Bisq 2 article says", () => {
+  // DocsHome.astro takes the lines from the article at build time; the article's own wording is
+  // never checked here, so a reviewer's change to it can't fail this test.
+  assert.match(home, /^import \{ bisq2Article, productLines \} from "\.\.\/data\/products\.mjs";$/m);
+  assert.match(home, /const lines = productLines\(bisq2Article\(\)\);/);
   assert.doesNotMatch(home, /successor to the original Bisq/, "the earlier Bisq 2 line is gone");
-  // The sentence is quoted, with its source, only once the article says it (suddenwhipvapor's
-  // change, open on 2 Dec 2026); until then it is the site's own wording.
-  assert.equal(bisq2.source, article.includes(bisq2Sentence) ? "From the article Bisq 2" : undefined);
-  // Bisq 1's line names the article's "Bisq v1" only while the article uses it.
-  assert.equal(bisq1.text, article.includes("Bisq v1") ? "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article." : "The original Bisq desktop application.");
-  assert.equal(bisq1.source, undefined);
+  const frontMatter = '---\ntitle: "Bisq 2"\nslug: "wiki/bisq-2"\n---\n\n';
+  const sentenceWithLinks = "Bisq 2 is preparing to succeed [Bisq 1](../bisq-1/), and right now offers\n[Bisq Easy](../bisq-easy/) to introduce nocoiners to Bisq.";
+  const cases = [
+    // Neither: the sentence is the site's own wording, and Bisq 1's line has no "Bisq v1" clause.
+    ["without the sentence or Bisq v1", `${frontMatter}Bisq 2 is the successor to the original [Bisq 1](../bisq-1/).`, false, false],
+    // Today's article: "Bisq v1" (in a link), not the sentence.
+    ["with Bisq v1 only", `${frontMatter}Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)).`, false, true],
+    // The reviewer's change: the sentence, with links and a line break, and no "Bisq v1".
+    ["with the sentence only", `${frontMatter}<div class="wiki-recovered-article" lang="en">\n\n${sentenceWithLinks}\n\n</div>`, true, false],
+    ["with both", `${frontMatter}${bisq2Sentence} Similar to Bisq v1, Bisq 2 will be a decentralized bitcoin exchange.`, true, true],
+    // A version number is not the article's name for Bisq 1.
+    ["with a version number only", `${frontMatter}Tested with Bisq v1.10.12 and Bisq v10.`, false, false],
+  ];
+  for (const [name, article, quoted, namesV1] of cases) {
+    const [bisq1, bisq2] = productsFor(article);
+    assert.equal(bisq2.text, bisq2Sentence, name);
+    assert.equal(bisq2.source, quoted ? bisq2Source : undefined, `${name}: Bisq 2's line is ${quoted ? "" : "not "}quoted`);
+    assert.equal(bisq1.text, namesV1 ? "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article." : "The original Bisq desktop application.", `${name}: Bisq 1's line`);
+    assert.equal(bisq1.source, undefined, name);
+  }
+  assert.equal(plainText(`${frontMatter}A \\'[Bisq Easy](../bisq-easy/)\\' <a href="x">link</a>`), "A 'Bisq Easy' link");
+  // Quote marks and the source line come only with a source.
   assert.match(home, /\{product\.source \? `“\$\{product\.text\}”` : product\.text\}/, "quote marks only with a source");
   assert.match(home, /\{product\.source && <small>\{product\.source\}<\/small>\}/, "a source line only with a source");
 });
