@@ -1,6 +1,6 @@
 // The site's colour and type tokens in src/styles/custom.css: bisq.network's neutral dark ground, the light
 // palette, the shared focus, hover and shadow tokens, text contrast in both themes, the toolbar colour, the
-// light display weight and the metadata font.
+// type scale, the light display weight and the metadata font.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -232,4 +232,18 @@ test("no contrast falls below what each pair had before the light palette and sh
   assert.equal(contrast(light["sl-color-gray-2"], light["sl-color-bg"]).toFixed(1), "7.9");
   assert.equal(contrast(light["sl-color-text-accent"], light["sl-color-bg"]).toFixed(1), "5.6");
   assert.equal(contrast(light["bd-warn-ink"], light["bd-warn-bg"]).toFixed(1), "7.8");
+});
+
+test("seven type sizes: the scale, and one title size per page", () => {
+  const scale = ["xs", "sm", "ui", "body", "h3", "h2"].map((step) => dark[`bd-fs-${step}`]);
+  assert.deepEqual(scale, ["0.75rem", "0.875rem", "0.9375rem", "1.0625rem", "1.25rem", "1.5rem"], "12, 14, 15, 17, 20 and 24 px");
+  /** A clamp(min, base + vw, max) title token in px at a window width (1rem = 16px). */
+  const titlePx = (token, width) => {
+    const parts = /^clamp\(([\d.]+)rem, ([\d.]+)rem \+ ([\d.]+)vw, ([\d.]+)rem\)$/.exec(dark[token]);
+    assert.ok(parts, `--${token} is clamp(rem, rem + vw, rem)`);
+    const [min, base, vw, max] = parts.slice(1).map(Number);
+    return Math.round(Math.min(max * 16, Math.max(min * 16, base * 16 + (vw * width) / 100)) * 100) / 100;
+  };
+  assert.deepEqual([390, 768, 1024, 1440].map((width) => titlePx("bd-fs-display", width)), [36, 40, 44, 48], "Home's title at 390, 768, 1024 and 1440");
+  assert.deepEqual([390, 1440].map((width) => titlePx("bd-fs-h1", width)), [30, 40], "an article's title at 390 and 1440");
 });
