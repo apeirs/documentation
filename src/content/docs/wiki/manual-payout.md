@@ -20,7 +20,7 @@ Funds for a Bisq trade are locked in a 2-of-2 multisig that is controlled only b
 
 ## Using Bisq\'s Manual Payout tool {#using-bisq-s-manual-payout-tool}
 
-In Bisq 1 v1.10.11, open the emergency payout tool with Alt+G (Option+G on macOS), or Ctrl+G (Command+G on macOS).
+Open the emergency payout tool with Alt+G (Option+G on macOS), or Ctrl+G (Command+G on macOS).
 
 The purpose of the tool is to allow owners of a 2of2 multisig to issue a transaction which pays out the funds to their addresses. The tool is designed to be used in collaboration with mediators but it could conceivably be used by the multisig key holders alone.
 
