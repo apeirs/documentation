@@ -12,29 +12,33 @@ if (article) {
   toast.setAttribute("aria-live", "polite");
   toast.hidden = true;
   document.body.append(toast);
-  // Success is shown on the button itself (a check draws in place of the link icon,
-  // src/styles/custom.css) and announced here.
+  // Success is shown on the control itself (a check draws in place of the link icon) and in this
+  // status line, a pill while it has text (src/styles/custom.css), which also announces it.
   const status = document.createElement("p");
-  status.className = "sr-only";
+  status.className = "copy-status";
   status.setAttribute("role", "status");
   document.body.append(status);
   let toastTimeout: ReturnType<typeof setTimeout>;
+  let copied: HTMLElement | undefined;
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
 
   /**
-   * Copy the canonical article URL. (Section links are Starlight's heading anchor links.)
-   * Announce success briefly; on denial keep a selectable URL available until
+   * Copy the canonical article URL, or a section's (`hash`, from its heading's link, which still
+   * goes to the section). Announce success briefly; on denial keep a selectable URL available until
    * dismissed, then return focus to the control that requested the copy.
    */
-  const copyLink = async (title: string, trigger: HTMLButtonElement) => {
+  const copyLink = async (title: string, trigger: HTMLElement, hash = "") => {
     const url = new URL(canonical);
-    url.hash = "";
+    url.hash = hash;
     clearTimeout(toastTimeout);
+    // Another control's check ends when this one starts.
+    if (copied) delete copied.dataset.state;
     toast.replaceChildren();
     toast.hidden = true;
     try {
       await navigator.clipboard.writeText(url.href);
       trigger.dataset.state = "copied";
+      copied = trigger;
       status.textContent = `Copied link to “${title}”`;
       // The check draws in 0.37 s and holds 1.3 s before the link icon returns.
       toastTimeout = setTimeout(() => { delete trigger.dataset.state; status.textContent = ""; }, 1700);
@@ -63,6 +67,9 @@ if (article) {
   document.querySelectorAll<HTMLButtonElement>("[data-copy-page]").forEach((button) => {
     button.hidden = false;
     button.addEventListener("click", () => { void copyLink(document.querySelector("h1")?.textContent ?? "article", button); });
+  });
+  article.querySelectorAll<HTMLAnchorElement>(".sl-anchor-link").forEach((link) => {
+    link.addEventListener("click", () => { void copyLink(link.previousElementSibling?.textContent?.trim() ?? "section", link, link.hash); });
   });
 }
 

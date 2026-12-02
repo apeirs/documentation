@@ -40,7 +40,7 @@
   white-space: pre-line;
   overflow-wrap: break-word;
 }
-.wiki-recovered-article > pre.wiki-prose-pre { max-width: 34rem; }
+.wiki-recovered-article > pre.wiki-prose-pre { max-width: var(--bd-measure-article); }
 .wiki-recovered-article pre.wiki-prose-pre code { font: inherit; white-space: inherit; }
 
 /* Lists: an item that already starts with its own number shows no second one. A list whose only
@@ -73,7 +73,7 @@
 .wiki-recovered-article .table-layout td { min-width: 0; padding: 0; border: 0; }
 .wiki-recovered-article .table-layout tr:hover td { background: none; }
 .wiki-recovered-article .table-layout td + td { margin-top: var(--sl-content-gap-y); }
-.wiki-recovered-article .table-layout td > :not(figure) { max-width: 34rem; }
+.wiki-recovered-article .table-layout td > :not(figure) { max-width: var(--bd-measure-article); }
 
 /* Notes and warnings on phones: the icon moves into the label row, so the text uses the full width. */
 @media (max-width: 40rem) {

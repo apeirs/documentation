@@ -35,6 +35,7 @@ export const CSS_ICONS = {
   x: ["x", 16],
   "file-text": ["fileText", 16],
   link: ["link", 16],
+  check: ["check", 18],
   unlink: ["unlink", 14],
   "arrow-left": ["arrowLeft", 20],
   "arrow-right": ["arrowRight", 20],
