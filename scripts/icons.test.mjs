@@ -35,7 +35,8 @@ test("the CSS icon masks are the generated ones", () => {
 });
 
 test("every icon comes from the icon set", () => {
-  // Components, page scripts and pages draw icons with Icon.astro or icon(); no hand-drawn SVG.
+  // Components, page scripts and pages draw icons with Icon.astro or icon(), and the line drawings
+  // with Drawing.astro from src/drawings/ (scripts/drawings.test.mjs); no hand-drawn SVG.
   // custom.css draws masks only from the --bd-icon-* properties.
   for (const file of [...files("src/components"), ...files("src/scripts"), ...files("src/pages")]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /<svg[\s>]/, `${file} draws its own SVG`);
