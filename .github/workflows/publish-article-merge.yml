@@ -1,0 +1,56 @@
+name: Merge an approved article
+
+# Merges a pull request that publish-article.yml opened, once a reviewer has approved it and
+# `check` has passed, then starts the deployment (pages.yml on main). A merge made with
+# GITHUB_TOKEN starts no push workflow, so the deployment is started here.
+#
+# The reviewer's two steps ("Approve workflows to run" and the approval) may come in either order:
+# the job starts on the approval and waits up to 30 minutes for `check` (the latest check.yml run
+# from the pull_request event on the approved commit; dispatched runs don't count for required
+# checks). If `check` comes later than that, the bot says so on the pull request, and approving
+# again merges it. GitHub's documentation does not say whether `workflow_run` fires for a run that
+# a GITHUB_TOKEN pull request started and a person approved, so that trigger is not used.
+#
+# Before merging it checks again: an open pull request by github-actions[bot] from a
+# publish/issue-<number> branch in this repository to main; exactly one added article file and
+# src/data/new-articles.json; an approval on the head commit; `check` green on that commit. The
+# merge is pinned to that commit. GitHub still enforces main's rules (a documentation reviewer's
+# approval, `check`, signed commits); if it refuses, the job logs why and stops.
+#
+# Security: the job checks out main (not the pull request) and runs main's script; there is no
+# shell step. Never name a job here `check`: a skipped job reports success, and a check of that
+# name from a pull_request_review run would count as the required `check`.
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-article-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.review.state == 'approved'
+      && startsWith(github.event.pull_request.head.ref, 'publish/issue-')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { mergeApprovedArticle } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/lib/publish-article-github.mjs`);
+            await mergeApprovedArticle({ github, context, core });
