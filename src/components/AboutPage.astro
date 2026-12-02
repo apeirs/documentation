@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+// The body of the "About this page" card: the migration checks with their full text behind
+// "Show checks". Corrections go through "Suggest an edit" in the title row. TableOfContents.astro shows the
+// card in the right rail from 72rem up; PageTitle.astro shows it as a closed row under the title
+// below that; both only for articles with checks.
+import notes from "../data/source-code-checks.json";
+import { loadIntegration } from "../../scripts/lib/documentation.mjs";
+
+const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
+const article = loadIntegration().find((item) => item.route === `/${id}/`);
+const checks = article ? notes.items.filter((note) => note.source_slugs.includes(article.slug)) : [];
+const needsReview = checks.filter((note) => note.status === "needs-maintainer-review").length;
+const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
+const lastChecked = checks.map((note) => note.checked_at).sort().at(-1);
+---
+{article && <div class="about-page-body">
+  <dl class="about-facts">
+    {checks.length > 0 && <div>
+      <dt>{checks.length} migration {checks.length === 1 ? "check" : "checks"}</dt>
+      <dd>Checked {date(lastChecked!)}{needsReview > 0 && <> · <span class="docs-chip review">{needsReview} needs maintainer review</span></>}</dd>
+      {/* The checks were written by comparing the article with pinned source code; nothing was run, and no maintainer has reviewed them. */}
+      <dd class="about-checks-kind">Automated source comparison, not reviewed by a maintainer</dd>
+    </div>}
+  </dl>
+  {checks.length > 0 && <details class="about-checks">
+    <summary><Icon name="chevronRight" size={16} class="disclosure-icon" />Show checks</summary>
+    <p class="about-checks-intro">Added during migration, not part of the original. Each check identifies a specific difference or review need; none is a review of the whole procedure.</p>
+    {checks.map((note) => <section class="about-check">
+      <p class="about-check-title"><strong>{note.title}</strong> <span class:list={["docs-chip", { review: note.status === "needs-maintainer-review" }]}>{note.status === "needs-maintainer-review" ? "Needs maintainer review" : "Checked against pinned source"}</span></p>
+      <p>{note.body}</p>
+      <p class="about-check-date">Checked {date(note.checked_at)}</p>
+      <ul>{note.sources.map((source) => <li><a href={source.url}>{source.label}</a></li>)}</ul>
+    </section>)}
+  </details>}
+</div>}

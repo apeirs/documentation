@@ -1,4 +1,4 @@
-<!-- Keep one article (or one closely related group) per pull request. -->
+<!-- Keep one article (or one closely related group) per pull request. A change to an article gets the `wording-proposal` label and needs a documentation reviewer's approval. Guide: CONTRIBUTING.md -->
 
 **Kind of change:** <!-- source update from the backup / wording correction / site or tooling -->
 
@@ -10,6 +10,6 @@
 
 **Evidence:** <!-- release notes, code links or application screens; product and version -->
 
-- [ ] `npm test` and `npm run build` pass, apart from the expected fidelity failure for a wording correction
+- [ ] `check` is green (locally: `npm test` and `npm run build` pass)
 - [ ] Titles, warnings, commands, tables, captions and step order are kept unless the change is about them
 - [ ] No seeds, keys, payment details or private conversations

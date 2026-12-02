@@ -1,0 +1,12 @@
+---
+title: "Shared values"
+description: "Values and text that several articles share, such as trade limits: where each is used and how to change it."
+tableOfContents: false
+---
+import SharedValues from "../../components/SharedValues.astro";
+
+Some text appears in many articles: trade limits, for example, or where Bisq keeps its data. It is kept once, in `src/data/shared-values.yaml`, and an article shows it by writing its name in double braces, as the old wiki's templates did. Change a value there, and every article that uses it shows the new value once the change is merged.
+
+To use a value in an article, copy its name below into the article where the value belongs. To change one, open it with **Edit** and follow [Change a value](https://github.com/bisq-network/documentation/blob/main/CONTRIBUTING.md#change-a-value) in the contributor guide; [Add a value](https://github.com/bisq-network/documentation/blob/main/CONTRIBUTING.md#add-a-value) explains how to add one. GitHub opens the file at its top: the entry is on the line shown, or search for its name.
+
+<SharedValues />

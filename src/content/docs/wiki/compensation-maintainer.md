@@ -45,7 +45,7 @@ Compensation requests use a [30-day volume-weighted average](https://github.com/
 
 To allow time for team leads to discuss and review compensation requests, requests need to be ready for review 1 week before the end of current cycle\'s proposal phase.
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/cff1be21338b53a6055edeaf828bfa02c99f41120504c367ed247c0f91a1f5ce.png"><img alt="Compensation board" decoding="async" height="352" loading="lazy" src="../../media/wiki/cff1be21338b53a6055edeaf828bfa02c99f41120504c367ed247c0f91a1f5ce.png" width="800"></a><figcaption>Compensation board<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4dc0904af5bb6d20fb346ae6c84aaf4e010193affc3bbd21b53a43c9d36eb478.png"><img alt="Compensation board" decoding="async" height="840" loading="lazy" src="../../media/wiki/4dc0904af5bb6d20fb346ae6c84aaf4e010193affc3bbd21b53a43c9d36eb478.png" width="1908"></a><figcaption>Compensation board</figcaption></figure>
 
 Dates and reminders will be announced on a pinned issue at github [compensation repository](https://github.com/bisq-network/compensation/issues), the [compensation board](https://github.com/orgs/bisq-network/projects/20/), and the [events calendar](../events-calendar/).
 

@@ -14,7 +14,7 @@ The instructions below contain specific commands for each of the major desktop o
 
 <span class="wiki-legacy-anchor" id="Commands_to_dump_delayed_payout_transactions" aria-hidden="true">
 </span><h2 id="commands-to-dump-delayed-payout-transactions"> Commands to dump delayed payout transactions </h2>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Run_with_command_line_options]</strong> <code>{{Run_with_command_line_options|&lt;nowiki&gt;--dumpDelayedPayoutTxs=true&lt;/nowiki&gt;}}</code></span>
+{{Run_with_command_line_options|--dumpDelayedPayoutTxs=true}}
 
 <span class="wiki-legacy-anchor" id="Where_to_find_the_delayed_payout_files" aria-hidden="true">
 </span>
@@ -28,7 +28,7 @@ Shortly after running one of the commands above, you will find 3 newly-created f
 3. <code class="wiki-source-code" id="source-code-5">delayed_payout_txs_failed.json</code>
 
 <p>The location of your data directory depends on what operating system you're using:</p>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Default_data_directory_locations]</strong> <code>{{Default_data_directory_locations}}</code></span>
+{{Default_data_directory_locations}}
 
 <span class="wiki-legacy-anchor" id="Next_steps" aria-hidden="true">
 </span>

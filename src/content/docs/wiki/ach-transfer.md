@@ -18,7 +18,7 @@ tableOfContents: false
 - **Supported Countries:** United States only.
 - **Supported Currencies:** USD only.
 - **Maximum Trade Duration:** 5 days (though most complete within 1–2 business days).
-- **Trade Limits:** <span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+- **Trade Limits:** {{MaxTradeSizeBisq1}}.
 - **Account Signing:** Not required.
 
 <div>
@@ -103,6 +103,6 @@ To add your ACH account to Bisq:
 
 If a dispute occurs, the mediator may ask the buyer to provide proof of payment (e.g., a PDF receipt) showing the correct amount and recipient details. The mediator may also ask the seller for a redacted statement to prove their account details or to show that a payment was not received.
 
-For more information, see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information, see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

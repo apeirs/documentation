@@ -1,5 +1,0 @@
-{| class="admonition wikitable" style="width: 100%;"
-|- style="vertical-align:middle;"
-| style="width: 80px; padding: 15px 0;"| [[File:Admonition-icon-notable.png|17px|frameless|center|middle|Note]]
-| style="text-align:left; padding: 15px;" | {{{1}}}
-|}
