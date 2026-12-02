@@ -33,7 +33,8 @@
     }
   ],
   "paymentsHub": {
-    "_about": "The payment methods hub (src/components/PaymentMethodsHub.astro) on /browse/payments/ and /browse/payment-methods/. Start here lists what applies to every method; the short lines are page labels, not article text. Setup guides show on their method's tile.",
+    "_about": "The payment methods hub (src/components/PaymentMethodsHub.astro) on /browse/payments/ and /browse/payment-methods/. The topic it belongs to (topic) ends its articles' rail with a link to it (src/lib/site-frame.mjs). Start here lists what applies to every method; the short lines are page labels, not article text. Setup guides show on their method's tile.",
+    "topic": "payments",
     "startHere": [
       {
         "slug": "account-limits",

@@ -1,0 +1,128 @@
+---
+// The topic rail and the phone menu (design and motion review, 2 Dec 2026), in place of Starlight's
+// sidebar tree (@astrojs/starlight/components/Sidebar.astro, Starlight 0.42.10). Starlight shows this
+// in its sidebar pane: the rail from 800 px, the menu sheet on phones (focus stays in the header and
+// the sheet while it is open, Esc closes it and focus returns to the menu button: Starlight's pane).
+// Data: src/lib/site-frame.mjs; styles: src/styles/frame.css. The Claude Design canvas draws it:
+// - Rail (Article and Topic-Nav boards): "TOPIC" above the topic switcher (a popover with the ten
+//   topics and their counts, and "All N articles →"; picking one opens the topic's page), a filter
+//   field for topics of more than 20 articles, then the topic's articles, the current one bright with
+//   a green dot. A topic's parts fold, the one holding the current article open and in view. A topic
+//   with a hub ends with "<topic> hub →". An article in no topic lists the topics under "TOPICS".
+// - Phone menu (Phone-Menu board): on an article "TOPIC" and the switcher first, six articles around
+//   the current one and "All N in this topic ›"; then the four links, Download Bisq, bisq.network,
+//   GitHub and the theme as three buttons.
+// Interim until PR 10 (other pages) takes the rail off them: pages that are not articles list the
+// topics in the rail from 800 px, like an article in no topic; their phone menu has no topic part.
+import config from "virtual:starlight/user-config";
+import Icon from "./Icon.astro";
+import RailList from "./RailList.astro";
+import ThemeSelect from "./ThemeSelect.astro";
+import navigation from "../data/navigation.json";
+import { BISQ_NETWORK, DOWNLOAD_BISQ, pageId, siteFrame } from "../lib/site-frame.mjs";
+import { sections } from "../../scripts/lib/documentation.mjs";
+import { moreInSection } from "../../scripts/lib/more-in-section.mjs";
+
+const route = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const hubs = [navigation.paymentsHub?.topic].filter(Boolean);
+const frame = siteFrame({ sidebar: route.sidebar, id: pageId(route.entry.id), title: route.entry.data.title, sections, base, hubs, topicOfArticle: (slug: string) => moreInSection(slug)?.section.directory });
+const { topic } = frame;
+const github = config.social?.find((link: { icon: string }) => link.icon === "github")?.href;
+const topicLinks = frame.topics.map((item) => ({ type: "link" as const, label: item.label, href: item.href, current: item.current, count: item.count }));
+const allArticles = `${base}/browse/all/`;
+---
+<div class:list={["frame-rail", { "frame-rail-article": frame.isArticle, "frame-rail-pages": !frame.isArticle }]} data-pagefind-ignore>
+  {topic ? <>
+    <div class="frame-rail-head">
+      <p class="frame-rail-label" aria-hidden="true">Topic</p>
+      <button class="frame-topic-switch" type="button" popovertarget="frame-topics">
+        <span class="sr-only">Topic: </span><span class="frame-topic-name">{topic.label}</span>
+        <span class="frame-topic-count"><span class="sr-only">, </span>{topic.count}<span class="sr-only"> articles. Other topics</span></span>
+        <Icon name="chevronDown" size={12} />
+      </button>
+      {/* Right after its button, so Tab reaches the list next in every browser. */}
+      <div class="frame-topics" id="frame-topics" popover data-topic-list>
+        <RailList items={topicLinks} label="Topics" current="true" counts />
+        <a class="frame-rail-more" href={allArticles}>All {frame.total} articles →</a>
+      </div>
+      {topic.filter && <input class="frame-rail-filter" type="search" placeholder={`Filter ${topic.count} articles`} aria-label={`Filter ${topic.count} articles`} autocomplete="off" hidden data-rail-filter />}
+    </div>
+    <div class="frame-rail-scroll frame-rail-full" data-rail-scroll>
+      <RailList items={topic.items} label={`In ${topic.label}`} />
+      {topic.hub && <a class="frame-rail-more" href={topic.href}>{topic.label} hub →</a>}
+    </div>
+    <RailList items={topic.around} label={`In ${topic.label}`} class="frame-rail-around" />
+    <a class="frame-rail-more frame-rail-around" href={topic.href}>All {topic.count} in this topic ›</a>
+  </> : <>
+    <p class="frame-rail-label">Topics</p>
+    <RailList items={topicLinks} label="Topics" counts />
+    <a class="frame-rail-more" href={allArticles}>All {frame.total} articles →</a>
+  </>}
+</div>
+<div class:list={["frame-menu", { "frame-menu-article": frame.isArticle }]}>
+  <ul class="frame-menu-nav" aria-label="Site">{frame.nav.map((link) => <li><a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}{!frame.isArticle && <Icon name="chevronRight" size={16} />}</a></li>)}</ul>
+  <div class="frame-menu-end">
+    <a class="frame-menu-download" href={DOWNLOAD_BISQ}>Download Bisq</a>
+    <ul class="frame-menu-links" aria-label="Bisq">
+      <li><a href={BISQ_NETWORK}>bisq.network<span aria-hidden="true">↗</span></a></li>
+      {github && <li><a href={github}>GitHub<span aria-hidden="true">↗</span></a></li>}
+    </ul>
+    <ThemeSelect menu />
+  </div>
+</div>
+
+{/* Inline, so nothing loads before search opens and the rail is in place before the first paint:
+    - a long topic's list scrolls to show the current article, without moving the page;
+    - the filter field (topics of more than 20 articles) hides the articles that do not match, and
+      opens the parts while it filters; without scripts it stays hidden and the list stays whole;
+    - in the topic switcher, the arrow keys, Home and End move between the topics, and Tab from the
+      button enters the open list;
+    - when the menu closes with focus inside it (Esc), focus goes back to the menu button, also in
+      browsers that do not do this for popovers themselves (Safari). */}
+<script is:inline>
+  (() => {
+    const rail = document.currentScript?.parentElement?.querySelector(".frame-rail") ?? document.querySelector(".frame-rail");
+    if (!rail) return;
+    const scroller = rail.querySelector("[data-rail-scroll]");
+    const current = scroller?.querySelector("a[aria-current='page']");
+    if (current && matchMedia("(min-width: 50em)").matches) {
+      // Centred in the list's own scroll area, below TOPIC, the switcher and the filter.
+      const area = scroller.getBoundingClientRect();
+      const box = current.getBoundingClientRect();
+      if (box.bottom > area.bottom) scroller.scrollTop = box.top - area.top - (area.height - box.height) / 2;
+    }
+    const filter = rail.querySelector("[data-rail-filter]");
+    if (filter) {
+      filter.hidden = false;
+      const groups = [...rail.querySelectorAll(".frame-rail-full details")].map((details) => [details, details.open]);
+      filter.addEventListener("input", () => {
+        const words = filter.value.trim().toLowerCase();
+        rail.querySelectorAll(".frame-rail-full li > a").forEach((link) => { link.parentElement.hidden = Boolean(words) && !link.textContent.toLowerCase().includes(words); });
+        rail.querySelectorAll(".frame-rail-full details").forEach((details) => { details.parentElement.hidden = Boolean(words) && !details.querySelector("li:not([hidden]) > a"); });
+        groups.forEach(([details, open]) => { details.open = words ? true : open; });
+      });
+    }
+    const pane = rail.closest("[popover]");
+    pane?.addEventListener("toggle", (event) => {
+      if (event.newState !== "closed" || !(pane.contains(document.activeElement) || document.activeElement === document.body)) return;
+      document.querySelector(`[popovertarget="${pane.id}"]`)?.focus();
+    });
+    const list = document.querySelector("[data-topic-list]");
+    const opener = document.querySelector("[popovertarget='frame-topics']");
+    const move = (event, links, from) => {
+      const keys = { ArrowDown: from + 1, ArrowUp: from - 1, Home: 0, End: links.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      if (!list.matches(":popover-open")) list.showPopover({ source: opener });
+      links[(keys[event.key] + links.length) % links.length]?.focus();
+    };
+    list?.addEventListener("keydown", (event) => { const links = [...list.querySelectorAll("a")]; move(event, links, links.indexOf(document.activeElement)); });
+    opener?.addEventListener("keydown", (event) => {
+      const links = [...list.querySelectorAll("a")];
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") move(event, links, Math.max(0, links.findIndex((link) => link.hasAttribute("aria-current"))) - (event.key === "ArrowDown" ? 1 : -1));
+      // Tab goes into the open list, as Chromium does by itself.
+      if (event.key === "Tab" && !event.shiftKey && list.matches(":popover-open")) { event.preventDefault(); links[0]?.focus(); }
+    });
+  })();
+</script>

@@ -152,8 +152,6 @@
 }
 body { font-weight: 400; }
 header.header { border-bottom: 1px solid var(--sl-color-hairline-light); }
-.site-title { gap: var(--bd-space-3); font-size: var(--bd-fs-ui); font-weight: 500; letter-spacing: 0; }
-.site-title img { width: 6rem; height: auto; max-height: 2.2rem; }
 .hero { padding-block: var(--bd-space-6) var(--bd-space-8); }
 .hero h1 { max-width: 18ch; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; }
 .hero .tagline { max-width: 55ch; line-height: 1.55; font-weight: 400; }
@@ -181,10 +179,8 @@ h1 { letter-spacing: -0.02em; font-weight: 600; }
 .sl-markdown-content { line-height: 1.7; }
 .sl-markdown-content a { text-underline-offset: 0.15em; }
 .action { border-radius: var(--bd-radius-sm) !important; }
-.sidebar-content a[aria-current="page"] { border-radius: var(--bd-radius-sm); }
 @media (max-width: 40rem) {
   h1 { font-size: var(--bd-fs-h1); }
-  .site-title img { width: 5rem; }
 }
 a.sl-link-button.primary {
   background: var(--sl-color-accent);
@@ -256,13 +252,6 @@ h1 { font-size: var(--sl-text-h1); font-weight: 600; }
 .sl-markdown-content:not(:has(.wiki-recovered-article)) > p { text-wrap: pretty; }
 .wiki-recovered-article figure img { max-width: 100%; height: auto; }
 .article-origin a, .about-page-body a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
-.sidebar-content a[aria-current="page"] {
-  position: relative;
-  color: var(--sl-color-text);
-  background: var(--sl-color-accent-low);
-  font-weight: 600;
-  border-radius: var(--bd-radius-sm);
-}
 .sl-markdown-content :is(.wiki-template-gap, .wiki-link-gap, .wiki-image-gap) {
   border: 1px dashed var(--bd-gap-line);
   border-radius: var(--bd-radius-sm);
@@ -451,18 +440,7 @@ h1 { line-height: 1.15; }
 }
 /* No "On this page" bar on phones for articles without headings, so no space for it either. */
 :root[data-has-toc]:not(:has(mobile-starlight-toc)) { --sl-mobile-toc-height: 0rem; }
-/* Header: links to the Bisq website and its downloads, before the GitHub icon. */
-.header-link { color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); text-decoration: none; white-space: nowrap; }
-.header-link:hover { color: var(--sl-color-text); text-decoration: underline; text-underline-offset: 0.15em; }
-.header-download { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 var(--bd-space-3); border: 1px solid var(--bd-control-line); border-radius: var(--bd-radius-md); color: var(--sl-color-text); font-weight: 500; }
-.header-download:hover { background: var(--sl-color-bg-sidebar); text-decoration: none; }
-/* Narrow headers keep the download link; the website link stays in the mobile menu. */
-@media (max-width: 60rem) { .right-group .header-link:not(.header-download) { display: none; } }
-/* Theme: one icon button (src/components/ThemeSelect.astro). */
-.theme-toggle button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid transparent; border-radius: var(--bd-radius-md); background: transparent; color: var(--sl-color-gray-2); cursor: pointer; }
-.theme-toggle button:hover { border-color: var(--sl-color-hairline); color: var(--sl-color-text); }
-.theme-toggle svg { width: 1.25rem; height: 1.25rem; }
-/* Without scripts the theme button and the home search controls cannot work, so they are not shown;
+/* Without scripts the theme switch and the home search controls cannot work, so they are not shown;
    with scripts they are there from the first paint and nothing moves when the scripts arrive. */
 @media (scripting: none) { .theme-toggle, .docs-home .home-search-field, .docs-home .home-try { display: none !important; } }
 
@@ -533,8 +511,6 @@ body { font-size: var(--bd-fs-ui); }
 .language-switch ul { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); margin: 0; padding: 0; list-style: none; }
 .language-switch li + li::before { content: "·"; content: "·" / ""; margin-inline-end: var(--bd-space-2); color: var(--sl-color-gray-3); }
 .language-switch a { color: var(--sl-color-text-accent); font-weight: 500; text-underline-offset: 0.15em; }
-/* Long single-word titles (error names) wrap in the sidebar. */
-.sidebar-content a { overflow-wrap: anywhere; }
 /* Payment methods hub (round 2 design review, PR 8; src/components/PaymentMethodsHub.astro). */
 .pm-hub h2 { margin: var(--bd-space-6) 0 var(--bd-space-3); font-size: var(--bd-fs-h2); line-height: var(--bd-lh-h2); }
 .pm-hub :is(.pm-overview a, .pm-more a, .pm-setup, .pm-letters a, .pm-empty a) { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
@@ -616,9 +592,6 @@ body { font-size: var(--bd-fs-ui); }
 .about-facts .about-checks-kind { color: var(--sl-color-gray-3); font-size: var(--bd-fs-xs); }
 
 /* Design review, round 3: one quiet system. Green marks links, the current item and focus only. */
-.site-title { color: var(--sl-color-text); }
-.social-icons a { color: var(--sl-color-gray-2); }
-.social-icons a:hover { color: var(--sl-color-text); }
 @media (min-width: 50rem) { site-search button[data-open-modal] { min-height: 2.5rem; } }
 /* Pressed buttons give feedback; hover colours only where there is a pointer that hovers. */
 :is(.docs-icon-button, .docs-button, .directory-chiprow button, .pm-tools button, .theme-toggle button, .sl-menu-button, .header-download) { transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }

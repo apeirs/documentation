@@ -1,6 +1,10 @@
 ---
+// The header's links to the Bisq project (the design canvas's Header-States board): bisq.network ↗
+// (from 1152 px; below that it is in the footer), Download Bisq (the header's only green fill) and
+// Starlight's own GitHub icon. ./Header.astro shows them; styles in src/styles/frame.css.
 import Default from "@astrojs/starlight/components/SocialIcons.astro";
+import { BISQ_NETWORK, DOWNLOAD_BISQ } from "../lib/site-frame.mjs";
 ---
-<a class="header-link" href="https://bisq.network/">bisq.network</a>
-<a class="header-link header-download" href="https://bisq.network/downloads/">Download Bisq</a>
+<a class="header-link frame-external" href={BISQ_NETWORK}>bisq.network<span class="frame-external-mark" aria-hidden="true">↗</span></a>
+<a class="header-download" href={DOWNLOAD_BISQ}>Download Bisq</a>
 <Default />

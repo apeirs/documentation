@@ -1,0 +1,57 @@
+---
+// The site header (design and motion review, 2 Dec 2026), in place of Starlight's Header
+// (@astrojs/starlight/components/Header.astro, Starlight 0.42.10): one header on every page, as the
+// Claude Design canvas's Header-States board draws it.
+// - From 1152 px: the Bisq logo and WIKI, the links Bisq 1, Bisq 2, All articles and Contribute (the
+//   current section underlined in green: All articles on /browse/…, Contribute on /review/; nothing on
+//   an article), then the search field, bisq.network ↗, Download Bisq, GitHub and the theme switch.
+// - 800–1151 px: bisq.network moves to the footer and the search field narrows.
+// - Below 800 px: the logo and WIKI, the search icon and the menu button (Starlight's sidebar pane,
+//   which ./Sidebar.astro fills as the menu sheet).
+// Starlight's search and its dialog are unchanged (./Search.astro). Styles: src/styles/frame.css.
+import { logos } from "virtual:starlight/user-images";
+import Search from "virtual:starlight/components/Search";
+import Sidebar from "virtual:starlight/components/Sidebar";
+import SocialIcons from "virtual:starlight/components/SocialIcons";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+import Icon from "./Icon.astro";
+import { NAV_LINKS, pageId } from "../lib/site-frame.mjs";
+
+const route = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const id = pageId(route.entry.id);
+const nav = NAV_LINKS.map((link) => ({ label: link.label, href: `${base}${link.path}`, current: link.current(id) }));
+const logo = logos.dark;
+---
+<div class="frame-header">
+  <div class="frame-header-start">
+    <a class="frame-home" href={route.siteTitleHref} aria-label="The Bisq wiki, home">
+      {logo && <img src={logo.src} width={logo.width} height={logo.height} alt="" />}
+      <span class="frame-wordmark">Wiki</span>
+    </a>
+    <nav class="frame-nav" aria-label="Site"><ul>{nav.map((link) => <li><a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}</a></li>)}</ul></nav>
+  </div>
+  <div class="frame-header-end print:hidden">
+    <Search />
+    <div class="frame-header-links"><SocialIcons /></div>
+    <ThemeSelect />
+    {/* Starlight's menu (the sidebar pane) exists only on pages with a sidebar. A page without one
+        (a splash page) gets the same menu here, so phones still reach the links. */}
+    {!route.hasSidebar && <>
+      <button class="sl-menu-button frame-menu-button md:sl-hidden" type="button" popovertarget="frame-menu">
+        <Icon name="menu" size={22} class="frame-menu-open" />
+        <Icon name="x" size={22} class="frame-menu-close" />
+        <span class="sr-only">{Astro.locals.t("menuButton.accessibleLabel")}</span>
+      </button>
+      <nav class="frame-menu-pane md:sl-hidden" id="frame-menu" popover aria-label={Astro.locals.t("sidebarNav.accessibleLabel")}>
+        <div class="frame-menu-content"><Sidebar /></div>
+      </nav>
+      <script is:inline>
+        // As Starlight's menu does: while it is open, the page behind it leaves the tab order.
+        document.getElementById("frame-menu")?.addEventListener("toggle", (event) => {
+          document.querySelectorAll(".main-frame, .sl-skip-link").forEach((element) => element.toggleAttribute("inert", event.newState === "open"));
+        });
+      </script>
+    </>}
+  </div>
+</div>
