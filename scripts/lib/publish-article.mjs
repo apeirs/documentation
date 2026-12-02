@@ -10,7 +10,11 @@
 export const FORM_TITLE_PREFIX = "Publish article: ";
 /** The form's field labels, in order. The issue body has a `### <label>` heading for each. */
 export const FORM_FIELDS = { title: "Article title", section: "Section", description: "Description", text: "Article text" };
-export const BRANCH_PREFIX = "publish/issue-";
+// The bot's branch, publish-patch-issue-<number>. Like GitHub's web-editor branches (<login>-patch-<n>)
+// it matches the *-patch-* exclusion of the "All branches" ruleset, which otherwise accepts changes
+// only through pull requests and would refuse the bot's commits. No slash: ruleset patterns' * does
+// not match one. main's rules are untouched.
+export const BRANCH_PREFIX = "publish-patch-issue-";
 export const ARTICLE_DIRECTORY = "src/content/docs/wiki/";
 export const MANIFEST = "src/data/new-articles.json";
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

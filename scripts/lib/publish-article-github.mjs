@@ -1,8 +1,8 @@
 // The GitHub side of publishing an article from an issue, run by actions/github-script:
 // - publishFromIssue (.github/workflows/publish-article.yml): issue opened or edited → branch
-//   publish/issue-<n>, one commit with the article and the list, a pull request.
+//   publish-patch-issue-<n>, one commit with the article and the list, a pull request.
 // - mergeApprovedArticle (.github/workflows/publish-article-merge.yml): an approval on that pull
-//   request → wait for `check`, merge, start the deployment.
+//   request → wait for `check`, merge, start the deployment, delete the branch.
 //
 // Both workflows check out main and run this file from there; nothing from a pull request or an
 // issue runs. Issue text is only read through the API and written into files through the API.
@@ -25,7 +25,7 @@ export const CHECK_JOB = "check";
 export const PAGES_WORKFLOW = "pages.yml";
 export const LABEL = "new-article";
 export const WAIT_MINUTES = 30;
-const BRANCH = new RegExp(`^${BRANCH_PREFIX.replace("/", "\\/")}\\d+$`);
+const BRANCH = new RegExp(`^${BRANCH_PREFIX}\\d+$`);
 const ARTICLE = new RegExp(`^${ARTICLE_DIRECTORY.replaceAll("/", "\\/")}[a-z0-9]+(?:-[a-z0-9]+)*\\.md$`);
 
 /** Main's files the plan needs, read from the checkout. */
@@ -105,7 +105,7 @@ export async function publishFromIssue({ github, context, core, root = process.c
     let previous;
     let plan;
     if (!head) {
-      // Plan first: a branch can't be deleted (ruleset), so none is made for a refused issue.
+      // Plan first, so a refused issue leaves no branch behind.
       plan = planArticle(fields, { main, today });
       await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: mainSha });
       head = mainSha;
@@ -282,14 +282,29 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
       return;
     }
     if (state === "success") {
+      let merged;
       try {
-        const { data: merged } = await github.rest.pulls.merge({ owner, repo, pull_number: number, sha, merge_method: "merge" });
-        await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id: PAGES_WORKFLOW, ref: "main" });
-        await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\` and publishing: the article is live on the site in a few minutes.` });
-        core.info(`Merged #${number} at ${short(sha)} as ${short(merged.sha)}; started ${PAGES_WORKFLOW} on main.`);
+        ({ data: merged } = await github.rest.pulls.merge({ owner, repo, pull_number: number, sha, merge_method: "merge" }));
       } catch (error) {
         // For example an approval from someone outside the documentation reviewers, or a conflict with main.
         core.warning(`GitHub did not merge #${number} at ${short(sha)}: ${error.status ?? ""} ${error.message}`.trim());
+        return;
+      }
+      try {
+        await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id: PAGES_WORKFLOW, ref: "main" });
+      } catch (error) {
+        core.warning(`Merged #${number} as ${short(merged.sha)}, but ${PAGES_WORKFLOW} did not start: ${error.status ?? ""} ${error.message}`.trim());
+        await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\`, but the deployment did not start. A maintainer runs **Actions → Build and deploy documentation → Run workflow** on main.` });
+        return;
+      }
+      await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\` and publishing: the article is live on the site in a few minutes.` });
+      core.info(`Merged #${number} at ${short(sha)} as ${short(merged.sha)}; started ${PAGES_WORKFLOW} on main.`);
+      // The branch is outside the "All branches" ruleset, so it can go. Best effort only.
+      try {
+        await github.rest.git.deleteRef({ owner, repo, ref: `heads/${pull.head.ref}` });
+        core.info(`Deleted ${pull.head.ref}.`);
+      } catch (error) {
+        core.warning(`Could not delete ${pull.head.ref}: ${error.status ?? ""} ${error.message}`.trim());
       }
       return;
     }

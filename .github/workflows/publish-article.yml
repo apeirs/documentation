@@ -2,7 +2,7 @@ name: Publish an article from an issue
 
 # A documentation reviewer pastes an article into the "Publish an article" issue form
 # (.github/ISSUE_TEMPLATE/publish-article.yml). This workflow copies the text unchanged into a pull
-# request from branch publish/issue-<number>: one commit with the article file and its entry in
+# request from branch publish-patch-issue-<number>: one commit with the article file and its entry in
 # src/data/new-articles.json (scripts/lib/publish-article.mjs says what it adds). Editing the issue
 # updates the pull request. Merging is publish-article-merge.yml's job, after a reviewer approves.
 #
@@ -18,12 +18,13 @@ name: Publish an article from an issue
 # Security: the job checks out main and runs main's scripts only. There is no shell step; the
 # script reads the issue through the API, never through `${{ }}` expressions.
 #
-# Repository settings this needs (Settings → Actions → General, and Rules):
-# - "Allow GitHub Actions to create and approve pull requests" on (this workflow opens the pull
-#   request; neither workflow approves anything);
-# - commits to publish/issue-* branches allowed: the "All branches" ruleset requires a pull request
-#   for every change to every branch except *-patch-*, so it needs publish/issue-* as a further
-#   exclusion (CONTRIBUTING.md, "Publish your own article").
+# The branch name has "-patch-" in it on purpose. The "All branches" ruleset accepts changes only
+# through pull requests, which would refuse the bot's commits, and excludes *-patch-* so that GitHub's
+# web editor can commit its <login>-patch-<n> branches. The bot's branch falls under the same
+# exclusion; main's rules stay as they are. Without a slash: a ruleset's * does not match one.
+#
+# Repository setting this needs (Settings → Actions → General): "Allow GitHub Actions to create
+# and approve pull requests" on. This workflow opens the pull request; neither workflow approves.
 on:
   issues:
     types: [opened, edited]

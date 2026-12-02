@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 // yaml comes with Astro and Starlight.
 import { parse } from "yaml";
-import { FORM_FIELDS, FORM_TITLE_PREFIX, MANIFEST, parseIssueForm, planArticle } from "./lib/publish-article.mjs";
+import { BRANCH_PREFIX, FORM_FIELDS, FORM_TITLE_PREFIX, MANIFEST, parseIssueForm, planArticle } from "./lib/publish-article.mjs";
 import { BOT, approvedAt, mergeApprovedArticle, notArticleFiles, publishFromIssue, readMain } from "./lib/publish-article-github.mjs";
 
 // The two workflows that publish an article from an issue, and their script against a fake GitHub.
@@ -33,7 +33,7 @@ test("the merge workflow starts on approvals of the bot's pull requests and runs
   assert.deepEqual(file.permissions, { contents: "read" });
   assert.deepEqual(Object.keys(file.jobs), ["merge"]);
   assert.deepEqual(file.jobs.merge.permissions, { actions: "write", contents: "write", "pull-requests": "write" });
-  for (const condition of ["github.event.review.state == 'approved'", "startsWith(github.event.pull_request.head.ref, 'publish/issue-')", "github.event.pull_request.head.repo.full_name == github.repository", `github.event.pull_request.user.login == '${BOT}'`]) {
+  for (const condition of ["github.event.review.state == 'approved'", "startsWith(github.event.pull_request.head.ref, 'publish-patch-issue-')", "github.event.pull_request.head.repo.full_name == github.repository", `github.event.pull_request.user.login == '${BOT}'`]) {
     assert.ok(file.jobs.merge.if.includes(condition), condition);
   }
   assert.equal(file.concurrency["cancel-in-progress"], false);
@@ -68,7 +68,7 @@ function fakeGitHub({ issue, branch, behindBy = 0, mergeError, openPulls = [], c
   const branches = new Map();
   if (branch) {
     commits.set(branch.sha, branch.files);
-    branches.set("publish/issue-12", branch.sha);
+    branches.set("publish-patch-issue-12", branch.sha);
   }
   let count = 0;
   const github = {
@@ -99,7 +99,7 @@ function fakeGitHub({ issue, branch, behindBy = 0, mergeError, openPulls = [], c
         createRef: async ({ ref, sha }) => { log.push(["branch", ref, sha]); branches.set(ref.replace(/^refs\/heads\//, ""), sha); },
       },
       repos: {
-        compareCommitsWithBasehead: async ({ basehead }) => { assert.equal(basehead, `${MAIN_SHA}...${branches.get("publish/issue-12")}`); return { data: { behind_by: behindBy } }; },
+        compareCommitsWithBasehead: async ({ basehead }) => { assert.equal(basehead, `${MAIN_SHA}...${branches.get("publish-patch-issue-12")}`); return { data: { behind_by: behindBy } }; },
         merge: async ({ base, head }) => {
           log.push(["merge", base, head]);
           if (mergeError) throw mergeError;
@@ -115,7 +115,7 @@ function fakeGitHub({ issue, branch, behindBy = 0, mergeError, openPulls = [], c
         },
       },
       pulls: {
-        list: async ({ head, state }) => { assert.equal(head, `${owner}:publish/issue-12`); assert.equal(state, "open"); return { data: openPulls }; },
+        list: async ({ head, state }) => { assert.equal(head, `${owner}:publish-patch-issue-12`); assert.equal(state, "open"); return { data: openPulls }; },
         create: async (params) => {
           if (createError) throw createError;
           log.push(["pull", params]);
@@ -141,19 +141,19 @@ test("a reviewer's new issue becomes a branch, one commit, a labelled pull reque
   const fake = fakeGitHub({ issue: issue() });
   await publish(fake);
   assert.deepEqual(kinds(fake.log), ["branch", "commit", "pull", "label", "comment"]);
-  assert.deepEqual(fake.log[0], ["branch", "refs/heads/publish/issue-12", MAIN_SHA]);
+  assert.deepEqual(fake.log[0], ["branch", "refs/heads/publish-patch-issue-12", MAIN_SHA]);
   assert.deepEqual(fake.log[1][1], {
     headline: "Publish Paying with gift cards from issue #12",
     body: "Text copied unchanged from issue #12, opened by suddenwhipvapor.",
     additions: ["src/content/docs/wiki/paying-with-gift-cards.md", MANIFEST],
     deletions: [],
   });
-  const files = fake.commits.get(fake.branches.get("publish/issue-12"));
+  const files = fake.commits.get(fake.branches.get("publish-patch-issue-12"));
   assert.equal(files.get("src/content/docs/wiki/paying-with-gift-cards.md"), plan().contents);
   assert.equal(files.get(MANIFEST), plan().manifest);
   const pull = fake.log[2][1];
   assert.equal(pull.title, "New article: Paying with gift cards");
-  assert.deepEqual([pull.head, pull.base, pull.draft], ["publish/issue-12", "main", false]);
+  assert.deepEqual([pull.head, pull.base, pull.draft], ["publish-patch-issue-12", "main", false]);
   for (const words of ["_Automated pull request", "copied unchanged from #12 by @suddenwhipvapor", "`how-it-works`, `sellers-checklist`, `how-it-works-2`", "Approve workflows to run", "in either order", "edit #12", "Closes #12"]) {
     assert.ok(pull.body.includes(words), words);
   }
@@ -201,7 +201,7 @@ test("an edit after main moved merges main in first, then commits the new text a
   const fake = fakeGitHub({ issue: issue({ text: `${SAMPLE}\n\nOne more line.` }), branch: published(), behindBy: 2, openPulls: [openPull()] });
   await publish(fake, "edited");
   assert.deepEqual(kinds(fake.log), ["merge", "commit", "update", "comment"]);
-  assert.deepEqual(fake.log[0], ["merge", "publish/issue-12", MAIN_SHA]);
+  assert.deepEqual(fake.log[0], ["merge", "publish-patch-issue-12", MAIN_SHA]);
   assert.equal(fake.log[1][1].headline, "Update Paying with gift cards from issue #12");
   assert.match(fake.log[3][2], /^Updated #50 with your edit \(`c{7}`\)\. Both steps are needed again/);
 });
@@ -213,7 +213,7 @@ test("a new title moves the article to its new address and keeps the date it was
   await publish(fake, "edited");
   assert.deepEqual(fake.log[0][1].deletions, ["src/content/docs/wiki/paying-with-gift-cards.md"]);
   assert.deepEqual(fake.log[0][1].additions, ["src/content/docs/wiki/gift-cards.md", MANIFEST]);
-  const files = fake.commits.get(fake.branches.get("publish/issue-12"));
+  const files = fake.commits.get(fake.branches.get("publish-patch-issue-12"));
   assert.deepEqual(JSON.parse(files.get(MANIFEST)).items.at(-1), { slug: "gift-cards", title: "Gift cards", directory: "trade", added: "2026-11-30" });
   assert.deepEqual(fake.log[1], ["update", 50, "New article: Gift cards"]);
 });
@@ -236,13 +236,13 @@ test("a branch that cannot take main's changes, or a failing API call, is explai
 const HEAD = "e".repeat(40);
 const botPull = (changes = {}) => ({
   number: 50, state: "open", user: { login: BOT }, base: { ref: "main" },
-  head: { sha: HEAD, ref: "publish/issue-12", repo: { full_name: `${owner}/${repo}` } }, ...changes,
+  head: { sha: HEAD, ref: "publish-patch-issue-12", repo: { full_name: `${owner}/${repo}` } }, ...changes,
 });
 const articleFiles = [{ filename: "src/content/docs/wiki/paying-with-gift-cards.md", status: "added" }, { filename: MANIFEST, status: "modified" }];
 const approval = (sha = HEAD, login = "pazza83", state = "APPROVED") => ({ user: { login }, state, commit_id: sha });
-const run = (status, conclusion, event = "pull_request") => ({ id: 9, status, conclusion, event, head_sha: HEAD, head_branch: "publish/issue-12", created_at: "2026-12-02T10:00:00Z", html_url: "https://github.com/bisq-network/documentation/actions/runs/9" });
+const run = (status, conclusion, event = "pull_request") => ({ id: 9, status, conclusion, event, head_sha: HEAD, head_branch: "publish-patch-issue-12", created_at: "2026-12-02T10:00:00Z", html_url: "https://github.com/bisq-network/documentation/actions/runs/9" });
 
-function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval()], runs = [[run("completed", "success")]], job = "success", mergeError, comments = [] } = {}) {
+function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval()], runs = [[run("completed", "success")]], job = "success", mergeError, dispatchError, deleteError, comments = [] } = {}) {
   const log = [];
   let poll = 0;
   const github = {
@@ -264,7 +264,16 @@ function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval
           return { data: { workflow_runs: runs[Math.min(poll++, runs.length - 1)] } };
         },
         listJobsForWorkflowRun: async () => ({ data: [{ name: "check", conclusion: job }] }),
-        createWorkflowDispatch: async (params) => { log.push(["dispatch", params.workflow_id, params.ref]); },
+        createWorkflowDispatch: async (params) => {
+          if (dispatchError) throw dispatchError;
+          log.push(["dispatch", params.workflow_id, params.ref]);
+        },
+      },
+      git: {
+        deleteRef: async ({ ref }) => {
+          if (deleteError) throw deleteError;
+          log.push(["delete", ref]);
+        },
       },
       issues: {
         listComments: async () => ({ data: comments }),
@@ -293,6 +302,7 @@ test("an approval with a green check merges the approved commit and starts the d
     ["merge", { owner, repo, pull_number: 50, sha: HEAD, merge_method: "merge" }],
     ["dispatch", "pages.yml", "main"],
     ["comment", 50, "Merged as `fffffff` and publishing: the article is live on the site in a few minutes."],
+    ["delete", "heads/publish-patch-issue-12"],
   ]);
 });
 
@@ -300,7 +310,7 @@ test("either order: the approval waits for check to be approved and to finish", 
   const fake = fakeMerge({ runs: [[], [run("completed", "action_required")], [run("in_progress", null)], [run("completed", "success")]] });
   const { sleeps } = await merge(fake);
   assert.deepEqual(sleeps, [60000, 60000, 60000]);
-  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge", "dispatch", "comment"]);
+  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge", "dispatch", "comment", "delete"]);
 });
 
 test("check that keeps waiting is reported once, with what to do", async () => {
@@ -326,7 +336,7 @@ test("a failed check is reported once and nothing merges", async () => {
 test("only the bot's article pull requests with an approval on their head merge", async () => {
   const cases = [
     fakeMerge({ pull: botPull({ user: { login: "someone" } }) }),
-    fakeMerge({ pull: botPull({ head: { sha: HEAD, ref: "publish/issue-12", repo: { full_name: "someone/documentation" } } }) }),
+    fakeMerge({ pull: botPull({ head: { sha: HEAD, ref: "publish-patch-issue-12", repo: { full_name: "someone/documentation" } } }) }),
     fakeMerge({ pull: botPull({ head: { sha: HEAD, ref: "docs/other", repo: { full_name: `${owner}/${repo}` } } }) }),
     fakeMerge({ pull: botPull({ base: { ref: "other" } }) }),
     fakeMerge({ pull: botPull({ state: "closed" }) }),
@@ -346,6 +356,24 @@ test("only the bot's article pull requests with an approval on their head merge"
   assert.deepEqual(commented.log, []);
   assert.equal(notArticleFiles(articleFiles), undefined);
   assert.ok(approvedAt([approval(HEAD, "pazza83", "CHANGES_REQUESTED"), approval()], HEAD), "a later approval counts");
+});
+
+test("the branch is deleted only after the merge and the deployment's start, and a failed delete only warns", async () => {
+  const kept = fakeMerge({ deleteError: httpError(422, "Reference does not exist") });
+  const { messages } = await merge(kept);
+  assert.deepEqual(kept.log.map(([kind]) => kind), ["merge", "dispatch", "comment"]);
+  assert.match(messages.at(-1), /^warning: Could not delete publish-patch-issue-12: 422 Reference does not exist$/);
+  const undeployed = fakeMerge({ dispatchError: httpError(500, "Server Error") });
+  const result = await merge(undeployed);
+  assert.deepEqual(undeployed.log.map(([kind]) => kind), ["merge", "comment"]);
+  assert.match(undeployed.log[1][2], /^Merged as `fffffff`, but the deployment did not start\. A maintainer runs \*\*Actions → Build and deploy documentation → Run workflow\*\* on main\.$/);
+  assert.match(result.messages.at(-1), /^warning: Merged #50 as fffffff, but pages\.yml did not start: 500 Server Error$/);
+});
+
+test("the bot's branch name falls under the All branches ruleset's *-patch-* exclusion", () => {
+  // A ruleset's * does not match "/", so the name has none.
+  assert.match(`${BRANCH_PREFIX}12`, /^[^/]*-patch-[^/]*$/);
+  assert.equal(BRANCH_PREFIX, "publish-patch-issue-");
 });
 
 test("a merge GitHub refuses is logged, and nothing is deployed", async () => {
