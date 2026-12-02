@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { collectGuides, loadIntegration } from "./lib/documentation.mjs";
-import { containsGsap, firstLoadScripts } from "./lib/first-load-scripts.mjs";
+import { containsFlip, containsGsap, firstLoadScripts, laterScripts } from "./lib/first-load-scripts.mjs";
 import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
 import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "./lib/recovered-link-aliases.mjs";
 import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
@@ -63,13 +63,16 @@ for (const [file, html] of documents) {
   }
 }
 // GSAP loads only when a reader acts (loadGsap() and loadFlip() in src/scripts/motion.ts): no page
-// may run it, or fetch it through a static import, on load.
-const scriptOnLoad = firstLoadScripts((url) => {
+// may run it, or fetch it through a static import, on load. Its Flip plugin is for the payment
+// methods filter: only pages with that filter may fetch it, later.
+const readScript = (url) => {
   const { pathname } = new URL(url);
   const target = resolve(root, `.${decodeURIComponent(pathname.slice(base.length))}`);
   if (!pathname.startsWith(`${base}/`) || !target.startsWith(root + sep)) return null;
   try { return readFileSync(target, "utf8"); } catch { return null; }
-});
+};
+const scriptOnLoad = firstLoadScripts(readScript);
+const scriptLater = laterScripts(readScript);
 const scriptProblems = new Map();
 let pagesWithScripts = 0;
 for (const [file, html] of documents) {
@@ -82,6 +85,11 @@ for (const [file, html] of documents) {
       : containsGsap(code) ? `loads GSAP up front in ${name}; get it with loadGsap() or loadFlip() from src/scripts/motion.ts when the reader acts` : null;
     if (problem) scriptProblems.set(problem, [...scriptProblems.get(problem) ?? [], page]);
   }
+  const flip = scriptLater(scripts).some(({ code }) => code !== null && containsFlip(code));
+  const filter = /\sdata-pm-hub[\s>=]/.test(html);
+  const problem = flip && !filter ? "can fetch GSAP's Flip, which only the payment methods filter uses"
+    : filter && !flip ? "has the payment methods filter, but its scripts no longer fetch GSAP's Flip" : null;
+  if (problem) scriptProblems.set(problem, [...scriptProblems.get(problem) ?? [], page]);
 }
 for (const [problem, pages] of scriptProblems) failures.push(`${pages.length} page(s), such as ${pages[0]}: ${problem}`);
 if (!pagesWithScripts) failures.push("no page loads any script, so the check for GSAP on load saw nothing");
@@ -122,4 +130,4 @@ for (const route of legacy) {
   }
 }
 if (failures.length) { console.error([...new Set(failures)].join("\n")); process.exitCode = 1; }
-else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments, and that no page loads GSAP up front.`);
+else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments, and that no page loads GSAP up front and only the payment methods filter fetches its Flip plugin.`);

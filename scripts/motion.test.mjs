@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { containsGsap, firstLoadScripts, pageScripts, staticImports } from "./lib/first-load-scripts.mjs";
+import { containsFlip, containsGsap, dynamicImports, firstLoadScripts, laterScripts, pageScripts, staticImports } from "./lib/first-load-scripts.mjs";
 
 const css = readFileSync("src/styles/custom.css", "utf8");
 const motionFile = "src/scripts/motion.ts";
@@ -127,6 +127,26 @@ test("a page's first load follows static imports, not import()", () => {
   const eager = walk({ ...built, "/_astro/shared.js": 'import"./motion.js";import{gsap}from"./gsap.js";export const t=gsap;' })(html, "https://local.invalid/guide/");
   assert.deepEqual(eager.filter(({ code }) => code && containsGsap(code)).map(({ url }) => new URL(url).pathname), ["/_astro/gsap.js"]);
   assert.equal(walk({})(html, "https://local.invalid/guide/").find(({ url }) => url.endsWith("/page.js")).code, null, "a missing file shows as null");
+});
+
+test("what a page can fetch later: its import() calls, followed to the end", () => {
+  assert.deepEqual(dynamicImports('a=()=>import(`./gsap.js`);b=import("./Flip.js");c=import(\'/x.js\');d=import(name);e="import(\\"./no.js\\")";import"./static.js";'), ["./gsap.js", "./Flip.js", "/x.js"]);
+  const built = {
+    "/_astro/hub.js": 'import{t}from"./search.js";onclick=()=>t(()=>import(`./motion.js`));',
+    "/_astro/search.js": 'export const t=(f)=>f();onfocus=()=>import("./results.js");',
+    "/_astro/results.js": 'import{t}from"./search.js";',
+    "/_astro/motion.js": 'import"./ease.js";export const loadFlip=()=>Promise.all([import("./gsap.js"),import("./Flip.js")]);',
+    "/_astro/ease.js": "",
+    "/_astro/gsap.js": readFileSync("node_modules/gsap/dist/gsap.min.js", "utf8"),
+    "/_astro/Flip.js": readFileSync("node_modules/gsap/dist/Flip.min.js", "utf8"),
+  };
+  const read = (url) => built[new URL(url).pathname] ?? null;
+  const html = '<script type="module" src="/_astro/hub.js"></script>';
+  const later = laterScripts(read)(firstLoadScripts(read)(html, "https://local.invalid/browse/"));
+  assert.deepEqual(later.map(({ url }) => new URL(url).pathname), ["/_astro/motion.js", "/_astro/results.js", "/_astro/ease.js", "/_astro/gsap.js", "/_astro/Flip.js"]);
+  assert.deepEqual(later.filter(({ code }) => containsFlip(code)).map(({ url }) => new URL(url).pathname), ["/_astro/Flip.js"], "only the Flip file is Flip");
+  for (const file of ["Flip.js", "dist/Flip.min.js"]) assert.ok(containsFlip(readFileSync(`node_modules/gsap/${file}`, "utf8")), file);
+  for (const file of ["gsap-core.js", "CSSPlugin.js", "dist/gsap.min.js"]) assert.equal(containsFlip(readFileSync(`node_modules/gsap/${file}`, "utf8")), false, file);
 });
 
 test("the GSAP check knows GSAP, minified or not, and motion.ts is not GSAP", () => {

@@ -35,6 +35,25 @@ export default defineConfig({
       // package name is replaced, so the stand-in can still import the real file.
       alias: [{ find: /^@pagefind\/default-ui$/, replacement: fileURLToPath(new URL("./src/scripts/pagefind-ui-on-open.ts", import.meta.url)) }],
     },
+    // Vite wraps each import() in a small preload helper. Starlight's search script, which every page
+    // loads, holds it. When a second page script fetches code on demand (the payment methods filter
+    // fetches GSAP through src/scripts/motion.ts), the bundler would move the helper into a file of its
+    // own that every page then loads too (0.2 KB gzipped more). This group keeps it in the search script,
+    // and the other scripts import it from there. If either pattern stops matching, the helper moves
+    // again and design-check's "script before search" budgets fail.
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [{ name: "search", test: /^\0vite\/preload-helper\.js$|[\\/]@astrojs[\\/]starlight[\\/]dist[\\/]components[\\/]Search\.astro\?astro&type=script/ }],
+              },
+            },
+          },
+        },
+      },
+    },
   },
   integrations: [
     starlight({
