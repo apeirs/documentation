@@ -1,10 +1,12 @@
 name: Merge an approved article
 
 # Merges a pull request that publish-article.yml opened, once a reviewer has approved it and
-# `check` has passed, then starts the deployment (pages.yml on main) and deletes the branch. A merge
-# made with GITHUB_TOKEN starts no push workflow, so the deployment is started here. The branch,
+# `check` has passed, then starts the deployment (pages.yml on main), closes the issue and deletes
+# the branch. A merge made with GITHUB_TOKEN starts no push workflow, so the deployment is started
+# here. GitHub does not close the issue for the "Closes #<number>" in a pull request the bot opened,
+# so the job comments on the issue and closes it; the number comes from the branch name. The branch,
 # publish-patch-issue-<number>, is outside the "All branches" ruleset (*-patch-*), so it can be
-# deleted; if that fails, the job only warns.
+# deleted. If closing the issue or deleting the branch fails, the job only warns.
 #
 # The reviewer's two steps ("Approve workflows to run" and the approval) may come in either order:
 # the job starts on the approval and waits up to 30 minutes for `check` (the latest check.yml run
@@ -45,6 +47,7 @@ jobs:
     permissions:
       actions: write
       contents: write
+      issues: write
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

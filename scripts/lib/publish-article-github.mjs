@@ -2,7 +2,7 @@
 // - publishFromIssue (.github/workflows/publish-article.yml): issue opened or edited → branch
 //   publish-patch-issue-<n>, one commit with the article and the list, a pull request.
 // - mergeApprovedArticle (.github/workflows/publish-article-merge.yml): an approval on that pull
-//   request → wait for `check`, merge, start the deployment, delete the branch.
+//   request → wait for `check`, merge, start the deployment, close the issue, delete the branch.
 //
 // Both workflows check out main and run this file from there; nothing from a pull request or an
 // issue runs. Issue text is only read through the API and written into files through the API.
@@ -298,6 +298,16 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
       }
       await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\` and publishing: the article is live on the site in a few minutes.` });
       core.info(`Merged #${number} at ${short(sha)} as ${short(merged.sha)}; started ${PAGES_WORKFLOW} on main.`);
+      // GitHub does not close the issue for "Closes #n" in a pull request the bot opened, so the bot
+      // does. The issue's number is in the branch name. Best effort only.
+      const issue = Number(pull.head.ref.slice(BRANCH_PREFIX.length));
+      try {
+        await github.rest.issues.createComment({ owner, repo, issue_number: issue, body: `Published in #${number} (\`${short(merged.sha)}\`).` });
+        await github.rest.issues.update({ owner, repo, issue_number: issue, state: "closed", state_reason: "completed" });
+        core.info(`Closed #${issue}.`);
+      } catch (error) {
+        core.warning(`Could not comment on or close #${issue}: ${error.status ?? ""} ${error.message}`.trim());
+      }
       // The branch is outside the "All branches" ruleset, so it can go. Best effort only.
       try {
         await github.rest.git.deleteRef({ owner, repo, ref: `heads/${pull.head.ref}` });

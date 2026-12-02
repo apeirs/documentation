@@ -35,7 +35,7 @@ test("the merge workflow starts on approvals of the bot's pull requests and runs
   assert.deepEqual(file.on, { pull_request_review: { types: ["submitted"] } });
   assert.deepEqual(file.permissions, { contents: "read" });
   assert.deepEqual(Object.keys(file.jobs), ["merge"]);
-  assert.deepEqual(file.jobs.merge.permissions, { actions: "write", contents: "write", "pull-requests": "write" });
+  assert.deepEqual(file.jobs.merge.permissions, { actions: "write", contents: "write", issues: "write", "pull-requests": "write" });
   for (const condition of ["github.event.review.state == 'approved'", "startsWith(github.event.pull_request.head.ref, 'publish-patch-issue-')", "github.event.pull_request.head.repo.full_name == github.repository", `github.event.pull_request.user.login == '${BOT}'`]) {
     assert.ok(file.jobs.merge.if.includes(condition), condition);
   }
@@ -262,7 +262,7 @@ const articleFiles = [{ filename: "src/content/docs/wiki/paying-with-gift-cards.
 const approval = (sha = HEAD, login = "reviewer-two", state = "APPROVED") => ({ user: { login }, state, commit_id: sha });
 const run = (status, conclusion, event = "pull_request") => ({ id: 9, status, conclusion, event, head_sha: HEAD, head_branch: "publish-patch-issue-12", created_at: "2026-12-02T10:00:00Z", html_url: "https://github.com/bisq-network/documentation/actions/runs/9" });
 
-function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval()], runs = [[run("completed", "success")]], job = "success", mergeError, dispatchError, deleteError, comments = [] } = {}) {
+function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval()], runs = [[run("completed", "success")]], job = "success", mergeError, dispatchError, deleteError, closeError, comments = [] } = {}) {
   const log = [];
   let poll = 0;
   const github = {
@@ -297,7 +297,14 @@ function fakeMerge({ pull = botPull(), files = articleFiles, reviews = [approval
       },
       issues: {
         listComments: async () => ({ data: comments }),
-        createComment: async ({ issue_number, body }) => { log.push(["comment", issue_number, body]); comments.push({ user: { login: BOT }, body }); },
+        createComment: async ({ issue_number, body }) => {
+          log.push(["comment", issue_number, body]);
+          if (issue_number === 50) comments.push({ user: { login: BOT }, body });
+        },
+        update: async ({ issue_number, state, state_reason }) => {
+          if (closeError) throw closeError;
+          log.push(["close", issue_number, state, state_reason]);
+        },
       },
     },
   };
@@ -322,6 +329,8 @@ test("an approval with a green check merges the approved commit and starts the d
     ["merge", { owner, repo, pull_number: 50, sha: HEAD, merge_method: "merge" }],
     ["dispatch", "pages.yml", "main"],
     ["comment", 50, "Merged as `fffffff` and publishing: the article is live on the site in a few minutes."],
+    ["comment", 12, "Published in #50 (`fffffff`)."],
+    ["close", 12, "closed", "completed"],
     ["delete", "heads/publish-patch-issue-12"],
   ]);
 });
@@ -330,7 +339,7 @@ test("either order: the approval waits for check to be approved and to finish", 
   const fake = fakeMerge({ runs: [[], [run("completed", "action_required")], [run("in_progress", null)], [run("completed", "success")]] });
   const { sleeps } = await merge(fake);
   assert.deepEqual(sleeps, [60000, 60000, 60000]);
-  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge", "dispatch", "comment", "delete"]);
+  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge", "dispatch", "comment", "comment", "close", "delete"]);
 });
 
 test("check that keeps waiting is reported once, with what to do", async () => {
@@ -381,13 +390,27 @@ test("only the bot's article pull requests with an approval on their head merge"
 test("the branch is deleted only after the merge and the deployment's start, and a failed delete only warns", async () => {
   const kept = fakeMerge({ deleteError: httpError(422, "Reference does not exist") });
   const { messages } = await merge(kept);
-  assert.deepEqual(kept.log.map(([kind]) => kind), ["merge", "dispatch", "comment"]);
+  assert.deepEqual(kept.log.map(([kind]) => kind), ["merge", "dispatch", "comment", "comment", "close"]);
   assert.match(messages.at(-1), /^warning: Could not delete publish-patch-issue-12: 422 Reference does not exist$/);
   const undeployed = fakeMerge({ dispatchError: httpError(500, "Server Error") });
   const result = await merge(undeployed);
   assert.deepEqual(undeployed.log.map(([kind]) => kind), ["merge", "comment"]);
   assert.match(undeployed.log[1][2], /^Merged as `fffffff`, but the deployment did not start\. A maintainer runs \*\*Actions → Build and deploy documentation → Run workflow\*\* on main\.$/);
   assert.match(result.messages.at(-1), /^warning: Merged #50 as fffffff, but pages\.yml did not start: 500 Server Error$/);
+});
+
+test("the issue is closed after the merge, and a failure to close it only warns", async () => {
+  const open = fakeMerge({ closeError: httpError(403, "Resource not accessible by integration") });
+  const { messages } = await merge(open);
+  assert.deepEqual(open.log.map(([kind]) => kind), ["merge", "dispatch", "comment", "comment", "delete"], "the deployment and the branch go ahead");
+  assert.deepEqual(open.log[3], ["comment", 12, "Published in #50 (`fffffff`)."]);
+  assert.ok(messages.includes("warning: Could not comment on or close #12: 403 Resource not accessible by integration"));
+  const issueNumber = fakeMerge({
+    pull: botPull({ head: { sha: HEAD, ref: "publish-patch-issue-345", repo: { full_name: `${owner}/${repo}` } } }),
+    runs: [[{ ...run("completed", "success"), head_branch: "publish-patch-issue-345" }]],
+  });
+  await merge(issueNumber);
+  assert.deepEqual(issueNumber.log.filter(([kind]) => kind === "close"), [["close", 345, "closed", "completed"]], "the number comes from the branch name");
 });
 
 test("the bot's branch name falls under the All branches ruleset's *-patch-* exclusion", () => {
@@ -399,6 +422,6 @@ test("the bot's branch name falls under the All branches ruleset's *-patch-* exc
 test("a merge GitHub refuses is logged, and nothing is deployed", async () => {
   const fake = fakeMerge({ mergeError: httpError(405, "At least 1 approving review is required by reviewers with write access.") });
   const { messages } = await merge(fake);
-  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge"]);
+  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge"], "the issue is left as it is");
   assert.match(messages.at(-1), /^warning: GitHub did not merge #50 at eeeeeee: 405 At least 1 approving review/);
 });
