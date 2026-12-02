@@ -125,7 +125,7 @@ test("home topics: a card each with its drawing, the count in the metadata face,
   assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 60rem)"]]);
   // Rows on phones, two cards to a row from 600 px windows, five from 1024 px (the state boards).
   assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr));"), [["@container docs-home (min-width: 33.5rem)"]]);
-  const motion = ["animation: bd-draw", ".home-topic-list a { transition", ".home-topic-list a:hover { transform", ".home-topic-list a:focus-visible { transform"];
+  const motion = ["animation: bd-draw", ":is(.home-urgent-cards, .home-doors, .home-topic-list) a { transition", ".home-topic-list a:hover { transform", ".home-topic-list a:focus-visible { transform"];
   for (const needle of motion) {
     const places = contexts(css, needle);
     assert.ok(places.length > 0, `${needle} is in home-nav.css`);
@@ -209,7 +209,7 @@ test("Which Bisq: each door's screen comes through astro:assets with its size, l
   assert.match(css, /\.home-doors \.home-door-screen \{[^}]*height: 9\.375rem;[^}]*object-fit: cover; object-position: left top;/);
 });
 
-test("Something is wrong right now: cards in urgentTasks() order, the page's one shadow, a caution glyph", async () => {
+test("Something is wrong right now: cards in urgentTasks() order, the page's one shadow, a caution glyph, five to a row", async () => {
   const { urgentTasks } = await import("../src/data/shortcuts.mjs");
   assert.deepEqual(urgentTasks().map((task) => task.label), [
     "Contact the mediator for a trade",
@@ -220,12 +220,47 @@ test("Something is wrong right now: cards in urgentTasks() order, the page's one
   ]);
   assert.match(home, /const urgent = urgentTasks\(\);/);
   assert.match(home, /<h2 id="home-urgent"><Icon name="triangleAlert" size=\{20\} \/>Something is wrong right now<\/h2>/);
-  assert.match(home, /<ul class="home-urgent-cards">\{urgent\.map\(\(\{ label, guide \}\) => <li><a href=\{`\$\{base\}\$\{guide\.route\}`\}><span class="home-row-label">\{label\}<\/span><span class="home-urgent-guide"><small>\{guide\.title\}<\/small>/);
-  const css = readFileSync("src/styles/home-nav.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  // The grid places the cards in source order: nothing reorders them.
-  const urgentRules = [...css.matchAll(/[^{}]*\.home-urgent-cards[^{]*\{[^}]*\}/g)].map(([rule]) => rule).join("\n");
-  assert.doesNotMatch(urgentRules, /\border:|dense|grid-row|grid-area/);
-  // The one shadow on the home page.
-  assert.deepEqual([...css.matchAll(/([^{}]+)\{[^}]*box-shadow:/g)].map(([, selector]) => selector.trim()), [".home-urgent-cards a"]);
-  assert.match(css, /\.home-urgent-cards a \{[^}]*background: var\(--bd-raised\);[^}]*box-shadow: var\(--bd-shadow-raised\);/);
+  // The article's name, then a green arrow that stays on its last word and that screen readers skip;
+  // phones show a chevron instead.
+  assert.match(home, /<ul class="home-urgent-cards">\{urgent\.map\(\(\{ label, guide \}\) => <li><a href=\{`\$\{base\}\$\{guide\.route\}`\}><span class="home-row-label">\{label\}<\/span><small class="home-urgent-guide">\{guide\.title\}<span class="home-arrow" aria-hidden="true">&nbsp;→<\/span><\/small><Icon name="chevronRight" size=\{16\} \/><\/a><\/li>\)\}<\/ul>/);
+  const raw = readFileSync("src/styles/home-nav.css", "utf8");
+  const css = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+  // The grid places the cards in source order: nothing reorders the list's items.
+  const itemRules = [...css.matchAll(/[^{}]*\.home-urgent-cards(?: li[^{]*)?\s*\{[^}]*\}/g)].map(([rule]) => rule).join("\n");
+  assert.doesNotMatch(itemRules, /\border:|dense|grid-row|grid-area/);
+  // The one shadow on the home page (PR 1's token, with the state boards' values until it exists), deeper on hover.
+  assert.deepEqual([...css.matchAll(/([^{}]+)\{[^}]*box-shadow:/g)].map(([, selector]) => selector.trim()), [".home-urgent-cards a", ':where(:root[data-theme="light"]) .home-urgent-cards a', ".home-urgent-cards a:hover"]);
+  assert.match(css, /\.home-urgent-cards a \{[^}]*background: var\(--bd-raised\);[^}]*box-shadow: var\(--bd-shadow-raised, /);
+  assert.doesNotMatch(css, /--bd-shadow-raised:/, "PR 1 defines the shadow token");
+  // One per row on phones, two from 600 px windows (the fifth spans both), five from 1024 px.
+  assert.deepEqual(contexts(raw, ".home-urgent-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 33.5rem)"]]);
+  assert.deepEqual(contexts(raw, ".home-urgent-cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }"), [["@container docs-home (min-width: 33.5rem)"]]);
+  assert.deepEqual(contexts(raw, ".home-urgent-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 60rem)"]]);
+});
+
+test("Set up and trade, then the doors; from 1152 px the doors beside the steps; steps numbered 01 to 04", () => {
+  // Set up and trade comes first in the page (the state boards' order), the doors after it.
+  assert.ok(home.indexOf('id="home-setup"') > 0 && home.indexOf('id="home-setup"') < home.indexOf('id="home-products"'));
+  assert.deepEqual(products.map((product) => product.kicker), ["Bisq 1 · Desktop", "Bisq 2 · Bisq Easy"]);
+  // The label repeats the name, so screen readers and search skip it; the name ends in an arrow.
+  assert.match(home, /<span class="home-door-kicker" aria-hidden="true" data-pagefind-ignore>\{product\.kicker\}<\/span><span class="home-row-label">\{product\.label\}<Icon name="arrowRight" size=\{16\} \/><\/span>/);
+  // An ordered list; the visible numbers are for the eye.
+  assert.match(home, /<ol class="home-steps">\{setup\.map\(\(\{ label, guide \}, index\) => <li><a href=\{`\$\{base\}\$\{guide\.route\}`\}><span class="home-step-number" aria-hidden="true">\{String\(index \+ 1\)\.padStart\(2, "0"\)\}<\/span>/);
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  // From 1152 px windows (a 68rem column) the doors take the left two thirds, beside the steps.
+  for (const rule of [".home-start { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }", ".home-products { grid-column: 1; grid-row: 2; }", ".home-setup { grid-column: 2; grid-row: 2; }"]) {
+    assert.deepEqual(contexts(css, rule), [["@container docs-home (min-width: 68rem)"]], rule);
+  }
+  for (const part of [".home-door-kicker {", ".home-step-number {"]) {
+    assert.match(css, new RegExp(`${part.replace(/[.{]/g, "\\$&")}[^}]*color: var\\(--sl-color-text-accent\\);[^}]*font-family: var\\(--bd-font-meta, var\\(--sl-font-system-mono\\)\\);`), part);
+  }
+  // STATES §9: the steps' hover band (PR 1's token, a theme-aware stand-in until it exists) and inset focus ring.
+  assert.match(css, /\.home-steps a:hover \{ background: var\(--bd-hover-band, var\(--sl-color-bg-sidebar\)\); \}/);
+  assert.match(css, /\.home-steps a:focus-visible \{ outline-color: var\(--bd-focus-ring, var\(--sl-color-text-accent\)\); outline-offset: -2px; \}/);
+  // Movement only without reduced motion: the lift and the 2 px arrow and chevron.
+  for (const needle of [":is(.home-urgent-cards, .home-doors) a:hover { transform", ".home-steps a:hover > svg, .home-doors a:hover .home-row-label > svg { transform"]) {
+    const places = contexts(css, needle);
+    assert.ok(places.length > 0, needle);
+    for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), needle);
+  }
 });

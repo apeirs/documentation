@@ -17,16 +17,17 @@ const total = sections.reduce((sum, section) => sum + section.count, 0);
 // each with a screen of the app (captured 2 Dec 2026 from Bisq 1 v1.10.12 and Bisq 2 v2.1.16,
 // private details blacked out) and the words that describe it. The words follow the Bisq 2 article
 // (src/data/products.mjs): a line quoted from it sits in quote marks with its `source`; a line
-// without a source is the site's own wording.
-interface Product { route: string; label: string; text: string; source?: string; screen: ImageMetadata; alt: string }
+// without a source is the site's own wording. The kicker above the name is the design canvas's label;
+// it repeats the name, so screen readers and search skip it.
+interface Product { route: string; label: string; kicker: string; text: string; source?: string; screen: ImageMetadata; alt: string }
 const lines = productLines(bisq2Article());
 const products: Product[] = [
-  { route: "/wiki/bisq-1/", label: "Bisq 1", ...lines.bisq1, screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
-  { route: "/wiki/bisq-2/", label: "Bisq 2", ...lines.bisq2, screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
+  { route: "/wiki/bisq-1/", label: "Bisq 1", kicker: "Bisq 1 · Desktop", ...lines.bisq1, screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
+  { route: "/wiki/bisq-2/", label: "Bisq 2", kicker: "Bisq 2 · Bisq Easy", ...lines.bisq2, screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
 ];
 // The doors sit below the first screen (at 1440×900 and on phones), so their screens load lazily.
-// Two doors share the content width (at most 27rem each); a phone shows one per row. The three
-// widths cover one to three device pixels per CSS pixel.
+// Two doors share at most 27rem each (from 1024 px a 220 px screen beside the words); a phone shows
+// one per row. The three widths cover one to three device pixels per CSS pixel.
 const screenWidths = [480, 960, 1440];
 const screenSizes = "(min-width: 36rem) 27rem, calc(100vw - 2rem)";
 ---
@@ -55,17 +56,19 @@ const screenSizes = "(min-width: 36rem) 27rem, calc(100vw - 2rem)";
   <div class="home-start">
     <section class="home-urgent" aria-labelledby="home-urgent">
       <h2 id="home-urgent"><Icon name="triangleAlert" size={20} />Something is wrong right now</h2>
-      <ul class="home-urgent-cards">{urgent.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span class="home-row-label">{label}</span><span class="home-urgent-guide"><small>{guide.title}</small><Icon name="chevronRight" size={16} /></span></a></li>)}</ul>
+      {/* The article's name ends in a green arrow that stays on its last word; phones show a chevron instead. */}
+      <ul class="home-urgent-cards">{urgent.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span class="home-row-label">{label}</span><small class="home-urgent-guide">{guide.title}<span class="home-arrow" aria-hidden="true">&nbsp;→</span></small><Icon name="chevronRight" size={16} /></a></li>)}</ul>
     </section>
+    {/* Set up and trade, then the doors; from 1152 px the doors sit to the left of the steps (home-nav.css). */}
     <section class="home-setup" aria-labelledby="home-setup">
       <h2 id="home-setup">Set up and trade</h2>
-      <ul class="home-rows">{setup.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span class="home-row-text"><span class="home-row-label">{label}</span><small>{guide.title}</small></span><Icon name="chevronRight" size={16} /></a></li>)}</ul>
+      <ol class="home-steps">{setup.map(({ label, guide }, index) => <li><a href={`${base}${guide.route}`}><span class="home-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span class="home-row-text"><span class="home-row-label">{label}</span><small>{guide.title}</small></span><Icon name="chevronRight" size={16} /></a></li>)}</ol>
     </section>
     <section class="home-products" aria-labelledby="home-products">
       <h2 id="home-products">Which Bisq do you use?</h2>
       <ul class="home-doors">{products.map((product) => <li><a href={`${base}${product.route}`}>
         <Image class="home-door-screen" src={product.screen} alt={product.alt} widths={screenWidths} sizes={screenSizes} format="webp" quality={80} loading="lazy" decoding="async" />
-        <span class="home-row-text"><span class="home-row-label">{product.label}<Icon name="chevronRight" size={16} /></span><span class="home-row-quote">{product.source ? `“${product.text}”` : product.text}</span>{product.source && <small>{product.source}</small>}</span>
+        <span class="home-row-text"><span class="home-door-kicker" aria-hidden="true" data-pagefind-ignore>{product.kicker}</span><span class="home-row-label">{product.label}<Icon name="arrowRight" size={16} /></span><span class="home-row-quote">{product.source ? `“${product.text}”` : product.text}</span>{product.source && <small>{product.source}</small>}</span>
       </a></li>)}</ul>
     </section>
   </div>
