@@ -19,12 +19,12 @@ With the BSQ swap protocol, BSQ and BTC can be traded in a single transaction wi
 
 From a user\'s perspective, the process is rather seamless. No special payment accounts need to be created. The offer maker creates the offer (BSQ is default trade currency).
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/aefa4d4628aa6a64f584c10f48d27bc8a82a2ad2c017859ea728581e42af8009.png"><img alt="Creating a BSQ swap offer." decoding="async" height="689" loading="lazy" src="../../media/wiki/aefa4d4628aa6a64f584c10f48d27bc8a82a2ad2c017859ea728581e42af8009.png" width="1200"></a><figcaption>Creating a BSQ swap offer.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/184734951a7552a4f27f9701f136fbacb7ff4b4eef71713c8be92ac21eb7177f.png"><img alt="Creating a BSQ swap offer." decoding="async" height="1438" loading="lazy" src="../../media/wiki/184734951a7552a4f27f9701f136fbacb7ff4b4eef71713c8be92ac21eb7177f.png" width="2504"></a><figcaption>Creating a BSQ swap offer.</figcaption></figure>
 
 As long as the offer maker has enough of what they want to trade in their wallet (either BTC or BSQ), the offer will be live and visible on the network. If the relevant wallet balance ever goes below the amount required to complete the swap, the swap offer automatically deactivates.
 
 - if a user creates a swap offer to sell 1000 BSQ, the offer will remain live as long as their BSQ wallet has more than 1000 BSQ
-- if a user creates a swap offer to buy 0.5 BTC, the offer will remain live as long as their Bisq BTC wallet has more than 0.5 BTC
+- if a user creates a swap offer to buy 0.5 BTC, they need sufficient verified BSQ in their Bisq BSQ wallet to cover the trade and applicable buyer fee
 
 Offers can still be activated or deactivated manually in <code class="wiki-source-code" id="source-code-1">Portfolio</code> > <code class="wiki-source-code" id="source-code-2">My Open Offers</code> as usual.
 
@@ -40,7 +40,7 @@ Of course, this trade protocol can only work while both users are online, but Bi
 
 ## Troubleshooting {#troubleshooting}
 
-Since the protocol is trustless, BSQ swaps do not require Bisq\'s conventional <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+Since the protocol is trustless, BSQ swaps do not require Bisq\'s conventional <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 Rarely, an invalid transaction could be committed to your wallet. In such a case, you will need to [resync your SPV file](../resyncing-spv-file/) to get rid of it.
 

@@ -40,7 +40,7 @@ NEFT supports INR currency.
 
 ## What is the maximum trading duration for NEFT? {#what-is-the-maximum-trading-duration-for-neft}
 
-The maximum trade time is X days. Generally NEFT transfers will be completed within X days.
+Bisq 1 v1.10.11 sets the NEFT trade period to 1 day. This is the client deadline, not a guaranteed bank processing time.
 
 <span class="wiki-legacy-anchor" id="What_is_the_maximum_BTC_limit_for_an_NEFT_trade?" aria-hidden="true">
 </span>
@@ -158,9 +158,9 @@ Please note some banks have different limits for their customers.
 
 ## Are there any limits for me to be aware of when using my NEFT account? {#are-there-any-limits-for-me-to-be-aware-of-when-using-my-neft-account}
 
-Maximum amount limited to per transaction is Rs.50000 within India
+RBI does not set a maximum for account-based NEFT transfers; a member bank may set its own limits.
 
-Maximum of 50,000 INR can be sent per transaction.
+The 50,000 INR per-transaction restriction in RBI\'s FAQ concerns cash remittances by people without a bank account, not every NEFT bank transfer.
 
 No minimum limit.
 
@@ -180,6 +180,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

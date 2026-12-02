@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-The **Bisq Price Indices** are the weighted average asset prices calculated by each of the <span class="wiki-link-gap">Bisq Pricenodes <small>[unrecovered article: Bisq pricenode]</small></span>. It was implemented in Bisq v1.3.8 as part of [Project 35](https://github.com/bisq-network/projects/issues/35) in order to gain independence from Bitcoin Average as a price oracle, decentralizing data sources from 35+ different data providers around the world.
+The **Bisq Price Indices** are the weighted average asset prices calculated by each of the <a href="../pricenode/">Bisq Pricenodes</a>. It was implemented in Bisq v1.3.8 as part of [Project 35](https://github.com/bisq-network/projects/issues/35) in order to gain independence from Bitcoin Average as a price oracle, decentralizing data sources from 35+ different data providers around the world.
 
 Bisq Pricenodes fetch the latest price data, once per minute, from various providers for each asset. At the checked pricenode commit, a single available rate is used directly. With multiple rates, the node averages retained inliers and falls back to a plain average if filtering leaves none; this is an equal average of retained rates, not a volume-weighted average. For example, two retained rates contribute 50% each and four contribute 25% each.
 
@@ -137,7 +137,7 @@ Bitcoin</th>
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Currency || HUOBI || Coingecko || Binance || CoinbasePro || Kraken || Quoine || BTCmarkets || Independent&lt;/BR&gt;Reserve || Mercado&lt;/BR&gt;Bitcoin
 |-
 | '''AED''' ||  || 100% ||  ||  ||  ||  ||  ||  || &#10;|- style="background-color: #ECECF0"
@@ -160,7 +160,7 @@ Bitcoin</th>
 | **GBP** | | 20% | 20% | 20% | 20% | 20% | | | | | |
 | | | | | | | | | | | | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Currency || HUOBI || Coingecko || Binance || CoinbasePro || Kraken || Bitstamp || Exmo || Bitfinex || Quoine || Coinmate || Bitbay
 |-
 | '''CHF''' ||  || 50% ||  ||  || 50% ||  ||  ||  ||  ||  || &#10;|- style="background-color: #ECECF0"
@@ -182,7 +182,7 @@ Bitcoin</th>
 | **KRW** | | 50% | | | | | 50% | |
 | **KWD** | | 100% | | | | | | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Currency || Luno || Coingecko || CoinbasePro || Bitfinex || Quoine || Bitflyer || Coinone || Kranken
 |-
 | '''HKD''' ||  || 100% ||  ||  ||  ||  ||  ||
@@ -271,7 +271,7 @@ Reserve</th>
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Currency || Cingecko || Binance || CoinbasePro || Independent&lt;/br&gt;Reserve || Luno
 |-
 | '''LKR''' || 100% ||  ||  ||  || &#10;|- style="background-color: #ECECF0"
@@ -294,7 +294,7 @@ Reserve</th>
 | **SEK** | | 100% | | | | | |
 | **SGD** | | 100% | | | | | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Currency || Huobi || Coingecko || Binance || CoinbasePro || Exmo || Quoine || Bitbay
 |-
 | '''PHP''' ||  || 100% ||  ||  ||  || &#10;|- style="background-color: #ECECF0"
@@ -438,7 +438,7 @@ Reserve</th>
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Currency || Huobi || Coingecko || Binance || CoinbasePro || Kraken || Bitstamp || Exmo || Bitfinex || Independent&lt;/br&gt;Reserve || Bitbay || Luno || Paribu || Quoine
 |-
 | '''THB''' ||  || 100% ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || &#10;|- style="background-color: #ECECF0"
@@ -668,7 +668,7 @@ Reserve</th>
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |  || A || B || C || D || E || F || G || H || I || J || K || L || M
 |- style="background-color: #ECECF0"
 | BTM ||  || 100% ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || &#10;|-

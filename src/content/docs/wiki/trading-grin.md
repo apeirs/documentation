@@ -15,7 +15,7 @@ tableOfContents: false
 
 ## Buying GRIN {#buying-grin}
 
-Buying GRIN is like buying any other <span class="wiki-link-gap">altcoin <small>[unrecovered article: altcoin]</small></span>. It requires a GRIN [payment account](../creating-a-payment-account/#creating-an-altcoin-account) in Bisq. The GRIN slatepack address to be used is issued by your GRIN wallet.
+Buying GRIN is like buying any other <span class="wiki-link-gap">altcoin <small>[unresolved link: altcoin]</small></span>. It requires a GRIN [payment account](../creating-a-payment-account/#creating-an-altcoin-account) in Bisq. The GRIN slatepack address to be used is issued by your GRIN wallet.
 
 When buying, you should keep your GRIN wallet open to receive the payment. If that is not feasible, you can also receive GRIN by exchanging slatepack messages with the seller in trader chat. More information about GRIN transactions can be found [here](https://docs.grin.mw/about-grin/transactions).
 
