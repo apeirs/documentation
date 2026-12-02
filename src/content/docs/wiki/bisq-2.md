@@ -8,11 +8,11 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)). It has been developed from the ground up to allow for multiple trade protocols to be accessed via a single decentralized exchange platform, and it also sports a proper mobile version, <a href="../bisq-2-mobile-applications/">Bisq 2 mobile</a>.
+Bisq 2 is preparing to be the successor to the original Bisq ([Bisq v1](../bisq-1/)). It has been developed from the ground up to allow for multiple trade protocols to be accessed via a single decentralized exchange platform, and it also sports a proper mobile version, <a href="../bisq-2-mobile-applications/">Bisq 2 mobile</a>.
 
-At the initial launch of Bisq 2 will support only one trading protocol \'[Bisq Easy](../bisq-easy/)\'. Over time more trading protocols will be added.
+So far Bisq 2 supports one trading protocol: \'[Bisq Easy](../bisq-easy/)\'.
 
-Once the Bisq Multisig protocol is implemented in Bisq 2, the old version of Bisq can fade out. [Bisq 1](../bisq-1/) will still find its usage as Bisq DAO management tool and for BSQ-BTC trading.
+Once the Bisq Multisig protocol is ported to Bisq 2 MuSig, all trading volume is expected to relocate there, while [Bisq 1](../bisq-1/) will continue working for Bisq DAO management and BSQ-BTC trading.
 
 Similar to Bisq v1, Bisq 2 will be a decentralized bitcoin exchange that allows anyone to buy and sell bitcoin in exchange for national currencies or other cryptocurrencies.
 
