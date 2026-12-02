@@ -11,6 +11,9 @@
 .main-pane:has(.docs-home) { --sl-content-width: 78rem; }
 @media (min-width: 37.5rem) { .main-pane:has(.docs-home) { --sl-content-pad-x: 2rem; } }
 .main-pane:has(.docs-home) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
+/* The site frame starts other pages' columns 48 px below the header from 1152 px; the hero keeps the
+   Home board's distance with Starlight's 24 px panel padding, as its own padding expects. */
+@media (min-width: 72rem) { .main-pane:has(.docs-home) .content-panel:first-child { padding-top: var(--bd-space-5); } }
 .docs-home { container: docs-home / inline-size; }
 /* The design canvas's Home board and its state boards (STATES.md): light section headings at the h2
    size, and the boards' own spacing between the --bd-space-* steps, which grows with the window: phones,
