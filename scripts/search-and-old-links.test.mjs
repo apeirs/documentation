@@ -102,6 +102,7 @@ test("old-link pages take the site's colours from custom.css", () => {
   const css = themeTokenCss(readFileSync("src/styles/custom.css", "utf8"));
   assert.match(css, /^:root \{ color-scheme: dark; .*--sl-color-bg: oklch\(0\.196 0 0\);/m);
   assert.match(css, /^:root\[data-theme="light"\] \{ color-scheme: light; .*--sl-color-bg: #fbfdfb;/m);
+  assert.match(css, /^:root\[data-theme="light"\] \{ .*--bd-focus-ring: #147628;/m, "the same focus ring as the site");
   assert.match(css, /prefers-color-scheme: light\) \{ :root:not\(\[data-theme\]\)/);
   assert.match(css, /--sl-font: "IBM Plex Sans"/);
   assert.throws(() => themeTokenCss(":root { --sl-color-bg: red; }\n:root[data-theme=\"light\"] { }"), /no --/);

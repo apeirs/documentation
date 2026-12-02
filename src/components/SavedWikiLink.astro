@@ -42,14 +42,14 @@ const fieldId = `saved-wiki-link-${id}`;
     .saved-link-row { display: flex; flex-wrap: wrap; gap: .5rem; }
     input { flex: 1 1 16rem; min-width: 0; width: 100%; min-height: 2.75rem; padding: .5rem .75rem; font: inherit; color: var(--sl-color-text); background: var(--bd-raised); border: 1px solid var(--bd-control-line); border-radius: 6px; }
     button { min-height: 2.75rem; font: inherit; }
-    input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
     .saved-link-help, .saved-link-fallback { margin: 0; font-size: .875rem; }
     .saved-link-help { color: var(--sl-color-gray-2); }
     .saved-link-result { display: grid; gap: .35rem; overflow-wrap: anywhere; font-size: .9375rem; }
     .saved-link-result:not(:empty) { padding: .75rem 1rem; border: 1px solid var(--sl-color-hairline); border-radius: 6px; background: var(--bd-raised); }
     .saved-link-result[data-state="miss"] { border-color: var(--bd-warn-line); background: var(--bd-warn-bg); color: var(--bd-warn-ink); }
     .saved-link-result :global(a) { color: var(--sl-color-text-accent); text-decoration: underline; }
-    .saved-link-result :global(a:focus-visible) { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+    .saved-link-result :global(a:focus-visible) { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
     .saved-link-result :global(p), .saved-link-result :global(ul) { margin: 0; }
     .saved-link-result :global(.saved-link-url) { font: .8125rem/1.5 var(--sl-font-mono); overflow-wrap: anywhere; }
     fieldset:disabled { opacity: .7; }

@@ -1,5 +1,6 @@
 // The site's colour and type tokens in src/styles/custom.css: bisq.network's neutral dark ground, the light
-// palette, text contrast in both themes, the toolbar colour, the light display weight and the metadata font.
+// palette, the shared focus, hover and shadow tokens, text contrast in both themes, the toolbar colour, the
+// light display weight and the metadata font.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -164,6 +165,38 @@ test("the light theme takes the design's light palette as written", () => {
   assert.ok(contrast(light["sl-color-accent"], light["bd-raised"]) < 3, "#25b135 on white is too faint for text");
   for (const [file, source] of styleSources) {
     assert.doesNotMatch(source, /(?<![-\w])color:\s*var\(--sl-color-accent\)/, `${file} sets text in the green fill`);
+  }
+});
+
+test("focus ring, hover band and raised shadow are shared tokens, set for each theme", () => {
+  const own = tokens(':root[data-theme="light"]');
+  for (const name of ["bd-focus-ring", "bd-hover-band", "bd-shadow-raised"]) {
+    assert.ok(dark[name], `:root defines --${name}`);
+    assert.ok(own[name], `the light theme sets its own --${name}`);
+  }
+  assert.equal(dark["bd-focus-ring"], "#52d360");
+  assert.equal(light["bd-focus-ring"], "#147628");
+  assert.equal(dark["bd-hover-band"], "#1f1f1f");
+  assert.equal(light["bd-hover-band"], "#f3f7f3");
+  assert.equal(dark["bd-shadow-raised"], "0 1px 0 oklch(1 0 0 / 0.04) inset, 0 0.75rem 1.75rem oklch(0 0 0 / 0.4)");
+  assert.equal(light["bd-shadow-raised"], "0 1px 2px rgb(20 32 22 / 0.06), 0 0.625rem 1.5rem rgb(20 32 22 / 0.08)");
+  for (const [theme, t] of [["dark", dark], ["light", light]]) {
+    // The ring is a focus indicator (WCAG 1.4.11): at least 3:1 on every surface a control sits on.
+    for (const surface of ["sl-color-bg", "sl-color-bg-sidebar", "bd-raised", "sl-color-bg-inline-code", "sl-color-gray-6", "sl-color-accent-low", "bd-hover-band"]) {
+      const ratio = contrast(t["bd-focus-ring"], t[surface]);
+      assert.ok(ratio >= 3, `${theme}: --bd-focus-ring on --${surface} is ${ratio.toFixed(2)}:1, below 3:1`);
+    }
+    // A hovered row keeps its text readable.
+    for (const ink of ["sl-color-text", "sl-color-gray-2", "sl-color-gray-3", "sl-color-text-accent"]) {
+      const ratio = contrast(t[ink], t["bd-hover-band"]);
+      assert.ok(ratio >= 4.5, `${theme}: --${ink} on --bd-hover-band is ${ratio.toFixed(2)}:1, below 4.5:1`);
+    }
+    assert.notEqual(hex(t["bd-hover-band"]), hex(t["sl-color-bg"]), `${theme}: the hover band shows on the ground`);
+  }
+  // One ring everywhere: the site-wide rule, and every other focus outline uses the same token.
+  assert.match(css, /^:focus-visible \{ outline: 2px solid var\(--bd-focus-ring\); outline-offset: 2px; \}$/m);
+  for (const [file, source] of styleSources) {
+    for (const [rule] of source.matchAll(/outline:\s*\d[^;]*;/g)) assert.match(rule, /^outline: 2px solid var\(--bd-focus-ring\);$/, `${file}: ${rule}`);
   }
 });
 

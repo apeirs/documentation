@@ -82,7 +82,7 @@ const configuration = JSON.stringify({ base, target, fragments, autoRedirect, st
   /* Leaving for the destination: nothing shows but the background, in the reader's theme. */
   :root[data-redirecting] body { visibility: hidden; }
   a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
-  :focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
   svg { flex: none; }
   .legacy-header { border-bottom: 1px solid var(--sl-color-hairline-light); padding: var(--bd-space-2) var(--bd-space-5); }
   .legacy-header a { display: inline-flex; align-items: center; gap: var(--bd-space-3); min-height: 2.75rem; color: var(--sl-color-gray-2); font-weight: 500; text-decoration: none; }
