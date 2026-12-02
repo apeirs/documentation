@@ -30,7 +30,7 @@ In addition, to make restoring payment accounts easier, you may want to back up 
 
 Go to <code class="wiki-source-code" id="source-code-1">Account</code> > <code class="wiki-source-code" id="source-code-2">Backup</code> and put in a location for your backup to be exported to (note that this section is titled \"Backup wallet\" in the software but it actually exports the entire data directory).
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/26782ecb73f26760dab0f720c3d9eb40fc2f8c1112e55c8bd1360d3ecf153449.png"><img alt="Data directory backup screen." decoding="async" height="710" loading="lazy" src="../../media/wiki/26782ecb73f26760dab0f720c3d9eb40fc2f8c1112e55c8bd1360d3ecf153449.png" width="1200"></a><figcaption>Data directory backup screen.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/26782ecb73f26760dab0f720c3d9eb40fc2f8c1112e55c8bd1360d3ecf153449.png"><img alt="Data directory backup screen." decoding="async" height="710" loading="lazy" src="../../media/wiki/26782ecb73f26760dab0f720c3d9eb40fc2f8c1112e55c8bd1360d3ecf153449.png" width="1200"></a><figcaption>Data directory backup screen.</figcaption></figure>
 <div>
 </div>
 
@@ -61,7 +61,7 @@ Be advised: exporting your accounts this way only exports metadata. **Aging and 
 
 Because of the way [restoring payment accounts](../restoring-application-data/#restore-payment-accounts) works, it\'s best for most users to back up the whole data directory *and* back up a payment account export.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/b159a14c41bd5d2a2ac88fcc2add65d497bfe93310ca2f9c7f5246c6f6321d36.png"><img alt="Export fiat payment accounts here. You can export altcoin accounts from the Altcoin Accounts tab." decoding="async" height="710" loading="lazy" src="../../media/wiki/b159a14c41bd5d2a2ac88fcc2add65d497bfe93310ca2f9c7f5246c6f6321d36.png" width="1200"></a><figcaption>Export fiat payment accounts here. You can export altcoin accounts from the Altcoin Accounts tab.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/b159a14c41bd5d2a2ac88fcc2add65d497bfe93310ca2f9c7f5246c6f6321d36.png"><img alt="Export fiat payment accounts here. You can export altcoin accounts from the Altcoin Accounts tab." decoding="async" height="710" loading="lazy" src="../../media/wiki/b159a14c41bd5d2a2ac88fcc2add65d497bfe93310ca2f9c7f5246c6f6321d36.png" width="1200"></a><figcaption>Export fiat payment accounts here. You can export altcoin accounts from the Altcoin Accounts tab.</figcaption></figure>
 <div>
 </div>
 

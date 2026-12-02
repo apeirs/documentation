@@ -10,7 +10,7 @@ First download, install Bisq and create a backup (copy seed words - see [How to 
 
 Make sure you have a fiat payment account set up. For example see [Set up a SEPA payment account](../set-up-a-sepa-payment-account/) or [Set up a Revolut payment account](../set-up-a-revolut-payment-account/).
 
-Creating an offer to sell BTC is a slower way to sell than simply taking an existing offer, see <span class="wiki-link-gap">How to sell BTC on Bisq with EUR <small>[unrecovered article: How to sell BTC on Bisq with EUR]</small></span>, because you have to stay online on the Bisq network and wait for someone to take your offer. But it does allow you to set the price and other conditions of your trade. By creating an offer you also help improve the liquidity of Bisq.
+Creating an offer to sell BTC is a slower way to sell than simply taking an existing offer, see <span class="wiki-link-gap">How to sell BTC on Bisq with EUR <small>[unresolved link: How to sell BTC on Bisq with EUR]</small></span>, because you have to stay online on the Bisq network and wait for someone to take your offer. But it does allow you to set the price and other conditions of your trade. By creating an offer you also help improve the liquidity of Bisq.
 
 1\. On **Market** tab select EUR - Euro
 

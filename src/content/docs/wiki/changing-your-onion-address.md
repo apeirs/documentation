@@ -38,7 +38,7 @@ Changing your onion address will clear your [local reputation](../local-reputati
 
 You can verify your current Bisq onion address type: 1. Go to \`Settings\` > \`Network Info\`. 2. Scroll down to the \"Bisq network\" section. 3. Your address will be displayed. A modern Tor v3 address is a 56-character string. (Older, now deprecated, v2 addresses were 16 characters).
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/f8e17d7fdcf3e12da16e8c884e663e9b04fb0bd482ba7a614501f626e27629be.png"><img alt="Check your current onion address under Settings &gt; Network Info." decoding="async" height="694" loading="lazy" src="../../media/wiki/f8e17d7fdcf3e12da16e8c884e663e9b04fb0bd482ba7a614501f626e27629be.png" width="1200"></a><figcaption>Check your current onion address under Settings &gt; Network Info.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>&#10;<div>&#10;</div>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/322f07a89613fc1a2b9eeb8001cfc444c0055b6cf67b470f298a24a1d265b562.png"><img alt="Check your current onion address under Settings &gt; Network Info." decoding="async" height="1384" loading="lazy" src="../../media/wiki/322f07a89613fc1a2b9eeb8001cfc444c0055b6cf67b470f298a24a1d265b562.png" width="2394"></a><figcaption>Check your current onion address under Settings &gt; Network Info.</figcaption></figure>&#10;<div>&#10;</div>
 
 <span class="wiki-legacy-anchor" id="Step_1:_Back_Up_Your_`hiddenservice`_Directory" aria-hidden="true">
 </span>

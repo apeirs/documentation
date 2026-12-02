@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-**Security deposits** in Bisq are BTC funds that buyer and seller lock in a 2of2 multisig address together with trade funds when an offer is taken in order to help ensure that both peers follow the trading protocol. Security deposits are fully reimbursed automatically to both trading peers when the trade ends without <span class="wiki-link-gap"> disputes <small>[unrecovered article: dispute resolution]</small></span>.
+**Security deposits** in Bisq are BTC funds that buyer and seller lock in a 2of2 multisig address together with trade funds when an offer is taken in order to help ensure that both peers follow the trading protocol. Security deposits are fully reimbursed automatically to both trading peers when the trade ends without <a href="../dispute-resolution-in-bisq-1/"> disputes</a>.
 
 Security deposits are the most important tool Bisq offers to protect honest traders. Furthermore, requiring *both* parties to post a deposit increases chances that they will be willing to cooperate and determine amicable outcomes in case a trade doesn\'t go according to plan.
 
@@ -40,12 +40,12 @@ Deposits and trade amounts are locked in the multisignature address to secure tr
 
 </aside>
 
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/8b19642bc2a45ce9ac0ffc715b7b6c17e87d7adb406d7bde969b45dce1d37a32.png"><img alt="Depending on volatility, recommended security deposits can reach 50%." decoding="async" height="574" loading="lazy" src="../../media/wiki/8b19642bc2a45ce9ac0ffc715b7b6c17e87d7adb406d7bde969b45dce1d37a32.png" width="1000"></a><figcaption>Depending on volatility, recommended security deposits can reach 50%.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/5986cd3cf903163de705ab673626abf2afa6177bee090a08db01c29697db66fb.png"><img alt="Depending on volatility, recommended security deposits can reach 50%." decoding="async" height="600" loading="lazy" src="../../media/wiki/5986cd3cf903163de705ab673626abf2afa6177bee090a08db01c29697db66fb.png" width="1046"></a><figcaption>Depending on volatility, recommended security deposits can reach 50%.</figcaption></figure>
 
 \
 When taking an offer, the security deposit set by the maker can be viewed on the <code class="wiki-source-code" id="source-code-1">Deposit BTC (%)</code> column.
 
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/55b2bcaf905268ebeff3aff3be83219cfb7fce5a3ef122068a995dd1931035c4.png"><img alt="See required deposit % in this column on the offer book." decoding="async" height="322" loading="lazy" src="../../media/wiki/55b2bcaf905268ebeff3aff3be83219cfb7fce5a3ef122068a995dd1931035c4.png" width="1000"></a><figcaption>See required deposit % in this column on the offer book.<br><small>Historical thumbnail; original resolution not recovered. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e3c4906a75e00b17fc310cdd207c44d238fc3a41d493fb064b68f05db3d25be6.png"><img alt="See required deposit % in this column on the offer book." decoding="async" height="429" loading="lazy" src="../../media/wiki/e3c4906a75e00b17fc310cdd207c44d238fc3a41d493fb064b68f05db3d25be6.png" width="1331"></a><figcaption>See required deposit % in this column on the offer book.</figcaption></figure>
 <p><br>
 </p>
 

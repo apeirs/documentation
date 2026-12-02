@@ -1,5 +1,5 @@
-// Checks on the built site that tie each published article page to what the fidelity
-// gate checked (scripts/check-rendered-articles.mjs runs them after astro build).
+// Checks on the built site that tie each published article page to its rendered
+// article (scripts/check-rendered-articles.mjs runs them after astro build).
 import { createHash } from "node:crypto";
 import { attributeValue, classes, elementsOf, serialize, startTag, textContent } from "./rendered-html.mjs";
 
@@ -41,7 +41,7 @@ export function builtArticleProblems(page, expected) {
 
 // The docs entries that are MDX; every other docs entry is Markdown. MDX can import
 // components and run code, so a new MDX entry needs a deliberate change here.
-export const knownMdxEntries = ["src/content/docs/index.mdx", "src/content/docs/browse/all.mdx"];
+export const knownMdxEntries = ["src/content/docs/index.mdx", "src/content/docs/browse/all.mdx", "src/content/docs/shared-values.mdx"];
 // Front-matter fields docs entries may set. Starlight reads more (head adds tags to the
 // page's <head>, template, hero, banner, sidebar, pagefind…), which could change a page
 // outside its content; such a field needs a deliberate change here.
@@ -88,8 +88,7 @@ export function docsEntryProblems(entries, reservedRoutes = []) {
 export const knownPublicEntries = {
   "favicon.ico": /^favicon\.ico$/,
   fonts: /^fonts\/[^/]+\.(?:woff2|woff|ttf|otf|txt)$/,
-  media: /^media\/(?:[^/]+\/)*[^/]+\.(?:png|jpe?g|gif|webp|json)$/,
-  "wiki-source": /^wiki-source\/(?:[^/]+\/)*[^/]+\.(?:txt|json)$/,
+  media: /^media\/(?:[^/]+\/)*[^/]+\.(?:png|jpe?g|gif|webp)$/,
 };
 
 /** Problems with the files under public/ (paths relative to public/). */

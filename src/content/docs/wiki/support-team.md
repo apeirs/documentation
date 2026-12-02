@@ -10,9 +10,9 @@ tableOfContents: false
 
 The Support Team is responsible for providing excellent [support](../user-support/) for Bisq users. This includes:
 
-- Handling individual support cases, including [mediation](../mediation/) and <span class="wiki-link-gap">refunds <small>[unrecovered article: refunds]</small></span>
-- Maintaining the Bisq <span class="wiki-link-gap">docs website <small>[unrecovered article: Docs]</small></span>
-- Maintaining support-related articles here on the Bisq <span class="wiki-link-gap">wiki <small>[unrecovered article: wiki]</small></span>.
+- Handling individual support cases, including [mediation](../mediation/) and <span class="wiki-link-gap">refunds <small>[unresolved link: refunds]</small></span>
+- Maintaining the Bisq <span class="wiki-link-gap">docs website <small>[unresolved link: Docs]</small></span>
+- Maintaining support-related articles here on the Bisq <span class="wiki-link-gap">wiki <small>[unresolved link: wiki]</small></span>.
 
 <span class="wiki-legacy-anchor" id="Roles" aria-hidden="true">
 </span>
@@ -23,7 +23,7 @@ The Support Team is responsible for providing excellent [support](../user-suppor
 - L1/L2 [Support Agent](../support-agent/)
 - [Mediator](../mediator/)
 - [Arbitrator](../arbitrator/)
-- <span class="wiki-link-gap">Refund Agent <small>[unrecovered article: Refund Agent]</small></span>
+- <a href="../arbitrator/">Refund Agent</a>
 - [Donation Address Owner](../donation-address-owner/) (aka \"Burning Man\") \*This role is now retired and has been replaced with the [Burning Men protocol](../burning-men/)
 - [Fee Reimbursement Agent](../fee-reimbursement-agent/)
 

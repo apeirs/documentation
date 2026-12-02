@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-This article documents the *Support Team Lead* <span class="wiki-link-gap">role <small>[unrecovered article: role]</small></span>.
+This article documents the *Support Team Lead* <a href="../roles/">role</a>.
 
 <span class="wiki-legacy-anchor" id="Issue" aria-hidden="true">
 </span>
