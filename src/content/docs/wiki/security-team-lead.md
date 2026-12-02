@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-This article documents the *Security Team Lead* <span class="wiki-link-gap">role <small>[unrecovered article: Role]</small></span>.
+This article documents the *Security Team Lead* <a href="../roles/">role</a>.
 
 <aside class="wiki-admonition" role="note">
 

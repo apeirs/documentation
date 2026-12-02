@@ -1,4 +1,4 @@
-import archive from "../../migration/archive-redirects-20261014.json" with { type: "json" };
+import archive from "../../src/data/wiki-redirects.json" with { type: "json" };
 
 /** Normalize wiki titles using MediaWiki first-letter case and equivalent spaces. */
 export function normalizeWikiTitle(title) {
@@ -33,7 +33,7 @@ export function resolveArchivedRedirects(articles, records = archive.items) {
   }
   const redirects = new Map();
   for (const entry of records) {
-    const preservedTail = articles.find((article) => article.source_has_substantive_redirect_tail && normalizeWikiTitle(article.title) === normalizeWikiTitle(entry.source_title) && article.wikitext_sha256 === entry.wikitext_sha256);
+    const preservedTail = articles.find((article) => article.source_has_substantive_redirect_tail && normalizeWikiTitle(article.title) === normalizeWikiTitle(entry.source_title));
     if ((!entry.is_pure_redirect || entry.has_substantive_trailing_body) && !preservedTail) continue;
     const key = normalizeWikiTitle(entry.source_title);
     if (redirects.has(key)) throw new Error(`Ambiguous archive redirect: ${key}`);
