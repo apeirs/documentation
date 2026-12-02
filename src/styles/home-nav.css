@@ -43,11 +43,14 @@
 .home-topic-list { display: grid; column-gap: var(--bd-space-6); }
 .home-topic-list li:last-child { border-bottom: 1px solid var(--sl-color-hairline-light); }
 .home-topic-list a { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
-.home-topic-list a > svg { margin-top: var(--bd-space-1); color: var(--sl-color-gray-2); }
+/* Each topic has a line drawing (src/drawings/topic-<directory>.svg). The drawings are on a 96-unit
+   grid with 1.5-unit lines; at 64 px a 2.25-unit line renders 1.5 px wide, bisq.network's weight. */
+.home-topic-list .bd-ill { width: 4rem; height: 4rem; }
+.home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 2.25; }
 .home-topic-list .home-row-label { font-weight: 600; }
 /* The count sits on the topic name's baseline. */
 .home-topic-list .home-row-text, .home-topic-count { align-self: baseline; }
-.home-topic-count { color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); font-variant-numeric: tabular-nums; }
+.home-topic-count { color: var(--sl-color-gray-2); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-sm); font-variant-numeric: tabular-nums; }
 .home-help h2 { margin-bottom: var(--bd-space-2); }
 .home-help p { color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
 
@@ -106,4 +109,14 @@
 @media (prefers-reduced-motion: no-preference) {
   :is(.home-rows, .more-in-section li) a > svg { transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
   @media (hover: hover) { :is(.home-rows, .more-in-section li) a:hover > svg { transform: translateX(var(--bd-space-1)); } }
+  /* A topic's drawing lifts, and its inner lines draw again, once per hover or keyboard focus.
+     The lines draw in file order (--i), 50 ms apart. A drawing without inner lines only lifts.
+     Reduced motion keeps both still. */
+  .home-topic-list .bd-ill { transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
+  .home-topic-list a:is(:hover, :focus-visible) .bd-ill { transform: translateY(-0.125rem); }
+  .home-topic-list a:is(:hover, :focus-visible) .bd-ill-line {
+    stroke-dasharray: 1;
+    animation: bd-draw var(--bd-dur-slow) var(--bd-ease-standard) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
 }

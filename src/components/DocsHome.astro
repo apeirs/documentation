@@ -1,7 +1,6 @@
 ---
+import Drawing from "./Drawing.astro";
 import Icon from "./Icon.astro";
-import type * as lucide from "../icons/lucide.mjs";
-type IconName = keyof typeof lucide;
 import SavedWikiLink from "./SavedWikiLink.astro";
 import { sections } from "../../scripts/lib/documentation.mjs";
 import { setupTasks, tryQueries, urgentTasks } from "../data/shortcuts.mjs";
@@ -15,19 +14,6 @@ const products = [
   { route: "/wiki/bisq-2/", label: "Bisq 2", text: "“Bisq 2 is the successor to the original Bisq (Bisq v1).”", source: "From the article Bisq 2" },
   { route: "/wiki/bisq-1/", label: "Bisq 1", text: "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article.", source: "About Bisq 1" },
 ];
-// One icon per topic, from the site's icon set (src/icons/lucide.mjs).
-const icons: Record<string, IconName> = {
-  start: "flag",
-  trade: "arrowLeftRight",
-  payments: "creditCard",
-  wallet: "wallet",
-  disputes: "scale",
-  troubleshooting: "wrench",
-  setup: "slidersHorizontal",
-  dao: "landmark",
-  contribute: "userPlus",
-  reference: "bookOpen",
-};
 ---
 <div class="docs-home not-content">
   <section class="home-hero" aria-label="Search">
@@ -68,7 +54,7 @@ const icons: Record<string, IconName> = {
   <section class="home-topics-section" aria-labelledby="home-topics">
     <div class="home-section-head"><h2 id="home-topics">Browse by topic</h2><a href={`${base}/browse/all/`}>All {total} articles</a></div>
     <ul class="home-topic-list">{sections.map((section) => <li><a href={`${base}/browse/${section.directory}/`}>
-      <Icon name={icons[section.directory]} size={20} />
+      <Drawing name={`topic-${section.directory}`} />
       <span class="home-row-text"><span class="home-row-label">{section.label}</span><small>{section.intro}</small></span>
       <span class="home-topic-count"><span class="sr-only">, </span>{section.count}<span class="sr-only"> articles</span></span>
     </a></li>)}</ul>

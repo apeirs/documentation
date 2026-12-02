@@ -94,3 +94,34 @@ test("browse lists have no empty contents rail, and the earlier payments address
   assert.equal(earlier.split("---\n").slice(2).join("---\n"), readFileSync(`${dir}/payments.md`, "utf8").split("---\n").slice(2).join("---\n"));
   assert.ok(readdirSync(dir).includes("all.mdx"));
 });
+
+// The at-rules around each place `needle` appears in a stylesheet, outermost first.
+const contexts = (css, needle) => {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, (comment) => " ".repeat(comment.length));
+  const found = [];
+  const stack = [];
+  let start = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    if (text.startsWith(needle, index)) found.push(stack.filter((prelude) => prelude.startsWith("@")));
+    if (text[index] === "{") { stack.push(text.slice(start, index).trim()); start = index + 1; }
+    else if (text[index] === "}") { stack.pop(); start = index + 1; }
+    else if (text[index] === ";") start = index + 1;
+  }
+  return found;
+};
+
+test("home topics: a drawing each, the count in the metadata face, the redraw only where motion is welcome", () => {
+  const home = readFileSync("src/components/DocsHome.astro", "utf8");
+  assert.match(home, /<Drawing name=\{`topic-\$\{section\.directory\}`\} \/>/);
+  assert.doesNotMatch(home, /icons\[section\.directory\]/, "no topic icons left");
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  assert.match(css, /\.home-topic-count \{[^}]*font-family: var\(--bd-font-meta, var\(--sl-font-system-mono\)\);/);
+  const motion = ["animation: bd-draw", ".home-topic-list a:is(:hover, :focus-visible) .bd-ill {", ".home-topic-list .bd-ill { transition"];
+  for (const needle of motion) {
+    const places = contexts(css, needle);
+    assert.ok(places.length > 0, `${needle} is in home-nav.css`);
+    for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), `${needle} only without reduced motion`);
+  }
+  // The redraw covers hover and keyboard focus alike.
+  assert.match(css, /\.home-topic-list a:is\(:hover, :focus-visible\) \.bd-ill-line \{[^}]*stroke-dasharray: 1;[^}]*animation: bd-draw var\(--bd-dur-slow\) var\(--bd-ease-standard\) both;[^}]*animation-delay: calc\(var\(--i, 0\) \* 50ms\);/);
+});
