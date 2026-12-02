@@ -6,16 +6,19 @@
    title, lede and search are one block, so the rule and the second panel's top padding go. */
 .main-pane:has(.docs-home) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
 .docs-home { container: docs-home / inline-size; }
-/* The design canvas's Home board: light section headings (28 px at 1440, 24 px on phones) and the
-   board's own spacing for its cards, between the --bd-space-* steps. */
+/* The design canvas's Home board and its state boards (STATES.md): light section headings at the h2
+   size, and the boards' own spacing between the --bd-space-* steps, which grows with the window: phones,
+   from 600 px and from 1152 px. */
 :root {
-  --bd-fs-home-h2: clamp(1.5rem, 1.2rem + 0.9vw, 1.75rem);
-  --bd-home-card-inner: 0.625rem;
-  --bd-home-card-gap: 0.875rem;
-  --bd-home-card-pad: 1.125rem;
-  --bd-home-section-gap: 4.5rem;
+  --bd-home-card-inner: 0.5rem;
+  --bd-home-card-gap: 0.75rem;
+  --bd-home-card-pad: 1rem;
+  --bd-home-head-gap: 1rem;
+  --bd-home-section-gap: 2.5rem;
 }
-.docs-home h2 { margin: 0; font-size: var(--bd-fs-home-h2); font-weight: 300; line-height: 1.2; }
+@media (min-width: 37.5rem) { :root { --bd-home-section-gap: 3rem; } }
+@media (min-width: 72rem) { :root { --bd-home-card-inner: 0.625rem; --bd-home-card-gap: 0.875rem; --bd-home-card-pad: 1.125rem; --bd-home-head-gap: 1.125rem; --bd-home-section-gap: 4.5rem; } }
+.docs-home h2 { margin: 0; font-size: var(--bd-fs-h2); font-weight: 300; line-height: var(--bd-lh-h2); }
 .home-hero { padding-bottom: var(--bd-space-7); }
 .home-hero .home-lede { margin: 0 0 var(--bd-space-5); }
 .home-search-field > svg { flex: none; }
@@ -45,51 +48,76 @@
 .home-urgent .home-row-label { font-size: var(--bd-fs-body); }
 .home-urgent .home-rows a { padding-block: var(--bd-space-4); }
 
-/* Browse by topic (the design canvas's Home board): a card per topic, its drawing on top, then its name,
-   what it covers and its article count in the metadata face, five to a row from a 60rem column. A
-   narrower column sets each card as a row, the drawing beside the words: one to a row on phones, two
-   from 36rem. The cards lift on hover (the motion block at the end of this file). */
+/* Browse by topic (the design canvas's Home board and the state boards): ruled rows on phones, the
+   drawing beside the words and the count on the right; from a 33.5rem column (600 px windows) the
+   rows become cards, two to a row; from 60rem (1024 px) five cards to a row, the drawing on top and
+   "<N> ARTICLES" at the foot. The cards lift on hover (the motion block at the end of this file). */
 :root {
   /* The card's line on hover, between the two hairlines (#3f3f3f on the canvas's #151515 ground). */
   --bd-line-tile-hover: color-mix(in oklab, var(--sl-color-hairline-light) 30%, var(--sl-color-hairline));
 }
 .home-topics-section { margin-top: var(--bd-home-section-gap); }
 .home-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--bd-space-2) var(--bd-space-4); }
-/* The link is a 44 px flex target (below), so the space before its arrow is a gap. */
-.home-section-head a { gap: var(--bd-space-1); color: var(--sl-color-text-accent); font-size: var(--bd-fs-ui); text-decoration: none; text-underline-offset: 0.15em; }
-.home-topic-list { display: grid; gap: var(--bd-home-card-gap); margin: var(--bd-home-card-pad) 0 0; padding: 0; list-style: none; }
-.home-topic-list li { display: grid; margin: 0; }
-.home-topic-list a { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-content: start; gap: var(--bd-space-1) var(--bd-space-4); padding: var(--bd-home-card-pad); border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-lg); background: var(--sl-color-bg-sidebar); color: var(--sl-color-text); text-decoration: none; }
-/* Each topic has a line drawing (src/drawings/topic-<directory>.svg) on a 96-unit grid: the file's
-   1.5-unit lines render 1 px wide at 64 px, as on the canvas; at 48 px 2-unit lines do. */
-.home-topic-list .bd-ill { grid-row: 1 / span 3; width: 3rem; height: 3rem; }
-.home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 2; }
-.home-topic-list .home-row-label { font-size: var(--bd-fs-body); font-weight: 500; line-height: 1.3; }
-.home-topic-list small { color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); line-height: 1.45; }
-.home-topic-count { color: var(--sl-color-gray-3); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; text-transform: uppercase; }
+/* A 44 px target that keeps its words' spaces (inline-block, not the shared inline-flex below). */
+.home-section-head a { display: inline-block; color: var(--sl-color-text-accent); font-size: var(--bd-fs-ui); line-height: 2.75rem; text-decoration: none; text-underline-offset: 0.15em; }
+.home-topic-list { display: grid; margin: var(--bd-space-2) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--sl-color-hairline-light); }
+.home-topic-list li { display: grid; margin: 0; border-bottom: 1px solid var(--sl-color-hairline-light); }
+.home-topic-list a { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: calc(0.5 * var(--bd-space-1)) var(--bd-space-3); padding-block: var(--bd-space-3); color: var(--sl-color-text); text-decoration: none; }
+/* Each topic has a line drawing (src/drawings/topic-<directory>.svg) on a 96-unit grid; the lines
+   render about 1.25 px wide at 40, 48 and 56 px, and 1 px at 64 px, as on the boards. */
+.home-topic-list .bd-ill { grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; }
+.home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 3; }
+.home-topic-list .home-row-label { grid-column: 2; align-self: end; font-size: var(--bd-fs-body); font-weight: 500; line-height: 1.35; }
+.home-topic-list small { grid-column: 2; align-self: start; color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); line-height: 1.45; }
+.home-topic-count { grid-column: 3; grid-row: 1 / span 2; color: var(--sl-color-gray-3); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; text-transform: uppercase; }
+/* Rows show the count alone; "articles" stays for screen readers, and shows on the cards. */
+:is(.home-topic-count-unit, .home-all-unit) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.home-all-arrow { display: none; }
 
-/* Old links and help: not on the canvas. A quiet outlined box after the topics, its words beside the
-   saved-link field on wider columns. */
-.home-help { display: grid; gap: var(--bd-space-4) var(--bd-space-6); margin-top: var(--bd-space-7); padding: var(--bd-space-5); border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-lg); }
-.docs-home .home-help h2 { font-size: var(--bd-fs-body); font-weight: 500; line-height: 1.3; }
-.home-help-text p { margin: var(--bd-space-2) 0 0; font-size: var(--bd-fs-sm); }
-.home-help a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
-.docs-home .home-help .saved-wiki-link { margin: 0; }
+/* Old links and help: the last section, as on the state boards: the saved-link field with Find page,
+   then "Browse all article titles" and "Help improve this documentation". Its old-link lookup is
+   src/components/SavedWikiLink.astro's, unchanged. */
+.home-help { margin-top: var(--bd-home-section-gap); }
+.docs-home .home-help .saved-wiki-link { margin: var(--bd-home-head-gap) 0 0; }
+.docs-home .home-help label { font-weight: 500; }
+.docs-home .home-help .saved-link-fallback { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bd-space-2) var(--bd-space-5); }
+.docs-home .home-help .saved-link-fallback a { color: var(--sl-color-text-accent); font-size: var(--bd-fs-ui); text-decoration: none; text-underline-offset: 0.15em; }
 
+@container docs-home (min-width: 33.5rem) {
+  .home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bd-home-card-gap); margin-top: var(--bd-home-head-gap); border-top: 0; }
+  .home-topic-list li { border-bottom: 0; }
+  .home-topic-list a { grid-template-columns: 3rem minmax(0, 1fr) auto; padding: var(--bd-home-card-gap); border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-lg); background: var(--sl-color-bg-sidebar); }
+  .home-topic-list .bd-ill { width: 3rem; height: 3rem; }
+  .home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 2.6; }
+  .home-all-unit { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .home-all-arrow { display: inline; }
+  .docs-home .home-help .saved-link-fallback { flex-direction: row; flex-wrap: wrap; }
+}
 @container docs-home (min-width: 36rem) {
   .home-start { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-urgent { grid-column: 1 / -1; }
-  .home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@container docs-home (min-width: 48rem) {
-  .home-help { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 @container docs-home (min-width: 60rem) {
   .home-topic-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .home-topic-list a { display: flex; flex-direction: column; gap: var(--bd-home-card-inner); min-height: 13.375rem; }
+  .home-topic-list a { display: flex; flex-direction: column; gap: var(--bd-home-card-inner); min-height: 12.5rem; padding: var(--bd-home-card-pad); }
+  .home-topic-list .bd-ill { width: 3.5rem; height: 3.5rem; }
+  .home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 2.2; }
+  .home-topic-count { margin-top: auto; }
+  .home-topic-count-unit { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+@container docs-home (min-width: 68rem) {
+  .home-topic-list a { min-height: 13.375rem; }
   .home-topic-list .bd-ill { width: 4rem; height: 4rem; }
   .home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 1.5; }
-  .home-topic-count { margin-top: auto; }
+}
+/* The cards stack their parts from the left, as drawn; the rows' own alignment doesn't apply. */
+@container docs-home (min-width: 60rem) {
+  .home-topic-list a { align-items: stretch; }
+  .home-topic-list :is(.home-row-label, small) { align-self: auto; }
+}
+/* In the light theme the cards are white paper on the ground, as on the light boards. */
+@container docs-home (min-width: 33.5rem) {
+  :root[data-theme="light"] .home-topic-list a { background: var(--bd-raised); }
 }
 /* Wide enough for an urgent task and its article on one line. */
 @container docs-home (min-width: 44rem) {
@@ -102,7 +130,6 @@
   .home-try > * { flex: none; }
   .home-hero { padding-bottom: var(--bd-space-6); }
   .home-start { gap: var(--bd-space-6); }
-  .home-topics-section { margin-top: var(--bd-space-7); }
 }
 
 /* End of an article: "More in <section>" (src/components/Pagination.astro), hairline rows on the
@@ -113,8 +140,8 @@
 .more-in-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bd-space-1) var(--bd-space-4); }
 .more-in-section h2 { margin: 0; font-size: var(--bd-fs-body); font-weight: 600; line-height: var(--bd-lh-h3); }
 .more-in-head a { color: var(--sl-color-text-accent); font-size: var(--bd-fs-sm); text-underline-offset: 0.15em; }
-/* The links beside a heading are 44 px targets, like the rows. */
-:is(.home-section-head, .more-in-head) a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* The links beside a heading are 44 px targets, like the rows (the home page's: .home-section-head a). */
+.more-in-head a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .more-in-section ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--sl-color-hairline-light); }
 .more-in-section li { margin: 0; border-top: 1px solid var(--sl-color-hairline-light); }
 .more-in-section li a { display: flex; align-items: center; justify-content: space-between; gap: var(--bd-space-3); min-height: 2.75rem; padding-block: var(--bd-space-2); color: var(--sl-color-text); font-size: var(--bd-fs-ui); text-decoration: none; overflow-wrap: anywhere; }
@@ -134,20 +161,24 @@
 @media (hover: hover) {
   .home-rows a:hover .home-row-label, .more-in-section li a:hover > span, .home-section-head a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
   :is(.home-rows, .more-in-section li) a:hover > svg { color: var(--sl-color-text); }
-  .home-topic-list a:hover { border-color: var(--bd-line-tile-hover); background: var(--bd-raised); }
+  @container docs-home (min-width: 33.5rem) { .home-topic-list a:hover { border-color: var(--bd-line-tile-hover); background: var(--bd-raised); } }
+  .docs-home .home-help .saved-link-fallback a:hover { text-decoration: underline; }
   .docs-site-footer a:hover { color: var(--sl-color-text); text-decoration-color: currentColor; }
 }
 :is(.home-rows, .more-in-section ul) a:active { background: var(--sl-color-bg-sidebar); }
-.home-topic-list a:is(:focus-visible, :active) { border-color: var(--bd-line-tile-hover); background: var(--bd-raised); }
+@container docs-home (min-width: 33.5rem) { .home-topic-list a:is(:focus-visible, :active) { border-color: var(--bd-line-tile-hover); background: var(--bd-raised); } }
 @media (prefers-reduced-motion: no-preference) {
   :is(.home-rows, .more-in-section li) a > svg { transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
   @media (hover: hover) { :is(.home-rows, .more-in-section li) a:hover > svg { transform: translateX(var(--bd-space-1)); } }
-  /* A topic card lifts 2 px (200 ms), and its drawing's inner lines draw again, once per hover or
-     keyboard focus: 450 ms each, 50 ms apart in file order (--i), as on the canvas. A drawing without
-     inner lines only lifts with its card. Reduced motion keeps both still. */
-  .home-topic-list a { transition: transform 200ms var(--bd-ease-standard), border-color 200ms var(--bd-ease-standard), background-color 200ms var(--bd-ease-standard); }
-  @media (hover: hover) { .home-topic-list a:hover { transform: translateY(-2px); } }
-  .home-topic-list a:focus-visible { transform: translateY(-2px); }
+  /* A topic card lifts 2 px (--bd-dur-fast, STATES §9), and its drawing's inner lines draw again,
+     once per hover or keyboard focus: 450 ms each, 50 ms apart in file order (--i), as on the
+     canvas. A drawing without inner lines only lifts with its card; the phone's rows don't lift.
+     Reduced motion keeps both still. */
+  .home-topic-list a { transition: transform var(--bd-dur-fast) var(--bd-ease-standard), border-color var(--bd-dur-fast) var(--bd-ease-standard), background-color var(--bd-dur-fast) var(--bd-ease-standard); }
+  @container docs-home (min-width: 33.5rem) {
+    @media (hover: hover) { .home-topic-list a:hover { transform: translateY(-2px); } }
+    .home-topic-list a:focus-visible { transform: translateY(-2px); }
+  }
   .home-topic-list a:is(:hover, :focus-visible) .bd-ill-line {
     stroke-dasharray: 1;
     animation: bd-draw 450ms var(--bd-ease-draw) both;

@@ -53,20 +53,19 @@ const products = [
   </div>
   {/* One card per topic: its drawing, name, what it covers and how many articles it has. */}
   <section class="home-topics-section" aria-labelledby="home-topics">
-    <div class="home-section-head"><h2 id="home-topics">Browse by topic</h2><a href={`${base}/browse/all/`}>All {total} articles <span aria-hidden="true">→</span></a></div>
+    {/* Phones show "All <N>" and each topic's count alone; "articles" stays for screen readers. */}
+    <div class="home-section-head"><h2 id="home-topics">Browse by topic</h2><a href={`${base}/browse/all/`}>All {total}<span class="home-all-unit"> articles</span> <span class="home-all-arrow" aria-hidden="true">→</span></a></div>
     <ul class="home-topic-list">{sections.map((section) => <li><a href={`${base}/browse/${section.directory}/`}>
       <Drawing name={`topic-${section.directory}`} />
       <span class="home-row-label">{section.label}</span>
       <small>{section.intro}</small>
-      <span class="home-topic-count">{section.count} articles</span>
+      <span class="home-topic-count">{section.count}<span class="home-topic-count-unit"> articles</span></span>
     </a></li>)}</ul>
   </section>
+  {/* The last section: the old-link lookup, then the article titles and the contribution guide. */}
   <section class="home-help" aria-labelledby="home-help">
-    <div class="home-help-text">
-      <h2 id="home-help">Old links and help</h2>
-      <p><a href={`${base}/review/`}>Help improve this documentation</a></p>
-    </div>
-    <SavedWikiLink id="home" />
+    <h2 id="home-help">Old links and help</h2>
+    <SavedWikiLink id="home"><a slot="links" href={`${base}/review/`}>Help improve this documentation</a></SavedWikiLink>
   </section>
 </div>
 <script src="../scripts/docs-discovery.ts"></script>
