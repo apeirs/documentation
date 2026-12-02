@@ -4,7 +4,7 @@ import Drawing from "./Drawing.astro";
 import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import { sections } from "../../scripts/lib/documentation.mjs";
-import { setupTasks, tryQueries, urgentTasks } from "../data/shortcuts.mjs";
+import { setupTasks, urgentTasks } from "../data/shortcuts.mjs";
 import { bisq2Article, productLines } from "../data/products.mjs";
 import bisq1Screen from "../assets/screens/bisq1-door.png";
 import bisq2Screen from "../assets/screens/bisq2-door.png";
@@ -32,35 +32,11 @@ const screenWidths = [480, 960, 1440];
 const screenSizes = "(min-width: 36rem) 27rem, calc(100vw - 2rem)";
 ---
 <div class="docs-home not-content">
-  <section class="home-hero" aria-label="Search">
-    <p class="home-lede">Guides for Bisq 1 and Bisq 2 from the Bisq wiki.</p>
-    <button class="home-search-field" type="button" data-docs-search="" aria-haspopup="dialog" aria-keyshortcuts="Control+K"><Icon name="search" size={20} /><span>Search articles, sections, people…</span><kbd hidden><kbd>Ctrl</kbd><kbd>K</kbd></kbd></button>
-    <script is:inline>
-      // The shortcut hint names the reader's key, as the header search button does: ⌘ K on Apple
-      // platforms, Ctrl K elsewhere (Starlight's Search.astro reads navigator.platform the same way).
-      // It runs here, before the first paint, so the hint never changes after it shows.
-      (() => {
-        const field = document.currentScript?.previousElementSibling;
-        const hint = field?.querySelector(":scope > kbd");
-        if (!hint) return;
-        if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
-          hint.firstElementChild.textContent = "⌘";
-          field.setAttribute("aria-keyshortcuts", "Meta+K");
-        }
-        hint.hidden = false;
-      })();
-    </script>
-    <div class="home-try" data-pagefind-ignore data-search-controls><span>Try</span>{tryQueries.map((query) => <button type="button" data-docs-search={query}>{query}</button>)}</div>
-    <noscript><p><a href={`${base}/browse/all/`}>Browse all article titles</a></p></noscript>
-    {/* The peer network, drawn once on load beside the lede and search field where the column has
-        room for it (src/styles/home-nav.css); decorative. */}
-    <Drawing name="hero-network" class="home-hero-drawing" />
-  </section>
   <div class="home-start">
     <section class="home-urgent" aria-labelledby="home-urgent">
       <h2 id="home-urgent"><Icon name="triangleAlert" size={20} />Something is wrong right now</h2>
       {/* The article's name ends in a green arrow that stays on its last word; phones show a chevron instead. */}
-      <ul class="home-urgent-cards">{urgent.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span class="home-row-label">{label}</span><small class="home-urgent-guide">{guide.title}<span class="home-arrow" aria-hidden="true">&nbsp;→</span></small><Icon name="chevronRight" size={16} /></a></li>)}</ul>
+      <ul class="home-urgent-cards">{urgent.map(({ label, guide }, index) => <li style={`--i:${index}`}><a href={`${base}${guide.route}`}><span class="home-row-label">{label}</span><small class="home-urgent-guide">{guide.title}<span class="home-arrow" aria-hidden="true">&nbsp;→</span></small><Icon name="chevronRight" size={16} /></a></li>)}</ul>
     </section>
     {/* Set up and trade, then the doors; from 1152 px the doors sit to the left of the steps (home-nav.css). */}
     <section class="home-setup" aria-labelledby="home-setup">

@@ -24,6 +24,11 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   // Pending confirmation of the wording by the design review.
   if (id === "" || id === "index") {
     entry.data.title = "What do you need help with?";
+    // No sidebar, as with Starlight's splash template: the home page lays out every topic itself, as
+    // on the design canvas's Home board (src/components/DocsHome.astro). Set here rather than as
+    // `template: splash` in index.mdx, so docs entries keep their short list of front-matter fields
+    // (scripts/lib/built-pages.mjs).
+    route.hasSidebar = false;
     // Starlight has already built the <title> and Open Graph title from the old one.
     for (const item of route.head) {
       // The site title is just "Documentation", so the home page's tab and link previews name Bisq.

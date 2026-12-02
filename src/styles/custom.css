@@ -383,12 +383,8 @@ svg.caret { --bd-glyph: var(--bd-icon-chevron-right); }
 .image-viewer-footer p { flex: 1; min-width: 12rem; }
 
 /* Home and directory use open rows and separators from the handoff. */
-.main-pane:has(.docs-home) h1 { max-width: 20ch; font-size: var(--bd-fs-display); line-height: var(--bd-lh-display); }
+/* The home page's hero (title, lede, search field): src/styles/home-nav.css. */
 .docs-home { font-size: var(--bd-fs-ui); }
-.docs-home .home-lede { max-width: 46ch; font-size: var(--bd-fs-body); line-height: 1.5; color: var(--sl-color-gray-2); margin: 0 0 var(--bd-space-5); }
-.home-search-field { display: flex; align-items: center; gap: var(--bd-space-3); width: min(100%, 40rem); min-height: 3.25rem; padding: var(--bd-space-3) var(--bd-space-4); border: 1px solid var(--bd-control-line); border-radius: var(--bd-radius-md); background: var(--bd-raised); color: var(--sl-color-gray-2); cursor: text; text-align: start; }
-.home-search-field > span:nth-child(2) { flex: 1; }
-.home-search-field kbd { font-size: var(--bd-fs-xs); white-space: nowrap; }
 .home-try { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); align-items: center; margin-top: var(--bd-space-3); color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); }
 .home-try button { border: 1px solid var(--sl-color-hairline); border-radius: var(--bd-radius-full); padding: var(--bd-space-2) var(--bd-space-3); min-height: 2.75rem; background: var(--bd-raised); color: var(--sl-color-gray-2); cursor: pointer; }
 .home-try button:hover { border-color: var(--bd-control-line); color: var(--sl-color-text); }
@@ -412,7 +408,7 @@ svg.caret { --bd-glyph: var(--bd-icon-chevron-right); }
 .directory-list a { min-width: 0; color: var(--sl-color-text); text-decoration: none; overflow-wrap: anywhere; }
 .directory-list a:hover { color: var(--sl-color-text-accent); text-decoration: underline; }
 .directory-list .product-labels { margin-inline-start: auto; flex: none; }
-:where(.docs-home, .article-directory) [hidden] { display: none !important; }
+:where(.docs-home, .home-hero, .article-directory) [hidden] { display: none !important; }
 @media (max-width: 40rem) { .article-directory .directory-list { columns: 1; } .directory-list li { flex-wrap: wrap; } .directory-chiprow { flex-wrap: nowrap; overflow-x: auto; padding-block: var(--bd-space-1); } .directory-chiprow > * { flex: none; } }
 
 /* Where the article comes from: one line after it, apart from the wiki's own text. */
@@ -464,7 +460,7 @@ h1 { line-height: 1.15; }
 .theme-toggle svg { width: 1.25rem; height: 1.25rem; }
 /* Without scripts the theme button and the home search controls cannot work, so they are not shown;
    with scripts they are there from the first paint and nothing moves when the scripts arrive. */
-@media (scripting: none) { .theme-toggle, .docs-home .home-search-field, .docs-home .home-try { display: none !important; } }
+@media (scripting: none) { .theme-toggle, .home-hero :is(.home-search-field, .home-try) { display: none !important; } }
 
 /* Answer first (round 2 design review, PR 2): About this page and Before you start. */
 .article-crumbs { margin-bottom: var(--bd-space-2); }
