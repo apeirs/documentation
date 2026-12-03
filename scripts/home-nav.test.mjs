@@ -94,3 +94,45 @@ test("browse lists have no empty contents rail, and the earlier payments address
   assert.equal(earlier.split("---\n").slice(2).join("---\n"), readFileSync(`${dir}/payments.md`, "utf8").split("---\n").slice(2).join("---\n"));
   assert.ok(readdirSync(dir).includes("all.mdx"));
 });
+
+// The at-rules around each place `needle` appears in a stylesheet, outermost first.
+const contexts = (css, needle) => {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, (comment) => " ".repeat(comment.length));
+  const found = [];
+  const stack = [];
+  let start = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    if (text.startsWith(needle, index)) found.push(stack.filter((prelude) => prelude.startsWith("@")));
+    if (text[index] === "{") { stack.push(text.slice(start, index).trim()); start = index + 1; }
+    else if (text[index] === "}") { stack.pop(); start = index + 1; }
+    else if (text[index] === ";") start = index + 1;
+  }
+  return found;
+};
+
+test("home topics: a card each with its drawing, the count in the metadata face, lift and redraw only where motion is welcome", () => {
+  const home = readFileSync("src/components/DocsHome.astro", "utf8");
+  assert.match(home, /<Drawing name=\{`topic-\$\{section\.directory\}`\} \/>/);
+  assert.doesNotMatch(home, /icons\[section\.directory\]/, "no topic icons left");
+  // The count reads as words ("10 articles"); CSS sets it in capitals on the cards and shows the
+  // number alone in the phone's rows, where "articles" stays for screen readers.
+  assert.match(home, /<span class="home-topic-count">\{section\.count\}<span class="home-topic-count-unit"> articles<\/span><\/span>/);
+  assert.match(home, /All \{total\}<span class="home-all-unit"> articles<\/span> <span class="home-all-arrow" aria-hidden="true">→<\/span><\/a>/);
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  assert.match(css, /\.home-topic-count \{[^}]*font-family: var\(--bd-font-meta, var\(--sl-font-system-mono\)\);[^}]*text-transform: uppercase;/);
+  // Five cards to a row where the column has room (the design canvas's Home board at 1440).
+  assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 60rem)"]]);
+  // Rows on phones, two cards to a row from 600 px windows, five from 1024 px (the state boards).
+  assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr));"), [["@container docs-home (min-width: 33.5rem)"]]);
+  const motion = ["animation: bd-draw", ".home-topic-list a { transition", ".home-topic-list a:hover { transform", ".home-topic-list a:focus-visible { transform"];
+  for (const needle of motion) {
+    const places = contexts(css, needle);
+    assert.ok(places.length > 0, `${needle} is in home-nav.css`);
+    for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), `${needle} only without reduced motion`);
+  }
+  // The hover: a 2 px lift (--bd-dur-fast); the lines redraw in 450 ms (GSAP power2.out), 50 ms apart.
+  assert.match(css, /\.home-topic-list a:hover \{ transform: translateY\(-2px\); \}/);
+  assert.match(readFileSync("src/styles/drawings.css", "utf8"), /--bd-ease-draw: cubic-bezier\(0\.25, 0\.46, 0\.45, 0\.94\);/);
+  // The redraw covers hover and keyboard focus alike.
+  assert.match(css, /\.home-topic-list a:is\(:hover, :focus-visible\) \.bd-ill-line \{[^}]*stroke-dasharray: 1;[^}]*animation: bd-draw 450ms var\(--bd-ease-draw\) both;[^}]*animation-delay: calc\(var\(--i, 0\) \* 50ms\);/);
+});

@@ -30,7 +30,8 @@ const fieldId = `saved-wiki-link-${id}`;
     </fieldset>
     <p id={`${fieldId}-help`} class="saved-link-help">Paste a wiki address or an earlier preview path.</p>
     <div id={`${fieldId}-result`} class="saved-link-result" data-saved-link-result role="status" aria-live="polite" aria-atomic="true"></div>
-    <p class="saved-link-fallback"><a href={`${base}/browse/all/`}>Browse all article titles</a><noscript>. Link lookup needs JavaScript; the article directory works without it.</noscript></p>
+    {/* A page can add its own links after this one (the home page adds "Help improve this documentation"). */}
+    <p class="saved-link-fallback"><a href={`${base}/browse/all/`}>Browse all article titles</a><noscript>. Link lookup needs JavaScript; the article directory works without it.</noscript><slot name="links" /></p>
 </form>
 <script>
     import "../scripts/saved-wiki-link.mjs";

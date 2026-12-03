@@ -1,0 +1,26 @@
+/* Line drawings (src/drawings/, inlined by src/components/Drawing.astro, which loads this file).
+   The theme colours them: a near-black silhouette on the dark ground, white paper on the light one,
+   outlined in the accent green. The files' presentation attributes give the dark look when one is
+   used as <img>; inline, these rules win over them. */
+:root {
+  --bd-ill-fill: #0a0a0a;
+  --bd-ill-line: #25b135;
+  /* How a line draws: the design canvas's GSAP power2.out. */
+  --bd-ease-draw: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+:root[data-theme="light"] {
+  --bd-ill-fill: #fff;
+  /* The light theme's --sl-color-text-accent: the accent green is too pale on white. */
+  --bd-ill-line: #147628;
+}
+.bd-ill .bd-ill-shape { fill: var(--bd-ill-fill); stroke: var(--bd-ill-line); }
+.bd-ill :is(.bd-ill-line, .bd-net-ring, .bd-ill-dot[stroke]) { stroke: var(--bd-ill-line); }
+.bd-ill .bd-ill-dot { fill: var(--bd-ill-line); }
+
+/* A line draws itself: the parts that draw carry pathLength="1", so with stroke-dasharray: 1 one
+   dash covers each part exactly. Drawing is the one motion besides transform and opacity, and the
+   rules that use it sit under prefers-reduced-motion: no-preference. */
+@keyframes bd-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
