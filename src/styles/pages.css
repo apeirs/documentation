@@ -1,0 +1,237 @@
+/* Other pages (design and motion review, PR 10): the pages that are not articles, as the Claude Design
+   canvas's Other-Pages board and STATES.md §8 draw them. Pages people scan or filter are full width like
+   the home page: Browse all, the topic pages, the payment methods hub, Shared values and the 404 page.
+   Pages read top to bottom use the article's reading frame: the 720 px column and "On this page", with no
+   topic rail (Contribute). No page but an article has the rail (src/route-data.ts); the header and the
+   footer are the site frame's (src/styles/frame.css). Mono labels use PR 1's --bd-font-meta, focus,
+   hover bands and raised cards PR 1's tokens, each with a fallback until PR 1 lands. Sizes stay on the
+   seven-size scale (12, 14, 15, 17, 20, 24 and the title). */
+:root {
+  --bd-page-meta: var(--bd-font-meta, var(--sl-font-system-mono));
+  --bd-page-card: var(--bd-radius-field, var(--bd-radius-md));
+  --bd-page-hover: var(--bd-hover-band, var(--sl-color-gray-6));
+}
+
+/* Frames ------------------------------------------------------------------------------------------ */
+/* Full width (no sidebar, no contents list): the home page's container, 1248 px at 1440 with the frame's
+   96 px margins, 32 px gutters from 600 px and 16 px on phones. */
+:root:not([data-has-sidebar]):not([data-has-toc]) .main-pane { --sl-content-width: 78rem; }
+@media (min-width: 37.5rem) { :root:not([data-has-sidebar]):not([data-has-toc]) .main-pane { --sl-content-pad-x: 2rem; } }
+/* The title block and the page are one; no rule between them (as on articles and the home page), and
+   the page starts 24 px below the title block. Full-width pages give their text a wider measure. */
+:root:not([data-has-sidebar]) .main-pane .content-panel + .content-panel { border-top: 0; }
+.content-panel:has(> .sl-container > .page-head) { padding-bottom: 0; }
+/* A topic's page and the hub have no text of their own: no empty block before their list. */
+.main-pane .sl-markdown-content:empty { display: none; }
+.main-pane .sl-markdown-content:empty + * { margin-top: 0; }
+:root:not([data-has-sidebar]):not([data-has-toc]) .sl-markdown-content > :is(p, ul, ol) { max-width: 46rem; }
+/* Reading frame (no sidebar, a contents list): the article's 720 px column from the gutter below 1152 px,
+   and from 1152 px the article's own place in the frame (232 + 720 + 232, the rail's place left empty),
+   so the column and "On this page" line up with every article's. */
+:root:not([data-has-sidebar])[data-has-toc] .main-pane { --sl-content-width: var(--bd-measure-article, 45rem); }
+@media (min-width: 50rem) { :root:not([data-has-sidebar])[data-has-toc] .main-pane { --sl-content-pad-x: 2rem; } }
+@media (min-width: 72rem) {
+  :root:not([data-has-sidebar])[data-has-toc] { --sl-content-inline-start: calc(var(--bd-frame-edge) + var(--bd-frame-rail) + var(--bd-frame-between) - var(--sl-content-pad-x)); }
+  :root:not([data-has-sidebar])[data-has-toc] .main-frame { padding-inline-end: var(--bd-frame-edge); }
+  :root:not([data-has-sidebar])[data-has-toc] .main-pane { --sl-content-width: none; --sl-content-pad-x: 1.5rem; width: calc(100% - var(--bd-rail-width)); }
+}
+
+/* Title block (src/components/PageHead.astro): kicker, title, lede, and a topic's drawing beside them -- */
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bd-space-3); }
+.page-head > * { margin: 0; }
+.page-kicker { color: var(--sl-color-text-accent); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.08em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+.page-head h1 { color: var(--sl-color-white); font-size: var(--sl-text-h1); line-height: var(--bd-lh-h1); }
+.page-lede, .page-intro { max-width: 46rem; margin: 0; color: var(--sl-color-gray-2); font-size: var(--bd-fs-body); line-height: 1.5; }
+.page-drawing { display: none; }
+/* The drawing shows from 600 px (none on phones, as on the home page): 72 px, and 96 px, its own grid,
+   from 800 px, at the right beside the kicker, title and lede. */
+@media (min-width: 37.5rem) {
+  .page-head-drawn { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--bd-space-6); }
+  .page-head-drawn > :not(.page-drawing) { grid-column: 1; }
+  .page-drawing { display: block; grid-column: 2; grid-row: 1 / span 3; width: 4.5rem; height: auto; }
+}
+@media (min-width: 50rem) { .page-drawing { width: 6rem; } }
+/* 404: centred. */
+.page-head-centred { justify-items: center; text-align: center; }
+
+/* Controls shared by the lists: a field, chips and the status in the metadata face ------------------ */
+:is(.directory-tools, .topic-tools, .pm-tools) input {
+  flex: 1 1 16rem;
+  width: auto;
+  max-width: 34rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 var(--bd-space-3);
+  border: 1px solid var(--bd-control-line);
+  border-radius: var(--bd-page-card);
+  background: var(--bd-raised);
+  color: var(--sl-color-text);
+  font-size: var(--bd-fs-ui);
+}
+:is(.directory-tools, .topic-tools, .pm-tools) input::placeholder { color: var(--sl-color-gray-3); }
+:is(.directory-products, .directory-letters, .pm-tools) button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bd-space-1);
+  min-height: 2rem;
+  margin: 0;
+  padding: 0 calc(2.5 * var(--bd-space-1));
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--bd-radius-full);
+  background: transparent;
+  color: var(--sl-color-gray-1);
+  font-family: var(--bd-page-meta);
+  font-size: var(--bd-fs-xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+:is(.directory-products, .directory-letters, .pm-tools) button:hover { border-color: var(--bd-control-line); color: var(--sl-color-white); }
+:is(.directory-products, .directory-letters, .pm-tools) button[aria-pressed="true"] { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); color: var(--sl-color-white); }
+.directory-products [data-filter-count]:not(:empty)::before, .pm-tools .bd-count:not(:empty)::before { content: "· "; content: "· " / ""; }
+:is(.directory-products [data-filter-count], .pm-tools .bd-count) { color: var(--sl-color-gray-3); }
+:is(.directory-count, .pm-count) { width: auto; margin: 0; color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.04em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+
+/* Browse all (src/components/ArticleDirectory.astro) and a topic's page (TopicArticles.astro) -------- */
+.article-directory, .topic-articles { display: grid; gap: var(--bd-space-4); }
+.article-directory > *, .topic-articles > * { margin: 0; }
+.article-directory .directory-tools, .topic-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2) var(--bd-space-3); padding: 0; border: 0; }
+.directory-products { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); }
+.article-directory .directory-count, .topic-tools .directory-count { margin-inline-start: auto; }
+.topic-tools[hidden], .topic-empty[hidden] { display: none; }
+/* The letter index: one letter at a time narrows the list; pressing it again shows every letter. */
+.directory-letters { display: flex; flex-wrap: wrap; gap: var(--bd-space-1); }
+.directory-letters button { justify-content: center; min-width: 2rem; padding: 0; border-color: transparent; color: var(--sl-color-gray-3); }
+.directory-letters button:hover { border-color: transparent; background: var(--bd-page-hover); }
+.directory-empty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-3); }
+.directory-empty p { margin: 0; color: var(--sl-color-gray-2); }
+/* The topics in three columns from 900 px, two from 600 px, one on phones; a topic stays in one column. */
+.directory-topics { margin-top: var(--bd-space-2); column-gap: var(--bd-space-6); }
+.article-directory .directory-group { margin: 0 0 var(--bd-space-6); break-inside: avoid; }
+.article-directory .directory-group h2 { display: flex; align-items: baseline; gap: var(--bd-space-2); margin: 0 0 var(--bd-space-2); font-size: var(--bd-fs-body); font-weight: 600; line-height: var(--bd-lh-ui); }
+.article-directory .directory-group h2 a { color: var(--sl-color-white); text-decoration: none; }
+.article-directory .directory-group h2 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.article-directory .directory-group h2 .directory-group-count { color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); font-weight: 400; }
+.article-directory .directory-group h2 .directory-group-count span { font-size: inherit; }
+/* A topic's page: its articles in the same columns. */
+.topic-articles .article-rows { column-gap: var(--bd-space-6); }
+.topic-articles .article-rows li { break-inside: avoid; }
+.topic-all { color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); }
+:is(.topic-all, .topic-empty) a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+@media (min-width: 37.5rem) { .directory-topics, .topic-articles .article-rows { columns: 2; } }
+@media (min-width: 56.25rem) { .directory-topics, .topic-articles .article-rows { columns: 3; } }
+/* One list of articles (src/components/ArticleList.astro): parts with a mono label, rows with the
+   products each article names. */
+.article-part + .article-part { margin-top: var(--bd-space-4); }
+.article-part[hidden], .article-rows li[hidden] { display: none; }
+.article-part .article-part-label { margin: 0 0 var(--bd-space-1); color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); font-weight: 400; letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+.article-rows { margin: 0; padding: 0; list-style: none; }
+.article-rows li { display: flex; align-items: baseline; gap: var(--bd-space-2); margin: 0; }
+.article-rows a { min-width: 0; padding-block: calc(1.5 * var(--bd-space-1)); color: var(--sl-color-gray-1); font-size: var(--bd-fs-ui); line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.article-rows a:hover { color: var(--sl-color-white); text-decoration: underline; text-underline-offset: 0.2em; }
+.article-rows .product-labels { display: inline-flex; flex: none; gap: var(--bd-space-1); margin-inline-start: auto; }
+
+/* Payment methods hub (src/components/PaymentMethodsHub.astro, its markup unchanged for PR 6's Flip):
+   "Start here" cards, the filter with the Bisq 1 chip and the count, the letters, then the tiles: four in a
+   row from 900 px, two from 600 px, one on phones. The tiles do not move on hover: Flip moves them. */
+.pm-hub > section + section { margin-top: var(--bd-space-6); }
+.pm-hub h2 { margin: 0 0 var(--bd-space-3); font-size: var(--bd-fs-h3); font-weight: 600; line-height: var(--bd-lh-h3); }
+.pm-start { grid-template-columns: minmax(0, 1fr); gap: var(--bd-space-3); margin: 0; }
+.pm-start a { gap: var(--bd-space-1); padding: var(--bd-space-4) calc(4.5 * var(--bd-space-1)); border-color: var(--sl-color-hairline-light); border-radius: var(--bd-page-card); background: var(--bd-raised); }
+.pm-start a:hover { border-color: var(--bd-control-line); }
+.pm-start small { color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-weight: 400; }
+.pm-start span { color: var(--sl-color-gray-2); }
+.pm-tools { gap: var(--bd-space-2) var(--bd-space-3); }
+.pm-tools label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pm-letters { gap: var(--bd-space-1); margin: var(--bd-space-3) 0; }
+.pm-hub .pm-letters a { min-width: 2rem; min-height: 2rem; color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); font-weight: 400; }
+.pm-hub .pm-letters a:hover { background: var(--bd-page-hover); color: var(--sl-color-white); }
+.pm-tiles { grid-template-columns: minmax(0, 1fr); }
+.pm-tiles li { padding: var(--bd-space-3) calc(3.5 * var(--bd-space-1)); border-color: var(--sl-color-hairline-light); border-radius: var(--bd-page-card); background: var(--bd-raised); }
+@media (min-width: 37.5rem) { .pm-start, .pm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 56.25rem) { .pm-start, .pm-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .pm-start a { transition: transform var(--bd-dur-fast) var(--bd-ease-standard), border-color var(--bd-dur-fast) var(--bd-ease-standard); }
+  .pm-start a:hover { transform: translateY(-2px); }
+}
+
+/* Shared values (src/components/SharedValues.astro): a wide table from 800 px, names and values in the
+   metadata face; below 800 px each entry is a labelled card. ------------------------------------- */
+.shared-values { margin-top: var(--bd-space-5); }
+.shared-values-head { display: none; }
+.shared-values-list { display: grid; gap: var(--bd-space-3); margin: 0; padding: 0; list-style: none; }
+.shared-value { display: grid; gap: var(--bd-space-3); margin: 0; padding: var(--bd-space-4); border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-page-card); background: var(--bd-raised); scroll-margin-top: calc(var(--sl-nav-height) + var(--bd-space-4)); }
+.shared-value > div { display: grid; align-content: start; gap: var(--bd-space-1); min-width: 0; }
+.shared-value p { margin: 0; color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); overflow-wrap: anywhere; }
+.shared-value .shared-value-label { color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+.shared-value-written { display: flex; align-items: center; gap: var(--bd-space-1); min-width: 0; }
+.shared-value-written code { padding: 0; background: none; color: var(--sl-color-white); font-family: var(--bd-page-meta); font-size: var(--bd-fs-sm); overflow-wrap: anywhere; }
+.shared-value-written .docs-icon-button { flex: none; width: 2.25rem; height: 2.25rem; border-color: transparent; background: transparent; color: var(--sl-color-gray-3); }
+.shared-value-written .docs-icon-button:hover { background: var(--bd-page-hover); color: var(--sl-color-white); }
+.shared-value .shared-value-shows { color: var(--sl-color-white); font-family: var(--bd-page-meta); }
+.shared-value-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2); }
+.shared-value-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); margin-top: var(--bd-space-1); }
+.shared-value-actions .docs-button { min-height: 2.25rem; padding-inline: var(--bd-space-3); font-size: var(--bd-fs-sm); }
+.shared-value a:not(.docs-button) { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+@media (min-width: 50rem) {
+  .shared-values-head, .shared-value { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr); column-gap: var(--bd-space-5); }
+  .shared-values-head { display: grid; padding-block: var(--bd-space-2); border-block: 1px solid var(--sl-color-hairline); color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+  .shared-values-list { gap: 0; }
+  .shared-value { padding: var(--bd-space-4) 0; border: 0; border-bottom: 1px solid var(--sl-color-hairline-light); border-radius: 0; background: none; }
+  .shared-value .shared-value-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .shared-value-written { margin-top: calc(-1 * var(--bd-space-2)); }
+}
+
+/* Page not found (src/pages/404.astro): centred; the old-link box, then search and Try, then the urgent
+   tasks. ------------------------------------------------------------------------------------------ */
+.not-found { display: grid; justify-items: center; gap: var(--bd-space-6); max-width: 35rem; margin-inline: auto; text-align: center; }
+.not-found > *, .not-found p, .not-found h2 { margin: 0; }
+.not-found-intro { display: grid; justify-items: center; gap: var(--bd-space-3); }
+.not-found-intro > p:first-child { color: var(--sl-color-gray-2); font-size: var(--bd-fs-body); line-height: 1.5; }
+.not-found-address { max-width: 100%; padding: var(--bd-space-1) var(--bd-space-3); border-radius: var(--bd-radius-sm); background: var(--sl-color-bg-inline-code); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); overflow-wrap: anywhere; }
+.not-found-address[hidden] { display: none; }
+.not-found-address code { padding: 0; background: none; color: inherit; font: inherit; }
+.not-found-saved, .not-found-search { display: grid; justify-items: center; gap: var(--bd-space-3); width: min(100%, 26.25rem); }
+/* The Try row may be wider than the field above it, as on the board. */
+.not-found-search { width: 100%; }
+.not-found h2 { color: var(--sl-color-white); font-size: var(--bd-fs-body); font-weight: 500; line-height: var(--bd-lh-ui); }
+.not-found .not-found-saved .saved-wiki-link { width: 100%; margin: 0; text-align: start; }
+.not-found .not-found-saved .saved-wiki-link label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.not-found .not-found-saved :is(.saved-link-help, .saved-link-fallback) { text-align: center; }
+:is(.not-found, .sl-container > .saved-wiki-link) .saved-link-fallback a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+.not-found-field { display: flex; align-items: center; gap: calc(2.5 * var(--bd-space-1)); width: min(100%, 26.25rem); min-height: 2.75rem; padding: 0 var(--bd-space-3); border: 1px solid var(--bd-control-line); border-radius: var(--bd-page-card); background: var(--bd-raised); color: var(--sl-color-gray-2); font-size: var(--bd-fs-ui); text-align: start; cursor: text; }
+.not-found-field:hover { color: var(--sl-color-white); }
+.not-found-field > svg { flex: none; color: var(--sl-color-text-accent); }
+/* The Try suggestions are the home page's chips (.home-try, src/styles/custom.css), as the home boards
+   draw them, centred and wrapping here at every width. */
+.not-found .not-found-try { flex-wrap: wrap; justify-content: center; margin: 0; padding-block: 0; overflow: visible; }
+:is(.not-found-field, .not-found-try)[hidden] { display: none; }
+.not-found-urgent { display: grid; gap: var(--bd-space-3); width: 100%; text-align: start; }
+.not-found .not-found-urgent h2 { color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); font-weight: 400; letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+.not-found-urgent .home-rows { margin: 0; border-top: 1px solid var(--sl-color-hairline-light); }
+
+/* Contribute and the other reading-frame pages: numbered sections (the board's 01, 02 in green) and
+   "On this page" as on the Article board: a mono label, the entries on a hairline, the current one
+   bright with the green mark. ---------------------------------------------------------------------- */
+:root:not([data-has-sidebar])[data-has-toc] .sl-markdown-content > :is(p, ul, ol, dl, blockquote) { max-width: var(--bd-measure-article, 45rem); }
+:root:not([data-has-sidebar])[data-has-toc] .sl-markdown-content { counter-reset: bd-page-section; }
+:root:not([data-has-sidebar])[data-has-toc] :is(.sl-markdown-content > h2, .sl-markdown-content > .level-h2 > h2) { counter-increment: bd-page-section; }
+:root:not([data-has-sidebar])[data-has-toc] :is(.sl-markdown-content > h2, .sl-markdown-content > .level-h2 > h2)::before {
+  content: counter(bd-page-section, decimal-leading-zero) "";
+  content: counter(bd-page-section, decimal-leading-zero) / "";
+  margin-inline-end: var(--bd-space-3);
+  color: var(--sl-color-text-accent);
+  font-family: var(--bd-page-meta);
+  font-size: var(--bd-fs-xs);
+  font-weight: 400;
+  vertical-align: 0.2em;
+}
+@media (min-width: 72rem) {
+  :root:not([data-has-sidebar])[data-has-toc] .right-sidebar-panel { padding-top: var(--bd-space-7); }
+  :root:not([data-has-sidebar])[data-has-toc] starlight-toc h2 { margin: 0 0 calc(2.5 * var(--bd-space-1)); color: var(--sl-color-gray-3); font-family: var(--bd-page-meta); font-size: var(--bd-fs-xs); font-weight: 400; letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+  :root:not([data-has-sidebar])[data-has-toc] starlight-toc nav > ul { padding-inline-start: var(--bd-space-4); border-inline-start: 1px solid var(--sl-color-hairline-light); }
+  :root:not([data-has-sidebar])[data-has-toc] starlight-toc a { position: relative; padding: calc(1.75 * var(--bd-space-1)) 0; color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); line-height: 1.4; }
+  :root:not([data-has-sidebar])[data-has-toc] starlight-toc a:hover, :root:not([data-has-sidebar])[data-has-toc] starlight-toc a[aria-current="true"] { color: var(--sl-color-white); }
+  :root:not([data-has-sidebar])[data-has-toc] starlight-toc a[aria-current="true"]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--bd-space-4) - 1px); width: 2px; border-radius: var(--bd-radius-full); background: var(--sl-color-accent); }
+}

@@ -1,0 +1,53 @@
+/* Line drawings (src/drawings/, inlined by src/components/Drawing.astro, which loads this file).
+   The theme colours them: a near-black silhouette on the dark ground, white paper on the light one,
+   outlined in the accent green. The files' presentation attributes give the dark look when one is
+   used as <img>; inline, these rules win over them. */
+:root {
+  --bd-ill-fill: #0a0a0a;
+  --bd-ill-line: #25b135;
+  /* How a line draws: the design canvas's GSAP power2.out. */
+  --bd-ease-draw: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+:root[data-theme="light"] {
+  --bd-ill-fill: #fff;
+  /* The light theme's --sl-color-text-accent: the accent green is too pale on white. */
+  --bd-ill-line: #147628;
+}
+.bd-ill .bd-ill-shape { fill: var(--bd-ill-fill); stroke: var(--bd-ill-line); }
+.bd-ill :is(.bd-ill-line, .bd-net-ring, .bd-ill-dot[stroke]) { stroke: var(--bd-ill-line); }
+.bd-ill .bd-ill-dot { fill: var(--bd-ill-line); }
+
+/* A line draws itself: the parts that draw carry pathLength="1", so with stroke-dasharray: 1 one
+   dash covers each part exactly. Drawing is the one motion besides transform and opacity, and the
+   rules that use it sit under prefers-reduced-motion: no-preference. */
+@keyframes bd-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* A meridian draws from its middle outward (the canvas's drawSVG "50% 50%"): a dash that starts at
+   half the path's length and grows both ways until it covers the whole line. */
+@keyframes bd-draw-out {
+  from { stroke-dasharray: 0 1; stroke-dashoffset: -0.5; }
+  to { stroke-dasharray: 1 0; stroke-dashoffset: 0; }
+}
+@keyframes bd-pop {
+  from { opacity: 0; transform: scale(var(--bd-pop-from, 0.4)); }
+}
+
+/* The hero network draws once where it is shown (the home page), on the canvas's intro timeline: the
+   sphere's outline in 900 ms (GSAP power2.inOut); the meridians from their middle from 300 ms, 50 ms
+   apart (600 ms each); the links between peers from 500 ms, 20 ms apart (360 ms); the peers pop from
+   0.4 scale from 560 ms, 15 ms apart (280 ms), your node last among them at 800 ms; the ring around
+   it from 0.6 scale at 1 s (400 ms). File order sets each stagger (--i). Done by 1.4 s; nothing
+   loops, and the text around it never waits for it. Reduced motion shows the drawing complete. */
+:root { --bd-ease-sweep: cubic-bezier(0.455, 0.03, 0.515, 0.955); }
+@media (prefers-reduced-motion: no-preference) {
+  .bd-net :is(.bd-net-sphere, .bd-net-link) { stroke-dasharray: 1; }
+  .bd-net .bd-net-sphere { animation: bd-draw 900ms var(--bd-ease-sweep) both; }
+  .bd-net .bd-net-meridian { animation: bd-draw-out 600ms var(--bd-ease-draw) both; animation-delay: calc(300ms + var(--i, 0) * 50ms); }
+  .bd-net .bd-net-link { animation: bd-draw 360ms var(--bd-ease-draw) both; animation-delay: calc(500ms + var(--i, 0) * 20ms); }
+  .bd-net :is(.bd-net-node, .bd-net-ring, .bd-net-you) { transform-box: fill-box; transform-origin: center; }
+  .bd-net .bd-net-node { animation: bd-pop 280ms var(--bd-ease-draw) both; animation-delay: calc(560ms + var(--i, 0) * 15ms); }
+  .bd-net .bd-net-you { animation: bd-pop 280ms var(--bd-ease-draw) 800ms both; }
+  .bd-net .bd-net-ring { --bd-pop-from: 0.6; animation: bd-pop 400ms var(--bd-ease-draw) 1s both; }
+}

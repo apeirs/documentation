@@ -1,28 +1,32 @@
 ---
 import { collectGuides, loadIntegration, newArticles, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
+import ArticleList from "./ArticleList.astro";
+import { lettersOf, topicParts } from "../lib/article-lists.mjs";
 // Recovered articles and articles written after the recovery both carry a title and headings.
 const sources = new Map([...loadIntegration(), ...newArticles].map((article) => [article.slug, article]));
 const articles = collectGuides().map((article) => ({ ...article, products: sources.has(article.slug) ? productEvidence(sources.get(article.slug)) : [] }));
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const productFilters = [["all", "Any product"], ["Bisq 2", "Names Bisq 2"], ["Bisq 1", "Names Bisq 1"], ["none", "Not stated"]];
+const productFilters = [["all", "Any product"], ["Bisq 1", "Names Bisq 1"], ["Bisq 2", "Names Bisq 2"], ["none", "Not stated"]];
 ---
+{/* Browse all, as the design canvas's Other-Pages board draws it: the filter and the two product
+    chips, the letter index, then the topics in three columns (two from 600 px, one on phones), each
+    topic in its parts (./ArticleList.astro). The tools need scripts (src/scripts/article-filter.ts);
+    without them the page is the whole list. Styles: src/styles/pages.css. */}
 <div class="article-directory" data-article-directory>
-  <p>Every restored article, by topic. Filter by title, topic or the product an article names.</p>
+  <p class="page-intro">Every article, by topic. Filter by title, first letter or the product an article names.</p>
   <div class="directory-tools" hidden>
-    <label for="docs-title-filter">Filter by title</label>
-    <input id="docs-title-filter" name="q" type="search" placeholder="Filter article titles…" autocomplete="off" />
-    <div class="directory-chiprow" role="group" aria-label="Topic"><span>Topic</span>{[{ directory: "all", label: "All topics" }, ...sections].map((section) => <button type="button" data-topic-filter={section.directory} aria-pressed={section.directory === "all" ? "true" : "false"}>{section.label} <span data-filter-count></span></button>)}</div>
-    <div class="directory-chiprow" role="group" aria-label="Product named in the article"><span>Product</span>{productFilters.map(([id, label]) => <button type="button" data-product-filter={id} aria-pressed={id === "all" ? "true" : "false"}>{label} <span data-filter-count></span></button>)}</div>
+    <label class="sr-only" for="docs-title-filter">Filter by title</label>
+    <input id="docs-title-filter" name="q" type="search" placeholder="Filter titles" autocomplete="off" />
+    <div class="directory-products" role="group" aria-label="Product named in the article">{productFilters.filter(([id]) => id.startsWith("Bisq ")).map(([id, label]) => <button type="button" data-product-filter={id} aria-pressed="false">{label} <span data-filter-count></span></button>)}</div>
+    <p class="directory-count" role="status" aria-live="polite" data-directory-count></p>
   </div>
-  <p class="directory-count" role="status" aria-live="polite" data-directory-count>All articles</p>
+  <div class="directory-letters" role="group" aria-label="First letter of the title" hidden>{lettersOf(articles.map((article) => article.title)).map((letter) => <button type="button" data-letter-filter={letter} aria-pressed="false">{letter}</button>)}</div>
   <div class="directory-empty" hidden><p>No article titles match these filters.</p><button type="button" class="docs-button" data-directory-reset>Clear filters</button><button type="button" class="docs-button" data-docs-search="">Search inside articles</button></div>
-  {sections.map((section) => <section class="directory-group" data-directory-group aria-labelledby={`directory-${section.directory}`}>
-    <h2 id={`directory-${section.directory}`}>{section.label} <span data-group-count>{section.count}</span></h2>
-    {(section.subgroups || [{ label: "", articles: section.articles }]).map((subgroup) => <div data-directory-subgroup>
-      {subgroup.label && <h3>{subgroup.label}</h3>}
-      <ul class="directory-list">{articles.filter((article) => article.directory === section.directory && (!subgroup.label || article.subgroup === subgroup.label)).map((article) => <li data-directory-item data-title={article.title} data-topic={article.directory} data-products={JSON.stringify(article.products.map((product) => product.label))}><a href={`${base}${article.route}`}>{article.title}</a><span class="product-labels">{article.products.map((product) => <span class="docs-chip product" title={product.basis}>{product.label}</span>)}</span></li>)}</ul>
-    </div>)}
-  </section>)}
+  <div class="directory-topics">{sections.map((section) => <section class="directory-group" data-directory-group aria-labelledby={`directory-${section.directory}`}>
+    <h2 id={`directory-${section.directory}`}><a href={`${base}/browse/${section.directory}/`}>{section.label}</a> <span class="directory-group-count"><span class="sr-only">, </span><span data-group-count>{section.count}</span><span class="sr-only"> articles</span></span></h2>
+    <ArticleList parts={topicParts(section, articles)} />
+  </section>)}</div>
 </div>
 <script src="../scripts/docs-discovery.ts"></script>
+<script src="../scripts/article-filter.ts"></script>

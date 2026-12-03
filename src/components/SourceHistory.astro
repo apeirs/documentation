@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import PaymentMethodsHub from "./PaymentMethodsHub.astro";
+import TopicArticles from "./TopicArticles.astro";
 import ArticleScripts from "./ArticleScripts.astro";
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import { collectGuides, sections, loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
@@ -11,6 +12,7 @@ import notes from "../data/source-code-checks.json";
 import navigation from "../data/navigation.json";
 import { articlePageContent } from "../../scripts/lib/article-page.mjs";
 import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
+import { OVERVIEW_ID, routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
 const route = id ? `/${id}/` : "/";
@@ -32,6 +34,7 @@ const products = article ? productEvidence(article) : newArticle ? productEviden
 // (scripts/lib/article-page.mjs); scripts/check-rendered-articles.mjs checks the built pages against it.
 const content = articlePageContent(await Astro.slots.render("default"));
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const numbering = routeSectionNumbering(Astro.locals.starlightRoute);
 const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
 // Every article from the wiki ends with where it comes from, linking to its file's history.
 const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${article.slug}.md` : undefined;
@@ -41,21 +44,26 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
   <ul>{languages.pages.filter((page) => page.slug !== article!.slug).map((page) => <li><a href={`${base}/wiki/${page.slug}/`} lang={page.lang} hreflang={page.lang}>{page.label}</a></li>)}</ul>
 </nav>}
 {/* Notes the site added during the migration share one neutral style, so they never look like
-    the wiki's own warning and note boxes; the icon alone carries the colour. */}
+    the wiki's own warning and note boxes; the glyph alone carries the colour. Before you start is
+    the raised box: a caution glyph and title, the sentences, then where they come from. A migration
+    check is the quieter box: a mono label with the date, the check's text, then what it is; its title
+    is in About this page. */}
 {callout && <aside class="before-you-start site-note warn" aria-labelledby="docs-before-you-start" data-pagefind-ignore>
-  <p class="site-note-tag"><Icon name="triangleAlert" size={16} /><span>Migration check · {date(callout.note.checked_at)} · not reviewed by a maintainer</span></p>
-  <h2 id="docs-before-you-start">Before you start</h2>
+  <h2 id="docs-before-you-start"><Icon name="triangleAlert" size={18} />Before you start</h2>
   <ul>{callout.sentences.map((sentence) => <li>{sentence}</li>)}</ul>
   <p class="site-note-source">From the check “{callout.note.title}”, an automated comparison with the source code. Not part of the original wiki text.</p>
 </aside>}
 {prominent.length > 0 && <aside class="prominent-checks" aria-label="Important migration checks" data-pagefind-ignore>
-  {prominent.map((note) => <section class="site-note">
-    <p class="site-note-tag"><Icon name="info" size={16} /><span>Migration check · {date(note.checked_at)} · not reviewed by a maintainer</span></p>
-    <p class="prominent-check-title"><strong>{note.title}</strong></p>
+  {prominent.map((note) => <section class="site-note migration-check">
+    <p class="site-note-tag">Migration check · {date(note.checked_at)}</p>
     <p>{note.body}</p>
-    <p class="site-note-source">An automated comparison with the source code, not part of the original wiki text. Sources: About this page.</p>
+    <p class="site-note-source">Automated comparison with the source code · not reviewed by a maintainer</p>
   </section>)}
 </aside>}
+{/* An article that opens with text before its first section shows that text as section 01,
+    Overview, as the contents list names it (scripts/lib/section-numbers.mjs). The heading is the
+    site's, not the article's: the file is unchanged and search does not index it. */}
+{numbering.overview && <h2 id={OVERVIEW_ID} class="article-overview" data-pagefind-ignore>Overview</h2>}
 {article && <>
   {topic && <span hidden data-pagefind-ignore data-pagefind-filter={`topic:${topic}`}></span>}
   {(products.length ? products : [{ label: "Product not stated" }]).map((product) => <span hidden data-pagefind-ignore data-pagefind-filter={`product:${product.label}`}></span>)}
@@ -68,5 +76,7 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
   <p class="article-origin" data-pagefind-ignore><a href={`${REPOSITORY}/commits/main/${newArticle.file}`}>Written for this site, added {date(`${newArticle.added}T00:00:00Z`)}</a></p>
 </>}
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
+{/* Every other topic's page lists the whole topic (./TopicArticles.astro). */}
+{id.startsWith("browse/") && !["browse/all", "browse/payments", "browse/payment-methods"].includes(id) && <TopicArticles />}
 {article && <p class="article-origin" data-pagefind-ignore><a href={history}>Originally published on the Bisq wiki</a></p>}
 {(article || newArticle) && <ArticleScripts />}

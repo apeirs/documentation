@@ -23,6 +23,12 @@ test("icons keep one line weight and round ends, so dots show", () => {
   assert.match(icon(lucide.link, { size: 16, label: 'Copy "link"' }), /role="img" aria-label="Copy &quot;link&quot;"/);
 });
 
+test("an icon drawn by CSS measures each path as 1", () => {
+  assert.equal(icon(lucide.check, { size: 18, draw: true }).match(/<path [^>]*>/g).join(), '<path pathLength="1" d="M20 6 9 17l-5-5"/>');
+  assert.equal(icon(lucide.link, { draw: true }).match(/pathLength="1"/g).length, 2);
+  assert.doesNotMatch(icon(lucide.check, { size: 18 }), /pathLength/);
+});
+
 test("the CSS icon masks are the generated ones", () => {
   for (const [name, [exportName, size]] of Object.entries(CSS_ICONS)) {
     assert.ok(lucide[exportName], `${exportName} is in src/icons/lucide.mjs`);
@@ -35,7 +41,8 @@ test("the CSS icon masks are the generated ones", () => {
 });
 
 test("every icon comes from the icon set", () => {
-  // Components, page scripts and pages draw icons with Icon.astro or icon(); no hand-drawn SVG.
+  // Components, page scripts and pages draw icons with Icon.astro or icon(), and the line drawings
+  // with Drawing.astro from src/drawings/ (scripts/drawings.test.mjs); no hand-drawn SVG.
   // custom.css draws masks only from the --bd-icon-* properties.
   for (const file of [...files("src/components"), ...files("src/scripts"), ...files("src/pages")]) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /<svg[\s>]/, `${file} draws its own SVG`);

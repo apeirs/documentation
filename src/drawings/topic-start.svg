@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" class="bd-ill bd-ill-start" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Topic drawing: Get started. Sketch in bisq.network's line style, 96 px grid; a stand-in until Pedro's set. -->
+  <rect class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" x="12" y="16" width="58" height="40" rx="3"/>
+  <path class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" d="M33 56 L31 66 H51 L49 56"/>
+  <path style="--i:0" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M24 66 H58"/>
+  <path style="--i:1" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M41 25 V44"/>
+  <path style="--i:2" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M33 36 L41 44 L49 36"/>
+  <circle class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="68" cy="62" r="15"/>
+  <path style="--i:3" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M61 62 L66 67 L75 57"/>
+</svg>

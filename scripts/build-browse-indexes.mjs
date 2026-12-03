@@ -8,29 +8,26 @@ const link = (item) => `- [${escape(item.title)}](../..${item.route})`;
 // Topic and product lists have no sections, so they have no contents list: without one Starlight
 // leaves out the right rail, which would otherwise stand empty beside the list.
 const noContents = "tableOfContents: false\n";
-/** Render approved article links, retaining subgroup headings where configured. */
-const topicList = (section) => section.subgroups
-  ? section.subgroups.map((subgroup) => `## ${subgroup.label}\n\n${subgroup.articles.map(link).join("\n")}`).join("\n\n")
-  : section.articles.map(link).join("\n");
 await mkdir("src/content/docs/browse", { recursive: true });
-// Payment methods lists its articles in a hub instead (src/components/PaymentMethodsHub.astro,
-// shown by src/components/SourceHistory.astro on this page and its old address).
-const hubIntro = (section) => `${section.count} articles: what applies to every method first, then each method from A to Z.\n`;
+// A topic's page is its title alone here: the site shows the topic's intro and count above its list
+// (src/components/PageHead.astro) and lists every article with its parts and a filter
+// (src/components/TopicArticles.astro); Payment methods lists its articles in a hub instead
+// (src/components/PaymentMethodsHub.astro). Both are shown by src/components/SourceHistory.astro on
+// the topic's page and on its earlier address.
 for (const section of sections) {
-  const body = section.directory === "payments" ? hubIntro(section) : `${section.intro}. **${section.count} articles.**\n\n${topicList(section)}\n\n[Browse all articles](../all/)\n`;
-  await writeFile(`src/content/docs/browse/${section.directory}.md`, frontmatter(section.label, section.intro, noContents) + body);
+  await writeFile(`src/content/docs/browse/${section.directory}.md`, frontmatter(section.label, section.intro, noContents));
 }
 const groups = sections.map((section) => `- [${section.label}](${section.directory}/) (${section.count}): ${section.intro}`);
 await writeFile("src/content/docs/browse/index.md", frontmatter("Browse the documentation", "Browse the original Bisq Wiki articles by topic or title.") + `Find articles by topic or name, or use the [complete title index](all/).\n\n## Browse by subject\n\n${groups.join("\n")}\n\n## Saved wiki links\n\nExported wiki paths such as \`/Finding_your_mediator\` and \`/Last_resort_restore\` open the corresponding original articles.\n\n## Contribute\n\nSee [Help improve this documentation](../review/) to report a correction or propose a new article.\n`);
 await rm("src/content/docs/browse/all.md", { force: true });
 await writeFile("src/content/docs/browse/all.mdx", frontmatter("All articles", "Browse Bisq documentation by title, topic or product.", "tableOfContents: false\n") + `import ArticleDirectory from "../../../components/ArticleDirectory.astro";\n\n<ArticleDirectory />\n\n<span id="former-wiki-titles"></span><span id="guides-and-reference"></span>\n`);
 
-// Keep the previous browse addresses useful without making them primary groups. The earlier
-// payment methods address shows the same hub under the same title, so its lede does not send the
-// reader to a page that looks like this one.
+// Keep the previous browse addresses useful without making them primary groups: each shows its topic
+// under the same title. The earlier payment methods address shows the same hub with no line of its
+// own, so it does not send the reader to a page that looks like this one.
 for (const [oldDirectory, directory] of [["payment-methods", "payments"], ["contributing", "contribute"]]) {
   const section = sections.find((item) => item.directory === directory);
-  const body = directory === "payments" ? hubIntro(section) : `This topic is now listed under [${section.label}](../${directory}/).\n\n${topicList(section)}\n\n[Browse all articles](../all/)\n`;
+  const body = directory === "payments" ? "" : `This topic is now listed under [${section.label}](../${directory}/).\n`;
   await writeFile(`src/content/docs/browse/${oldDirectory}.md`, frontmatter(section.label, section.intro, noContents) + body);
 }
 const taxonomy = JSON.parse(await readFile("src/data/product-groups.json", "utf8")).items;

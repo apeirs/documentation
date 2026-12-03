@@ -1,0 +1,23 @@
+---
+// One topic's articles in its parts (src/lib/article-lists.mjs), each article a row with the products
+// it names: in Browse all (./ArticleDirectory.astro) and on a topic's page (./TopicArticles.astro).
+// The rows carry what src/scripts/article-filter.ts filters by. Styles: src/styles/pages.css.
+import { letterOf } from "../lib/article-lists.mjs";
+
+interface Article { title: string; route: string; products: { label: string; basis: string }[] }
+interface Props {
+  parts: { label: string; articles: Article[] }[];
+  /** The heading level of a part's label: 3 under a topic's heading, 2 on the topic's own page. */
+  level?: 2 | 3;
+}
+const { parts, level = 3 } = Astro.props;
+const Label = `h${level}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+{parts.map((part) => <div class="article-part" data-article-part>
+  {part.label && <Label class="article-part-label">{part.label}</Label>}
+  <ul class="article-rows">{part.articles.map((article) => <li data-article-row data-title={article.title} data-letter={letterOf(article.title)} data-products={JSON.stringify(article.products.map((product) => product.label))}>
+    <a href={`${base}${article.route}`}>{article.title}</a>
+    {article.products.length > 0 && <span class="product-labels">{article.products.map((product) => <span class="docs-chip product" title={product.basis}>{product.label}</span>)}</span>}
+  </li>)}</ul>
+</div>)}

@@ -1,4 +1,6 @@
 import { RECENT_KEY, recentPages } from "../lib/recently-read.mjs";
+// Loaded with this file, so a click on a search field finds it ready: the field turns into the dialog.
+import "./search-morph";
 // What the site adds to Starlight's search once the search interface exists: a label for the input;
 // before typing, the home page's suggestions and the articles this browser read last; a message when
 // nothing matches; a notice when no result contains a query word; announced result counts; and a
@@ -211,8 +213,19 @@ export function enhanceSearchResults(search: HTMLElement) {
   const isOwn = (node: Node) => !!(node instanceof Element ? node : node.parentElement)?.closest(".docs-search-copy, [data-docs-search-notice], .docs-search-status, .docs-search-start");
   const ownRecord = (record: MutationRecord) => isOwn(record.target)
     || (record.type === "childList" && [...record.addedNodes, ...record.removedNodes].every(isOwn));
+  // Results arrive one after another (search.css) when they come into an empty list: the first search,
+  // one after no results, each "Load more results". Pagefind builds the whole list anew for every
+  // search, so results that replace results still on screen (no frame painted in between) are marked
+  // to swap at once, as before; arriving again would blink the list at each pause in typing. This runs
+  // before the new results are first styled, so their transition never starts.
+  let replacing = false;
+  const resultsIn = (nodes: NodeList) => [...nodes].flatMap((node) => node instanceof Element ? [...(node.matches(".pagefind-ui__result") ? [node] : []), ...node.querySelectorAll(".pagefind-ui__result")] : []);
   let pending = 0;
   const watcher = new MutationObserver((records) => {
+    for (const record of records) {
+      if (!replacing && resultsIn(record.removedNodes).length) { replacing = true; requestAnimationFrame(() => { replacing = false; }); }
+      if (replacing) for (const result of resultsIn(record.addedNodes)) result.toggleAttribute("data-docs-swap", true);
+    }
     if (records.every(ownRecord)) return;
     clearTimeout(pending);
     pending = window.setTimeout(() => { refresh(); watcher.takeRecords(); }, 120);
