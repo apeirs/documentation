@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/styles/search.css", "utf8");
 const results = readFileSync("src/scripts/search-results.ts", "utf8");
+const morph = readFileSync("src/scripts/search-morph.ts", "utf8");
 const onOpen = readFileSync("src/scripts/pagefind-ui-on-open.ts", "utf8");
 const pagefind = readFileSync("node_modules/@pagefind/default-ui/npm_dist/mjs/ui-core.mjs", "utf8");
 
@@ -30,14 +31,16 @@ function block(head, text = css) {
 }
 const noPreference = "@media (prefers-reduced-motion: no-preference)";
 
-test("the dialog opens in --bd-dur-base with the enter curve and closes in --bd-dur-fast with the exit curve", () => {
+test("without a field to come from, the dialog opens in --bd-dur-base with the standard curve and closes in --bd-dur-fast with the exit curve", () => {
   const closed = rule("site-search dialog");
   assert.match(closed, /--docs-search-dur: var\(--bd-dur-fast\);/);
   assert.match(closed, /--docs-search-ease: var\(--bd-ease-exit\);/);
   assert.match(closed, /--docs-search-from: translateY\(calc\(-1\.5 \* var\(--bd-space-1\)\)\) scale\(0\.985\);/, "6 px nearer the field and 1.5 % smaller");
   const open = rule("site-search dialog[open]");
   assert.match(open, /--docs-search-dur: var\(--bd-dur-base\);/);
-  assert.match(open, /--docs-search-ease: var\(--bd-ease-enter\);/);
+  // The standard curve starts gently; the enter curve put the dialog and the backdrop at half opacity
+  // in the first frame.
+  assert.match(open, /--docs-search-ease: var\(--bd-ease-standard\);/);
   const both = rule("site-search dialog, site-search dialog::backdrop");
   assert.match(both, /transition: opacity var\(--docs-search-dur\) var\(--docs-search-ease\), transform var\(--docs-search-dur\) var\(--docs-search-ease\) !important;/);
   const fadeOut = rule("site-search dialog, site-search dialog::backdrop", "@supports (overlay: auto)");
@@ -74,8 +77,30 @@ test("results that replace results on screen swap at once", () => {
   assert.match(results, /requestAnimationFrame\(\(\) => \{ replacing = false; \}\)/, "until the next frame paints");
 });
 
+test("a click on a search field turns the field into the dialog", () => {
+  // search-morph.ts loads with search-results.ts, which pagefind-ui-on-open.ts loads on intent.
+  assert.match(results, /^import "\.\/search-morph";$/m);
+  assert.match(morph, /if \(!event\.isTrusted/, "the header button clicked from script doesn't replace the field the reader clicked");
+  assert.match(morph, /dialog\.showModal = function/, "only this dialog's showModal is wrapped");
+  assert.doesNotMatch(morph, /prototype\.showModal =/, "the prototype stays as it is");
+  assert.match(morph, /matchMedia\("\(prefers-reduced-motion: reduce\)"\)/, "reduced motion keeps the fade");
+  assert.match(morph, /\.animate\(/, "Web Animations, no GSAP");
+  assert.doesNotMatch(morph, /scale\(/, "the dialog moves and its clip opens; nothing scales, so no text stretches");
+  assert.match(morph, /clipPath: start \}, \{ transform: "translate\(0px, 0px\)", clipPath: end \}/);
+  assert.match(morph, /removeAttribute\("data-docs-morph-source"\)/, "the field shows again when the dialog closes");
+  // While the script moves the dialog, CSS neither fades nor moves it (a CSS transition would override
+  // the animation); the backdrop takes --bd-dur-slow; the field is hidden with opacity, so the dialog
+  // can still return focus to it.
+  assert.match(rule("site-search dialog[open][data-docs-morph]"), /--docs-search-dur: var\(--bd-dur-slow\);/);
+  assert.match(css, /site-search dialog\[open\]\[data-docs-morph\] \{\n  @starting-style \{ opacity: 1; \}\n\}/);
+  const motion = block(noPreference, css.slice(css.indexOf("site-search dialog {")));
+  assert.match(motion, /site-search dialog\[data-docs-morph\] \{ transform: none; \}/);
+  assert.match(motion, /site-search dialog\[open\]\[data-docs-morph\] \{\n    @starting-style \{ transform: none; \}/);
+  assert.match(rule("[data-docs-morph-source]"), /^ opacity: 0 !important; $/);
+});
+
 test("nothing for the search motion loads before search: no GSAP in the search scripts", () => {
-  for (const [name, text] of [["pagefind-ui-on-open.ts", onOpen], ["search-results.ts", results]]) {
+  for (const [name, text] of [["pagefind-ui-on-open.ts", onOpen], ["search-results.ts", results], ["search-morph.ts", morph]]) {
     assert.doesNotMatch(text, /from "gsap|import\("gsap|\.\/motion/, `${name} uses CSS for the search motion`);
   }
 });

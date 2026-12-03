@@ -48,15 +48,22 @@
   #starlight__search .pagefind-ui__filter-group { flex-wrap: nowrap; margin: calc(-1 * var(--bd-space-1)) 0; padding: var(--bd-space-1); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
 }
 
-/* Opening and closing (design and motion pass, part 5). The dialog comes out of the search field: it
-   starts 6 px nearer the field and 1.5 % smaller, scaled from the field, and settles in --bd-dur-base
-   with the enter curve; it leaves the same way in --bd-dur-fast with the exit curve. Closing while it
-   opens turns it round from where it is. The origin is where the field is: on phones the header's
+/* Opening and closing (design and motion pass, part 5).
+   A click on a search field turns the field into the dialog: src/scripts/search-morph.ts marks the
+   dialog data-docs-morph and moves it from the field to its place while a clip opens it out of the
+   field's outline (--bd-ease-standard, 280 to 420 ms). Here the dialog then neither fades nor moves by
+   itself, the backdrop fades in over --bd-dur-slow, and the clicked field is hidden while the dialog is
+   open (data-docs-morph-source; opacity, so the dialog can still return focus to it).
+   Any other opening (Ctrl K or ⌘ K, reduced motion, a click before that script has loaded): the dialog
+   starts 6 px nearer the field and 1.5 % smaller, scaled from where the field is, and settles in
+   --bd-dur-base with the standard curve, which starts gently, so neither the dialog nor the backdrop
+   jumps to half opacity in the first frame. The origin is where the field is: on phones the header's
    search icon (always 5.5625rem from the right), from 50rem the header field's row 2rem above the
    dialog, left of centre; on the home page the hero's field below the dialog, so there it rises.
-   CSS only, so nothing loads for it: @starting-style gives the first frame. Where `overlay` can
-   transition, the dialog stays in the top layer until it has faded out; elsewhere it closes at once,
-   as before, rather than fade out of place.
+   Closing: a fade in --bd-dur-fast with the exit curve; the fallback also moves back the 6 px. Closing
+   while it opens turns it round from where it is. @starting-style gives the first frame. Where
+   `overlay` can transition, the dialog stays in the top layer until it has faded out; elsewhere it
+   closes at once, as before, rather than fade out of place.
    Reduced motion: a fade only. The transform changes only without that preference, and !important
    keeps the fade against the site-wide rule in custom.css that turns transitions off. */
 site-search dialog {
@@ -65,7 +72,8 @@ site-search dialog {
   --docs-search-from: translateY(calc(-1.5 * var(--bd-space-1))) scale(0.985);
   transform-origin: calc(100% - 5.5625rem) 1.75rem;
 }
-site-search dialog[open] { --docs-search-dur: var(--bd-dur-base); --docs-search-ease: var(--bd-ease-enter); }
+site-search dialog[open] { --docs-search-dur: var(--bd-dur-base); --docs-search-ease: var(--bd-ease-standard); }
+site-search dialog[open][data-docs-morph] { --docs-search-dur: var(--bd-dur-slow); }
 site-search dialog:not([open]) { pointer-events: none; }
 :root:has(.docs-home) site-search dialog { --docs-search-from: translateY(calc(1.5 * var(--bd-space-1))) scale(0.985); transform-origin: 50% 18rem; }
 @media (min-width: 50rem) {
@@ -85,13 +93,22 @@ site-search dialog[open], site-search dialog[open]::backdrop {
   opacity: 1;
   @starting-style { opacity: 0; }
 }
+site-search dialog[open][data-docs-morph] {
+  @starting-style { opacity: 1; }
+}
 @media (prefers-reduced-motion: no-preference) {
   site-search dialog { transform: var(--docs-search-from); }
   site-search dialog[open] {
     transform: none;
     @starting-style { transform: var(--docs-search-from); }
   }
+  site-search dialog[data-docs-morph] { transform: none; }
+  site-search dialog[open][data-docs-morph] {
+    @starting-style { transform: none; }
+  }
 }
+/* !important: the home page's intro animations hold the hero's field at full opacity. */
+[data-docs-morph-source] { opacity: 0 !important; }
 
 /* Results arrive one after another, 30 ms apart, rising 6 px as they fade in (--bd-dur-base, enter
    curve). Pagefind shows five at a time and "Load more results" adds five, so each batch counts from

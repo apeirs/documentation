@@ -1,4 +1,6 @@
 import { RECENT_KEY, recentPages } from "../lib/recently-read.mjs";
+// Loaded with this file, so a click on a search field finds it ready: the field turns into the dialog.
+import "./search-morph";
 // What the site adds to Starlight's search once the search interface exists: a label for the input;
 // before typing, the home page's suggestions and the articles this browser read last; a message when
 // nothing matches; a notice when no result contains a query word; announced result counts; and a
