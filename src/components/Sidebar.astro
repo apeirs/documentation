@@ -1,0 +1,120 @@
+---
+// The topic rail and the phone menu (design and motion review, 2 Dec 2026), in place of Starlight's
+// sidebar tree (@astrojs/starlight/components/Sidebar.astro, Starlight 0.42.10). Starlight shows this
+// in its sidebar pane: the rail from 800 px, the menu sheet on phones (focus stays in the header and
+// the sheet while it is open, Esc closes it and focus returns to the menu button: Starlight's pane).
+// Data: src/lib/site-frame.mjs; styles: src/styles/frame.css. The Claude Design canvas draws it:
+// - Rail (the 1440 Article board, Christoph's choice of 2 Dec 2026): "IN THIS TOPIC · N", six of
+//   the topic's articles around the current one (bright, with a green dot) and "All N in this topic ›"
+//   to the topic's page, which lists them all. The heading opens the topic switcher (Topic-Nav: a
+//   popover with the ten topics and their counts, and "All N articles →"; picking one opens the
+//   topic's page), marked only by a small ▾. An article in no topic lists the topics under "TOPICS".
+// - Phone menu (Phone-Menu board): on an article "TOPIC" and the switcher as a button first, the same
+//   six articles and "All N in this topic ›"; then the four links, Download Bisq, bisq.network,
+//   GitHub and the theme as three buttons.
+// Pages that are not articles have no sidebar (src/route-data.ts), so no rail: the header shows this
+// in its own menu (./Header.astro), where only the links and the end of the menu show (the topics
+// stay hidden there; the script below still returns focus to the menu button).
+import config from "virtual:starlight/user-config";
+import Icon from "./Icon.astro";
+import RailList from "./RailList.astro";
+import ThemeSelect from "./ThemeSelect.astro";
+import { BISQ_NETWORK, DOWNLOAD_BISQ, pageId, siteFrame } from "../lib/site-frame.mjs";
+import { sections } from "../../scripts/lib/documentation.mjs";
+import { moreInSection } from "../../scripts/lib/more-in-section.mjs";
+
+const route = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const frame = siteFrame({ sidebar: route.sidebar, id: pageId(route.entry.id), title: route.entry.data.title, sections, base, topicOfArticle: (slug: string) => moreInSection(slug)?.section.directory });
+const { topic } = frame;
+const github = config.social?.find((link: { icon: string }) => link.icon === "github")?.href;
+const topicLinks = frame.topics.map((item) => ({ label: item.label, href: item.href, current: item.current, count: item.count }));
+const allArticles = `${base}/browse/all/`;
+---
+<div class:list={["frame-rail", { "frame-rail-article": frame.isArticle, "frame-rail-pages": !frame.isArticle }]} data-pagefind-ignore>
+  {topic ? <>
+    <div class="frame-rail-head">
+      {/* From 800 px: the board's heading, which opens the topic switcher. */}
+      <button class="frame-topic-heading" type="button" popovertarget="frame-topics">
+        <span>In this topic</span><span aria-hidden="true"> · </span><span class="sr-only">, </span>{topic.count}<span class="sr-only"> articles: {topic.label}. Other topics</span>
+        <Icon name="chevronDown" size={12} />
+      </button>
+      {/* In the phone menu: TOPIC above a button with the topic's name. */}
+      <p class="frame-rail-label frame-topic-menu-label" aria-hidden="true">Topic</p>
+      <button class="frame-topic-switch" type="button" popovertarget="frame-topics">
+        <span class="sr-only">Topic: </span><span class="frame-topic-name">{topic.label}</span>
+        <span class="frame-topic-count"><span class="sr-only">, </span>{topic.count}<span class="sr-only"> articles. Other topics</span></span>
+        <Icon name="chevronDown" size={12} />
+      </button>
+      {/* Right after its buttons, so Tab reaches the list next in every browser. */}
+      <div class="frame-topics" id="frame-topics" popover data-topic-list>
+        <RailList items={topicLinks} label="Topics" current="true" counts />
+        <a class="frame-rail-more" href={allArticles}>All {frame.total} articles →</a>
+      </div>
+    </div>
+    <RailList items={topic.around} label={`In ${topic.label}`} class="frame-rail-around" />
+    <a class="frame-rail-more frame-rail-all" href={topic.href}>All {topic.count} in this topic ›</a>
+  </> : <>
+    <p class="frame-rail-label">Topics</p>
+    <RailList items={topicLinks} label="Topics" counts />
+    <a class="frame-rail-more" href={allArticles}>All {frame.total} articles →</a>
+  </>}
+</div>
+<div class:list={["frame-menu", { "frame-menu-article": frame.isArticle }]}>
+  <ul class="frame-menu-nav" aria-label="Site">{frame.nav.map((link) => <li><a href={link.href} aria-current={link.current ? "page" : undefined}>{link.label}{!frame.isArticle && <Icon name="chevronRight" size={16} />}</a></li>)}</ul>
+  <div class="frame-menu-end">
+    <a class="frame-menu-download" href={DOWNLOAD_BISQ}>Download Bisq</a>
+    <ul class="frame-menu-links" aria-label="Bisq">
+      <li><a href={BISQ_NETWORK}>bisq.network<span aria-hidden="true">↗</span></a></li>
+      {github && <li><a href={github}>GitHub<span aria-hidden="true">↗</span></a></li>}
+    </ul>
+    <ThemeSelect menu />
+  </div>
+</div>
+
+{/* Inline, so nothing loads before search opens:
+    - in the topic switcher, the arrow keys, Home and End move between the topics, Tab from the button
+      enters the open list, and closing the list with focus inside it returns focus to its button;
+    - when the menu closes with focus inside it (Esc), focus goes back to the menu button, also in
+      browsers that do not do this for popovers themselves (Safari). */}
+<script is:inline>
+  (() => {
+    const rail = document.currentScript?.parentElement?.querySelector(".frame-rail") ?? document.querySelector(".frame-rail");
+    if (!rail) return;
+    const pane = rail.closest("[popover]");
+    pane?.addEventListener("toggle", (event) => {
+      if (event.newState !== "closed" || !(pane.contains(document.activeElement) || document.activeElement === document.body)) return;
+      document.querySelector(`[popovertarget="${pane.id}"]`)?.focus();
+    });
+    const list = rail.querySelector("[data-topic-list]");
+    if (!list) return;
+    const links = [...list.querySelectorAll("a")];
+    const openers = [...rail.querySelectorAll("[popovertarget='frame-topics']")];
+    // The button that opened the list last (the rail's heading, or the phone menu's TOPIC button).
+    let opener = null;
+    const move = (event, from) => {
+      const keys = { ArrowDown: from + 1, ArrowUp: from - 1, Home: 0, End: links.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      if (!list.matches(":popover-open")) list.showPopover({ source: opener });
+      links[(keys[event.key] + links.length) % links.length]?.focus();
+    };
+    list.addEventListener("keydown", (event) => move(event, links.indexOf(document.activeElement)));
+    openers.forEach((button) => {
+      button.addEventListener("click", () => { opener = button; });
+      button.addEventListener("keydown", (event) => {
+        opener = button;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") move(event, Math.max(0, links.findIndex((link) => link.hasAttribute("aria-current"))) - (event.key === "ArrowDown" ? 1 : -1));
+        // Tab goes into the open list, as Chromium does by itself.
+        if (event.key === "Tab" && !event.shiftKey && list.matches(":popover-open")) { event.preventDefault(); links[0]?.focus(); }
+      });
+    });
+    // When the list closes with focus inside it (Esc), focus goes back to the button that opened it.
+    // Browsers do this for a popover opened by its button, but not always for one inside the phone
+    // menu (itself a popover) or one opened by the arrow keys.
+    list.addEventListener("toggle", (event) => {
+      if (event.newState !== "closed" || !(list.contains(document.activeElement) || document.activeElement === document.body)) return;
+      (opener ?? openers.find((button) => button.checkVisibility()))?.focus();
+    });
+  })();
+</script>

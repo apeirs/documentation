@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { collectGuides, loadIntegration } from "./lib/documentation.mjs";
+import { containsFlip, containsGsap, firstLoadScripts, laterScripts } from "./lib/first-load-scripts.mjs";
 import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
 import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "./lib/recovered-link-aliases.mjs";
 import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
@@ -60,6 +62,37 @@ for (const [file, html] of documents) {
     }
   }
 }
+// GSAP loads only when a reader acts (loadGsap() and loadFlip() in src/scripts/motion.ts): no page
+// may run it, or fetch it through a static import, on load. Its Flip plugin is for the payment
+// methods filter: only pages with that filter may fetch it, later.
+const readScript = (url) => {
+  const { pathname } = new URL(url);
+  const target = resolve(root, `.${decodeURIComponent(pathname.slice(base.length))}`);
+  if (!pathname.startsWith(`${base}/`) || !target.startsWith(root + sep)) return null;
+  try { return readFileSync(target, "utf8"); } catch { return null; }
+};
+const scriptOnLoad = firstLoadScripts(readScript);
+const scriptLater = laterScripts(readScript);
+const scriptProblems = new Map();
+let pagesWithScripts = 0;
+for (const [file, html] of documents) {
+  const page = file.slice(root.length + 1).split(sep).join("/");
+  const scripts = scriptOnLoad(html, `https://local.invalid${base}/${page.replace(/index\.html$/, "")}`);
+  if (scripts.length) pagesWithScripts += 1;
+  for (const { url, code } of scripts) {
+    const name = new URL(url).pathname + new URL(url).hash;
+    const problem = code === null ? `loads ${name}, which is not in the build`
+      : containsGsap(code) ? `loads GSAP up front in ${name}; get it with loadGsap() or loadFlip() from src/scripts/motion.ts when the reader acts` : null;
+    if (problem) scriptProblems.set(problem, [...scriptProblems.get(problem) ?? [], page]);
+  }
+  const flip = scriptLater(scripts).some(({ code }) => code !== null && containsFlip(code));
+  const filter = /\sdata-pm-hub[\s>=]/.test(html);
+  const problem = flip && !filter ? "can fetch GSAP's Flip, which only the payment methods filter uses"
+    : filter && !flip ? "has the payment methods filter, but its scripts no longer fetch GSAP's Flip" : null;
+  if (problem) scriptProblems.set(problem, [...scriptProblems.get(problem) ?? [], page]);
+}
+for (const [problem, pages] of scriptProblems) failures.push(`${pages.length} page(s), such as ${pages[0]}: ${problem}`);
+if (!pagesWithScripts) failures.push("no page loads any script, so the check for GSAP on load saw nothing");
 const migration = loadIntegration();
 const guides = collectGuides();
 const searchable = new Set(["index.html", ...guides.map((guide) => `${guide.route.slice(1)}index.html`)]);
@@ -77,6 +110,13 @@ for (const article of migration) {
   if (!html || (fragment && !idsFrom(html).includes(fragment))) failures.push(`invalid integrated destination for ${article.title}: ${article.target}`);
   if (html && !/<main\b[^>]*\bdata-pagefind-body(?:\s|=|>)/i.test(html)) failures.push(`destination not searchable: ${article.title}`);
 }
+// The home title's words are spans (src/components/PageTitle.astro); the heading keeps the id
+// "_top" and reads as the page's title. No other page splits its title.
+const homeFile = join(root, "index.html");
+const homeTitle = documents.get(homeFile)?.match(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/i);
+const tabTitle = documents.get(homeFile)?.match(/<title>([^<]*) \| Bisq documentation<\/title>/)?.[1];
+if (!homeTitle || !/\sid="_top"/.test(homeTitle[1]) || !/<span class="bd-word" style="--i:0">/.test(homeTitle[2]) || decodeAttribute(homeTitle[2].replace(/<[^>]*>/g, "")) !== decodeAttribute(tabTitle ?? "")) failures.push("home page: the title is not its words in spans under id _top, reading as the page title");
+for (const [file, html] of documents) if (file !== homeFile && html.includes('class="bd-word"')) failures.push(`${file}: splits its title into words`);
 validateRecoveredAliases();
 const originals = buildPublicLegacyRoutes(migration);
 const legacy = [...originals, ...buildRecoveredAliasRoutes(migration, originals), ...recoveredCategoryRoutes()];
@@ -97,4 +137,4 @@ for (const route of legacy) {
   }
 }
 if (failures.length) { console.error([...new Set(failures)].join("\n")); process.exitCode = 1; }
-else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments.`);
+else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments, and that no page loads GSAP up front and only the payment methods filter fetches its Flip plugin.`);

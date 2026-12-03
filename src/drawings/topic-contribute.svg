@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" class="bd-ill bd-ill-contribute" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Topic drawing: Contributing. Sketch in bisq.network's line style, 96 px grid; a stand-in until Pedro's set. -->
+  <path class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" d="M10 78 C10 62 18 54 28 54 C38 54 46 62 46 78 Z"/>
+  <circle class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="28" cy="40" r="10"/>
+  <path class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" d="M50 78 C50 62 58 54 68 54 C78 54 86 62 86 78 Z"/>
+  <circle class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="68" cy="40" r="10"/>
+  <path class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" d="M28 86 C28 68 37 60 48 60 C59 60 68 68 68 86 Z"/>
+  <circle class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="48" cy="44" r="11"/>
+</svg>

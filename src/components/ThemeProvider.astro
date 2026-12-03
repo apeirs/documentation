@@ -2,7 +2,7 @@
 // Starlight's ThemeProvider (@astrojs/starlight/components/ThemeProvider.astro, Starlight 0.42.10)
 // with the theme icons from the site's icon set. The script is Starlight's, except that it survives
 // blocked browser storage: it sets the theme before the first paint and swaps the switch's icon
-// (ThemeSelect.astro) for the stored theme.
+// (ThemeSelect.astro) for the stored theme, and checks the stored choice in the phone menu's buttons.
 import Icon from "./Icon.astro";
 ---
 
@@ -22,6 +22,8 @@ import Icon from "./Icon.astro";
 				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
 					const select = picker.querySelector('select');
 					if (select) select.value = theme;
+					// The phone menu draws the choice as radio buttons (ThemeSelect.astro).
+					picker.querySelectorAll('input[type="radio"]').forEach((input) => { input.checked = input.value === theme; });
 					/** @type {HTMLTemplateElement | null} */
 					const tmpl = document.querySelector(`#theme-icons`);
 					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
