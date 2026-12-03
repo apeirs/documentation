@@ -161,7 +161,7 @@ test("Starlight renders the frame: Header and Sidebar overrides, frame.css last"
 test("frame.css: the board's grid and breakpoints, no sidebar panel, PR 1's tokens with fallbacks", () => {
   const css = readFileSync("src/styles/frame.css", "utf8");
   assert.match(css, /--bd-frame-width: 78rem;/);
-  assert.match(css, /\.frame-nav a:focus-visible \{ outline: none; \}\n\.frame-nav a:focus-visible > span \{ border-radius: var\(--bd-radius-sm\); outline: 2px solid var\(--bd-frame-focus\); outline-offset: 2px; \}/, "a tight rounded ring around a link's words (Header-States)");
+  assert.match(css, /\.frame-nav a:focus-visible \{ outline: none; \}\n\.frame-nav a:focus-visible > span \{ border-radius: var\(--bd-radius-sm\); outline: 2px solid var\(--bd-focus-ring\); outline-offset: 2px; \}/, "a tight rounded ring around a link's words (Header-States)");
   assert.match(css, /\.frame-menu-nav a \{[^}]*font-size: var\(--bd-fs-body\); font-weight: 600;/, "the phone menu's rows are bold (Phone-Menu)");
   assert.match(css, /--bd-frame-rail: 14\.5rem;/);
   assert.match(css, /--bd-frame-edge: max\(2rem, \(100% - var\(--bd-frame-width\)\) \/ 2\);/, "96 px gutters at 1440, 32 px at 1024");

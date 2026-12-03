@@ -34,7 +34,7 @@
 .frame-nav a[aria-current="page"] { color: var(--sl-color-white); text-decoration: underline 2px var(--sl-color-accent); text-underline-offset: 6px; }
 /* Focus: a tight rounded ring around the link's words (Header-States), not the 44 px target around them. */
 .frame-nav a:focus-visible { outline: none; }
-.frame-nav a:focus-visible > span { border-radius: var(--bd-radius-sm); outline: 2px solid var(--bd-frame-focus); outline-offset: 2px; }
+.frame-nav a:focus-visible > span { border-radius: var(--bd-radius-sm); outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
 :root[data-theme="light"] .frame-nav a[aria-current="page"] { text-decoration-color: var(--sl-color-text-accent); }
 .frame-header-end { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: calc(3.5 * var(--bd-space-1)); min-width: 0; }
 .frame-header-links { display: flex; align-items: center; gap: calc(3.5 * var(--bd-space-1)); }
@@ -50,7 +50,7 @@
 /* The theme switch: Starlight's select under an icon that shows the choice (src/components/ThemeSelect.astro). */
 .theme-select { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--bd-space-1); width: 3.25rem; height: 2.5rem; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-md); color: var(--sl-color-gray-2); cursor: pointer; }
 .theme-select:hover { border-color: var(--bd-frame-field-line); color: var(--sl-color-white); }
-.theme-select:has(select:focus-visible) { outline: 2px solid var(--bd-frame-focus); outline-offset: 2px; }
+.theme-select:has(select:focus-visible) { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
 .theme-select svg { flex: none; }
 .theme-select select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: var(--bd-fs-body); cursor: pointer; appearance: none; }
 @media (width < 50rem) {
@@ -211,7 +211,7 @@ body:has(#frame-menu:popover-open) { overflow: hidden; }
 .theme-segments label + label { border-inline-start: 1px solid var(--bd-frame-field-line); }
 .theme-segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .theme-segments label:has(input:checked) { background: var(--sl-color-gray-6); color: var(--sl-color-white); font-weight: 500; }
-.theme-segments label:has(input:focus-visible) { outline: 2px solid var(--bd-frame-focus); outline-offset: -2px; }
+.theme-segments label:has(input:focus-visible) { outline: 2px solid var(--bd-focus-ring); outline-offset: -2px; }
 
 /* Footer: "The Bisq wiki" at the left, its links in green at the right (the Home board); a hovered link
    turns to the text colour (src/styles/home-nav.css, with the rows' hover). */

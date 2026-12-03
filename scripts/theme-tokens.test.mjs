@@ -143,7 +143,11 @@ test("green fills mark the primary action and the reader's place, not product la
   const chip = /^\.docs-chip\.product \{([^}]*)\}$/m.exec(css)?.[1];
   assert.ok(chip, "custom.css styles the product chip");
   assert.doesNotMatch(chip, /accent/, "a product label is not filled green");
-  for (const primary of [/^a\.sl-link-button\.primary \{\n  background: var\(--sl-color-accent\);/m, /^\.sidebar-content a\[aria-current="page"\] \{[^}]*background: var\(--sl-color-accent-low\);/m]) assert.match(css, primary);
+  assert.match(css, /^a\.sl-link-button\.primary \{\n  background: var\(--sl-color-accent\);/m);
+  // The reader's place: the current article's dot in the topic rail (src/styles/frame.css).
+  const frame = readFileSync("src/styles/frame.css", "utf8");
+  assert.match(frame, /^  --bd-frame-dot: var\(--sl-color-accent\);$/m);
+  assert.match(frame, /^\.frame-rail-list a\[aria-current\]::before \{[^}]*background: var\(--bd-frame-dot\);/m);
 });
 
 /** The site's own style sources: the stylesheets and the <style> blocks of components and pages. */
