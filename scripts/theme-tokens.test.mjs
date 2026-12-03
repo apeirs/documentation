@@ -134,7 +134,7 @@ test("page titles and section headings are light, metadata is set in IBM Plex Mo
   // Metadata keeps the sizes it had, so the font adds no size to the type scale.
   const meta = /^:is\(([^)]*(?:\([^)]*\)[^)]*)*)\) \{ font-family: var\(--bd-font-meta\); \}$/m.exec(css)?.[1];
   assert.ok(meta, "one rule lists the metadata set in Plex Mono");
-  for (const selector of [".home-topic-count", "[data-group-count]", "[data-filter-count]", ".bd-count", ".about-check-date"]) assert.ok(meta.includes(selector), selector);
+  for (const selector of [".home-topic-count", "[data-group-count]", "[data-filter-count]", ".bd-count", ".about-change-date", ".about-change-who"]) assert.ok(meta.includes(selector), selector);
   assert.doesNotMatch(meta, /code|pre|kbd/, "code is not metadata");
   assert.match(css, /^\.revision-stamp \{ font-family: var\(--bd-font-meta\);/m);
 });

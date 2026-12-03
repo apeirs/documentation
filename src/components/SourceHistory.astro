@@ -1,5 +1,4 @@
 ---
-import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import PaymentMethodsHub from "./PaymentMethodsHub.astro";
 import TopicArticles from "./TopicArticles.astro";
@@ -7,8 +6,6 @@ import ArticleScripts from "./ArticleScripts.astro";
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import { collectGuides, sections, loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
-import { beforeYouStartFor } from "../../scripts/lib/before-you-start.mjs";
-import notes from "../data/source-code-checks.json";
 import navigation from "../data/navigation.json";
 import { articlePageContent } from "../../scripts/lib/article-page.mjs";
 import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
@@ -19,12 +16,6 @@ const route = id ? `/${id}/` : "/";
 const article = loadIntegration().find((item) => item.target === route);
 const newArticle = article ? undefined : newArticles.find((item) => item.route === route);
 const newTopic = sections.find((section) => section.directory === newArticle?.directory)?.label;
-// Up to three sentences from a migration check, chosen in src/data/before-you-start.json; the
-// build fails if one is not an exact part of the check's text (scripts/lib/before-you-start.mjs).
-const callout = article ? beforeYouStartFor(article.slug) : undefined;
-// Checks the notes data marks as prominent stay in full above the article until a Before you start
-// entry replaces them for that article; the other checks are in the About this page card.
-const prominent = article ? notes.items.filter((note) => note.display_priority === "prominent" && note.source_slugs.includes(article.slug) && note.id !== callout?.note.id) : [];
 // Language versions of the same wiki page (src/data/navigation.json): an Also in switch.
 const languages = article ? navigation.languageVersions.find((group) => group.pages.some((page) => page.slug === article.slug)) : undefined;
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
@@ -43,23 +34,6 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
   <span>Also in</span>
   <ul>{languages.pages.filter((page) => page.slug !== article!.slug).map((page) => <li><a href={`${base}/wiki/${page.slug}/`} lang={page.lang} hreflang={page.lang}>{page.label}</a></li>)}</ul>
 </nav>}
-{/* Notes the site added during the migration share one neutral style, so they never look like
-    the wiki's own warning and note boxes; the glyph alone carries the colour. Before you start is
-    the raised box: a caution glyph and title, the sentences, then where they come from. A migration
-    check is the quieter box: a mono label with the date, the check's text, then what it is; its title
-    is in About this page. */}
-{callout && <aside class="before-you-start site-note warn" aria-labelledby="docs-before-you-start" data-pagefind-ignore>
-  <h2 id="docs-before-you-start"><Icon name="triangleAlert" size={18} />Before you start</h2>
-  <ul>{callout.sentences.map((sentence) => <li>{sentence}</li>)}</ul>
-  <p class="site-note-source">From the check “{callout.note.title}”, an automated comparison with the source code. Not part of the original wiki text.</p>
-</aside>}
-{prominent.length > 0 && <aside class="prominent-checks" aria-label="Important migration checks" data-pagefind-ignore>
-  {prominent.map((note) => <section class="site-note migration-check">
-    <p class="site-note-tag">Migration check · {date(note.checked_at)}</p>
-    <p>{note.body}</p>
-    <p class="site-note-source">Automated comparison with the source code · not reviewed by a maintainer</p>
-  </section>)}
-</aside>}
 {/* An article that opens with text before its first section shows that text as section 01,
     Overview, as the contents list names it (scripts/lib/section-numbers.mjs). The heading is the
     site's, not the article's: the file is unchanged and search does not index it. */}

@@ -1,32 +1,27 @@
 ---
-import Icon from "./Icon.astro";
-// The body of "About this page": how many migration checks the article has and when they were
-// made, what they are, then their full text and sources behind "Show checks". Corrections go through
-// "Suggest an edit" in the title row. TableOfContents.astro shows it as a card in the right rail from
-// 72rem up; PageTitle.astro shows it as a closed row under the title below that; both only for
-// articles with checks.
-import notes from "../data/source-code-checks.json";
-import { loadIntegration } from "../../scripts/lib/documentation.mjs";
+// The body of "About this page": where the article comes from, how many changes it has had since and
+// when the latest was, the latest changes with who made them and the pull request, and its full
+// history on GitHub (scripts/lib/about-page.mjs). The changes come from git at build time; the
+// restoration and the cleanup that touched every article are left out (scripts/lib/article-history.mjs).
+// TableOfContents.astro shows it as a card in the right rail from 72rem up; PageTitle.astro shows it
+// as a closed row under the title below that.
+import { loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
+import { aboutPage } from "../../scripts/lib/about-page.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
 const article = loadIntegration().find((item) => item.route === `/${id}/`);
-const checks = article ? notes.items.filter((note) => note.source_slugs.includes(article.slug)) : [];
-const needsReview = checks.filter((note) => note.status === "needs-maintainer-review").length;
-const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value));
-const lastChecked = checks.map((note) => note.checked_at).sort().at(-1);
+const newArticle = article ? undefined : newArticles.find((item) => item.route === `/${id}/`);
+const about = aboutPage({ article, newArticle });
 ---
-{article && checks.length > 0 && <div class="about-page-body">
-  <p class="about-count">{checks.length} migration {checks.length === 1 ? "check" : "checks"} · Checked {date(lastChecked!)}{needsReview > 0 && <> <span class="docs-chip review">{needsReview} needs maintainer review</span></>}</p>
-  {/* The checks were written by comparing the article with pinned source code; nothing was run, and no maintainer has reviewed them. */}
-  <p class="about-kind">Automated source comparison, not reviewed by a maintainer</p>
-  <details class="about-checks">
-    <summary>Show checks<Icon name="chevronRight" size={16} class="disclosure-icon" /></summary>
-    <p class="about-checks-intro">Added during migration, not part of the original. Each check identifies a specific difference or review need; none is a review of the whole procedure.</p>
-    {checks.map((note) => <section class="about-check">
-      <p class="about-check-title"><strong>{note.title}</strong> <span class:list={["docs-chip", { review: note.status === "needs-maintainer-review" }]}>{note.status === "needs-maintainer-review" ? "Needs maintainer review" : "Checked against pinned source"}</span></p>
-      <p>{note.body}</p>
-      <p class="about-check-date">Checked {date(note.checked_at)}</p>
-      <ul>{note.sources.map((source) => <li><a href={source.url}>{source.label}</a></li>)}</ul>
-    </section>)}
-  </details>
+{about && <div class="about-page-body">
+  <p class="about-origin">{about.origin}</p>
+  {about.summary && <p class="about-kind">{about.summary}</p>}
+  {about.latest.length > 0 && <ol class="about-changes">
+    {about.latest.map((change) => <li>
+      <span class="about-change-date">{change.date}</span>
+      {change.who && <span class="about-change-who">{change.who}</span>}
+      <a href={change.href}>{change.title}</a>
+    </li>)}
+  </ol>}
+  <a class="about-history-link" href={about.historyHref}>Full history on GitHub</a>
 </div>}
