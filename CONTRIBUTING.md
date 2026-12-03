@@ -20,7 +20,7 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 
 ## Propose a change
 
-Every article has a **Suggest an edit** button with two choices. Both open GitHub, where you need an account. Issues and pull requests are public and stay visible: never include wallet seeds, private keys, payment details or private trade conversations.
+Every article has a **Suggest an edit** button with two choices. Both open GitHub, where you need an account. What you contribute is published under [CC BY-SA 4.0](LICENSE.md). Issues and pull requests are public and stay visible: never include wallet seeds, private keys, payment details or private trade conversations.
 
 ### Describe the fix
 
@@ -80,7 +80,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 
 For a focused correction, identify the article, affected product and version, the wording to change, and a supporting source or reproducible observation. Prefer immutable links to official application source, release notes or other primary material. Explain whether you inspected code, exercised the application, or both. Human review remains necessary, especially for payments, recovery and dispute instructions. Never perform a funded trade or irreversible operation merely to validate wording.
 
-Preserve prerequisites and warnings, identify old interfaces in images, and do not include secrets, payment details or private trade conversations in public material. When changing a route or heading, check that old wiki links still reach it, including saved sections. Content and media reuse terms and full authorship remain unresolved; see [where the content comes from](README.md#where-the-content-comes-from).
+Preserve prerequisites and warnings, identify old interfaces in images, and do not include secrets, payment details or private trade conversations in public material. When changing a route or heading, check that old wiki links still reach it, including saved sections. Add only text and images you may publish under CC BY-SA 4.0: your own, or material whose licence allows it, with its source named. See [where the content comes from](README.md#where-the-content-comes-from).
 
 ### Change the site or tooling
 
