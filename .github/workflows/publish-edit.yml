@@ -1,0 +1,59 @@
+name: Publish a reviewer's edit
+
+# A documentation reviewer edits an article in GitHub's editor, opens the pull request as usual and
+# comments /publish on it. This workflow copies the pull request's files, as of its head commit, onto
+# main in a pull request of its own from branch publish-patch-pr-<number>: one commit, with the
+# reviewer as co-author (scripts/lib/publish-edit-github.mjs says what it checks first). A later
+# /publish updates that pull request. Merging is publish-article-merge.yml's job, after the reviewer
+# approves, as for an article published with the issue form (publish-article.yml).
+#
+# Only comments on pull requests whose first line is /publish run the job, and only a pull request's
+# own author, when they are on the /src/content/docs/wiki/ line of .github/CODEOWNERS, gets a pull
+# request. It copies only changes to existing articles and new images in public/media/. That list
+# only cuts noise: main's rules require a documentation reviewer's approval and a green `check`
+# before anything merges.
+#
+# Pull requests and commits made with GITHUB_TOKEN start no workflows, except that `check`
+# (check.yml, pull_request) waits on the pull request until someone with write access clicks
+# "Approve workflows to run". label-pr.yml does not run, so the label is added here.
+#
+# Security: issue_comment runs this file as it is on main, for comments by anyone, including on pull
+# requests from forks. The job checks out main (never the pull request) and runs main's script only.
+# There is no shell step; the script reads the comment and the pull request's files through the API,
+# never through `${{ }}` expressions, and writes the files into the bot's commit through the API.
+#
+# The branch name has "-patch-" in it on purpose: the "All branches" ruleset excludes *-patch-*, so
+# the bot can commit to it and reset it (publish-article.yml says more). main's rules stay as they are.
+#
+# Repository setting this needs (Settings → Actions → General): "Allow GitHub Actions to create
+# and approve pull requests" on. This workflow opens the pull request; no workflow approves.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+# One run per pull request at a time; a /publish during a run is handled by the next run.
+concurrency:
+  group: publish-edit-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/publish')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { publishEditFromComment } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/lib/publish-edit-github.mjs`);
+            await publishEditFromComment({ github, context, core, root: process.env.GITHUB_WORKSPACE });

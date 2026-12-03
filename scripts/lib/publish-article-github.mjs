@@ -3,6 +3,8 @@
 //   publish-patch-issue-<n>, one commit with the article and the list, a pull request.
 // - mergeApprovedArticle (.github/workflows/publish-article-merge.yml): an approval on that pull
 //   request → wait for `check`, merge, start the deployment, close the issue, delete the branch.
+//   It merges the bot's pull requests for a reviewer's own edit too (publish-patch-pr-<n>, opened by
+//   `/publish`: publish-edit-github.mjs); then it closes the reviewer's pull request instead.
 //
 // Both workflows check out main and run this file from there; nothing from a pull request or an
 // issue runs. Issue text is only read through the API and written into files through the API.
@@ -18,6 +20,7 @@ import {
   ARTICLE_DIRECTORY, BRANCH_PREFIX, FORM_TITLE_PREFIX, MANIFEST, PublishRefusal,
   parseIssueForm, planArticle, publishers,
 } from "./publish-article.mjs";
+import { COMMAND, EDIT_BRANCH_PREFIX, notEditFiles } from "./publish-edit.mjs";
 
 export const BOT = "github-actions[bot]";
 export const CHECK_WORKFLOW = "check.yml";
@@ -25,7 +28,7 @@ export const CHECK_JOB = "check";
 export const PAGES_WORKFLOW = "pages.yml";
 export const LABEL = "new-article";
 export const WAIT_MINUTES = 30;
-const BRANCH = new RegExp(`^${BRANCH_PREFIX}\\d+$`);
+const BRANCH = new RegExp(`^(?:${BRANCH_PREFIX}|${EDIT_BRANCH_PREFIX})\\d+$`);
 const ARTICLE = new RegExp(`^${ARTICLE_DIRECTORY.replaceAll("/", "\\/")}[a-z0-9]+(?:-[a-z0-9]+)*\\.md$`);
 
 /** Main's files the plan needs, read from the checkout. */
@@ -41,13 +44,13 @@ export function readMain(root) {
   };
 }
 
-const short = (sha) => sha.slice(0, 7);
+export const short = (sha) => sha.slice(0, 7);
 const decode = (content) => Buffer.from(content, "base64").toString("utf8");
-const runUrl = (context) => `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-const notFound = (error) => error?.status === 404;
+export const runUrl = (context) => `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+export const notFound = (error) => error?.status === 404;
 
 /** What the reviewer does on the pull request, in either order. */
-const twoSteps = (where) => `${where}, in either order: click **Approve workflows to run** in the box at the bottom, so \`check\` runs, and approve the pull request (**Review changes → Approve**).`;
+export const twoSteps = (where) => `${where}, in either order: click **Approve workflows to run** in the box at the bottom, so \`check\` runs, and approve the pull request (**Review changes → Approve**).`;
 
 export function pullRequestBody(plan, { issue, author }) {
   const ids = plan.ids.length
@@ -196,9 +199,18 @@ export function notPublishPull(pull, { owner, repo }) {
   if (pull.user?.login !== BOT) return `it was opened by ${pull.user?.login}, not ${BOT}`;
   if (pull.base?.ref !== "main") return `it targets ${pull.base?.ref}, not main`;
   if (pull.head?.repo?.full_name !== `${owner}/${repo}`) return "its branch is in another repository";
-  if (!BRANCH.test(pull.head?.ref ?? "")) return `its branch ${pull.head?.ref} is not ${BRANCH_PREFIX}<number>`;
+  if (!BRANCH.test(pull.head?.ref ?? "")) return `its branch ${pull.head?.ref} is not ${BRANCH_PREFIX}<number> or ${EDIT_BRANCH_PREFIX}<number>`;
   return undefined;
 }
+
+/** Whether the bot's branch publishes an issue's new article or a reviewer's edit, and that issue's or pull request's number. */
+export function publishSource(ref) {
+  const edit = ref.startsWith(EDIT_BRANCH_PREFIX);
+  return { edit, number: Number(ref.slice((edit ? EDIT_BRANCH_PREFIX : BRANCH_PREFIX).length)) };
+}
+
+/** A branch GitHub's web editor made in this repository (<login>-patch-<n>), which the merge may delete. */
+const EDITOR_BRANCH = /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?-patch-\d+$/;
 
 /** Why these changed files are not exactly one new article and the list, or undefined. */
 export function notArticleFiles(files) {
@@ -234,7 +246,7 @@ export async function checkState({ github, owner, repo, sha, branch }) {
 }
 
 /**
- * After an approval on a pull request the publish workflow opened: wait for `check` (up to
+ * After an approval on a pull request the publish workflow (or `/publish`) opened: wait for `check` (up to
  * WAIT_MINUTES), re-check everything, merge pinned to the approved commit and start the deployment.
  * GitHub still decides whether the merge is allowed (a documentation reviewer's approval, `check`).
  */
@@ -260,11 +272,12 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
       core.info(`#${number} is not a publish pull request to merge: ${reason}.`);
       return;
     }
+    const source = publishSource(pull.head.ref);
     if (checkedFilesAt !== sha) {
       const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: number, per_page: 100 });
-      const wrongFiles = notArticleFiles(files);
+      const wrongFiles = source.edit ? notEditFiles(files) : notArticleFiles(files);
       if (wrongFiles) {
-        core.info(`#${number} is not only a new article: ${wrongFiles}.`);
+        core.info(`#${number} is not only ${source.edit ? "an edit of existing articles" : "a new article"}: ${wrongFiles}.`);
         return;
       }
       checkedFilesAt = sha;
@@ -276,7 +289,10 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
     }
     const { state, run, conclusion } = await checkState({ github, owner, repo, sha, branch: pull.head.ref });
     if (state === "failure") {
-      await commentOnce(`did not pass on \`${short(sha)}\``, `Not merged: \`check\` did not pass on \`${short(sha)}\` (${conclusion}). Its log names the problem: ${run.html_url}. To fix the text, edit the issue; the pull request is updated, and both steps are needed again.`);
+      const fix = source.edit
+        ? `To fix it, push the fix to #${source.number} and comment \`${COMMAND}\` there again`
+        : "To fix the text, edit the issue";
+      await commentOnce(`did not pass on \`${short(sha)}\``, `Not merged: \`check\` did not pass on \`${short(sha)}\` (${conclusion}). Its log names the problem: ${run.html_url}. ${fix}; the pull request is updated, and both steps are needed again.`);
       core.info(`check ${conclusion} on ${short(sha)}; not merged.`);
       return;
     }
@@ -296,17 +312,25 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
         await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\`, but the deployment did not start. A maintainer runs **Actions → Build and deploy documentation → Run workflow** on main.` });
         return;
       }
-      await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\` and publishing: the article is live on the site in a few minutes.` });
+      await github.rest.issues.createComment({ owner, repo, issue_number: number, body: `Merged as \`${short(merged.sha)}\` and publishing: the ${source.edit ? "change" : "article"} is live on the site in a few minutes.` });
       core.info(`Merged #${number} at ${short(sha)} as ${short(merged.sha)}; started ${PAGES_WORKFLOW} on main.`);
       // GitHub does not close the issue for "Closes #n" in a pull request the bot opened, so the bot
-      // does. The issue's number is in the branch name. Best effort only.
-      const issue = Number(pull.head.ref.slice(BRANCH_PREFIX.length));
+      // does; for an edit it closes the reviewer's pull request. The number is in the branch name.
+      // Best effort only.
+      const { number: origin } = source;
+      let reviewerBranch;
       try {
-        await github.rest.issues.createComment({ owner, repo, issue_number: issue, body: `Published in #${number} (\`${short(merged.sha)}\`).` });
-        await github.rest.issues.update({ owner, repo, issue_number: issue, state: "closed", state_reason: "completed" });
-        core.info(`Closed #${issue}.`);
+        await github.rest.issues.createComment({ owner, repo, issue_number: origin, body: `Published in #${number} (\`${short(merged.sha)}\`).` });
+        if (source.edit) {
+          const { data: original } = await github.rest.pulls.get({ owner, repo, pull_number: origin });
+          if (original.state === "open") await github.rest.pulls.update({ owner, repo, pull_number: origin, state: "closed" });
+          if (original.head?.repo?.full_name === `${owner}/${repo}` && EDITOR_BRANCH.test(original.head.ref ?? "")) reviewerBranch = original.head.ref;
+        } else {
+          await github.rest.issues.update({ owner, repo, issue_number: origin, state: "closed", state_reason: "completed" });
+        }
+        core.info(`Closed #${origin}.`);
       } catch (error) {
-        core.warning(`Could not comment on or close #${issue}: ${error.status ?? ""} ${error.message}`.trim());
+        core.warning(`Could not comment on or close #${origin}: ${error.status ?? ""} ${error.message}`.trim());
       }
       // The branch is outside the "All branches" ruleset, so it can go. Best effort only.
       try {
@@ -314,6 +338,21 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
         core.info(`Deleted ${pull.head.ref}.`);
       } catch (error) {
         core.warning(`Could not delete ${pull.head.ref}: ${error.status ?? ""} ${error.message}`.trim());
+      }
+      // The reviewer's own <login>-patch-<n> branch goes too, if it is in this repository (a fork's
+      // branch is the fork owner's) and no other open pull request comes from it. Best effort only.
+      if (reviewerBranch) {
+        try {
+          const others = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", head: `${owner}:${reviewerBranch}`, per_page: 100 });
+          if (others.some((other) => other.number !== origin)) {
+            core.info(`Kept ${reviewerBranch}: another open pull request comes from it.`);
+          } else {
+            await github.rest.git.deleteRef({ owner, repo, ref: `heads/${reviewerBranch}` });
+            core.info(`Deleted ${reviewerBranch}.`);
+          }
+        } catch (error) {
+          core.warning(`Could not delete ${reviewerBranch}: ${error.status ?? ""} ${error.message}`.trim());
+        }
       }
       return;
     }
