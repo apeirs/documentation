@@ -14,6 +14,11 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   if (id.startsWith("browse/") || ["browse", "review", "shared-values", "categories/teams"].includes(id)) {
     entry.data.pagefind = false;
   }
+  // Only articles have the topic rail (the design canvas's Other-Pages board, STATES.md §8). Every
+  // other page has no sidebar, as with Starlight's splash template, and src/styles/pages.css lays it
+  // out: without a contents list full width like the home page (browse pages, Shared values, 404),
+  // with one in the article's reading frame (Contribute). The header brings the phone menu.
+  if (!id.startsWith("wiki/")) route.hasSidebar = false;
   // The header shows the Bisq logo next to the site title "Documentation"; a browser tab or a link
   // preview has no logo, so there every page names Bisq: "<page> | Bisq documentation".
   for (const item of route.head) {
@@ -24,6 +29,11 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   // Pending confirmation of the wording by the design review.
   if (id === "" || id === "index") {
     entry.data.title = "What do you need help with?";
+    // No sidebar, as with Starlight's splash template: the home page lays out every topic itself, as
+    // on the design canvas's Home board (src/components/DocsHome.astro). Set here rather than as
+    // `template: splash` in index.mdx, so docs entries keep their short list of front-matter fields
+    // (scripts/lib/built-pages.mjs).
+    route.hasSidebar = false;
     // Starlight has already built the <title> and Open Graph title from the old one.
     for (const item of route.head) {
       // The site title is just "Documentation", so the home page's tab and link previews name Bisq.

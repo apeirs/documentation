@@ -8,7 +8,7 @@ const workflow = (name) => parse(readFileSync(`.github/workflows/${name}`, "utf8
 const steps = (file) => Object.values(file.jobs).flatMap((job) => job.steps ?? []);
 
 test("actions are GitHub's own, pinned to a full commit with the version alongside", () => {
-  for (const name of ["label-pr.yml", "pages.yml", "check.yml", "publish-article.yml", "publish-article-merge.yml"]) {
+  for (const name of ["label-pr.yml", "pages.yml", "check.yml", "publish-article.yml", "publish-article-merge.yml", "publish-edit.yml"]) {
     const text = readFileSync(`.github/workflows/${name}`, "utf8");
     const uses = [...text.matchAll(/^\s*(?:-\s+)?uses:\s*(\S+)(.*)$/gm)];
     assert.ok(uses.length, name);

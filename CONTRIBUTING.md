@@ -15,12 +15,12 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 | Who | Does what |
 | --- | --- |
 | Anyone with a GitHub account | Reports problems, proposes wording changes and new articles. |
-| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor) and [pazza83](https://github.com/pazza83) (team `documentation-reviewers`) | Review and approve changes to the articles. Nobody approves their own change (GitHub does not allow it), so a change by one reviewer is approved by the other. The one exception: an article a reviewer [publishes with the issue form](#publish-your-own-article) is approved by that reviewer. |
+| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor), [pazza83](https://github.com/pazza83), [MwithM](https://github.com/MwithM) and [HenrikJannsen](https://github.com/HenrikJannsen) (team `documentation-reviewers`) | Review and approve changes to the articles. Review is for changes from outside the documentation reviewers: a reviewer's own new article ([the issue form](#publish-your-own-article)) or edit ([`/publish`](#publish-your-own-edit)) is approved by that reviewer. |
 | Maintainers (the repository's administrators) | Start the checks for first-time contributors, review changes to the site, and merge. |
 
 ## Propose a change
 
-Every article has a **Suggest an edit** button with two choices. Both open GitHub, where you need an account. Issues and pull requests are public and stay visible: never include wallet seeds, private keys, payment details or private trade conversations.
+Every article has a **Suggest an edit** button with two choices. Both open GitHub, where you need an account. What you contribute is published under [CC BY-SA 4.0](LICENSE.md). Issues and pull requests are public and stay visible: never include wallet seeds, private keys, payment details or private trade conversations.
 
 ### Describe the fix
 
@@ -41,7 +41,7 @@ Without the button, open the form directly and link the section yourself: the li
 
    Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` within a minute (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
 
-Keep one article, or a few closely related ones, per pull request.
+Keep one article, or a few closely related ones, per pull request. Documentation reviewers publish their own edit from here by commenting `/publish` on it: [Publish your own edit](#publish-your-own-edit).
 
 ### Shared values
 
@@ -72,7 +72,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 - Within a minute GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. The label is added even before the checks run.
 - On your first pull request to this repository, the checks start once a maintainer approves them.
 - `check` should turn green. If it fails, open **Details**: the log names the problem, for example a link to a section that does not exist. Fix it with another edit (in **Files changed**, the file's **⋯** menu, **Edit file**), or ask in the pull request.
-- GitHub asks both documentation reviewers for a review.
+- GitHub asks the documentation reviewers for a review.
 - Every further commit runs `check` again, and dismisses an approval given before it.
 - Once a reviewer has accepted the change and a maintainer has merged it, it is live on bisq.wiki within a few minutes. The link at the end of the article, "Originally published on the Bisq wiki", leads to its history on GitHub, which lists the change.
 
@@ -80,7 +80,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 
 For a focused correction, identify the article, affected product and version, the wording to change, and a supporting source or reproducible observation. Prefer immutable links to official application source, release notes or other primary material. Explain whether you inspected code, exercised the application, or both. Human review remains necessary, especially for payments, recovery and dispute instructions. Never perform a funded trade or irreversible operation merely to validate wording.
 
-Preserve prerequisites and warnings, identify old interfaces in images, and do not include secrets, payment details or private trade conversations in public material. When changing a route or heading, check that old wiki links still reach it, including saved sections. Content and media reuse terms and full authorship remain unresolved; see [where the content comes from](README.md#where-the-content-comes-from).
+Preserve prerequisites and warnings, identify old interfaces in images, and do not include secrets, payment details or private trade conversations in public material. When changing a route or heading, check that old wiki links still reach it, including saved sections. Add only text and images you may publish under CC BY-SA 4.0: your own, or material whose licence allows it, with its source named. See [where the content comes from](README.md#where-the-content-comes-from).
 
 ### Change the site or tooling
 
@@ -107,13 +107,31 @@ For the documentation reviewers: publish a new article you wrote, with no branch
 
 To change the text before it is published, edit the issue: the bot updates the pull request, GitHub dismisses your approval, and both steps are needed again. Once it is published, change it like any other article.
 
-This form is the one exception to "nobody approves their own change": an article a reviewer publishes with it is approved by that reviewer. Every other change still needs the other reviewer's approval. Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
+Review is for changes from outside the documentation reviewers. A reviewer's own new article (this form) or edit ([`/publish`](#publish-your-own-edit)) is approved by that reviewer; GitHub does not let anyone approve a pull request they opened, so the bot opens it. Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
 
-For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, and `.github/workflows/publish-article-merge.yml` merges it after the approval and starts the deployment. Both run `main`'s scripts with the workflow's own token; neither can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the branch. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
+For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, `.github/workflows/publish-edit.yml` does the same for a `/publish` comment ([Publish your own edit](#publish-your-own-edit)), and `.github/workflows/publish-article-merge.yml` merges either after the approval and starts the deployment. All three run `main`'s scripts with the workflow's own token; none can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form and `/publish` is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>` and `publish-patch-pr-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue or the reviewer's pull request (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the bot's branch, and for an edit the reviewer's `<login>-patch-<n>` branch if it is in this repository and no other open pull request comes from it. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
+
+### Publish your own edit
+
+For the documentation reviewers: publish a change you made to an existing article the same way, without waiting for another reviewer.
+
+1. [Edit the article yourself](#edit-it-yourself) and open the pull request as usual (from GitHub's editor, or from a fork).
+2. Comment `/publish` on it (the first line of the comment; you may write more below it). Within a minute a bot opens a pull request with the same title that copies your files, as they are in your latest commit, onto `main`, and links it in a comment. The commit names you as co-author, so the article's history shows who wrote the change. If something is wrong, the bot says why on your pull request instead.
+3. On the bot's pull request, in either order: click **Approve workflows to run** in the box at the bottom, so `check` runs, and approve the pull request (**Review changes → Approve**).
+4. Once both are done and `check` is green, it merges itself and starts the deployment. The change is live a few minutes later. The bot closes your pull request and, if its `<login>-patch-<n>` branch is in this repository, deletes the branch. If you pushed to your pull request after your last `/publish`, it stays open, and the bot says which commits are not published yet. If it has not merged within half an hour of your approval, approve again.
+
+To change it before it is published, push to your pull request and comment `/publish` again: the bot updates its pull request, GitHub dismisses your approval, and both steps are needed again.
+
+`/publish` copies only changes to existing articles in `src/content/docs/wiki/`, and new images in `public/media/`. It refuses, and says so:
+
+- a pull request that also changes anything else, such as shared values (`src/data/shared-values.yaml`, `src/data/shared-blocks/`), the other data files the reviewers own, a new, removed or renamed article, workflows or scripts. Those keep the normal review; a new article goes through [the issue form](#publish-your-own-article);
+- an article that `main` changed after your pull request started from it: copying your file would undo that change. Click **Update branch** on your pull request (or merge `main` into it) and comment `/publish` again;
+- an image whose name `main` already has;
+- a `/publish` from anyone but the pull request's author, or on someone else's pull request. Other people's changes are reviewed and approved as usual.
 
 ## Review and accept a change
 
-For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or the other reviewer before it can merge.
+For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or another reviewer before it can merge.
 
 1. **Read** the change in **Files changed**. For a Markdown file, **Display the rich diff** in the file's header shows the rendered text. Check the change against the source its author cites.
 2. **Discuss.** Comment on a line, or propose exact wording with **Add a suggestion** in the comment box. The author applies it with **Commit suggestion** or edits again.
@@ -139,7 +157,7 @@ For the maintainers.
 
 ### What the checks cover
 
-`check` runs the tests and builds the whole site as it would be published: every article must render; links, images and section anchors must resolve, including the sections old wiki addresses point to; every article heading needs an explicit `{#id}`, unique on its page; and no page may take an article's address. Links from outside the site, such as saved links in support notes, are not checked, so keep a heading's `{#id}` when rewording it. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to the articles (`src/content/docs/wiki/**`) and their images (`public/media/**`); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
+`check` runs the tests and builds the whole site as it would be published: every article must render; links, images and section anchors must resolve, including the sections old wiki addresses point to; every article heading needs an explicit `{#id}`, unique on its page; no page may take an article's address; and no page may load the GSAP animation library up front (scripts get it from `src/scripts/motion.ts` when the reader acts; only the payment methods filter fetches its Flip plugin). Links from outside the site, such as saved links in support notes, are not checked, so keep a heading's `{#id}` when rewording it. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to the articles (`src/content/docs/wiki/**`) and their images (`public/media/**`); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
 
 ## Run the checks locally
 

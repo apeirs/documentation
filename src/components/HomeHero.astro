@@ -1,0 +1,65 @@
+---
+// The home page's hero, as on the design canvas's Home board and the state boards: a green kicker with
+// the article count, the title and the lede, then the search field with its Try suggestions, and the
+// peer network drawing with its caption beside them (home-nav.css places them at each width).
+// PageTitle.astro renders it in place of the home page's title, so the title keeps Starlight's id and
+// place. On load the words settle and the network draws once (home-nav.css, drawings.css).
+import Drawing from "./Drawing.astro";
+import Icon from "./Icon.astro";
+import { sections } from "../../scripts/lib/documentation.mjs";
+import { tryQueries } from "../data/shortcuts.mjs";
+import { titleWords } from "../lib/title-words.mjs";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const total = sections.reduce((sum, section) => sum + section.count, 0);
+---
+<div class="home-hero">
+  <div class="home-hero-head">
+    {/* Below 800 px the kicker drops its last part, as on the state boards. */}
+    <p class="home-eyebrow" data-pagefind-ignore>The Bisq wiki <span aria-hidden="true">·</span> {total} articles<span class="home-eyebrow-products"> <span aria-hidden="true">·</span> Bisq 1 and Bisq 2</span></p>
+    {/* Each word is a span; the spaces between them stay text, so the heading reads, searches and
+        names the tab exactly as Starlight's own title would. */}
+    <h1 id="_top" class="bd-home-title">{titleWords(Astro.locals.starlightRoute.entry.data.title).map((word, index) => <>{index > 0 && " "}<span class="bd-word" style={`--i:${index}`}>{word}</span></>)}</h1>
+    <p class="home-lede">Guides for Bisq 1 and Bisq 2 from the Bisq wiki.</p>
+  </div>
+  <div class="home-hero-search">
+    <button class="home-search-field" type="button" data-docs-search="" aria-haspopup="dialog" aria-keyshortcuts="Control+K"><Icon name="search" size={20} /><span>Search articles, sections, people…</span><kbd hidden><kbd>Ctrl</kbd><kbd>K</kbd></kbd></button>
+    <script is:inline>
+      // The shortcut hint names the reader's key, as the header search button does: ⌘ K on Apple
+      // platforms, Ctrl K elsewhere (Starlight's Search.astro reads navigator.platform the same way).
+      // It runs here, before the first paint, so the hint never changes after it shows.
+      (() => {
+        const field = document.currentScript?.previousElementSibling;
+        const hint = field?.querySelector(":scope > kbd");
+        if (!hint) return;
+        if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+          hint.firstElementChild.textContent = "⌘";
+          field.setAttribute("aria-keyshortcuts", "Meta+K");
+        }
+        hint.hidden = false;
+      })();
+    </script>
+    <div class="home-try" data-pagefind-ignore data-search-controls><span>Try</span>{tryQueries.map((query) => <button type="button" data-docs-search={query}>{query}</button>)}</div>
+    <noscript><p><a href={`${base}/browse/all/`}>Browse all article titles</a></p></noscript>
+  </div>
+  {/* Decorative, caption included. */}
+  <figure class="home-hero-figure" aria-hidden="true" data-pagefind-ignore>
+    <Drawing name="hero-network" class="home-hero-drawing" />
+    <figcaption>Peer to peer <span>·</span> your node is one of them</figcaption>
+  </figure>
+</div>
+
+<style is:global>
+  /* Starlight's title rule (its PageTitle.astro), in the same layer, for the home title this
+     component sets itself; home-nav.css sets the home title's own size and weight over it. Global, so
+     the other elements here get no scoping class. */
+  @layer starlight.core {
+    .bd-home-title {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+  }
+</style>
