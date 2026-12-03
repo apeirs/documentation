@@ -13,7 +13,7 @@ name: Publish an article from an issue
 #
 # Pull requests and commits made with GITHUB_TOKEN start no workflows, except that `check`
 # (check.yml, pull_request) waits on the pull request until someone with write access clicks
-# "Approve workflows to run". label-pr.yml does not run, so the label is added here.
+# "Approve workflows to run". label-pr.yml may not run for it, so the label is added here.
 #
 # Security: the job checks out main and runs main's scripts only. There is no shell step; the
 # script reads the issue through the API, never through `${{ }}` expressions.

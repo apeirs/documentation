@@ -39,7 +39,7 @@ Without the button, open the form directly and link the section yourself: the li
    - **Title:** describe the change plainly, for example "Wallet: link the seed backup article". It is how the change appears in the article's history.
    - **Description:** why the change is needed, the product and version, and the source you checked (release notes, the application's code or screens).
 
-   Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` within a minute (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
+   Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` once `check` has run, usually within a few minutes (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
 
 Keep one article, or a few closely related ones, per pull request. Documentation reviewers publish their own edit from here by commenting `/publish` on it: [Publish your own edit](#publish-your-own-edit).
 
@@ -69,7 +69,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 
 ### After you open the pull request
 
-- Within a minute GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. The label is added even before the checks run.
+- Once `check` has run, GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. On your first pull request that is after a maintainer has started the checks.
 - On your first pull request to this repository, the checks start once a maintainer approves them.
 - `check` should turn green. If it fails, open **Details**: the log names the problem, for example a link to a section that does not exist. Fix it with another edit (in **Files changed**, the file's **⋯** menu, **Edit file**), or ask in the pull request.
 - GitHub asks the documentation reviewers for a review.

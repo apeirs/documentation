@@ -19,44 +19,74 @@ test("actions are GitHub's own, pinned to a full commit with the version alongsi
   }
 });
 
-test("the label workflow runs no code from the pull request", () => {
+test("the label workflow runs after check, as it is on main, and runs no code from the pull request", () => {
   const file = workflow("label-pr.yml");
-  assert.deepEqual(Object.keys(file.on), ["pull_request_target"]);
-  assert.deepEqual(file.on.pull_request_target.types, ["opened", "reopened", "synchronize"]);
+  // pull_request_target is blocked in public repositories by default since 2 Dec 2026.
+  assert.deepEqual(file.on, { workflow_run: { workflows: [workflow("check.yml").name], types: ["completed"] } });
+  assert.equal(workflow("check.yml").name, "Check documentation");
   assert.deepEqual(file.permissions, { contents: "read" }, "read-only by default");
   assert.deepEqual(Object.keys(file.jobs), ["label"]);
+  assert.equal(file.jobs.label.if, "github.event.workflow_run.event == 'pull_request'");
   assert.deepEqual(file.jobs.label.permissions, { contents: "read", "pull-requests": "write" }, "only the label job writes, and only to pull requests");
   for (const step of steps(file)) {
     assert.equal(step.run, undefined, "no shell step");
     assert.doesNotMatch(step.uses ?? "", /checkout/, "no checkout");
     assert.match(step.uses, /^actions\/github-script@/);
+    assert.doesNotMatch(step.with.script, /\$\{\{/, "no expressions in the script");
   }
 });
 
-/** Run the label workflow's script against a pull request with these files. */
-async function labelsFor(files, present = []) {
+const SHA = "a".repeat(40);
+/**
+ * Run the label workflow's script after `check` finished on pull request #7 with these files. For a
+ * fork's pull request, GitHub's workflow_run payload names no pull request; the script finds it.
+ */
+async function labelsFor(files, present = [], { fork = false, openPulls } = {}) {
   const script = steps(workflow("label-pr.yml"))[0].with.script;
   const added = [];
+  const listed = [];
   const github = {
-    paginate: async (_endpoint, options) => { assert.equal(options.pull_number, 7); return files; },
-    rest: { pulls: { listFiles: {} }, issues: { addLabels: async ({ issue_number, labels }) => { assert.equal(issue_number, 7); added.push(...labels); } } },
+    paginate: async (endpoint, options) => endpoint(options),
+    rest: {
+      pulls: {
+        list: (options) => { listed.push(options.head); return openPulls ?? [{ number: 7, head: { sha: SHA } }]; },
+        get: async ({ pull_number }) => { assert.equal(pull_number, 7); return { data: { number: 7, state: "open", labels: present.map((name) => ({ name })) } }; },
+        listFiles: (options) => { assert.equal(options.pull_number, 7); return files; },
+      },
+      issues: { addLabels: async ({ issue_number, labels }) => { assert.equal(issue_number, 7); added.push(...labels); } },
+    },
   };
-  const context = { repo: { owner: "bisq-network", repo: "documentation" }, payload: { pull_request: { number: 7, labels: present.map((name) => ({ name })) } } };
+  const run = {
+    event: "pull_request", head_sha: SHA, head_branch: "someone-patch-1",
+    head_repository: { owner: { login: fork ? "someone" : "bisq-network" } },
+    pull_requests: fork ? [] : [{ number: 7 }],
+  };
+  const context = { repo: { owner: "bisq-network", repo: "documentation" }, payload: { workflow_run: run } };
   const core = { info() {} };
   await new (Object.getPrototypeOf(async () => {}).constructor)("github", "context", "core", script)(github, context, core);
-  return added;
+  return { added, listed };
 }
+
+test("a fork's pull request is found by its branch and the commit check ran on", async () => {
+  const wiki = [{ filename: "src/content/docs/wiki/wallet.md", status: "modified" }];
+  const fork = await labelsFor(wiki, [], { fork: true, openPulls: [{ number: 9, head: { sha: "b".repeat(40) } }, { number: 7, head: { sha: SHA } }] });
+  assert.deepEqual(fork, { added: ["wording-proposal"], listed: ["someone:someone-patch-1"] });
+  const own = await labelsFor(wiki);
+  assert.deepEqual(own, { added: ["wording-proposal"], listed: [] }, "a branch in this repository needs no search");
+  const gone = await labelsFor(wiki, [], { fork: true, openPulls: [] });
+  assert.deepEqual(gone.added, [], "no open pull request, no label");
+});
 
 test("a changed article is a wording proposal, an added one a new article", async () => {
   const wiki = (name) => `src/content/docs/wiki/${name}.md`;
-  assert.deepEqual(await labelsFor([{ filename: wiki("wallet"), status: "modified" }]), ["wording-proposal"]);
-  assert.deepEqual(await labelsFor([{ filename: wiki("stablecoins"), status: "added" }]), ["new-article"]);
-  assert.deepEqual(await labelsFor([{ filename: wiki("wallet"), status: "modified" }, { filename: wiki("stablecoins"), status: "added" }]), ["wording-proposal", "new-article"]);
-  assert.deepEqual(await labelsFor([{ filename: wiki("wallet-2"), previous_filename: wiki("wallet"), status: "renamed" }]), ["wording-proposal"]);
-  assert.deepEqual(await labelsFor([{ filename: wiki("new"), previous_filename: "drafts/new.md", status: "renamed" }]), ["new-article"]);
-  assert.deepEqual(await labelsFor([{ filename: wiki("wallet"), status: "removed" }]), []);
-  assert.deepEqual(await labelsFor([{ filename: "src/data/wiki-articles.json", status: "added" }, { filename: "src/content/docs/review.md", status: "modified" }, { filename: "src/content/docs/wiki/sub/page.md", status: "added" }]), []);
-  assert.deepEqual(await labelsFor([{ filename: wiki("wallet"), status: "modified" }], ["wording-proposal"]), [], "a label already there is not added again");
+  assert.deepEqual((await labelsFor([{ filename: wiki("wallet"), status: "modified" }])).added, ["wording-proposal"]);
+  assert.deepEqual((await labelsFor([{ filename: wiki("stablecoins"), status: "added" }])).added, ["new-article"]);
+  assert.deepEqual((await labelsFor([{ filename: wiki("wallet"), status: "modified" }, { filename: wiki("stablecoins"), status: "added" }])).added, ["wording-proposal", "new-article"]);
+  assert.deepEqual((await labelsFor([{ filename: wiki("wallet-2"), previous_filename: wiki("wallet"), status: "renamed" }])).added, ["wording-proposal"]);
+  assert.deepEqual((await labelsFor([{ filename: wiki("new"), previous_filename: "drafts/new.md", status: "renamed" }])).added, ["new-article"]);
+  assert.deepEqual((await labelsFor([{ filename: wiki("wallet"), status: "removed" }])).added, []);
+  assert.deepEqual((await labelsFor([{ filename: "src/data/wiki-articles.json", status: "added" }, { filename: "src/content/docs/review.md", status: "modified" }, { filename: "src/content/docs/wiki/sub/page.md", status: "added" }])).added, []);
+  assert.deepEqual((await labelsFor([{ filename: wiki("wallet"), status: "modified" }], ["wording-proposal"])).added, [], "a label already there is not added again");
 });
 
 test("merging to main publishes the site; a manual run still does", () => {
