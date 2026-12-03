@@ -102,6 +102,13 @@ for (const article of migration) {
   if (!html || (fragment && !idsFrom(html).includes(fragment))) failures.push(`invalid integrated destination for ${article.title}: ${article.target}`);
   if (html && !/<main\b[^>]*\bdata-pagefind-body(?:\s|=|>)/i.test(html)) failures.push(`destination not searchable: ${article.title}`);
 }
+// The home title's words are spans (src/components/PageTitle.astro); the heading keeps the id
+// "_top" and reads as the page's title. No other page splits its title.
+const homeFile = join(root, "index.html");
+const homeTitle = documents.get(homeFile)?.match(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/i);
+const tabTitle = documents.get(homeFile)?.match(/<title>([^<]*) \| Bisq documentation<\/title>/)?.[1];
+if (!homeTitle || !/\sid="_top"/.test(homeTitle[1]) || !/<span class="bd-word" style="--i:0">/.test(homeTitle[2]) || decodeAttribute(homeTitle[2].replace(/<[^>]*>/g, "")) !== decodeAttribute(tabTitle ?? "")) failures.push("home page: the title is not its words in spans under id _top, reading as the page title");
+for (const [file, html] of documents) if (file !== homeFile && html.includes('class="bd-word"')) failures.push(`${file}: splits its title into words`);
 validateRecoveredAliases();
 const originals = buildPublicLegacyRoutes(migration);
 const legacy = [...originals, ...buildRecoveredAliasRoutes(migration, originals), ...recoveredCategoryRoutes()];

@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import Default from "./PageHead.astro"; // Pages that are not articles: kicker, title, lede, drawing.
 import AboutPage from "./AboutPage.astro";
+import HomeHero from "./HomeHero.astro";
 import SuggestEdit from "./SuggestEdit.astro";
 import { collectGuides, loadIntegration, newArticles, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
@@ -10,6 +11,8 @@ import { routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
 import notes from "../data/source-code-checks.json";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
+// The home page (src/route-data.ts gives it the title "What do you need help with?").
+const home = id === "" || id === "index";
 const article = loadIntegration().find((item) => item.route === `/${id}/`);
 // An article written after the recovery (src/data/new-articles.json) has no source revision.
 const newArticle = article ? undefined : newArticles.find((item) => item.route === `/${id}/`);
@@ -49,4 +52,7 @@ const title = article?.title ?? newArticle?.title;
       <AboutPage />
     </details>}
   </div>
-</> : <Default />}
+</> : home ? (
+  /* The home page's hero, title included (./HomeHero.astro): its words settle into place on load. */
+  <HomeHero />
+) : <Default />}

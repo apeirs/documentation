@@ -104,13 +104,21 @@ async function newContext(viewport, theme) {
   return context;
 }
 
-/** Open a page and wait until it has loaded, fonts are ready and idle callbacks have run. */
+/**
+ * Open a page and wait until it has loaded, fonts are ready, idle callbacks have run and its entrance
+ * animations have ended (the home page's intro takes 1.4 s), so the page is checked at rest, as a
+ * reader sees it after the first second.
+ */
 async function open(page, path) {
   const response = await page.goto(pageUrl(path), { waitUntil: "load" });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await new Promise((done) => requestIdleCallback(() => done(), { timeout: 2000 }));
     await new Promise((done) => setTimeout(done, 300));
+    const settling = document.getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+      .map((animation) => animation.finished.catch(() => {}));
+    await Promise.race([Promise.all(settling), new Promise((done) => setTimeout(done, 3000))]);
   });
   return response;
 }
