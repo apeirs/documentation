@@ -8,7 +8,7 @@ import { collectGuides, loadIntegration, newArticles, sections } from "../../scr
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
 import { articleFacts, articleKicker } from "../../scripts/lib/article-head.mjs";
 import { routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
-import notes from "../data/source-code-checks.json";
+import { aboutPage } from "../../scripts/lib/about-page.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
 // The home page (src/route-data.ts gives it the title "What do you need help with?").
@@ -19,7 +19,7 @@ const newArticle = article ? undefined : newArticles.find((item) => item.route =
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
 const section = sections.find((item) => item.directory === (guide?.directory ?? newArticle?.directory));
 const products = article ? productEvidence(article) : newArticle ? productEvidence(newArticle) : [];
-const checks = article ? notes.items.filter((note) => note.source_slugs.includes(article.slug)).length : 0;
+const about = aboutPage({ article, newArticle });
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // The kicker above the title and the meta row below the title row (scripts/lib/article-head.mjs).
 const kicker = articleKicker({ topic: section?.label, topicHref: section && `${base}/browse/${section.directory}/`, allHref: `${base}/browse/all/` });
@@ -45,10 +45,10 @@ const title = article?.title ?? newArticle?.title;
       </div>
     </div>
     {facts.length > 0 && <p class="article-facts">{facts.join(" · ")}</p>}
-    {/* Below 72rem the migration checks are a closed row here; from 72rem they are a card in the
-        right rail (TableOfContents.astro). Articles without checks have neither. */}
-    {checks > 0 && <details class="about-page about-page-row">
-      <summary><Icon name="chevronRight" size={16} class="disclosure-icon" /><span class="about-page-row-title">About this page</span><span class="about-page-row-count">{checks} migration {checks === 1 ? "check" : "checks"}</span></summary>
+    {/* Below 72rem the article's history is a closed row here; from 72rem it is a card in the right
+        rail (TableOfContents.astro). */}
+    {about && <details class="about-page about-page-row">
+      <summary><Icon name="chevronRight" size={16} class="disclosure-icon" /><span class="about-page-row-title">About this page</span><span class="about-page-row-count">{about.rowLabel}</span></summary>
       <AboutPage />
     </details>}
   </div>

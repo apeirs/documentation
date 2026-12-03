@@ -359,9 +359,9 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
 /* The date a new article was added, in its title row (src/components/PageTitle.astro). */
 .revision-stamp { font-family: var(--bd-font-meta); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
 /* Metadata in IBM Plex Mono, at the size each already has: the counts beside home topics, browse groups and
-   filter chips, and the dates migration checks were made. Sentences and status lines stay in Plex Sans, and
+   filter chips, and the dates and logins of an article's changes in About this page. Sentences and status lines stay in Plex Sans, and
    code keeps the system monospace, so metadata never reads as code. */
-:is(.home-topic-count, [data-group-count], [data-filter-count], .bd-count, .about-facts dd:not(.about-checks-kind), .about-check-date) { font-family: var(--bd-font-meta); }
+:is(.home-topic-count, [data-group-count], [data-filter-count], .bd-count, .about-facts dd:not(.about-checks-kind), .about-change-date, .about-change-who) { font-family: var(--bd-font-meta); }
 .article-meta-actions { display: flex; align-items: center; gap: var(--bd-space-2); }
 .product-labels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2) var(--bd-space-3); }
 .article-meta { font-size: var(--bd-fs-sm); color: var(--sl-color-gray-3); }
@@ -499,21 +499,20 @@ h1 { line-height: 1.15; }
 .docs-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-md); background: var(--bd-raised); color: var(--sl-color-text); cursor: pointer; }
 .docs-icon-button[hidden] { display: none; }
 .docs-icon-button:hover { border-color: var(--bd-control-line); background: var(--sl-color-bg-sidebar); }
-/* About this page: a card in the right rail from 72rem up (how many checks and when, what they are,
-   "Show checks ›"), a closed row under the title below that ("› About this page", the count in mono on
-   the right). */
+/* About this page: the article's history (src/components/AboutPage.astro). A card in the right rail
+   from 72rem up: where the article comes from, how many changes since, the latest changes (date and
+   login in mono, then the pull request) and the full history on GitHub. Below that a closed row under
+   the title ("› About this page", the count of changes in mono on the right). */
 .about-page-rail { display: grid; gap: calc(var(--bd-space-1) + var(--bd-space-1) / 2); margin-top: calc(var(--bd-space-3) + var(--bd-space-1) / 2); padding: calc(var(--bd-space-3) + var(--bd-space-1) / 2) var(--bd-space-4); border: 1px solid var(--sl-color-hairline-light); border-radius: calc(var(--bd-radius-md) + var(--bd-space-1) / 2); background: var(--bd-card-bg); }
 .right-sidebar-panel .about-page-rail h2 { margin: 0; color: var(--sl-color-white); font-size: var(--bd-fs-ui); font-weight: 600; line-height: var(--bd-lh-ui); }
 .about-page-body { display: grid; gap: calc(var(--bd-space-1) + var(--bd-space-1) / 2); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); color: var(--sl-color-gray-1); }
 .about-page-body > p { margin: 0; }
-.about-count .docs-chip { margin-inline-start: var(--bd-space-1); }
 .about-kind { color: var(--bd-ink-meta); }
-.about-checks > summary { display: inline-flex; align-items: center; gap: var(--bd-space-1); min-height: 1.5rem; cursor: pointer; color: var(--sl-color-text-accent); font-weight: 400; }
-.about-checks-intro, .about-check-date { color: var(--bd-ink-meta); font-size: var(--bd-fs-xs); }
-.about-check { margin-top: var(--bd-space-3); padding-top: var(--bd-space-3); border-top: 1px solid var(--sl-color-hairline-light); }
-.about-check p { margin: 0 0 var(--bd-space-2); }
-.about-check-title .docs-chip { margin-top: var(--bd-space-1); }
-.about-check ul { margin: 0; padding-inline-start: var(--bd-space-4); }
+.about-changes { display: grid; gap: var(--bd-space-2); margin: var(--bd-space-1) 0 0; padding: 0; list-style: none; }
+.about-changes li { display: flex; flex-wrap: wrap; column-gap: var(--bd-space-2); margin: 0; }
+.about-change-date, .about-change-who { color: var(--bd-ink-meta); font-size: var(--bd-fs-xs); }
+.about-changes a { flex-basis: 100%; }
+.about-history-link { justify-self: start; }
 .right-sidebar-panel .about-page-body a { display: inline; font-size: inherit; color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 0.15em; }
 .about-page-row { border-block: 1px solid var(--sl-color-hairline-light); }
 .about-page-row > summary { display: flex; align-items: center; gap: var(--bd-space-2); min-height: 2.75rem; padding-inline: var(--bd-space-1); cursor: pointer; font-size: var(--bd-fs-ui); font-weight: 400; }
@@ -521,25 +520,10 @@ h1 { line-height: 1.15; }
 .about-page-row-count { margin-inline-start: auto; color: var(--bd-ink-meta); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
 .about-page-row > .about-page-body { padding: 0 var(--bd-space-1) var(--bd-space-3); }
 @media (min-width: 72rem) { .about-page-row { display: none; } }
-/* Before you start (sentences from a migration check) and the prominent migration checks, above the
-   article (src/components/SourceHistory.astro), as the design canvas's Article board draws them.
-   Before you start is a raised box: a caution glyph with the title, the sentences at the reading size,
-   then a small line saying where they come from. A migration check is a quieter box: a mono label in
-   amber with a diamond and the date, the check, then a small line saying what it is. No accent stripe:
-   the glyph carries the colour. */
-.site-note { display: grid; gap: var(--bd-space-3); max-width: var(--bd-measure-article); margin: 0 0 var(--bd-gap-section); padding: var(--bd-pad-box); border: 1px solid var(--bd-box-line); border-radius: var(--bd-radius-lg); background: var(--bd-raised); color: var(--bd-ink-prose); box-shadow: var(--bd-shadow-raised, var(--bd-shadow-box)); }
-.site-note > * { margin: 0; }
-.site-note-tag { display: flex; align-items: center; gap: var(--bd-space-2); color: var(--bd-warn-ink); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-weight: 400; line-height: var(--bd-lh-xs); letter-spacing: 0.04em; text-transform: uppercase; }
 /* The diamond: a 7 px square on its point, drawn in the label's colour. */
-.site-note-tag::before { content: ""; flex: none; width: 0.4375rem; height: 0.4375rem; margin-inline: calc(var(--bd-space-1) / 2); border: 1.3px solid currentColor; rotate: 45deg; }
-.site-note-source { color: var(--bd-ink-meta); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); }
-.before-you-start h2 { display: flex; align-items: center; gap: calc(var(--bd-space-2) + var(--bd-space-1) / 2); color: var(--sl-color-text); font-size: var(--bd-fs-h3); font-weight: 600; line-height: var(--bd-lh-h3); }
-.before-you-start h2 svg { flex: none; color: var(--bd-warn-ink); }
-.before-you-start ul { display: grid; gap: var(--bd-space-2); padding-inline-start: calc(var(--bd-space-5) - var(--bd-space-1)); font-size: var(--bd-fs-body); line-height: var(--bd-lh-body); }
-@media (max-width: 50rem) { .site-note { padding: calc(var(--bd-space-4) + var(--bd-space-1) / 2) var(--bd-space-4); } }
 .disclosure-icon { flex: none; transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
 details[open] > summary > .disclosure-icon { transform: rotate(90deg); }
-:is(.about-checks, .about-page-row) > summary::-webkit-details-marker { display: none; }
+.about-page-row > summary::-webkit-details-marker { display: none; }
 
 /* Type: weights 300 (page titles and section headings), 400, 500 and 600 only; the wiki's bold (700, 900)
    shows as 600. */
@@ -616,7 +600,7 @@ body { font-size: var(--bd-fs-ui); }
 /* Motion (round 2 design review, PR 10): only transform and opacity move, at most --bd-dur-base here;
    under reduced motion the rule at the top of this file shows the final state at once. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.about-page-row, .about-checks, .sl-markdown-content details)[open] > :not(summary) {
+  :is(.about-page-row, .sl-markdown-content details)[open] > :not(summary) {
     transition: opacity var(--bd-dur-base) var(--bd-ease-enter), transform var(--bd-dur-base) var(--bd-ease-enter);
     @starting-style { opacity: 0; transform: translateY(calc(-1 * var(--bd-space-1))); }
   }
@@ -642,12 +626,6 @@ body { font-size: var(--bd-fs-ui); }
   @starting-style { opacity: 0; transform: translateY(var(--bd-space-1)); }
 }
 :is(.docs-icon-button, .docs-search-copy)[data-state="failed"]::after { content: "Copy failed"; content: "Copy failed" / ""; }
-/* Prominent migration checks (src/components/SourceHistory.astro): shown in full above the article
-   until a Before you start entry replaces them. */
-.prominent-checks { display: grid; gap: var(--bd-space-3); max-width: var(--bd-measure-article); margin: 0 0 var(--bd-gap-section); }
-.prominent-checks .site-note.migration-check { gap: var(--bd-space-2); margin: 0; padding: var(--bd-space-4) calc(var(--bd-space-4) + var(--bd-space-1) / 2); border-color: var(--sl-color-hairline-light); border-radius: calc(var(--bd-radius-md) + var(--bd-space-1) / 2); background: var(--sl-color-bg-sidebar); box-shadow: none; }
-.migration-check p:not(.site-note-tag, .site-note-source) { font-size: var(--bd-fs-ui); line-height: 1.6; }
-@media (max-width: 50rem) { .prominent-checks .site-note.migration-check { padding: calc(var(--bd-space-3) + var(--bd-space-1) / 2) var(--bd-space-4); } }
 
 /* Design review, round 3: one quiet system. Green marks links, the current item and focus only. */
 @media (min-width: 50rem) { site-search button[data-open-modal] { min-height: 2.5rem; } }
