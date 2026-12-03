@@ -1,16 +1,12 @@
 name: Merge an approved article
 
-# Merges a pull request that publish-article.yml (an issue's new article, branch
-# publish-patch-issue-<number>) or publish-edit.yml (a reviewer's own edit, branch
-# publish-patch-pr-<number>) opened, once a reviewer has approved it and `check` has passed, then
-# starts the deployment (pages.yml on main), closes the issue or the reviewer's pull request and
-# deletes the branch. For an edit it also deletes the reviewer's <login>-patch-<n> branch when that
-# is in this repository and no other open pull request comes from it. A merge made with
-# GITHUB_TOKEN starts no push workflow, so the deployment is started here. GitHub does not close the
-# issue for the "Closes #<number>" in a pull request the bot opened, so the job comments on the issue
-# (or the reviewer's pull request) and closes it; the number comes from the branch name. These
-# branches are outside the "All branches" ruleset (*-patch-*), so they can be deleted. If closing or
-# deleting fails, the job only warns.
+# Merges a pull request that publish-article.yml opened, once a reviewer has approved it and
+# `check` has passed, then starts the deployment (pages.yml on main), closes the issue and deletes
+# the branch. A merge made with GITHUB_TOKEN starts no push workflow, so the deployment is started
+# here. GitHub does not close the issue for the "Closes #<number>" in a pull request the bot opened,
+# so the job comments on the issue and closes it; the number comes from the branch name. The branch,
+# publish-patch-issue-<number>, is outside the "All branches" ruleset (*-patch-*), so it can be
+# deleted. If closing the issue or deleting the branch fails, the job only warns.
 #
 # The reviewer's two steps ("Approve workflows to run" and the approval) may come in either order:
 # the job starts on the approval and waits up to 30 minutes for `check` (the latest check.yml run
@@ -19,10 +15,9 @@ name: Merge an approved article
 # again merges it. GitHub's documentation does not say whether `workflow_run` fires for a run that
 # a GITHUB_TOKEN pull request started and a person approved, so that trigger is not used.
 #
-# Before merging it checks again: an open pull request by github-actions[bot] from one of those
-# branches in this repository to main; for an article, exactly one added article file and
-# src/data/new-articles.json; for an edit, only changed existing articles and added images in
-# public/media/; an approval on the head commit; `check` green on that commit. The
+# Before merging it checks again: an open pull request by github-actions[bot] from a
+# publish-patch-issue-<number> branch in this repository to main; exactly one added article file and
+# src/data/new-articles.json; an approval on the head commit; `check` green on that commit. The
 # merge is pinned to that commit. GitHub still enforces main's rules (a documentation reviewer's
 # approval, `check`, signed commits); if it refuses, the job logs why and stops.
 #
@@ -44,7 +39,7 @@ jobs:
   merge:
     if: >-
       github.event.review.state == 'approved'
-      && (startsWith(github.event.pull_request.head.ref, 'publish-patch-issue-') || startsWith(github.event.pull_request.head.ref, 'publish-patch-pr-'))
+      && startsWith(github.event.pull_request.head.ref, 'publish-patch-issue-')
       && github.event.pull_request.head.repo.full_name == github.repository
       && github.event.pull_request.user.login == 'github-actions[bot]'
     runs-on: ubuntu-latest
