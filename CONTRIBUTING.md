@@ -15,7 +15,7 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 | Who | Does what |
 | --- | --- |
 | Anyone with a GitHub account | Reports problems, proposes wording changes and new articles. |
-| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor), [pazza83](https://github.com/pazza83), [MwithM](https://github.com/MwithM) and [HenrikJannsen](https://github.com/HenrikJannsen) (team `documentation-reviewers`) | Review and approve changes to the articles. Review is for changes from outside the documentation reviewers: a reviewer's own new article ([the issue form](#publish-your-own-article)) or edit ([`/publish`](#publish-your-own-edit)) is approved by that reviewer. |
+| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor), [pazza83](https://github.com/pazza83), [MwithM](https://github.com/MwithM) and [HenrikJannsen](https://github.com/HenrikJannsen) (team `documentation-reviewers`) | Review and approve changes to the articles. Review is for changes from outside the documentation reviewers: a reviewer merges their own edit ([Publish your own edit](#publish-your-own-edit)) and publishes their own new article ([the issue form](#publish-your-own-article)) without another reviewer's approval. |
 | Maintainers (the repository's administrators) | Start the checks for first-time contributors, review changes to the site, and merge. |
 
 ## Propose a change
@@ -41,7 +41,7 @@ Without the button, open the form directly and link the section yourself: the li
 
    Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` once `check` has run, usually within a few minutes (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
 
-Keep one article, or a few closely related ones, per pull request. Documentation reviewers publish their own edit from here by commenting `/publish` on it: [Publish your own edit](#publish-your-own-edit).
+Keep one article, or a few closely related ones, per pull request. Documentation reviewers merge their own edit themselves once `check` is green: [Publish your own edit](#publish-your-own-edit).
 
 ### Shared values
 
@@ -107,31 +107,24 @@ For the documentation reviewers: publish a new article you wrote, with no branch
 
 To change the text before it is published, edit the issue: the bot updates the pull request, GitHub dismisses your approval, and both steps are needed again. Once it is published, change it like any other article.
 
-Review is for changes from outside the documentation reviewers. A reviewer's own new article (this form) or edit ([`/publish`](#publish-your-own-edit)) is approved by that reviewer; GitHub does not let anyone approve a pull request they opened, so the bot opens it. Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
+Review is for changes from outside the documentation reviewers. A reviewer's own new article (this form) is approved by that reviewer: GitHub does not let anyone approve a pull request they opened, so the bot opens it. A reviewer's own edit needs no bot: [Publish your own edit](#publish-your-own-edit). Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
 
-For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, `.github/workflows/publish-edit.yml` does the same for a `/publish` comment ([Publish your own edit](#publish-your-own-edit)), and `.github/workflows/publish-article-merge.yml` merges either after the approval and starts the deployment. All three run `main`'s scripts with the workflow's own token; none can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form and `/publish` is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>` and `publish-patch-pr-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue or the reviewer's pull request (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the bot's branch, and for an edit the reviewer's `<login>-patch-<n>` branch if it is in this repository and no other open pull request comes from it. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
+For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, and `.github/workflows/publish-article-merge.yml` merges it after the approval and starts the deployment. Both run `main`'s scripts with the workflow's own token; neither can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the branch. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
 
 ### Publish your own edit
 
-For the documentation reviewers: publish a change you made to an existing article the same way, without waiting for another reviewer.
+For the documentation reviewers: a change you make to an article needs no other reviewer's approval. You merge it yourself.
 
-1. [Edit the article yourself](#edit-it-yourself) and open the pull request as usual (from GitHub's editor, or from a fork).
-2. Comment `/publish` on it (the first line of the comment; you may write more below it). Within a minute a bot opens a pull request with the same title that copies your files, as they are in your latest commit, onto `main`, and links it in a comment. The commit names you as co-author, so the article's history shows who wrote the change. If something is wrong, the bot says why on your pull request instead.
-3. On the bot's pull request, in either order: click **Approve workflows to run** in the box at the bottom, so `check` runs, and approve the pull request (**Review changes → Approve**).
-4. Once both are done and `check` is green, it merges itself and starts the deployment. The change is live a few minutes later. The bot closes your pull request and, if its `<login>-patch-<n>` branch is in this repository, deletes the branch. If you pushed to your pull request after your last `/publish`, it stays open, and the bot says which commits are not published yet. If it has not merged within half an hour of your approval, approve again.
+1. [Edit the article yourself](#edit-it-yourself) and open the pull request as usual.
+2. Wait until `check` is green, usually a few minutes.
+3. In the merge box at the bottom of the pull request, tick **Merge without waiting for requirements to be met (bypass rules)** and click **Merge pull request**. The bypass skips only the documentation reviewer's approval: GitHub still requires a green `check`, so a change that breaks the site cannot be merged.
+4. The change is live on bisq.wiki a few minutes later.
 
-To change it before it is published, push to your pull request and comment `/publish` again: the bot updates its pull request, GitHub dismisses your approval, and both steps are needed again.
-
-`/publish` copies only changes to existing articles in `src/content/docs/wiki/`, and new images in `public/media/`. It refuses, and says so:
-
-- a pull request that also changes anything else, such as shared values (`src/data/shared-values.yaml`, `src/data/shared-blocks/`), the other data files the reviewers own, a new, removed or renamed article, workflows or scripts. Those keep the normal review; a new article goes through [the issue form](#publish-your-own-article);
-- an article that `main` changed after your pull request started from it: copying your file would undo that change. Click **Update branch** on your pull request (or merge `main` into it) and comment `/publish` again;
-- an image whose name `main` already has;
-- a `/publish` from anyone but the pull request's author, or on someone else's pull request. Other people's changes are reviewed and approved as usual.
+To have another reviewer look at it first, leave it open and ask for their review as usual. Changes from anyone else still need a documentation reviewer's approval.
 
 ## Review and accept a change
 
-For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or another reviewer before it can merge.
+For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or another reviewer before it can merge. Your own changes you merge yourself ([Publish your own edit](#publish-your-own-edit)).
 
 1. **Read** the change in **Files changed**. For a Markdown file, **Display the rich diff** in the file's header shows the rendered text. Check the change against the source its author cites.
 2. **Discuss.** Comment on a line, or propose exact wording with **Add a suggestion** in the comment box. The author applies it with **Commit suggestion** or edits again.
@@ -143,7 +136,7 @@ If the pull request changes after you approved, GitHub dismisses your approval: 
 
 For the maintainers.
 
-1. **Merge** once `check` is green and a documentation reviewer has approved. GitHub enforces both and allows only merge commits.
+1. **Merge** once `check` is green and a documentation reviewer has approved. GitHub enforces both and allows only merge commits. Documentation reviewers may merge their own article changes without an approval; GitHub still requires the green `check`.
 2. **Publishing follows by itself.** Every merge to `main` starts **Build and deploy documentation** (`.github/workflows/pages.yml`), which tests and builds `main` again and deploys it to the `github-pages` environment, which accepts no other branch. Runs go one at a time, and each builds `main` as it is when the run starts, so after a series of merges the last run publishes the newest `main`, whatever order the runs start in. If the build fails, the site keeps the previous version. Run the workflow by hand (**Actions → Build and deploy documentation → Run workflow** on `main`) only to publish again without a merge, for example after changing the site address, or to retry a run that failed for a reason outside the repository.
 3. **Check the live article** a few minutes later. It shows the new wording, and the history its last line links to lists the change.
 
