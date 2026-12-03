@@ -15,7 +15,7 @@ name: Publish a reviewer's edit
 #
 # Pull requests and commits made with GITHUB_TOKEN start no workflows, except that `check`
 # (check.yml, pull_request) waits on the pull request until someone with write access clicks
-# "Approve workflows to run". label-pr.yml does not run, so the label is added here.
+# "Approve workflows to run". label-pr.yml may not run for it, so the label is added here.
 #
 # Security: issue_comment runs this file as it is on main, for comments by anyone, including on pull
 # requests from forks. The job checks out main (never the pull request) and runs main's script only.
