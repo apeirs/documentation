@@ -35,7 +35,7 @@
 #starlight__search .pagefind-ui__filter-value::before { content: none; }
 #starlight__search .pagefind-ui__filter-label { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--bd-space-3); border: 1px solid var(--sl-color-hairline); border-radius: var(--bd-radius-full); background: var(--bd-raised); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); white-space: nowrap; }
 #starlight__search .pagefind-ui__filter-checkbox:checked + .pagefind-ui__filter-label { border-color: var(--sl-color-text); background: var(--sl-color-text); color: var(--sl-color-bg); }
-#starlight__search .pagefind-ui__filter-checkbox:focus-visible + .pagefind-ui__filter-label { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+#starlight__search .pagefind-ui__filter-checkbox:focus-visible + .pagefind-ui__filter-label { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
 /* Pagefind keeps its clear button in the tab order while the field is empty, only transparent; take it
    out until there is something to clear, so the first Tab never lands on an invisible control. */
 #starlight__search .pagefind-ui__search-clear.pagefind-ui__suppressed { visibility: hidden; }

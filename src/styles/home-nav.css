@@ -9,6 +9,10 @@
 .docs-home h2 { margin: 0; font-size: var(--bd-fs-h3); font-weight: 600; line-height: var(--bd-lh-h3); }
 .home-hero { padding-bottom: var(--bd-space-7); }
 .home-hero .home-lede { margin: 0 0 var(--bd-space-5); }
+/* The lede is about 22.5rem long in Plex Sans and a few pixels shorter in the system font, so on a
+   390 px phone (a 22.4rem column) it is one line until Plex Sans arrives and two after: the search
+   field below it moved. Narrow columns keep room for the second line from the first paint. */
+@container docs-home (max-width: 23rem) { .home-hero .home-lede { min-height: 3em; } }
 .home-search-field > svg { flex: none; }
 /* The shortcut hint looks like the header search button's (Starlight's Search.astro); the script next
    to it shows ⌘ K on Apple platforms and Ctrl K elsewhere. */

@@ -1,31 +1,40 @@
+@font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-300.woff2") format("woff2"); font-style: normal; font-weight: 300; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-500.woff2") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../assets/fonts/ibm-plex-sans-600.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+/* IBM Plex Mono 400, Latin (@fontsource/ibm-plex-mono 5.3.0; licence in public/fonts/OFL-IBM-Plex-Mono.txt):
+   metadata only, through --bd-font-meta. Not preloaded; until it arrives the system monospace shows. */
+@font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 :root {
   --sl-color-accent:#25b135;
   --bd-accent-hover:#39c34a;
   --bd-on-accent:#0b2310;
-  --sl-color-text-accent:oklch(0.80 0.15 145);
+  /* Green text (links, kickers, section numbers): the design canvas's #52d360, 9.4:1 on the ground and at
+     least 7:1 on every dark surface. */
+  --sl-color-text-accent:#52d360;
   --sl-color-accent-low:oklch(0.27 0.05 145);
-  --sl-color-bg:oklch(0.175 0.005 150);
-  --sl-color-bg-nav:oklch(0.175 0.005 150);
-  --sl-color-bg-sidebar:oklch(0.20 0.006 150);
-  --bd-raised:oklch(0.225 0.007 150);
-  --sl-color-bg-inline-code:oklch(0.245 0.007 150);
-  --sl-color-hairline-light:oklch(0.30 0.008 150);
-  --sl-color-hairline:oklch(0.40 0.01 150);
-  --bd-control-line:oklch(0.52 0.01 150);
-  --sl-color-white:oklch(0.935 0.006 145);
-  --sl-color-text:oklch(0.935 0.006 145);
-  --sl-color-gray-2:oklch(0.78 0.01 145);
-  --sl-color-gray-3:oklch(0.70 0.01 145);
-  /* Starlight's other greys, on the same green-tinted ramp (its defaults are blue-grey). */
-  --sl-color-gray-1:oklch(0.88 0.008 145);
-  --sl-color-gray-4:oklch(0.52 0.01 150);
-  --sl-color-gray-5:oklch(0.36 0.009 150);
-  --sl-color-gray-6:oklch(0.255 0.008 150);
-  --sl-color-gray-7:oklch(0.215 0.007 150);
-  --sl-color-black:oklch(0.175 0.005 150);
+  /* Dark ground: bisq.network's neutral #151515 and a neutral grey ramp (chroma 0); green is kept for
+     the accent, links, the primary action and the reader's place. */
+  --sl-color-bg:oklch(0.196 0 0);
+  --sl-color-bg-nav:oklch(0.196 0 0);
+  --sl-color-bg-sidebar:oklch(0.222 0 0);
+  --bd-raised:oklch(0.239 0 0);
+  --sl-color-bg-inline-code:oklch(0.269 0 0);
+  --sl-color-hairline-light:oklch(0.293 0 0);
+  --sl-color-hairline:oklch(0.40 0 0);
+  /* Field and button borders: 0.53, not 0.52, keeps them at 3:1 on raised surfaces on this ground. */
+  --bd-control-line:oklch(0.53 0 0);
+  --sl-color-white:oklch(0.964 0 0);
+  --sl-color-text:oklch(0.964 0 0);
+  --sl-color-gray-2:oklch(0.78 0 0);
+  --sl-color-gray-3:oklch(0.70 0 0);
+  /* Starlight's other greys, on the same neutral ramp (its defaults are blue-grey). */
+  --sl-color-gray-1:oklch(0.88 0 0);
+  --sl-color-gray-4:oklch(0.52 0 0);
+  --sl-color-gray-5:oklch(0.36 0 0);
+  --sl-color-gray-6:oklch(0.255 0 0);
+  --sl-color-gray-7:oklch(0.215 0 0);
+  --sl-color-black:oklch(0.196 0 0);
   --bd-warn-bg:oklch(0.26 0.04 75);
   --bd-warn-ink:oklch(0.86 0.11 85);
   --bd-warn-line:oklch(0.52 0.09 75);
@@ -36,9 +45,11 @@
   --bd-gap-line:oklch(0.50 0.07 300);
   --bd-mark-bg:oklch(0.36 0.07 105);
   --sl-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  /* Starlight reads --sl-font-mono only if it is set; set it, so the site's own monospace text (revision
-     stamps, saved-link results) gets the same system monospace as code. */
+  /* Starlight reads --sl-font-mono only if it is set; set it, so the site's own monospace text (saved-link
+     results) gets the same system monospace as code. */
   --sl-font-mono: var(--sl-font-system-mono);
+  /* Metadata (counts, dates, versions, section numbers) in IBM Plex Mono; code keeps the system monospace. */
+  --bd-font-meta: "IBM Plex Mono", var(--sl-font-system-mono);
   --sl-content-width: 54rem;
   --sl-color-accent-high: var(--sl-color-text-accent);
   --bd-radius-sm: 3px;
@@ -51,8 +62,10 @@
   --bd-fs-body: 1.0625rem;
   --bd-fs-h3: 1.25rem;
   --bd-fs-h2: 1.5rem;
+  /* The one title per page: articles 30 px on phones to 40 px; Home 36 px on phones, 40 at 768, 44 at 1024
+     and 48 from 1280 (the design's state boards). */
   --bd-fs-h1: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
-  --bd-fs-display: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+  --bd-fs-display: clamp(2.25rem, 1.75rem + 1.5625vw, 3rem);
   --bd-lh-xs: 1.4;
   --bd-lh-sm: 1.5;
   --bd-lh-ui: 1.5;
@@ -102,6 +115,11 @@
   --bd-radius-full: 999px;
   --bd-shadow-overlay: 0 4px 24px #0003;
   --bd-backdrop: #0009;
+  /* Shared states, set for each theme: one focus ring everywhere (2 px, offset 2 px), the band behind a
+     hovered row, and the shadow of raised cards (the design canvas's urgent cards). */
+  --bd-focus-ring:#52d360;
+  --bd-hover-band:#1f1f1f;
+  --bd-shadow-raised: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 0.75rem 1.75rem oklch(0 0 0 / 0.4);
   /* The menu button is a 44 px target like the other icon buttons; the header leaves room for it. */
   --sl-menu-button-size: 2.75rem;
   /* Icons drawn from CSS, as masks: Lucide icons from src/icons/, with the stroke src/icons/icon.mjs
@@ -119,29 +137,33 @@
   --bd-icon-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.92' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E");
   --bd-icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.92' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
 }
+/* Light theme: the design's light palette, written as specified (ground, raised, hairline, text, muted,
+   green text, caution); the steps between them stay on the green-grey oklch ramp. Green text (#147628,
+   5.6:1) marks links, kickers and focus. The accent #25b135 stays a fill (2.8:1 on white, never text),
+   always with --bd-on-accent on it. */
 :root[data-theme="light"] {
   --sl-color-text-accent:#147628;
   --sl-color-accent-low:oklch(0.955 0.035 145);
-  --sl-color-bg:oklch(0.992 0.003 145);
-  --sl-color-bg-nav:oklch(0.992 0.003 145);
+  --sl-color-bg:#fbfdfb;
+  --sl-color-bg-nav:#fbfdfb;
   --sl-color-bg-sidebar:oklch(0.972 0.006 145);
-  --bd-raised:#fff;
+  --bd-raised:#ffffff;
   --sl-color-bg-inline-code:oklch(0.955 0.008 145);
-  --sl-color-hairline-light:oklch(0.905 0.008 145);
+  --sl-color-hairline-light:#dce1dc;
   --sl-color-hairline:oklch(0.80 0.012 145);
   --bd-control-line:oklch(0.62 0.012 150);
-  --sl-color-black:oklch(0.992 0.003 145);
-  --sl-color-white:oklch(0.235 0.014 150);
-  --sl-color-text:oklch(0.235 0.014 150);
-  --sl-color-gray-2:oklch(0.43 0.014 150);
+  --sl-color-black:#fbfdfb;
+  --sl-color-white:#1a201b;
+  --sl-color-text:#1a201b;
+  --sl-color-gray-2:#4b524c;
   --sl-color-gray-3:oklch(0.52 0.012 150);
   --sl-color-gray-1:oklch(0.30 0.014 150);
   --sl-color-gray-4:oklch(0.66 0.012 150);
   --sl-color-gray-5:oklch(0.82 0.01 150);
   --sl-color-gray-6:oklch(0.93 0.008 145);
   --sl-color-gray-7:oklch(0.965 0.006 145);
-  --bd-warn-bg:oklch(0.965 0.04 85);
-  --bd-warn-ink:oklch(0.42 0.09 65);
+  --bd-warn-bg:#fff2d6;
+  --bd-warn-ink:#6e4108;
   --bd-warn-line:oklch(0.78 0.11 80);
   --bd-note-bg:oklch(0.965 0.015 240);
   --bd-note-ink:oklch(0.40 0.07 245);
@@ -149,6 +171,9 @@
   --bd-gap-ink:oklch(0.45 0.05 300);
   --bd-gap-line:oklch(0.72 0.06 300);
   --bd-mark-bg:oklch(0.90 0.11 105);
+  --bd-focus-ring:#147628;
+  --bd-hover-band:#f3f7f3;
+  --bd-shadow-raised: 0 1px 2px rgb(20 32 22 / 0.06), 0 0.625rem 1.5rem rgb(20 32 22 / 0.08);
 }
 body { font-weight: 400; }
 header.header { border-bottom: 1px solid var(--sl-color-hairline-light); }
@@ -164,6 +189,7 @@ h1, h2, h3 { text-wrap: balance; }
    replaced (2.75rem tall, 3.1rem of line including the gap), so headings wrap, take the same height
    and every section anchor stays where it was. */
 .wiki-recovered-article .sl-heading-wrapper { font-weight: 600; }
+.wiki-recovered-article .sl-heading-wrapper.level-h2 { font-weight: 300; }
 .wiki-recovered-article .sl-heading-wrapper:is(.level-h1, .level-h2, .level-h3) { text-wrap: balance; }
 .wiki-recovered-article .sl-heading-wrapper > :first-child:not([hidden]) { padding-inline-end: var(--sl-anchor-icon-gap); }
 .wiki-recovered-article .sl-anchor-link {
@@ -177,7 +203,9 @@ h1, h2, h3 { text-wrap: balance; }
 .wiki-recovered-article .sl-anchor-icon > svg { transform: none; }
 /* The button got Starlight's content gap after a block-like last element (a <p> in a few headings). */
 .wiki-recovered-article .sl-heading-wrapper:has(> :first-child > :last-child:not(a, strong, em, del, span, input, code, br)) > .sl-anchor-link { margin-top: var(--sl-content-gap-y); }
-h1 { letter-spacing: -0.02em; font-weight: 600; }
+/* Display and page titles light with a little tracking, as on bisq.network; section headings (h2) light;
+   h3 and the interface's own headings stay 600 for scanning. */
+h1 { letter-spacing: 0.01em; font-weight: 300; }
 .sl-markdown-content { line-height: 1.7; }
 .sl-markdown-content a { text-underline-offset: 0.15em; }
 .action { border-radius: var(--bd-radius-sm) !important; }
@@ -240,12 +268,13 @@ a.sl-link-button.primary:hover { background: var(--bd-accent-hover); border-colo
 .wiki-recovered-article table th, .wiki-recovered-article table td { min-width: 8rem; }
 
 /* Reading measure and controls from the approved documentation brief. */
-:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
 :where(button, input, select, textarea) { font: inherit; }
 :where(button, summary, a) { touch-action: manipulation; }
 :where(h1, h2, h3, h4, h5, [tabindex]) { scroll-margin-top: calc(var(--sl-nav-height) + var(--bd-space-8)); }
-h1 { font-size: var(--sl-text-h1); font-weight: 600; }
-.sl-markdown-content :is(h2, h3, h4) { font-weight: 600; }
+h1 { font-size: var(--sl-text-h1); font-weight: 300; }
+.sl-markdown-content h2 { font-weight: 300; }
+.sl-markdown-content :is(h3, h4) { font-weight: 600; }
 .wiki-recovered-article { font-size: var(--bd-fs-body); line-height: 1.7; overflow-wrap: anywhere; }
 .wiki-recovered-article > :not(table, pre, figure, .table-wrap, .code-block) { max-width: 34rem; }
 .wiki-recovered-article :is(table, pre, figure) { max-width: 54rem; width: 100%; }
@@ -314,7 +343,11 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
 .article-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bd-space-3); }
 .article-meta-info { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); margin: 0; }
 /* The date a new article was added, in its title row (src/components/PageTitle.astro). */
-.revision-stamp { font-family: var(--sl-font-mono); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
+.revision-stamp { font-family: var(--bd-font-meta); font-size: var(--bd-fs-xs); color: var(--sl-color-gray-2); }
+/* Metadata in IBM Plex Mono, at the size each already has: the counts beside home topics, browse groups and
+   filter chips, and the dates migration checks were made. Sentences and status lines stay in Plex Sans, and
+   code keeps the system monospace, so metadata never reads as code. */
+:is(.home-topic-count, [data-group-count], [data-filter-count], .bd-count, .about-facts dd:not(.about-checks-kind), .about-check-date) { font-family: var(--bd-font-meta); }
 .article-meta-actions { display: flex; align-items: center; gap: var(--bd-space-2); }
 .article-crumbs { font-size: var(--bd-fs-sm); margin-bottom: var(--bd-space-3); }
 .article-crumbs ol { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); list-style: none; padding: 0; }
@@ -325,7 +358,9 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
 .article-meta { font-size: var(--bd-fs-sm); color: var(--sl-color-gray-3); }
 .product-labels { gap: var(--bd-space-1); }
 .docs-chip { display: inline-flex; align-items: center; gap: var(--bd-space-1); padding: var(--bd-space-1) var(--bd-space-2); border: 1px solid var(--sl-color-hairline); border-radius: var(--bd-radius-full); background: var(--bd-raised); color: var(--sl-color-gray-2); font-size: var(--bd-fs-xs); line-height: 1.3; }
-.docs-chip.product { border-color: transparent; background: var(--sl-color-accent-low); color: var(--sl-color-text); font-weight: 500; }
+/* Product labels are neutral: green fills mark only the primary action and the reader's place (the current
+   page, a pressed filter, reading progress). */
+.docs-chip.product { color: var(--sl-color-text); font-weight: 500; }
 .docs-chip.review { border-color: var(--bd-warn-line); background: var(--bd-warn-bg); color: var(--bd-warn-ink); }
 .docs-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--bd-space-2); min-height: 2.75rem; padding: var(--bd-space-2) var(--bd-space-3); border: 1px solid var(--bd-control-line); border-radius: var(--bd-radius-md); background: var(--bd-raised); color: var(--sl-color-text); text-decoration: none; font-size: var(--bd-fs-sm); font-weight: 500; cursor: pointer; }
 .docs-button[hidden] { display: none; }
@@ -506,7 +541,8 @@ h1 { line-height: 1.15; }
 details[open] > summary > .disclosure-icon { transform: rotate(90deg); }
 :is(.about-checks, .about-page-row) > summary::-webkit-details-marker { display: none; }
 
-/* Type: weights 400, 500 and 600 only; the wiki's bold (700, 900) shows as 600. */
+/* Type: weights 300 (page titles and section headings), 400, 500 and 600 only; the wiki's bold (700, 900)
+   shows as 600. */
 :where(b, strong, th) { font-weight: 600; }
 .wiki-recovered-article :is([style*="font-weight:bold"], [style*="font-weight: bold"]) { font-weight: 600 !important; }
 /* Search dialog: Pagefind's sizes on the same scale. */
