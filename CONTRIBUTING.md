@@ -15,7 +15,7 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 | Who | Does what |
 | --- | --- |
 | Anyone with a GitHub account | Reports problems, proposes wording changes and new articles. |
-| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor) and [pazza83](https://github.com/pazza83) (team `documentation-reviewers`) | Review and approve changes to the articles. Review is for changes from outside the documentation reviewers: a reviewer's own new article ([the issue form](#publish-your-own-article)) or edit ([`/publish`](#publish-your-own-edit)) is approved by that reviewer. |
+| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor), [pazza83](https://github.com/pazza83), [MwithM](https://github.com/MwithM) and [HenrikJannsen](https://github.com/HenrikJannsen) (team `documentation-reviewers`) | Review and approve changes to the articles. Review is for changes from outside the documentation reviewers: a reviewer's own new article ([the issue form](#publish-your-own-article)) or edit ([`/publish`](#publish-your-own-edit)) is approved by that reviewer. |
 | Maintainers (the repository's administrators) | Start the checks for first-time contributors, review changes to the site, and merge. |
 
 ## Propose a change
@@ -72,7 +72,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 - Within a minute GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. The label is added even before the checks run.
 - On your first pull request to this repository, the checks start once a maintainer approves them.
 - `check` should turn green. If it fails, open **Details**: the log names the problem, for example a link to a section that does not exist. Fix it with another edit (in **Files changed**, the file's **⋯** menu, **Edit file**), or ask in the pull request.
-- GitHub asks both documentation reviewers for a review.
+- GitHub asks the documentation reviewers for a review.
 - Every further commit runs `check` again, and dismisses an approval given before it.
 - Once a reviewer has accepted the change and a maintainer has merged it, it is live on bisq.wiki within a few minutes. The link at the end of the article, "Originally published on the Bisq wiki", leads to its history on GitHub, which lists the change.
 
@@ -131,7 +131,7 @@ To change it before it is published, push to your pull request and comment `/pub
 
 ## Review and accept a change
 
-For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or the other reviewer before it can merge.
+For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or another reviewer before it can merge.
 
 1. **Read** the change in **Files changed**. For a Markdown file, **Display the rich diff** in the file's header shows the rendered text. Check the change against the source its author cites.
 2. **Discuss.** Comment on a line, or propose exact wording with **Add a suggestion** in the comment box. The author applies it with **Commit suggestion** or edits again.
