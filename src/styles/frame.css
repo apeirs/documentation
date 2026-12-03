@@ -117,8 +117,6 @@ body:has(#frame-menu:popover-open) { overflow: hidden; }
      "On this page" bar sits above the column.) */
   .main-pane .content-panel:first-child { padding-top: var(--bd-space-7); }
   .right-sidebar { border-inline-start: 0; }
-  /* Pages without a contents rail (browse, review, shared values, 404) start at the same x. */
-  :root[data-has-sidebar]:not([data-has-toc]) .main-pane { --sl-content-margin-inline: 0 auto; }
 }
 
 /* Rail (the 1440 Article board): "IN THIS TOPIC · 23", which opens the topic switcher, then six of the

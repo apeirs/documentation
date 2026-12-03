@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import PaymentMethodsHub from "./PaymentMethodsHub.astro";
+import TopicArticles from "./TopicArticles.astro";
 import ArticleScripts from "./ArticleScripts.astro";
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import { collectGuides, sections, loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
@@ -75,5 +76,7 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
   <p class="article-origin" data-pagefind-ignore><a href={`${REPOSITORY}/commits/main/${newArticle.file}`}>Written for this site, added {date(`${newArticle.added}T00:00:00Z`)}</a></p>
 </>}
 {["browse/payments", "browse/payment-methods"].includes(id) && <PaymentMethodsHub />}
+{/* Every other topic's page lists the whole topic (./TopicArticles.astro). */}
+{id.startsWith("browse/") && !["browse/all", "browse/payments", "browse/payment-methods"].includes(id) && <TopicArticles />}
 {article && <p class="article-origin" data-pagefind-ignore><a href={history}>Originally published on the Bisq wiki</a></p>}
 {(article || newArticle) && <ArticleScripts />}

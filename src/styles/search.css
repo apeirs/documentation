@@ -76,32 +76,4 @@
 .docs-search-empty .home-try { margin: var(--bd-space-2) 0; }
 .docs-search-empty a { color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 0.15em; }
 
-/* Page not found: one next step first (search for the words in the address), then the urgent tasks,
-   then the saved-link box for old wiki links. */
-.not-found { display: grid; gap: var(--bd-space-6); max-width: 40rem; }
-.not-found-intro { display: grid; gap: var(--bd-space-2); }
-.not-found p { margin: 0; }
-.not-found-address { width: fit-content; max-width: 100%; padding: var(--bd-space-2) var(--bd-space-3); border-radius: var(--bd-radius-sm); background: var(--sl-color-bg-inline-code); color: var(--sl-color-gray-2); font-family: var(--__sl-font-mono); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); overflow-wrap: anywhere; }
-.not-found-address[hidden] { display: none; }
-.not-found-address code { padding: 0; background: none; color: inherit; font: inherit; }
-.not-found-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-3) var(--bd-space-5); }
-.not-found-actions a, .not-found-saved summary { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
-.docs-button.not-found-search { gap: var(--bd-space-2); padding-inline: var(--bd-space-4); border-color: var(--sl-color-accent); background: var(--sl-color-accent); color: var(--bd-on-accent); font-size: var(--bd-fs-ui); font-weight: 600; }
-.docs-button.not-found-search:hover { border-color: var(--bd-accent-hover); background: var(--bd-accent-hover); }
-.not-found-urgent h2 { margin: 0; color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); font-weight: 600; letter-spacing: 0.06em; line-height: var(--bd-lh-sm); text-transform: uppercase; }
-.not-found-urgent .home-rows { border-top: 1px solid var(--sl-color-hairline-light); }
-.not-found-saved { padding-top: var(--bd-space-4); border-top: 1px solid var(--sl-color-hairline-light); }
-.not-found-saved summary { display: inline-flex; align-items: center; gap: var(--bd-space-2); min-height: 2.75rem; font-weight: 500; text-decoration: underline; list-style: none; cursor: pointer; }
-.not-found-saved summary::-webkit-details-marker { display: none; }
-.not-found-saved summary::before {
-  content: "";
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  background: currentColor;
-  mask: var(--bd-icon-chevron-right) center / contain no-repeat;
-  -webkit-mask: var(--bd-icon-chevron-right) center / contain no-repeat;
-  transition: transform var(--bd-dur-fast) var(--bd-ease-standard);
-}
-.not-found-saved[open] summary::before { transform: rotate(90deg); }
-.not-found-saved .saved-wiki-link { margin-block: var(--bd-space-3) 0; }
+/* Page not found: src/styles/pages.css. */

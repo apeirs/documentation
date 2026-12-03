@@ -12,8 +12,9 @@
 // - Phone menu (Phone-Menu board): on an article "TOPIC" and the switcher as a button first, the same
 //   six articles and "All N in this topic ›"; then the four links, Download Bisq, bisq.network,
 //   GitHub and the theme as three buttons.
-// Interim until PR 10 (other pages) takes the rail off them: pages that are not articles list the
-// topics in the rail from 800 px, like an article in no topic; their phone menu has no topic part.
+// Pages that are not articles have no sidebar (src/route-data.ts), so no rail: the header shows this
+// in its own menu (./Header.astro), where only the links and the end of the menu show (the topics
+// stay hidden there; the script below still returns focus to the menu button).
 import config from "virtual:starlight/user-config";
 import Icon from "./Icon.astro";
 import RailList from "./RailList.astro";

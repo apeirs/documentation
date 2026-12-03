@@ -95,17 +95,4 @@
 /* In the article's title row the label shows at every width (Phone-Article): the product chips wrap
    before the actions do. */
 
-/* The Shared values page (src/components/SharedValues.astro): one entry per row, the name to write
-   with a copy button, its value, where it is used and how to change it. */
-.shared-values { max-width: 54rem; margin: var(--bd-space-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--sl-color-hairline-light); }
-.shared-value { display: grid; gap: var(--bd-space-2); padding: var(--bd-space-5) 0; border-bottom: 1px solid var(--sl-color-hairline-light); scroll-margin-top: calc(var(--sl-nav-height) + var(--bd-space-6)); }
-.shared-value p { margin: 0; max-width: 65ch; }
-.shared-value-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2); }
-.shared-value-name code { padding: var(--bd-space-1) var(--bd-space-2); border-radius: var(--bd-radius-sm); background: var(--sl-color-bg-inline-code); color: var(--sl-color-text); font-size: var(--bd-fs-ui); overflow-wrap: anywhere; }
-.shared-value-current { font-size: var(--bd-fs-body); }
-.shared-value-current.shared-value-excerpt { color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
-.shared-value-label { margin-inline-end: var(--bd-space-1); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
-.shared-value :is(.shared-value-description, .shared-value-parameters, .shared-value-uses) { font-size: var(--bd-fs-sm); }
-.shared-value-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2) var(--bd-space-3); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
-.shared-value-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2) var(--bd-space-4); margin-top: var(--bd-space-1); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
-.shared-value a:not(.docs-button) { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+/* The Shared values page (src/components/SharedValues.astro): src/styles/pages.css. */
