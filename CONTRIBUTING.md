@@ -41,7 +41,7 @@ Without the button, open the form directly and link the section yourself: the li
 
    Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` once `check` has run, usually within a few minutes (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
 
-Keep one article, or a few closely related ones, per pull request. Documentation reviewers merge their own edit themselves once `check` is green: [Publish your own edit](#publish-your-own-edit).
+Keep one article, or a few closely related ones, per pull request. Documentation reviewers then click **Enable auto-merge** on their own edit: [Publish your own edit](#publish-your-own-edit).
 
 ### Shared values
 
@@ -113,14 +113,12 @@ For the maintainers: `.github/workflows/publish-article.yml` turns the issue int
 
 ### Publish your own edit
 
-For the documentation reviewers: a change you make to an article needs no other reviewer's approval. You merge it yourself.
+For the documentation reviewers: your own change to an article needs no other reviewer's approval.
 
-1. [Edit the article yourself](#edit-it-yourself) and open the pull request as usual.
-2. Wait until `check` is green, usually a few minutes.
-3. In the merge box at the bottom of the pull request, tick **Merge without waiting for requirements to be met (bypass rules)** and click **Merge pull request**. The bypass skips only the documentation reviewer's approval: GitHub still requires a green `check`, so a change that breaks the site cannot be merged.
-4. The change is live on bisq.wiki a few minutes later.
+1. [Edit the article yourself](#edit-it-yourself) and click **Create pull request** as usual.
+2. On the pull request, click **Enable auto-merge**, then **Confirm auto-merge**. You can close the page: GitHub merges it as soon as `check` is green, usually within a few minutes, and the change is live on bisq.wiki a few minutes after that.
 
-To have another reviewer look at it first, leave it open and ask for their review as usual. Changes from anyone else still need a documentation reviewer's approval.
+If `check` fails, nothing is merged: open **Details** to see why and fix it with another edit; auto-merge stays on. If `check` is already green, **Merge pull request** works too. To have another reviewer look at it first, leave auto-merge off and ask for their review as usual. Changes from anyone else still need a documentation reviewer's approval.
 
 ## Review and accept a change
 
@@ -136,7 +134,7 @@ If the pull request changes after you approved, GitHub dismisses your approval: 
 
 For the maintainers.
 
-1. **Merge** once `check` is green and a documentation reviewer has approved. GitHub enforces both and allows only merge commits. Documentation reviewers may merge their own article changes without an approval; GitHub still requires the green `check`.
+1. **Merge** once `check` is green and a documentation reviewer has approved. GitHub enforces both and allows only merge commits. Documentation reviewers may merge their own article changes without an approval: the team `documentation-reviewers` is exempt from the ruleset "main: documentation reviewer approval", while the ruleset "main" (required `check`, signed commits, pull requests only) applies to everyone.
 2. **Publishing follows by itself.** Every merge to `main` starts **Build and deploy documentation** (`.github/workflows/pages.yml`), which tests and builds `main` again and deploys it to the `github-pages` environment, which accepts no other branch. Runs go one at a time, and each builds `main` as it is when the run starts, so after a series of merges the last run publishes the newest `main`, whatever order the runs start in. If the build fails, the site keeps the previous version. Run the workflow by hand (**Actions → Build and deploy documentation → Run workflow** on `main`) only to publish again without a merge, for example after changing the site address, or to retry a run that failed for a reason outside the repository.
 3. **Check the live article** a few minutes later. It shows the new wording, and the history its last line links to lists the change.
 

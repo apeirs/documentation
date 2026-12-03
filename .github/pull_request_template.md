@@ -1,5 +1,5 @@
 <!-- Keep one article (or one closely related group) per pull request. A change to an article gets the `wording-proposal` label and needs a documentation reviewer's approval. Guide: CONTRIBUTING.md
-Documentation reviewers: merge your own edit yourself once check is green (CONTRIBUTING.md, "Publish your own edit"). -->
+Documentation reviewers: click "Enable auto-merge" on your own edit; it merges once check is green (CONTRIBUTING.md, "Publish your own edit"). -->
 
 **Kind of change:** <!-- source update from the backup / wording correction / site or tooling -->
 
