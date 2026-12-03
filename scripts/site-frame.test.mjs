@@ -136,6 +136,8 @@ test("Starlight renders the frame: Header and Sidebar overrides, frame.css last"
   assert.doesNotMatch(header, /frame\.topic|frame-header-topic/, "no topic in the header");
   assert.match(header, /<Search \/>\s*<div class="frame-header-links"><SocialIcons \/><\/div>\s*<ThemeSelect \/>/, "search, project links, theme");
   assert.match(header, /!route\.hasSidebar && <>[\s\S]*popovertarget="frame-menu"[\s\S]*<Sidebar \/>/, "pages without a sidebar keep a phone menu");
+  assert.match(header, /matchMedia\("\(min-width: 50rem\)"\)\.addEventListener\("change", \(event\) => \{\s*const menu = document\.getElementById\("frame-menu"\);\s*if \(event\.matches && menu\?\.matches\(":popover-open"\)\) menu\.hidePopover\(\);/,
+    "an open menu closes when the window widens past 800 px, where it and its button are hidden");
   const social = readFileSync("src/components/SocialIcons.astro", "utf8");
   assert.match(social, /bisq\.network<span class="frame-external-mark" aria-hidden="true">↗<\/span>/);
   assert.match(social, /class="header-download" href=\{DOWNLOAD_BISQ\}>Download Bisq</);

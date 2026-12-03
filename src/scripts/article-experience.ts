@@ -31,8 +31,10 @@ if (article) {
     const url = new URL(canonical);
     url.hash = hash;
     clearTimeout(toastTimeout);
-    // Another control's check ends when this one starts.
+    // Another control's check and status end when this one starts; a refused copy would otherwise
+    // leave the last "Copied link" on screen, since its timeout is cleared above.
     if (copied) delete copied.dataset.state;
+    status.textContent = "";
     toast.replaceChildren();
     toast.hidden = true;
     try {

@@ -44,7 +44,8 @@ test("motion.ts has the CSS motion tokens: the same curves and durations", () =>
   assert.deepEqual(motionConstants(), tokens, "ease and dur in src/scripts/motion.ts (seconds there, ms here) equal custom.css");
 });
 
-test("motion.ts's eases follow the CSS curves, and its loaders fetch GSAP once", { skip: !process.features.typescript && "this Node version cannot import TypeScript" }, async () => {
+// npm test passes --experimental-strip-types, so Node 22.12 to 22.17 import TypeScript too (later versions do by default).
+test("motion.ts's eases follow the CSS curves, and its loaders fetch GSAP once", async () => {
   const { cubicBezier, dur, ease, loadFlip, loadGsap, reducedMotion } = await import(`../${motionFile}`);
   const tokens = cssTokens();
   for (const [name, points] of Object.entries(tokens.ease)) {

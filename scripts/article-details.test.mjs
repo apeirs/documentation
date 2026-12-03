@@ -112,6 +112,8 @@ test("copy link draws a check in place of the link icon, shows the status and ke
   // The status line is visible while it has text, and stays in the accessibility tree when empty or
   // when the page's own button shows "Link copied" (Title-Row E).
   assert.match(script, /status\.className = "copy-status";\s*status\.setAttribute\("role", "status"\);/);
+  // A new copy clears the last one's status, so a refused copy can't leave "Copied link" on screen.
+  assert.match(script, /if \(copied\) delete copied\.dataset\.state;\n    status\.textContent = "";\n    toast\.replaceChildren\(\);/);
   assert.match(rule(".copy-status:empty {"), /padding: 0; opacity: 0\.4; translate: 0 var\(--bd-space-3\);/);
   assert.doesNotMatch(rule(".copy-status:empty {"), /display|visibility/);
   assert.match(css, /body:has\(\[data-copy-page\]\[data-state="copied"\]\) > \.copy-status \{ clip-path: inset\(50%\); opacity: 0; transition: none; \}/);

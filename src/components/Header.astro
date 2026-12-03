@@ -51,6 +51,12 @@ const logo = logos.dark;
         document.getElementById("frame-menu")?.addEventListener("toggle", (event) => {
           document.querySelectorAll(".main-frame, .sl-skip-link").forEach((element) => element.toggleAttribute("inert", event.newState === "open"));
         });
+        // From 800 px the menu and its button are hidden (frame.css), so an open menu closes when the window
+        // widens; that ends the scroll lock and the inert page.
+        matchMedia("(min-width: 50rem)").addEventListener("change", (event) => {
+          const menu = document.getElementById("frame-menu");
+          if (event.matches && menu?.matches(":popover-open")) menu.hidePopover();
+        });
       </script>
     </>}
   </div>
