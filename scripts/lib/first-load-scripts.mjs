@@ -1,7 +1,7 @@
 // What a built page runs before anyone acts on it, for scripts/check-site.mjs: its inline scripts,
 // the script files it names, and every module those import statically, followed to the end. What
 // they fetch later with import() is not part of it; that is how src/scripts/motion.ts keeps GSAP
-// out of a page's first load.
+// out of a page's first load. laterScripts lists that later part.
 
 /** An attribute's value in a start tag's attribute text, or null. */
 function attribute(attributes, name) {
@@ -37,8 +37,16 @@ export function staticImports(code) {
   return [...code.matchAll(pattern)].map((match) => match[2]);
 }
 
+/** The modules a built module fetches later, with `import("x")` and a literal specifier. */
+export function dynamicImports(code) {
+  return [...code.matchAll(/\bimport\(\s*(["'`])([^"'`\n]+)\1\s*\)/g)].map((match) => match[2]);
+}
+
 /** Whether code contains GSAP: its core, CSS plugin and Flip all keep their state on `_gsap`. */
 export const containsGsap = (code) => /\b_gsap\b|GSAP target /.test(code);
+
+/** Whether code contains GSAP's Flip plugin, whose public `killFlipsOf` keeps its name when minified. */
+export const containsFlip = (code) => /\bkillFlipsOf\b/.test(code);
 
 /**
  * A function listing every script a page runs on load, as [{ url, code }] with code null when the
@@ -69,6 +77,33 @@ export function firstLoadScripts(read) {
       const { code, imports } = load(url);
       found.push({ url, code });
       if (module) queue.push(...imports.map((target) => ({ url: target, module: true })));
+    }
+    return found;
+  };
+}
+
+/**
+ * A function listing what a page can fetch after it has loaded: what its first-load scripts (from
+ * firstLoadScripts) import with import(), and everything those import in turn, as [{ url, code }].
+ * read(url) as for firstLoadScripts; files are read once.
+ */
+export function laterScripts(read) {
+  const modules = new Map();
+  const load = (url) => {
+    if (!modules.has(url)) modules.set(url, read(url));
+    return modules.get(url);
+  };
+  return (firstLoad) => {
+    const seen = new Set(firstLoad.map(({ url }) => url));
+    const queue = firstLoad.flatMap(({ url, code }) => (code === null ? [] : dynamicImports(code)).map((specifier) => new URL(specifier, url).href));
+    const found = [];
+    while (queue.length) {
+      const url = queue.shift();
+      if (seen.has(url)) continue;
+      seen.add(url);
+      const code = load(url);
+      found.push({ url, code });
+      if (code !== null) queue.push(...[...staticImports(code), ...dynamicImports(code)].map((specifier) => new URL(specifier, url).href));
     }
     return found;
   };
