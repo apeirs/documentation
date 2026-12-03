@@ -32,7 +32,7 @@ Bisq2 extends the existing manual backup, and also provides a feature to create 
 <span class="wiki-legacy-anchor" id="Custom_automatic_backup_scripts" aria-hidden="true">
 </span>
 
-### Custom automatic backup scripts {#custom-automatic-backup-scripts}
+### Custom automatic backup scripting {#custom-automatic-backup-scripts}
 
 A standalone script is also available to create versioned backups on Windows, MacOS and Linux, of the essential database files of both Bisq1 and Bisq2: [automatic backup script](../automatic-backup-script/)
 
