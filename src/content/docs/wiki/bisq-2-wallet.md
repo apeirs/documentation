@@ -21,7 +21,7 @@ The initial release of Bisq 2 did not expose an integrated Bitcoin wallet. In v2
 
 Users will be able to use their own wallet for trading.
 
-Examples of wallets that can used include:
+Examples of wallets that could be used include:
 
 - [Bitcoin Core](https://bitcoin.org/en/download)
 - [Electrum](https://electrum.org/)
