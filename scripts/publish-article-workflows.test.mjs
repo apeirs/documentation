@@ -133,7 +133,7 @@ function fakeGitHub({ issue, branch, behindBy = 0, mergeError, openPulls = [], c
 
 const core = () => {
   const messages = [];
-  return { messages, info: (text) => messages.push(text), notice: (text) => messages.push(text), warning: (text) => messages.push(`warning: ${text}`) };
+  return { messages, info: (text) => messages.push(text), notice: (text) => messages.push(text), warning: (text) => messages.push(`warning: ${text}`), setFailed: (text) => messages.push(`failed: ${text}`) };
 };
 const issue = (fields = {}, user = "reviewer-one") => ({ number: 12, state: "open", title: `${FORM_TITLE_PREFIX}Paying with gift cards`, user: { login: user }, body: formBody(fields) });
 const issueContext = (action, sender = "reviewer-one") => ({ repo: { owner, repo }, payload: { action, issue: { number: 12 }, sender: { login: sender } }, serverUrl: "https://github.com", runId: 7 });
@@ -419,9 +419,13 @@ test("the bot's branch name falls under the All branches ruleset's *-patch-* exc
   assert.equal(BRANCH_PREFIX, "publish-patch-issue-");
 });
 
-test("a merge GitHub refuses is logged, and nothing is deployed", async () => {
+test("a merge GitHub refuses is reported once on the pull request, fails the run, and nothing is deployed", async () => {
   const fake = fakeMerge({ mergeError: httpError(405, "At least 1 approving review is required by reviewers with write access.") });
   const { messages } = await merge(fake);
-  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge"], "the issue is left as it is");
-  assert.match(messages.at(-1), /^warning: GitHub did not merge #50 at eeeeeee: 405 At least 1 approving review/);
+  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge", "comment"], "the issue is left as it is");
+  assert.equal(fake.log[1][1], 50, "the comment goes on the pull request");
+  assert.match(fake.log[1][2], /^Not merged: GitHub refused to merge `eeeeeee` \(405: At least 1 approving review is required by reviewers with write access\.\)\. A maintainer needs to look at this pull request and, if it is correct, merge it by hand\.$/);
+  assert.match(messages.at(-1), /^failed: GitHub did not merge #50 at eeeeeee: 405 At least 1 approving review/);
+  await merge(fake);
+  assert.deepEqual(fake.log.map(([kind]) => kind), ["merge", "comment", "merge"], "a second refusal of the same commit adds no second comment");
 });

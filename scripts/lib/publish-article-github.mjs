@@ -302,7 +302,9 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
         ({ data: merged } = await github.rest.pulls.merge({ owner, repo, pull_number: number, sha, merge_method: "merge" }));
       } catch (error) {
         // For example an approval from someone outside the documentation reviewers, or a conflict with main.
-        core.warning(`GitHub did not merge #${number} at ${short(sha)}: ${error.status ?? ""} ${error.message}`.trim());
+        // The pull request and the issue stay open, so say so on the pull request and fail the run.
+        await commentOnce(`refused to merge \`${short(sha)}\``, `Not merged: GitHub refused to merge \`${short(sha)}\` (${error.status ?? "error"}: ${error.message}). A maintainer needs to look at this pull request and, if it is correct, merge it by hand.`);
+        core.setFailed(`GitHub did not merge #${number} at ${short(sha)}: ${error.status ? `${error.status} ` : ""}${error.message}`);
         return;
       }
       try {
