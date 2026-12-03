@@ -1,10 +1,19 @@
 /* Home page, end of page and site footer (round 3 design review: F6, F8, F14, F16, F20).
-   Neutral surfaces and hairline rows instead of cards and shadows; green only for links, selection
-   and focus. The home page is .not-content, so Starlight's Markdown spacing stays out of it. */
+   Neutral surfaces and hairline rows; green only for links, selection and focus. The home page
+   follows the design canvas's Home board from 1152 px and the design session's state boards below
+   that and in the light theme (design and motion review, 2 Dec 2026; STATES.md). The home page is
+   .not-content, so Starlight's Markdown spacing stays out of it. */
 
-/* Home: one hero. Starlight rules off the content panel from the title panel; on the home page the
-   title, lede and search are one block, so the rule and the second panel's top padding go. */
+/* Home: a page without the sidebar (src/route-data.ts) in a 78rem column: 1248 px, the canvas's 96 px
+   margins at 1440, with 32 px gutters from 600 px and 16 px on phones. Starlight rules off the content
+   panel from the title panel; on the home page the hero and what follows are one page, so the rule
+   and the second panel's top padding go. */
+.main-pane:has(.docs-home) { --sl-content-width: 78rem; }
+@media (min-width: 37.5rem) { .main-pane:has(.docs-home) { --sl-content-pad-x: 2rem; } }
 .main-pane:has(.docs-home) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
+/* The site frame starts other pages' columns 48 px below the header from 1152 px; the hero keeps the
+   Home board's distance with Starlight's 24 px panel padding, as its own padding expects. */
+@media (min-width: 72rem) { .main-pane:has(.docs-home) .content-panel:first-child { padding-top: var(--bd-space-5); } }
 .docs-home { container: docs-home / inline-size; }
 /* The design canvas's Home board and its state boards (STATES.md): light section headings at the h2
    size, and the boards' own spacing between the --bd-space-* steps, which grows with the window: phones,
@@ -19,25 +28,108 @@
 @media (min-width: 37.5rem) { :root { --bd-home-section-gap: 3rem; } }
 @media (min-width: 72rem) { :root { --bd-home-card-inner: 0.625rem; --bd-home-card-gap: 0.875rem; --bd-home-card-pad: 1.125rem; --bd-home-head-gap: 1.125rem; --bd-home-section-gap: 4.5rem; } }
 .docs-home h2 { margin: 0; font-size: var(--bd-fs-h2); font-weight: 300; line-height: var(--bd-lh-h2); }
-.home-hero { padding-bottom: var(--bd-space-7); }
-.home-hero .home-lede { margin: 0 0 var(--bd-space-5); }
-/* The lede is about 22.5rem long in Plex Sans and a few pixels shorter in the system font, so on a
-   390 px phone (a 22.4rem column) it is one line until Plex Sans arrives and two after: the search
-   field below it moved. Narrow columns keep room for the second line from the first paint. */
-@container docs-home (max-width: 23rem) { .home-hero .home-lede { min-height: 3em; } }
-.home-search-field > svg { flex: none; }
-/* The shortcut hint looks like the header search button's (Starlight's Search.astro); the script next
-   to it shows ⌘ K on Apple platforms and Ctrl K elsewhere. */
-.home-search-field > kbd { display: inline-flex; flex: none; align-items: center; gap: var(--bd-space-1); padding-inline: calc(1.5 * var(--bd-space-1)); border-radius: var(--bd-radius-sm); background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); font-family: var(--sl-font); font-size: var(--bd-fs-xs); line-height: 1.75; }
+/* The hero (src/components/HomeHero.astro): kicker, title and lede, then the search field with its
+   Try suggestions, and the peer network (src/drawings/hero-network.svg) beside them: 500 px with its
+   caption from 1152 px, beside the whole text as on the Home board; 320 px from 800 px; 240 px from
+   600 px, beside the kicker, title and lede with the search below both. Phones leave the drawing out:
+   it stays in the page, invisible and out of the flow, so a resize never restarts it. The text block
+   is centred on the drawing by two empty rows. */
+:root {
+  --bd-fs-home-title: clamp(3rem, (100vw - 72rem) / 12 + 3rem, 4.5rem);
+  --bd-shadow-field: 0 1px 0 oklch(1 0 0 / 0.04) inset;
+}
+:root[data-theme="light"] { --bd-shadow-field: 0 1px 2px oklch(0.235 0.014 150 / 0.06); }
+.home-hero { display: grid; gap: var(--bd-space-4); padding-block: var(--bd-space-2) var(--bd-space-4); }
+.home-hero-head, .home-hero-search { display: grid; justify-items: start; gap: var(--bd-space-4); min-width: 0; }
+.home-hero-head > *, .home-hero-search > * { margin: 0; }
+.home-eyebrow { color: var(--sl-color-text-accent); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); line-height: var(--bd-lh-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.home-eyebrow-products { display: none; }
+.home-hero .bd-home-title { font-size: var(--bd-fs-display); font-weight: 300; line-height: 1.06; letter-spacing: 0.01em; text-wrap: wrap; }
+/* The title's words are boxes of their own, so they can settle into place on load (the motion block
+   at the end of this file). */
+.bd-home-title .bd-word { display: inline-block; }
+.home-hero .home-lede { color: var(--sl-color-gray-2); font-size: var(--bd-fs-body); font-weight: 300; line-height: 1.5; }
+.home-hero .home-try { flex-wrap: wrap; overflow: visible; margin: 0; }
+/* Without scripts the field and Try are hidden and this link to all article titles shows instead. */
+.home-hero-search noscript a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+.home-hero-figure { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.home-hero-figure figcaption { display: none; color: var(--sl-color-gray-3); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-align: center; text-transform: uppercase; }
+.home-hero-drawing { display: block; width: 100%; height: auto; }
+
+/* The search field: 52 px on phones, 56 px from 600 px, and as drawn on the Home board from 1152 px
+   (600 by 60 px, 17 px text); a green magnifier and the shortcut in the metadata face. Its border
+   stays the controls' 3:1 line (--bd-control-line), brighter than the boards' #3a3a3a, so the field
+   reads as a control (WCAG 1.4.11). */
+.home-search-field { display: flex; align-items: center; gap: calc(2.5 * var(--bd-space-1)); width: 100%; min-height: 3.25rem; padding: 0 calc(3.5 * var(--bd-space-1)); border: 1px solid var(--bd-control-line); border-radius: var(--bd-radius-lg); background: var(--bd-raised); box-shadow: var(--bd-shadow-field); color: var(--sl-color-gray-3); font-size: var(--bd-fs-ui); cursor: text; text-align: start; }
+.home-search-field > svg { flex: none; color: var(--sl-color-text-accent); }
+.home-search-field > span { flex: 1; }
+/* The shortcut hint: ⌘ K on Apple platforms and Ctrl K elsewhere (the script next to the field). */
+.home-search-field > kbd { display: inline-flex; flex: none; align-items: center; gap: var(--bd-space-1); padding: calc(0.5 * var(--bd-space-1)) calc(1.75 * var(--bd-space-1)); border: 1px solid var(--sl-color-gray-5); border-radius: var(--bd-radius-sm); color: var(--sl-color-gray-3); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); line-height: var(--bd-lh-xs); white-space: nowrap; }
 .home-search-field > kbd > kbd { font: inherit; }
 
-/* Urgent help first, at full width; set-up tasks and the product choice side by side below it from
-   tablet width up. Every list is a set of hairline rows. */
-.home-start { display: grid; gap: var(--bd-space-7) var(--bd-space-6); }
-.home-urgent h2 { display: flex; align-items: center; gap: var(--bd-space-2); }
+@media (max-width: 37.4375rem) {
+  /* On phones the lede is one line in one font and two in the other, depending on which has arrived:
+     its second line is kept from the first paint, so the search field below never moves (CLS). */
+  .home-hero .home-lede { min-height: 3em; }
+}
+/* On phones and from 1152 px the title breaks after "need", as the boards draw it. The 9em measure
+   makes that break the same in IBM Plex Sans Light and in the fallback font, so no word changes line
+   when the web font arrives (CLS). From 600 to 1151 px the boards' breaks already agree in both. */
+@media (max-width: 37.4375rem), (min-width: 72rem) {
+  .home-hero .bd-home-title { max-width: 9em; }
+}
+@media (min-width: 37.5rem) {
+  .home-hero { grid-template-columns: minmax(0, 1fr) 15rem; grid-template-areas: "head figure" "search search"; align-items: center; gap: var(--bd-space-5); padding-block: var(--bd-space-4) var(--bd-space-5); }
+  .home-hero-head { grid-area: head; }
+  .home-hero-search { grid-area: search; gap: calc(3.5 * var(--bd-space-1)); }
+  .home-hero-figure { position: static; grid-area: figure; display: grid; justify-items: center; gap: calc(1.5 * var(--bd-space-1)); width: auto; height: auto; overflow: visible; visibility: visible; }
+  .home-search-field { min-height: 3.5rem; padding-inline: var(--bd-space-4); }
+}
+/* Smaller drawings get thicker lines, as on the boards, so they render about 1 to 1.5 px wide. */
+@media (37.5rem <= width < 50rem) {
+  .home-hero-drawing :is(.bd-net-sphere, .bd-net-node) { stroke-width: 3; }
+  .home-hero-drawing .bd-net-link { stroke-width: 2.4; }
+  .home-hero-drawing :is(.bd-net-meridian, .bd-net-ring) { stroke-width: 2; }
+}
+@media (50rem <= width < 72rem) {
+  .home-hero-drawing :is(.bd-net-sphere, .bd-net-node) { stroke-width: 2.4; }
+  .home-hero-drawing .bd-net-link { stroke-width: 2; }
+  .home-hero-drawing :is(.bd-net-meridian, .bd-net-ring) { stroke-width: 1.6; }
+}
+@media (min-width: 50rem) {
+  .home-eyebrow-products { display: inline; }
+  .home-hero { grid-template-columns: minmax(0, 1fr) 20rem; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". figure" "head figure" "search figure" ". figure"; column-gap: calc(10 * var(--bd-space-1)); row-gap: calc(4.5 * var(--bd-space-1)); padding-block: var(--bd-space-5); }
+  .home-hero-head, .home-hero-search { gap: calc(4.5 * var(--bd-space-1)); }
+}
+/* From 1152 px, the Home board: the 72 px title (48 px at 1152), the 20 px lede, the 600 by 60 px
+   field and the drawing at its own 500 px with the file's line widths and its caption. */
+@media (min-width: 72rem) {
+  .home-hero { grid-template-columns: minmax(0, 1fr) 31.25rem; column-gap: var(--bd-space-7); row-gap: var(--bd-space-5); padding-block: var(--bd-space-6) var(--bd-space-5); }
+  .home-hero-head, .home-hero-search { gap: var(--bd-space-5); }
+  .home-hero-search { gap: var(--bd-home-card-gap); }
+  .home-hero .bd-home-title { font-size: var(--bd-fs-home-title); line-height: 1.04; letter-spacing: 0.006em; }
+  .home-hero .home-lede { font-size: var(--bd-fs-h3); }
+  .home-search-field { width: min(100%, 37.5rem); min-height: 3.75rem; padding: 0 var(--bd-space-4) 0 calc(5 * var(--bd-space-1)); font-size: var(--bd-fs-body); }
+  .home-hero-figure figcaption { display: block; }
+}
+
+/* Something is wrong right now, Set up and trade and Which Bisq do you use? (the design canvas's Home
+   board and the state boards, STATES.md). Below 1152 px the three stack in that order; from 1152 px the
+   product doors (about two thirds) sit to the left of the numbered set-up steps, as on the Home board.
+   The urgent tasks are raised cards, the page's only shadow: PR 1's --bd-shadow-raised, with the
+   boards' values until it exists. */
+:root {
+  /* The urgent cards' line, between the two hairlines (#343434 on #151515), and their hover shadow. */
+  --bd-line-card: color-mix(in oklab, var(--sl-color-hairline-light) 70%, var(--sl-color-hairline));
+  --bd-shadow-raised-hover: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 1.125rem 2.5rem oklch(0 0 0 / 0.5);
+  --bd-home-columns-gap: 3.5rem;
+}
+:root[data-theme="light"] { --bd-shadow-raised-hover: 0 0.875rem 2rem oklch(0 0 0 / 0.12); }
+.home-start { display: grid; gap: var(--bd-home-section-gap) var(--bd-home-columns-gap); }
+.home-urgent h2 { display: flex; align-items: center; gap: calc(2.5 * var(--bd-space-1)); }
 .home-urgent h2 > svg { flex: none; color: var(--bd-warn-ink); }
-.home-setup h2, .home-products h2 { font-size: var(--bd-fs-body); }
-.home-rows { margin: var(--bd-space-3) 0 0; padding: 0; list-style: none; }
+.home-rows, .home-urgent-cards, .home-doors, .home-steps { margin: var(--bd-home-head-gap) 0 0; padding: 0; list-style: none; }
+/* Ruled rows: the search dialog's recent pages and the 404 page's urgent tasks. */
 .home-rows { border-bottom: 1px solid var(--sl-color-hairline-light); }
 .home-rows li { margin: 0; border-top: 1px solid var(--sl-color-hairline-light); }
 .home-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--bd-space-3); min-height: 2.75rem; padding-block: var(--bd-space-3); color: var(--sl-color-text); text-decoration: none; }
@@ -46,8 +138,48 @@
 .home-row-quote { color: var(--sl-color-gray-2); }
 .home-row-text small { color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); }
 .home-rows a > svg { color: var(--sl-color-gray-3); }
-.home-urgent .home-row-label { font-size: var(--bd-fs-body); }
-.home-urgent .home-rows a { padding-block: var(--bd-space-4); }
+
+/* Something is wrong right now: one card per task, in urgentTasks() order. Phones: a card per row, the
+   task over its article and a green chevron. From 600 px windows two to a row (the fifth spans both),
+   from 1024 px five, each with the task above its article and a green arrow after it. */
+.home-urgent-cards { display: grid; gap: var(--bd-home-card-gap); }
+.home-urgent-cards li, .home-doors li { display: grid; margin: 0; }
+.home-urgent-cards a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); padding: var(--bd-home-card-pad); border: 1px solid var(--bd-line-card); border-radius: var(--bd-radius-lg); background: var(--bd-raised); box-shadow: var(--bd-shadow-raised, 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 0.75rem 1.75rem oklch(0 0 0 / 0.4)); color: var(--sl-color-text); text-decoration: none; }
+/* The light value, with no more weight than the base rule, so the hover shadow still wins. */
+:where(:root[data-theme="light"]) .home-urgent-cards a { box-shadow: var(--bd-shadow-raised, 0 1px 2px rgb(20 32 22 / 0.06), 0 0.625rem 1.5rem rgb(20 32 22 / 0.08)); }
+.home-urgent-cards .home-row-label { grid-column: 1; font-size: var(--bd-fs-body); line-height: 1.35; }
+.home-urgent-guide { grid-column: 1; color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); line-height: 1.45; }
+.home-urgent-cards a > svg { grid-column: 2; grid-row: 1 / span 2; color: var(--sl-color-text-accent); }
+.home-arrow { display: none; color: var(--sl-color-text-accent); }
+
+/* Set up and trade: numbered steps (01 to 04 in green, in the metadata face) in ruled rows with a
+   chevron. A row's hover band reaches 12 px past the words on each side, so the numbers line up with
+   the page. One column; two from 1024 px; one again beside the doors from 1152 px. */
+.home-steps { border-top: 1px solid var(--sl-color-hairline-light); }
+.home-steps li { margin: 0; border-bottom: 1px solid var(--sl-color-hairline-light); }
+.home-steps a { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; column-gap: var(--bd-space-2); margin-inline: calc(-1 * var(--bd-space-3)); padding: calc(3.5 * var(--bd-space-1)) var(--bd-space-3); border-radius: var(--bd-radius-md); color: var(--sl-color-text); text-decoration: none; }
+.home-step-number { color: var(--sl-color-text-accent); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-variant-numeric: tabular-nums; }
+.home-steps .home-row-text { gap: calc(0.5 * var(--bd-space-1)); }
+.home-steps .home-row-label { font-size: var(--bd-fs-body); line-height: 1.35; }
+.home-steps small { color: var(--sl-color-gray-3); line-height: 1.45; }
+.home-steps a > svg { color: var(--sl-color-gray-3); }
+/* Keyboard focus: the site's ring, inside the row (STATES §9). */
+.home-steps a:focus-visible { outline-color: var(--bd-focus-ring, var(--sl-color-text-accent)); outline-offset: -2px; }
+
+/* Which Bisq do you use?: a door per product, Bisq 1 first: the app's screen, a green label in the
+   metadata face, the name with an arrow, and its line. Two to a row from 600 px windows; from 1024 to
+   1151 px the screen sits left of the words, to keep the section short. The screen has a fixed size,
+   so the door doesn't move when it loads, and shows the app's top left corner (two classes, so
+   Starlight's .sl-markdown-content img { height: auto } doesn't win). */
+.home-doors { display: grid; gap: var(--bd-space-4); }
+.home-doors a { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-lg); background: var(--sl-color-bg-sidebar); color: var(--sl-color-text); text-decoration: none; }
+:where(:root[data-theme="light"]) .home-doors a { background: var(--bd-raised); }
+.home-doors .home-door-screen { display: block; width: 100%; height: 9.375rem; object-fit: cover; object-position: left top; border-bottom: 1px solid var(--sl-color-hairline-light); background: var(--sl-color-gray-6); }
+.home-doors .home-row-text { gap: calc(1.5 * var(--bd-space-1)); padding: calc(3.5 * var(--bd-space-1)) var(--bd-space-4) var(--bd-space-4); }
+.home-door-kicker { color: var(--sl-color-text-accent); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.home-doors .home-row-label { display: flex; align-items: center; justify-content: space-between; gap: var(--bd-space-2); font-size: var(--bd-fs-h3); line-height: var(--bd-lh-h3); }
+.home-doors .home-row-label > svg { flex: none; color: var(--sl-color-gray-3); }
+.home-doors .home-row-quote, .home-doors small { color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); }
 
 /* Browse by topic (the design canvas's Home board and the state boards): ruled rows on phones, the
    drawing beside the words and the count on the right; from a 33.5rem column (600 px windows) the
@@ -85,6 +217,13 @@
 .docs-home .home-help .saved-link-fallback a { color: var(--sl-color-text-accent); font-size: var(--bd-fs-ui); text-decoration: none; text-underline-offset: 0.15em; }
 
 @container docs-home (min-width: 33.5rem) {
+  .home-urgent-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-urgent-cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .home-urgent-cards a { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--bd-space-3); min-height: 6.75rem; }
+  .home-urgent-cards li:last-child:nth-child(odd) a { min-height: 0; }
+  .home-urgent-cards a > svg { display: none; }
+  .home-arrow { display: inline; }
+  .home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bd-home-card-gap); margin-top: var(--bd-home-head-gap); border-top: 0; }
   .home-topic-list li { border-bottom: 0; }
   .home-topic-list a { grid-template-columns: 3rem minmax(0, 1fr) auto; padding: var(--bd-home-card-gap); border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-lg); background: var(--sl-color-bg-sidebar); }
@@ -94,11 +233,17 @@
   .home-all-arrow { display: inline; }
   .docs-home .home-help .saved-link-fallback { flex-direction: row; flex-wrap: wrap; }
 }
-@container docs-home (min-width: 36rem) {
-  .home-start { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-urgent { grid-column: 1 / -1; }
+@container docs-home (60rem <= width < 68rem) {
+  .home-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--bd-space-6); border-top: 0; }
+  .home-steps li:nth-child(-n + 2) { border-top: 1px solid var(--sl-color-hairline-light); }
+  .home-doors a { display: grid; grid-template-columns: 13.75rem minmax(0, 1fr); }
+  .home-doors .home-door-screen { height: 100%; min-height: 10rem; border-right: 1px solid var(--sl-color-hairline-light); border-bottom: 0; }
+  .home-doors .home-row-text { padding: var(--bd-space-4) var(--bd-home-card-pad); }
 }
 @container docs-home (min-width: 60rem) {
+  .home-urgent-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-urgent-cards li:last-child:nth-child(odd) { grid-column: auto; }
+  .home-urgent-cards a, .home-urgent-cards li:last-child:nth-child(odd) a { min-height: 8.25rem; }
   .home-topic-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-topic-list a { display: flex; flex-direction: column; gap: var(--bd-home-card-inner); min-height: 12.5rem; padding: var(--bd-home-card-pad); }
   .home-topic-list .bd-ill { width: 3.5rem; height: 3.5rem; }
@@ -107,6 +252,13 @@
   .home-topic-count-unit { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 }
 @container docs-home (min-width: 68rem) {
+  .home-start { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .home-urgent { grid-column: 1 / -1; }
+  .home-products { grid-column: 1; grid-row: 2; }
+  .home-setup { grid-column: 2; grid-row: 2; }
+  .home-urgent-cards a, .home-urgent-cards li:last-child:nth-child(odd) a { min-height: 7.75rem; }
+  .home-steps a { padding-block: var(--bd-home-card-pad); }
+  .home-doors .home-row-text { padding: var(--bd-space-4) var(--bd-home-card-pad) var(--bd-home-card-pad); }
   .home-topic-list a { min-height: 13.375rem; }
   .home-topic-list .bd-ill { width: 4rem; height: 4rem; }
   .home-topic-list .bd-ill :is(.bd-ill-shape, .bd-ill-line) { stroke-width: 1.5; }
@@ -120,17 +272,11 @@
 @container docs-home (min-width: 33.5rem) {
   :root[data-theme="light"] .home-topic-list a { background: var(--bd-raised); }
 }
-/* Wide enough for an urgent task and its article on one line. */
-@container docs-home (min-width: 44rem) {
-  .home-urgent .home-row-text { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--bd-space-4); }
-  .home-urgent .home-row-text small { text-align: end; }
-}
+
 @media (max-width: 40rem) {
   .home-search-field > kbd { display: none; }
   .home-try { flex-wrap: nowrap; overflow-x: auto; padding-block: var(--bd-space-1); }
   .home-try > * { flex: none; }
-  .home-hero { padding-bottom: var(--bd-space-6); }
-  .home-start { gap: var(--bd-space-6); }
 }
 
 /* End of an article: "More in <section>" (src/components/Pagination.astro), hairline rows on the
@@ -148,25 +294,44 @@
 .more-in-section li a { display: flex; align-items: center; justify-content: space-between; gap: var(--bd-space-3); min-height: 2.75rem; padding-block: var(--bd-space-2); color: var(--sl-color-text); font-size: var(--bd-fs-ui); text-decoration: none; overflow-wrap: anywhere; }
 .more-in-section li a > svg { flex: none; color: var(--sl-color-gray-3); }
 
-/* Rows answer hover (on devices that hover) and presses. Only transform moves, within the motion
-   ceiling; reduced motion keeps it still. */
+/* Hover and focus (STATES §9): rows underline their label (the set-up steps show a raised band and
+   their chevron turns green); urgent cards take a stronger line and a deeper shadow; doors and topic
+   cards a stronger line and the raised surface, the door's arrow turning green. Movement (the cards'
+   2 px lift, arrows and chevrons 2 px to the right) takes --bd-dur-fast and stops under reduced motion;
+   the colour changes stay. */
 @media (hover: hover) {
   .home-rows a:hover .home-row-label, .more-in-section li a:hover > span, .home-section-head a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
   :is(.home-rows, .more-in-section li) a:hover > svg { color: var(--sl-color-text); }
+  .home-steps a:hover { background: var(--bd-hover-band, var(--sl-color-bg-sidebar)); }
+  .home-steps a:hover > svg, .home-doors a:hover .home-row-label > svg { color: var(--sl-color-text-accent); }
+  .home-urgent-cards a:hover { border-color: var(--sl-color-hairline); box-shadow: var(--bd-shadow-raised-hover); }
+  .home-doors a:hover { border-color: var(--sl-color-hairline); background: var(--bd-raised); }
   @container docs-home (min-width: 33.5rem) { .home-topic-list a:hover { border-color: var(--bd-line-tile-hover); background: var(--bd-raised); } }
   .docs-home .home-help .saved-link-fallback a:hover { text-decoration: underline; }
   .docs-site-footer a:hover { color: var(--sl-color-text); text-decoration-color: currentColor; }
 }
 :is(.home-rows, .more-in-section ul) a:active { background: var(--sl-color-bg-sidebar); }
+.home-steps a:is(:focus-visible, :active) { background: var(--bd-hover-band, var(--sl-color-bg-sidebar)); }
+.home-steps a:focus-visible > svg, .home-doors a:focus-visible .home-row-label > svg { color: var(--sl-color-text-accent); }
+.home-urgent-cards a:is(:focus-visible, :active) { border-color: var(--sl-color-hairline); }
+.home-doors a:is(:focus-visible, :active) { border-color: var(--sl-color-hairline); background: var(--bd-raised); }
 @container docs-home (min-width: 33.5rem) { .home-topic-list a:is(:focus-visible, :active) { border-color: var(--bd-line-tile-hover); background: var(--bd-raised); } }
 @media (prefers-reduced-motion: no-preference) {
   :is(.home-rows, .more-in-section li) a > svg { transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
   @media (hover: hover) { :is(.home-rows, .more-in-section li) a:hover > svg { transform: translateX(var(--bd-space-1)); } }
-  /* A topic card lifts 2 px (--bd-dur-fast, STATES §9), and its drawing's inner lines draw again,
-     once per hover or keyboard focus: 450 ms each, 50 ms apart in file order (--i), as on the
-     canvas. A drawing without inner lines only lifts with its card; the phone's rows don't lift.
-     Reduced motion keeps both still. */
-  .home-topic-list a { transition: transform var(--bd-dur-fast) var(--bd-ease-standard), border-color var(--bd-dur-fast) var(--bd-ease-standard), background-color var(--bd-dur-fast) var(--bd-ease-standard); }
+  /* Cards lift 2 px; the doors' arrows and the steps' chevrons move 2 px. A topic card's drawing also
+     draws its inner lines again, once per hover or keyboard focus: 450 ms each, 50 ms apart in file
+     order (--i), as on the canvas. A drawing without inner lines only lifts with its card; the
+     phone's topic rows don't lift. */
+  :is(.home-urgent-cards, .home-doors, .home-topic-list) a { transition: transform var(--bd-dur-fast) var(--bd-ease-standard), border-color var(--bd-dur-fast) var(--bd-ease-standard), background-color var(--bd-dur-fast) var(--bd-ease-standard), box-shadow var(--bd-dur-fast) var(--bd-ease-standard); }
+  .home-steps a { transition: background-color var(--bd-dur-fast) var(--bd-ease-standard); }
+  :is(.home-steps a, .home-doors .home-row-label) > svg { transition: transform var(--bd-dur-fast) var(--bd-ease-standard), color var(--bd-dur-fast) var(--bd-ease-standard); }
+  @media (hover: hover) {
+    :is(.home-urgent-cards, .home-doors) a:hover { transform: translateY(-2px); }
+    .home-steps a:hover > svg, .home-doors a:hover .home-row-label > svg { transform: translateX(2px); }
+  }
+  :is(.home-urgent-cards, .home-doors) a:focus-visible { transform: translateY(-2px); }
+  .home-steps a:focus-visible > svg, .home-doors a:focus-visible .home-row-label > svg { transform: translateX(2px); }
   @container docs-home (min-width: 33.5rem) {
     @media (hover: hover) { .home-topic-list a:hover { transform: translateY(-2px); } }
     .home-topic-list a:focus-visible { transform: translateY(-2px); }
@@ -176,4 +341,28 @@
     animation: bd-draw 450ms var(--bd-ease-draw) both;
     animation-delay: calc(var(--i, 0) * 50ms);
   }
+  /* The home page's one moment, once, on load, the canvas's intro timeline: the kicker rises 0.5rem
+     (300 ms); the title's words 0.875rem, 30 ms apart from 40 ms (420 ms each); the lede, the search
+     field and the Try row 0.625rem from 180, 220 and 260 ms (320 ms); the urgent cards 0.875rem, 30 ms
+     apart from 240 ms (320 ms); all in GSAP's power3.out. Each starts at 0.4 opacity, never less, so
+     the title (the page's largest paint) reads from the first frame; everything is in place by about
+     0.6 s, while the network draws (src/styles/drawings.css). Only transform and opacity move.
+     Reduced motion shows everything at rest. */
+  .home-eyebrow { --bd-rise: 0.5rem; animation: bd-settle 300ms var(--bd-ease-settle) both; }
+  .bd-home-title .bd-word {
+    animation: bd-settle 420ms var(--bd-ease-settle) both;
+    animation-delay: calc(40ms + var(--i, 0) * 30ms);
+  }
+  .home-hero .home-lede { --bd-rise: 0.625rem; animation: bd-settle 320ms var(--bd-ease-settle) 180ms both; }
+  .home-hero .home-search-field { --bd-rise: 0.625rem; animation: bd-settle 320ms var(--bd-ease-settle) 220ms both; }
+  .home-hero .home-try { --bd-rise: 0.625rem; animation: bd-settle 320ms var(--bd-ease-settle) 260ms both; }
+  .home-urgent-cards li {
+    animation: bd-settle 320ms var(--bd-ease-settle) both;
+    animation-delay: calc(240ms + var(--i, 0) * 30ms);
+  }
+}
+/* GSAP's power3.out, the canvas's ease for the intro's text and cards. */
+:root { --bd-ease-settle: cubic-bezier(0.215, 0.61, 0.355, 1); }
+@keyframes bd-settle {
+  from { opacity: 0.4; transform: translateY(var(--bd-rise, 0.875rem)); }
 }

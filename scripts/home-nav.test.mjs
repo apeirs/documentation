@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { collectGuides, sections } from "./lib/documentation.mjs";
 import { moreInSection, moreInSectionFrom, neighbours, sidebarRepresentative } from "./lib/more-in-section.mjs";
+import { bisq2Sentence, bisq2Source, plainText, productLines } from "../src/data/products.mjs";
 
 const letters = [..."abcdefghij"];
 
@@ -124,7 +125,7 @@ test("home topics: a card each with its drawing, the count in the metadata face,
   assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 60rem)"]]);
   // Rows on phones, two cards to a row from 600 px windows, five from 1024 px (the state boards).
   assert.deepEqual(contexts(css, ".home-topic-list { grid-template-columns: repeat(2, minmax(0, 1fr));"), [["@container docs-home (min-width: 33.5rem)"]]);
-  const motion = ["animation: bd-draw", ".home-topic-list a { transition", ".home-topic-list a:hover { transform", ".home-topic-list a:focus-visible { transform"];
+  const motion = ["animation: bd-draw", ":is(.home-urgent-cards, .home-doors, .home-topic-list) a { transition", ".home-topic-list a:hover { transform", ".home-topic-list a:focus-visible { transform"];
   for (const needle of motion) {
     const places = contexts(css, needle);
     assert.ok(places.length > 0, `${needle} is in home-nav.css`);
@@ -135,4 +136,131 @@ test("home topics: a card each with its drawing, the count in the metadata face,
   assert.match(readFileSync("src/styles/drawings.css", "utf8"), /--bd-ease-draw: cubic-bezier\(0\.25, 0\.46, 0\.45, 0\.94\);/);
   // The redraw covers hover and keyboard focus alike.
   assert.match(css, /\.home-topic-list a:is\(:hover, :focus-visible\) \.bd-ill-line \{[^}]*stroke-dasharray: 1;[^}]*animation: bd-draw 450ms var\(--bd-ease-draw\) both;[^}]*animation-delay: calc\(var\(--i, 0\) \* 50ms\);/);
+});
+
+// Which Bisq do you use? (design and motion review, 2 Dec 2026). The products list in DocsHome.astro,
+// evaluated with stand-ins for the imported screens and the lines a given Bisq 2 article gives.
+const home = readFileSync("src/components/DocsHome.astro", "utf8");
+const productsSource = home.match(/const products: Product\[\] = (\[[\s\S]*?\n\]);/)?.[1];
+const productsFor = (article) => productsSource && new Function("bisq1Screen", "bisq2Screen", "lines", `return ${productsSource};`)("bisq1-door", "bisq2-door", productLines(article));
+const products = productsFor("");
+
+test("Which Bisq: Bisq 1 comes first, on the home page and wherever the two products sit side by side", () => {
+  assert.ok(products, "DocsHome.astro lists the products");
+  assert.deepEqual(products.map((product) => [product.label, product.route, product.screen]), [["Bisq 1", "/wiki/bisq-1/", "bisq1-door"], ["Bisq 2", "/wiki/bisq-2/", "bisq2-door"]]);
+  assert.deepEqual(products.map((product) => product.alt), ["Bisq 1 desktop app, Market offer book", "Bisq 2 desktop app, Bisq Easy getting started"]);
+  // The browse page's product filter follows the same order.
+  const directory = readFileSync("src/components/ArticleDirectory.astro", "utf8");
+  assert.ok(directory.indexOf('"Names Bisq 1"') > 0 && directory.indexOf('"Names Bisq 1"') < directory.indexOf('"Names Bisq 2"'));
+});
+
+test("Which Bisq: the products' lines follow whatever the Bisq 2 article says", () => {
+  // DocsHome.astro takes the lines from the article at build time; the article's own wording is
+  // never checked here, so a reviewer's change to it can't fail this test.
+  assert.match(home, /^import \{ bisq2Article, productLines \} from "\.\.\/data\/products\.mjs";$/m);
+  assert.match(home, /const lines = productLines\(bisq2Article\(\)\);/);
+  assert.doesNotMatch(home, /successor to the original Bisq/, "the earlier Bisq 2 line is gone");
+  const frontMatter = '---\ntitle: "Bisq 2"\nslug: "wiki/bisq-2"\n---\n\n';
+  const sentenceWithLinks = "Bisq 2 is preparing to be the successor to [Bisq 1](../bisq-1/), and right now offers\nthe [Bisq Easy](../bisq-easy/) protocol.";
+  const cases = [
+    // Neither: the sentence is the site's own wording, and Bisq 1's line has no "Bisq v1" clause.
+    ["without the sentence or Bisq v1", `${frontMatter}Bisq 2 is the successor to the original [Bisq 1](../bisq-1/).`, false, false],
+    // Today's article: "Bisq v1" (in a link), not the sentence.
+    ["with Bisq v1 only", `${frontMatter}Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)).`, false, true],
+    // An article that says the sentence, with links and a line break, and no "Bisq v1".
+    ["with the sentence only", `${frontMatter}<div class="wiki-recovered-article" lang="en">\n\n${sentenceWithLinks}\n\n</div>`, true, false],
+    ["with both", `${frontMatter}${bisq2Sentence} Similar to Bisq v1, Bisq 2 will be a decentralized bitcoin exchange.`, true, true],
+    // A version number is not the article's name for Bisq 1.
+    ["with a version number only", `${frontMatter}Tested with Bisq v1.10.12 and Bisq v10.`, false, false],
+  ];
+  for (const [name, article, quoted, namesV1] of cases) {
+    const [bisq1, bisq2] = productsFor(article);
+    assert.equal(bisq2.text, bisq2Sentence, name);
+    assert.equal(bisq2.source, quoted ? bisq2Source : undefined, `${name}: Bisq 2's line is ${quoted ? "" : "not "}quoted`);
+    assert.equal(bisq1.text, namesV1 ? "The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article." : "The original Bisq desktop application.", `${name}: Bisq 1's line`);
+    assert.equal(bisq1.source, undefined, name);
+  }
+  assert.equal(plainText(`${frontMatter}A \\'[Bisq Easy](../bisq-easy/)\\' <a href="x">link</a>`), "A 'Bisq Easy' link");
+  // Quote marks and the source line come only with a source.
+  assert.match(home, /\{product\.source \? `“\$\{product\.text\}”` : product\.text\}/, "quote marks only with a source");
+  assert.match(home, /\{product\.source && <small>\{product\.source\}<\/small>\}/, "a source line only with a source");
+});
+
+test("Which Bisq: each door's screen comes through astro:assets with its size, loads lazily and shows the top left", () => {
+  assert.match(home, /^import \{ Image \} from "astro:assets";$/m);
+  for (const product of [1, 2]) {
+    assert.match(home, new RegExp(`^import bisq${product}Screen from "\\.\\./assets/screens/bisq${product}-door\\.png";$`, "m"));
+    // An imported file gives astro:assets its width and height, which it writes on the img.
+    const png = readFileSync(`src/assets/screens/bisq${product}-door.png`);
+    assert.equal(png.toString("latin1", 12, 16), "IHDR");
+    assert.equal(png.readUInt32BE(16), 1600, `bisq${product}-door.png is 1600 px wide`);
+  }
+  const image = home.match(/<Image [^>]*\/>/)?.[0] ?? "";
+  assert.match(image, /src=\{product\.screen\}/);
+  assert.match(image, /alt=\{product\.alt\}/);
+  assert.match(image, /loading="lazy"/);
+  assert.match(image, /decoding="async"/);
+  assert.match(image, /widths=\{screenWidths\} sizes=\{screenSizes\} format="webp"/);
+  assert.doesNotMatch(image, /\b(?:width|height|inferSize)=/, "width and height come from the file");
+  const widths = JSON.parse(home.match(/const screenWidths = (\[[\d, ]+\]);/)[1]);
+  assert.ok(widths.every((width) => width <= 1600), "no width above the source's");
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  // A fixed height, so the door keeps its size before the screen loads.
+  assert.match(css, /\.home-doors \.home-door-screen \{[^}]*height: 9\.375rem;[^}]*object-fit: cover; object-position: left top;/);
+});
+
+test("Something is wrong right now: cards in urgentTasks() order, the page's one shadow, a caution glyph, five to a row", async () => {
+  const { urgentTasks } = await import("../src/data/shortcuts.mjs");
+  assert.deepEqual(urgentTasks().map((task) => task.label), [
+    "Contact the mediator for a trade",
+    "Recover data when Bisq won’t start",
+    "A deposit transaction is stuck",
+    "Restore funds from seed words",
+    "Fix connection problems",
+  ]);
+  assert.match(home, /const urgent = urgentTasks\(\);/);
+  assert.match(home, /<h2 id="home-urgent"><Icon name="triangleAlert" size=\{20\} \/>Something is wrong right now<\/h2>/);
+  // The article's name, then a green arrow that stays on its last word and that screen readers skip;
+  // phones show a chevron instead.
+  assert.match(home, /<ul class="home-urgent-cards">\{urgent\.map\(\(\{ label, guide \}\) => <li><a href=\{`\$\{base\}\$\{guide\.route\}`\}><span class="home-row-label">\{label\}<\/span><small class="home-urgent-guide">\{guide\.title\}<span class="home-arrow" aria-hidden="true">&nbsp;→<\/span><\/small><Icon name="chevronRight" size=\{16\} \/><\/a><\/li>\)\}<\/ul>/);
+  const raw = readFileSync("src/styles/home-nav.css", "utf8");
+  const css = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+  // The grid places the cards in source order: nothing reorders the list's items.
+  const itemRules = [...css.matchAll(/[^{}]*\.home-urgent-cards(?: li[^{]*)?\s*\{[^}]*\}/g)].map(([rule]) => rule).join("\n");
+  assert.doesNotMatch(itemRules, /\border:|dense|grid-row|grid-area/);
+  // The one shadow on the home page (PR 1's token, with the state boards' values until it exists), deeper on hover.
+  assert.deepEqual([...css.matchAll(/([^{}]+)\{[^}]*box-shadow:/g)].map(([, selector]) => selector.trim()), [".home-urgent-cards a", ':where(:root[data-theme="light"]) .home-urgent-cards a', ".home-urgent-cards a:hover"]);
+  assert.match(css, /\.home-urgent-cards a \{[^}]*background: var\(--bd-raised\);[^}]*box-shadow: var\(--bd-shadow-raised, /);
+  assert.doesNotMatch(css, /--bd-shadow-raised:/, "PR 1 defines the shadow token");
+  // One per row on phones, two from 600 px windows (the fifth spans both), five from 1024 px.
+  assert.deepEqual(contexts(raw, ".home-urgent-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 33.5rem)"]]);
+  assert.deepEqual(contexts(raw, ".home-urgent-cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }"), [["@container docs-home (min-width: 33.5rem)"]]);
+  assert.deepEqual(contexts(raw, ".home-urgent-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }"), [["@container docs-home (min-width: 60rem)"]]);
+});
+
+test("Set up and trade, then the doors; from 1152 px the doors beside the steps; steps numbered 01 to 04", () => {
+  // Set up and trade comes first in the page (the state boards' order), the doors after it.
+  assert.ok(home.indexOf('id="home-setup"') > 0 && home.indexOf('id="home-setup"') < home.indexOf('id="home-products"'));
+  assert.deepEqual(products.map((product) => product.kicker), ["Bisq 1 · Desktop", "Bisq 2 · Bisq Easy"]);
+  // The label repeats the name, so screen readers and search skip it; the name ends in an arrow.
+  assert.match(home, /<span class="home-door-kicker" aria-hidden="true" data-pagefind-ignore>\{product\.kicker\}<\/span><span class="home-row-label">\{product\.label\}<Icon name="arrowRight" size=\{16\} \/><\/span>/);
+  // An ordered list; the visible numbers are for the eye.
+  assert.match(home, /<ol class="home-steps">\{setup\.map\(\(\{ label, guide \}, index\) => <li><a href=\{`\$\{base\}\$\{guide\.route\}`\}><span class="home-step-number" aria-hidden="true">\{String\(index \+ 1\)\.padStart\(2, "0"\)\}<\/span>/);
+  const css = readFileSync("src/styles/home-nav.css", "utf8");
+  // From 1152 px windows (a 68rem column) the doors take the left two thirds, beside the steps.
+  for (const rule of [".home-start { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }", ".home-products { grid-column: 1; grid-row: 2; }", ".home-setup { grid-column: 2; grid-row: 2; }"]) {
+    assert.deepEqual(contexts(css, rule), [["@container docs-home (min-width: 68rem)"]], rule);
+  }
+  for (const part of [".home-door-kicker {", ".home-step-number {"]) {
+    assert.match(css, new RegExp(`${part.replace(/[.{]/g, "\\$&")}[^}]*color: var\\(--sl-color-text-accent\\);[^}]*font-family: var\\(--bd-font-meta, var\\(--sl-font-system-mono\\)\\);`), part);
+  }
+  // STATES §9: the steps' hover band (PR 1's token, a theme-aware stand-in until it exists) and inset focus ring.
+  assert.match(css, /\.home-steps a:hover \{ background: var\(--bd-hover-band, var\(--sl-color-bg-sidebar\)\); \}/);
+  assert.match(css, /\.home-steps a:focus-visible \{ outline-color: var\(--bd-focus-ring, var\(--sl-color-text-accent\)\); outline-offset: -2px; \}/);
+  // Movement only without reduced motion: the lift and the 2 px arrow and chevron.
+  for (const needle of [":is(.home-urgent-cards, .home-doors) a:hover { transform", ".home-steps a:hover > svg, .home-doors a:hover .home-row-label > svg { transform"]) {
+    const places = contexts(css, needle);
+    assert.ok(places.length > 0, needle);
+    for (const place of places) assert.ok(place.includes("@media (prefers-reduced-motion: no-preference)"), needle);
+  }
 });
