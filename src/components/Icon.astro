@@ -1,6 +1,6 @@
 ---
 // One icon from the site's set (src/icons/lucide.mjs), drawn by src/icons/icon.mjs.
-// Decorative unless `label` is given.
+// Decorative unless `label` is given; `draw` lets CSS draw its lines (src/icons/icon.mjs).
 import * as lucide from "../icons/lucide.mjs";
 import { icon } from "../icons/icon.mjs";
 
@@ -9,9 +9,10 @@ interface Props {
   size?: number;
   label?: string;
   class?: string;
+  draw?: boolean;
 }
-const { name, size = 20, label, class: className } = Astro.props;
+const { name, size = 20, label, class: className, draw } = Astro.props;
 const body = lucide[name];
 if (!body) throw new Error(`Unknown icon: ${String(name)}`);
 ---
-<Fragment set:html={icon(body, { size, label, className })} />
+<Fragment set:html={icon(body, { size, label, className, draw })} />

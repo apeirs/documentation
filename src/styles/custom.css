@@ -278,7 +278,7 @@ h1 { font-size: var(--sl-text-h1); font-weight: 300; }
 .sl-markdown-content h2 { font-weight: 300; }
 .sl-markdown-content :is(h3, h4) { font-weight: 600; }
 .wiki-recovered-article { font-size: var(--bd-fs-body); line-height: 1.7; overflow-wrap: anywhere; }
-.wiki-recovered-article > :not(table, pre, figure, .table-wrap, .code-block) { max-width: 34rem; }
+.wiki-recovered-article > :not(table, pre, figure, .table-wrap, .code-block) { max-width: var(--bd-measure-article); }
 .wiki-recovered-article :is(table, pre, figure) { max-width: 54rem; width: 100%; }
 .wiki-recovered-article :is(p, li) { text-wrap: pretty; }
 /* Pages without the restored-article wrapper (review, browse hubs, 404) get the same prose measure.
@@ -286,7 +286,9 @@ h1 { font-size: var(--sl-text-h1); font-weight: 300; }
 .sl-markdown-content:not(:has(.wiki-recovered-article)) > :is(p, ul, ol, dl, blockquote) { max-width: 34rem; }
 .sl-markdown-content:not(:has(.wiki-recovered-article)) > p { text-wrap: pretty; }
 .wiki-recovered-article figure img { max-width: 100%; height: auto; }
-.article-origin a, .about-page-body a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+.about-page-body a { color: var(--sl-color-text-accent); text-underline-offset: 0.15em; }
+.article-origin a { color: inherit; text-decoration-color: var(--sl-color-hairline); text-underline-offset: 0.3em; }
+.article-origin a:hover { color: var(--sl-color-text-accent); text-decoration-color: currentColor; }
 .sidebar-content a[aria-current="page"] {
   position: relative;
   color: var(--sl-color-text);
@@ -307,6 +309,14 @@ h1 { font-size: var(--sl-text-h1); font-weight: 300; }
 
 /* Starlight provides the same section tree on desktop and mobile. */
 body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: none; }
+/* Reading progress: a line under the header that grows from the article's start to its end, as a CSS
+   scroll-driven animation on the article's view timeline (no script; src/components/TwoColumnContent.astro
+   renders the line and scopes the timeline). The range starts when the article's top passes under the
+   header and ends when its end comes into view: for an article taller than the window that is the
+   contain range; an article that fits in the window shows no line rather than a part of one. Browsers
+   without scroll-driven animations show no line; under reduced motion it is hidden. */
+[data-article] { timeline-scope: --bd-article; }
+.wiki-recovered-article { view-timeline: --bd-article block; view-timeline-inset: var(--sl-nav-height) 0; }
 .reading-progress {
   position: fixed;
   z-index: 20;
@@ -318,6 +328,19 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
   transform-origin: left;
   pointer-events: none;
 }
+/* Longhands only: the build's CSS minifier folds an animation shorthand and animation-timeline into one
+   shorthand with the timeline in it, which browsers reject. */
+@supports (animation-timeline: view()) {
+  .reading-progress {
+    animation-name: bd-reading-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --bd-article;
+    animation-range: exit-crossing 0% entry-crossing 100%;
+  }
+}
+/* Both keyframes: Safari eases an implied first keyframe from scaleX(0) along a curve. */
+@keyframes bd-reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .reading-progress { display: none; } }
 
 .link-toast {
@@ -351,11 +374,6 @@ body:has(starlight-toc, mobile-starlight-toc) nav.wiki-source-toc { display: non
    code keeps the system monospace, so metadata never reads as code. */
 :is(.home-topic-count, [data-group-count], [data-filter-count], .bd-count, .about-facts dd:not(.about-checks-kind), .about-check-date) { font-family: var(--bd-font-meta); }
 .article-meta-actions { display: flex; align-items: center; gap: var(--bd-space-2); }
-.article-crumbs { font-size: var(--bd-fs-sm); margin-bottom: var(--bd-space-3); }
-.article-crumbs ol { display: flex; flex-wrap: wrap; gap: var(--bd-space-2); list-style: none; padding: 0; }
-.article-crumbs li + li::before { content: "/"; color: var(--sl-color-gray-3); margin-inline-end: var(--bd-space-2); }
-.article-crumbs a { color: var(--sl-color-gray-2); text-decoration: none; }
-.article-crumbs a:hover { color: var(--sl-color-text-accent); text-decoration: underline; }
 .product-labels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-2) var(--bd-space-3); }
 .article-meta { font-size: var(--bd-fs-sm); color: var(--sl-color-gray-3); }
 .product-labels { gap: var(--bd-space-1); }
@@ -452,8 +470,8 @@ svg.caret { --bd-glyph: var(--bd-icon-chevron-right); }
 :where(.docs-home, .article-directory) [hidden] { display: none !important; }
 @media (max-width: 40rem) { .article-directory .directory-list { columns: 1; } .directory-list li { flex-wrap: wrap; } .directory-chiprow { flex-wrap: nowrap; overflow-x: auto; padding-block: var(--bd-space-1); } .directory-chiprow > * { flex: none; } }
 
-/* Where the article comes from: one line after it, apart from the wiki's own text. */
-.article-origin { max-width: 54rem; margin-top: var(--bd-space-8); padding-top: var(--bd-space-5); border-top: 1px solid var(--sl-color-hairline); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); }
+/* Where the article comes from: one mono line after it, apart from the wiki's own text. */
+.article-origin { max-width: 54rem; margin-top: calc(var(--sl-content-gap-y) + var(--bd-space-2)); color: var(--bd-ink-meta); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* Custom controls use their gap spacing, without Markdown sibling margins. */
 .directory-tools > *, .directory-chiprow > *, .home-try > *, .home-search-field > * { margin: 0; }
@@ -504,41 +522,47 @@ h1 { line-height: 1.15; }
 @media (scripting: none) { .theme-toggle, .docs-home .home-search-field, .docs-home .home-try { display: none !important; } }
 
 /* Answer first (round 2 design review, PR 2): About this page and Before you start. */
-.article-crumbs { margin-bottom: var(--bd-space-2); }
-.article-crumbs ol { margin: 0; }
 .docs-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-md); background: var(--bd-raised); color: var(--sl-color-text); cursor: pointer; }
 .docs-icon-button[hidden] { display: none; }
 .docs-icon-button:hover { border-color: var(--bd-control-line); background: var(--sl-color-bg-sidebar); }
-/* The card: in the rail from 72rem up, a closed row under the title below that. */
-.about-page-rail { margin-top: var(--bd-space-5); padding: var(--bd-space-4); border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-lg); background: var(--bd-raised); }
-.right-sidebar-panel .about-page-rail h2 { margin: 0 0 var(--bd-space-3); }
-.about-page-body { font-size: var(--bd-fs-sm); line-height: 1.5; color: var(--sl-color-text); }
-.about-facts { display: grid; gap: var(--bd-space-3); margin: 0; }
-.about-facts dt { font-weight: 600; }
-.about-facts dd { margin: var(--bd-space-1) 0 0; color: var(--sl-color-gray-2); overflow-wrap: anywhere; }
-.about-facts .docs-chip { margin-top: var(--bd-space-1); }
-.about-checks { margin-top: var(--bd-space-3); padding-top: var(--bd-space-2); border-top: 1px solid var(--sl-color-hairline-light); }
-.about-checks > summary { display: flex; align-items: center; gap: var(--bd-space-1); min-height: 2.75rem; cursor: pointer; color: var(--sl-color-text-accent); font-weight: 500; }
-.about-checks-intro, .about-check-date { color: var(--sl-color-gray-3); font-size: var(--bd-fs-xs); }
+/* About this page: a card in the right rail from 72rem up (how many checks and when, what they are,
+   "Show checks ›"), a closed row under the title below that ("› About this page", the count in mono on
+   the right). */
+.about-page-rail { display: grid; gap: calc(var(--bd-space-1) + var(--bd-space-1) / 2); margin-top: calc(var(--bd-space-3) + var(--bd-space-1) / 2); padding: calc(var(--bd-space-3) + var(--bd-space-1) / 2) var(--bd-space-4); border: 1px solid var(--sl-color-hairline-light); border-radius: calc(var(--bd-radius-md) + var(--bd-space-1) / 2); background: var(--bd-card-bg); }
+.right-sidebar-panel .about-page-rail h2 { margin: 0; color: var(--sl-color-white); font-size: var(--bd-fs-ui); font-weight: 600; line-height: var(--bd-lh-ui); }
+.about-page-body { display: grid; gap: calc(var(--bd-space-1) + var(--bd-space-1) / 2); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); color: var(--sl-color-gray-1); }
+.about-page-body > p { margin: 0; }
+.about-count .docs-chip { margin-inline-start: var(--bd-space-1); }
+.about-kind { color: var(--bd-ink-meta); }
+.about-checks > summary { display: inline-flex; align-items: center; gap: var(--bd-space-1); min-height: 1.5rem; cursor: pointer; color: var(--sl-color-text-accent); font-weight: 400; }
+.about-checks-intro, .about-check-date { color: var(--bd-ink-meta); font-size: var(--bd-fs-xs); }
 .about-check { margin-top: var(--bd-space-3); padding-top: var(--bd-space-3); border-top: 1px solid var(--sl-color-hairline-light); }
 .about-check p { margin: 0 0 var(--bd-space-2); }
 .about-check-title .docs-chip { margin-top: var(--bd-space-1); }
 .about-check ul { margin: 0; padding-inline-start: var(--bd-space-4); }
 .right-sidebar-panel .about-page-body a { display: inline; font-size: inherit; color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 0.15em; }
-.about-page-row { margin-top: var(--bd-space-3); border-block: 1px solid var(--sl-color-hairline-light); }
-.about-page-row > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bd-space-1) var(--bd-space-3); min-height: 2.75rem; cursor: pointer; font-size: var(--bd-fs-sm); font-weight: 600; }
-.about-page-row-count { color: var(--sl-color-gray-2); font-weight: 400; }
-.about-page-row > .about-page-body { padding-bottom: var(--bd-space-3); }
+.about-page-row { border-block: 1px solid var(--sl-color-hairline-light); }
+.about-page-row > summary { display: flex; align-items: center; gap: var(--bd-space-2); min-height: 2.75rem; padding-inline: var(--bd-space-1); cursor: pointer; font-size: var(--bd-fs-ui); font-weight: 400; }
+.about-page-row > summary > .disclosure-icon { color: var(--bd-ink-meta); }
+.about-page-row-count { margin-inline-start: auto; color: var(--bd-ink-meta); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.about-page-row > .about-page-body { padding: 0 var(--bd-space-1) var(--bd-space-3); }
 @media (min-width: 72rem) { .about-page-row { display: none; } }
-/* Before you start: sentences from a migration check, in the warning colours, above the article. */
-.site-note { max-width: 34rem; margin: 0 0 var(--bd-space-5); padding: var(--bd-space-3) var(--bd-space-4) var(--bd-space-4); border: 1px solid var(--sl-color-hairline); border-radius: var(--bd-radius-md); background: var(--bd-raised); color: var(--sl-color-text); }
-.site-note-tag { display: flex; align-items: center; gap: var(--bd-space-2); margin: 0 0 var(--bd-space-2); color: var(--sl-color-gray-2); font-size: var(--bd-fs-xs); font-weight: 500; line-height: var(--bd-lh-xs); }
-.site-note-tag svg { flex: none; color: var(--bd-note-ink); }
-.site-note.warn .site-note-tag svg { color: var(--bd-warn-ink); }
-.site-note-source { margin: var(--bd-space-3) 0 0; color: var(--sl-color-gray-2); font-size: var(--bd-fs-xs); line-height: var(--bd-lh-xs); }
-.before-you-start h2 { margin: 0 0 var(--bd-space-2); color: var(--sl-color-text); font-size: var(--bd-fs-ui); font-weight: 600; line-height: 1.3; }
-.before-you-start ul { margin: 0; padding-inline-start: var(--bd-space-5); color: var(--sl-color-text); font-size: var(--bd-fs-ui); line-height: 1.6; }
-.before-you-start li + li { margin-top: var(--bd-space-2); }
+/* Before you start (sentences from a migration check) and the prominent migration checks, above the
+   article (src/components/SourceHistory.astro), as the design canvas's Article board draws them.
+   Before you start is a raised box: a caution glyph with the title, the sentences at the reading size,
+   then a small line saying where they come from. A migration check is a quieter box: a mono label in
+   amber with a diamond and the date, the check, then a small line saying what it is. No accent stripe:
+   the glyph carries the colour. */
+.site-note { display: grid; gap: var(--bd-space-3); max-width: var(--bd-measure-article); margin: 0 0 var(--bd-gap-section); padding: var(--bd-pad-box); border: 1px solid var(--bd-box-line); border-radius: var(--bd-radius-lg); background: var(--bd-raised); color: var(--bd-ink-prose); box-shadow: var(--bd-shadow-raised, var(--bd-shadow-box)); }
+.site-note > * { margin: 0; }
+.site-note-tag { display: flex; align-items: center; gap: var(--bd-space-2); color: var(--bd-warn-ink); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-weight: 400; line-height: var(--bd-lh-xs); letter-spacing: 0.04em; text-transform: uppercase; }
+/* The diamond: a 7 px square on its point, drawn in the label's colour. */
+.site-note-tag::before { content: ""; flex: none; width: 0.4375rem; height: 0.4375rem; margin-inline: calc(var(--bd-space-1) / 2); border: 1.3px solid currentColor; rotate: 45deg; }
+.site-note-source { color: var(--bd-ink-meta); font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); }
+.before-you-start h2 { display: flex; align-items: center; gap: calc(var(--bd-space-2) + var(--bd-space-1) / 2); color: var(--sl-color-text); font-size: var(--bd-fs-h3); font-weight: 600; line-height: var(--bd-lh-h3); }
+.before-you-start h2 svg { flex: none; color: var(--bd-warn-ink); }
+.before-you-start ul { display: grid; gap: var(--bd-space-2); padding-inline-start: calc(var(--bd-space-5) - var(--bd-space-1)); font-size: var(--bd-fs-body); line-height: var(--bd-lh-body); }
+@media (max-width: 50rem) { .site-note { padding: calc(var(--bd-space-4) + var(--bd-space-1) / 2) var(--bd-space-4); } }
 .disclosure-icon { flex: none; transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
 details[open] > summary > .disclosure-icon { transform: rotate(90deg); }
 :is(.about-checks, .about-page-row) > summary::-webkit-details-marker { display: none; }
@@ -623,9 +647,10 @@ body { font-size: var(--bd-fs-ui); }
     @starting-style { opacity: 0; transform: translateY(calc(-1 * var(--bd-space-1))); }
   }
 }
-/* "Copied" on a copy-link button after a successful copy (the text is announced separately). */
+/* "Copied" on a copy button after a successful copy (the text is announced separately). The article's
+   copy-link button draws a check instead (Article details, below). */
 .docs-icon-button { position: relative; }
-:is(.docs-icon-button, .docs-search-copy)[data-state]::after {
+:is(.docs-icon-button, .docs-search-copy)[data-state]:not([data-copy-page])::after {
   content: "Copied";
   content: "Copied" / "";
   position: absolute;
@@ -645,13 +670,10 @@ body { font-size: var(--bd-fs-ui); }
 :is(.docs-icon-button, .docs-search-copy)[data-state="failed"]::after { content: "Copy failed"; content: "Copy failed" / ""; }
 /* Prominent migration checks (src/components/SourceHistory.astro): shown in full above the article
    until a Before you start entry replaces them. */
-.prominent-checks { display: grid; gap: var(--bd-space-3); max-width: 34rem; margin: 0 0 var(--bd-space-5); }
-.prominent-checks .site-note { margin: 0; }
-.prominent-checks p { margin: 0; font-size: var(--bd-fs-sm); line-height: var(--bd-lh-sm); }
-.prominent-checks p + p { margin-top: var(--bd-space-2); }
-.prominent-check-title { color: var(--sl-color-text); }
-.prominent-check-title strong { color: var(--sl-color-text); }
-.about-facts .about-checks-kind { color: var(--sl-color-gray-3); font-size: var(--bd-fs-xs); }
+.prominent-checks { display: grid; gap: var(--bd-space-3); max-width: var(--bd-measure-article); margin: 0 0 var(--bd-gap-section); }
+.prominent-checks .site-note.migration-check { gap: var(--bd-space-2); margin: 0; padding: var(--bd-space-4) calc(var(--bd-space-4) + var(--bd-space-1) / 2); border-color: var(--sl-color-hairline-light); border-radius: calc(var(--bd-radius-md) + var(--bd-space-1) / 2); background: var(--sl-color-bg-sidebar); box-shadow: none; }
+.migration-check p:not(.site-note-tag, .site-note-source) { font-size: var(--bd-fs-ui); line-height: 1.6; }
+@media (max-width: 50rem) { .prominent-checks .site-note.migration-check { padding: calc(var(--bd-space-3) + var(--bd-space-1) / 2) var(--bd-space-4); } }
 
 /* Design review, round 3: one quiet system. Green marks links, the current item and focus only. */
 .site-title { color: var(--sl-color-text); }
@@ -668,6 +690,266 @@ body { font-size: var(--bd-fs-ui); }
 :is(.article-directory > p, .pm-overview, .directory-count) { max-width: 65ch; }
 /* Phones: the article starts closer to the top. */
 @media (max-width: 50rem) {
-  :root:has(.article-crumbs) .main-pane .content-panel:first-child { padding-top: var(--bd-space-4); }
-  :root:has(.article-crumbs) .main-pane .content-panel + .content-panel { padding-top: var(--bd-space-4); }
+  [data-article] .main-pane .content-panel:first-child { padding-top: var(--bd-space-4); }
 }
+
+/* Article details (design and motion review, 2 Dec 2026), matched to the design canvas: the Article board
+   at 1152 px and up, the Title-Row, Phone-Article and Light-Article boards for the title row, phones and
+   the light theme. The kicker, title, title row and meta row; numbered sections; the contents rail with
+   About this page and, below 72rem, the "On this page" bar; copy link, arrival and reading progress.
+   Sizes stay on the seven-size scale (12, 14, 15, 17, 20, 24 and the title). */
+:root {
+  /* The kicker and the section numbers in green, metadata and small print in grey, the article's text a
+     shade softer than its headings (the board's #52d360, #8f8f8f and #e2e2e2). */
+  --bd-ink-green: #52d360;
+  --bd-ink-meta: #8f8f8f;
+  --bd-ink-prose: #e2e2e2;
+  /* The reader's place (contents marker, a copied link): the green fill in the dark theme. */
+  --bd-place: var(--sl-color-accent);
+  --bd-box-line: #343434;
+  --bd-card-bg: var(--sl-color-bg-sidebar);
+  /* Used until PR 1's --bd-shadow-raised is there. */
+  --bd-shadow-box: inset 0 1px 0 #ffffff0a, 0 14px 32px #0006;
+  --bd-shadow-toast: 0 12px 32px #00000080;
+  /* The article title from 1152 px: the Article board's display size. */
+  --bd-fs-article-title: 3.5rem;
+  /* The reading column is 720 px, as on the board. */
+  --bd-measure-article: 45rem;
+  /* 14 px in the title block, 28 px between it, the boxes and the first section, 40 px above a section
+     (plus 4 px of row padding), 14 px after a section number. Phones: 12, 22 and 12 (below). */
+  --bd-gap-head: calc(var(--bd-space-3) + var(--bd-space-1) / 2);
+  --bd-gap-section: calc(var(--bd-space-5) + var(--bd-space-1));
+  --bd-gap-heading: calc(var(--bd-space-6) + var(--bd-space-2));
+  --bd-gap-number: calc(var(--bd-space-3) + var(--bd-space-1) / 2);
+  --bd-pad-box: calc(var(--bd-space-5) - var(--bd-space-1) / 2) var(--bd-space-5);
+  /* The board's power2.out and power1.out, for the contents marker and the arrival wash. */
+  --bd-ease-out-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --bd-arrival-from: 0.24;
+  --bd-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.13' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+/* Light (Light-Article): green text is #147628 (5.6:1), never the #25b135 fill; the theme's grey and text;
+   white cards; a lighter shadow; a lighter arrival wash (#e2f7e2). */
+:root[data-theme="light"] {
+  --bd-ink-green: var(--sl-color-text-accent);
+  --bd-ink-meta: var(--sl-color-gray-3);
+  --bd-ink-prose: var(--sl-color-text);
+  --bd-place: var(--sl-color-text-accent);
+  --bd-box-line: var(--sl-color-hairline-light);
+  --bd-card-bg: var(--bd-raised);
+  --bd-shadow-box: 0 1px 2px #1420160f, 0 10px 24px #14201614;
+  --bd-shadow-toast: 0 12px 32px #0000002e;
+  --bd-arrival-from: 0.12;
+}
+/* Below 72rem the "On this page" bar is 44 px, as on Phone-Article. */
+@media (max-width: 71.99rem) { :root[data-has-toc] { --sl-mobile-toc-height: 2.75rem; } }
+[data-article] { --sl-content-gap-y: calc(var(--bd-space-4) + var(--bd-space-1) / 2); }
+@media (max-width: 50rem) {
+  [data-article] { --sl-content-gap-y: var(--bd-space-4); --bd-gap-head: var(--bd-space-3); --bd-gap-section: calc(var(--bd-space-5) - var(--bd-space-1) / 2); --bd-gap-heading: calc(var(--bd-space-4) + var(--bd-space-1) / 2); --bd-gap-number: var(--bd-space-3); }
+}
+.wiki-recovered-article { color: var(--bd-ink-prose); }
+
+/* The title block (src/components/PageTitle.astro, Title-Row): the kicker (the topic, a link to its page),
+   the title, the title row (neutral product chips and the provenance chip on the left, Copy link and
+   Suggest an edit on the right) and the mono meta row. Mono capitals come from CSS; the text is in
+   sentence case. The title and the article read as one column: no rule between them, 28 px. */
+.article-kicker { margin: 0; font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); line-height: var(--bd-lh-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.article-kicker a { color: var(--bd-ink-green); text-decoration: none; }
+.article-kicker a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+[data-article] #_top { max-width: var(--bd-measure-article); margin: var(--bd-gap-head) 0 0; font-weight: 300; line-height: 1.1; letter-spacing: 0.01em; text-wrap: wrap; }
+/* From 1152 px the title is the Article board's 56 px display size (light, 0.009em, 1.05 line height);
+   below, the --bd-fs-h1 token (30 px on phones). Either way the page has one title size. */
+@media (min-width: 72rem) { [data-article] #_top { font-size: var(--bd-fs-article-title); line-height: 1.05; letter-spacing: 0.009em; } }
+[data-article] .article-title-context { display: grid; gap: var(--bd-gap-head); max-width: var(--bd-measure-article); margin-top: var(--bd-gap-head); }
+[data-article] .article-meta-info { gap: var(--bd-space-2); }
+[data-article] .article-meta .docs-chip { padding: calc(var(--bd-space-1) - 1px) calc(var(--bd-space-2) + 1px); border: 1px solid var(--sl-color-hairline); background: none; color: var(--sl-color-gray-1); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-weight: 400; line-height: var(--bd-lh-xs); letter-spacing: 0.04em; text-transform: uppercase; }
+/* Provenance: dashed for a fact about the text; a new article's chip has the green dot. */
+[data-article] .article-meta .docs-chip.provenance { gap: calc(var(--bd-space-1) + var(--bd-space-1) / 2); border-style: dashed; }
+[data-article] .article-meta .docs-chip.provenance.new { border-style: solid; border-color: var(--bd-place); color: var(--sl-color-white); }
+.docs-chip.provenance.new::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: var(--bd-radius-full); background: var(--sl-color-accent); }
+[data-article] .article-meta .suggest-edit-button { font-size: var(--bd-fs-ui); }
+@media (min-width: 72rem) {
+  [data-article] .article-meta :is(.docs-icon-button, .suggest-edit-button) { min-height: 2.5rem; }
+  [data-article] .article-meta .docs-icon-button { width: 2.5rem; height: 2.5rem; }
+}
+.article-facts { margin: 0; color: var(--bd-ink-meta); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); line-height: var(--bd-lh-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+[data-article] .main-pane .content-panel + .content-panel { border-top: 0; padding-top: var(--bd-space-1); }
+[data-article] .main-pane .sl-markdown-content { margin-top: 0; }
+@media (min-width: 72rem) {
+  [data-article] .main-pane .content-panel:first-child, [data-article] .right-sidebar-panel { padding-top: var(--bd-space-7); }
+  [data-article] .right-sidebar { border-inline-start: 0; }
+}
+
+/* Section headings: 24 px light, the number before them on the same baseline, the heading's link the
+   board's 36 px copy button, always shown (at the end of the row on phones). */
+.wiki-recovered-article .sl-heading-wrapper.level-h2, .article-overview { --sl-anchor-icon-size: 1.125rem; padding-block: var(--bd-space-1); }
+.wiki-recovered-article .sl-heading-wrapper.level-h2 > h2, .article-overview { font-weight: 300; }
+.sl-markdown-content .wiki-recovered-article :not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper) + .sl-heading-wrapper.level-h2 { margin-top: var(--bd-gap-heading); }
+/* An article that starts with a section (only empty anchors before it) keeps the 28 px under the title. */
+.sl-markdown-content .wiki-recovered-article > .sl-heading-wrapper.level-h2:nth-child(1 of :not(span)) { margin-top: 0; }
+.wiki-recovered-article .sl-heading-wrapper.level-h2 > :first-child:not([hidden]) { padding-inline-end: var(--bd-gap-number); }
+.wiki-recovered-article .level-h2 > .sl-anchor-link { width: 2.25rem; height: 2.25rem; justify-content: center; border: 1px solid transparent; border-radius: var(--bd-radius-md); color: var(--bd-ink-meta); opacity: 1; }
+.wiki-recovered-article .level-h2 > .sl-anchor-link:hover { border-color: var(--bd-control-line); color: var(--bd-ink-green); }
+.wiki-recovered-article .level-h2 > .sl-anchor-link > .sl-anchor-icon { display: flex; }
+
+/* Section numbers, 01, 02…, before each section heading and its entry in the contents lists, on articles
+   with two or more sections (data-section-numbers: src/components/TwoColumnContent.astro,
+   scripts/lib/section-numbers.mjs). An article's opening is 01, Overview, under its own heading
+   (src/components/SourceHistory.astro) when it has one ("overview"). Green mono in the article, the
+   entry's colour in the lists. Decorative: the number's alternative text is empty, so headings and links
+   keep their names. A wiki template's own heading is not a section and is not in the contents. */
+[data-section-numbers] .wiki-recovered-article { counter-reset: bd-section; }
+[data-section-numbers="overview"] .wiki-recovered-article { counter-reset: bd-section 1; }
+[data-section-numbers] .wiki-recovered-article .sl-heading-wrapper.level-h2:not(.wiki-template-expanded *) { display: flex; align-items: baseline; gap: var(--bd-gap-number); counter-increment: bd-section; }
+[data-section-numbers] .wiki-recovered-article .sl-heading-wrapper.level-h2:not(.wiki-template-expanded *) > :first-child:not([hidden]) { padding-inline-end: 0; }
+[data-section-numbers] .wiki-recovered-article .sl-heading-wrapper.level-h2:not(.wiki-template-expanded *) > .sl-anchor-link { align-self: center; }
+@media (max-width: 50rem) { [data-section-numbers] .wiki-recovered-article .sl-heading-wrapper.level-h2:not(.wiki-template-expanded *) > .sl-anchor-link { margin-inline-start: auto; } }
+.article-overview { display: flex; align-items: baseline; gap: var(--bd-gap-number); margin: 0 0 var(--sl-content-gap-y); color: var(--sl-color-white); font-size: var(--bd-fs-h2); line-height: var(--bd-lh-h2); }
+[data-section-numbers] .wiki-recovered-article .sl-heading-wrapper.level-h2:not(.wiki-template-expanded *)::before,
+.article-overview::before {
+  content: counter(bd-section, decimal-leading-zero);
+  content: counter(bd-section, decimal-leading-zero) / "";
+  flex: none;
+  color: var(--bd-ink-green);
+  font-family: var(--bd-font-meta, var(--sl-font-system-mono));
+  font-size: var(--bd-fs-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.article-overview::before { content: "01"; content: "01" / ""; }
+:is(starlight-toc nav, mobile-starlight-toc .dropdown) > ul { counter-reset: bd-section; }
+:is([data-section-numbers=""] :is(starlight-toc nav, mobile-starlight-toc .dropdown) > ul > li + li, [data-section-numbers="overview"] :is(starlight-toc nav, mobile-starlight-toc .dropdown) > ul > li) { counter-increment: bd-section; }
+:is([data-section-numbers=""] :is(starlight-toc nav, mobile-starlight-toc .dropdown) > ul > li + li, [data-section-numbers="overview"] :is(starlight-toc nav, mobile-starlight-toc .dropdown) > ul > li) > a::before {
+  content: counter(bd-section, decimal-leading-zero);
+  content: counter(bd-section, decimal-leading-zero) / "";
+  flex: none;
+  width: var(--bd-space-5);
+  font-family: var(--bd-font-meta, var(--sl-font-system-mono));
+  font-size: var(--bd-fs-xs);
+  font-weight: 400;
+}
+
+/* "On this page" (from 72rem): a mono label, the entries on a hairline track, the current one white with
+   the green marker; then the About this page card. With numbers, the number has a column of its own and
+   Overview and the subsections line up with the entries' text. */
+[data-article] starlight-toc h2 { margin: 0 0 calc(var(--bd-space-2) + var(--bd-space-1) / 2); color: var(--bd-ink-meta); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); font-weight: 400; line-height: var(--bd-lh-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+[data-article] starlight-toc nav > ul { position: relative; padding-inline-start: var(--bd-space-4); border-inline-start: 1px solid var(--sl-color-hairline-light); }
+[data-article] starlight-toc a { display: flex; align-items: baseline; padding: calc(var(--bd-space-2) - 1px) 0; padding-inline-start: calc(1rem * var(--depth)); color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); line-height: 1.4; }
+[data-article] starlight-toc a:hover, [data-article] starlight-toc a[aria-current="true"] { color: var(--sl-color-white); }
+[data-section-numbers=""] starlight-toc nav > ul > li:first-child > a { padding-inline-start: var(--bd-space-5); }
+[data-section-numbers] starlight-toc nav ul ul a { padding-inline-start: calc(1rem * (var(--depth) - 1) + var(--bd-space-5)); }
+
+/* Below 72rem (Phone-Article): "On this page" is a 44 px bar under the header with a mono label, the
+   current section and a chevron; tapping it opens the section list (Starlight's), numbered like the rail.
+   Its bottom edge carries the reading progress line. */
+[data-article] mobile-starlight-toc nav { border-top-color: var(--sl-color-hairline-light); }
+[data-article] mobile-starlight-toc summary { gap: calc(var(--bd-space-2) + var(--bd-space-1) / 2); padding-block: 0; padding-inline: var(--bd-space-4); border-bottom-color: var(--sl-color-hairline-light); background: var(--sl-color-bg-sidebar); font-size: var(--bd-fs-ui); }
+[data-article] mobile-starlight-toc .toggle { padding: 0; border: 0; background: none; color: var(--bd-ink-meta); font-family: var(--bd-font-meta, var(--sl-font-system-mono)); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+[data-article] mobile-starlight-toc .toggle .caret { display: none; }
+[data-article] mobile-starlight-toc summary::after { content: ""; flex: none; width: 1rem; height: 1rem; margin-inline-start: auto; background: var(--bd-ink-meta); mask: var(--bd-icon-chevron-down) center / contain no-repeat; transition: rotate var(--bd-dur-fast) var(--bd-ease-standard); }
+[data-article] mobile-starlight-toc details[open] summary::after { rotate: 180deg; }
+[data-section-numbers] mobile-starlight-toc .dropdown a { justify-content: flex-start; }
+[data-section-numbers] mobile-starlight-toc .dropdown a > span { flex: 1; }
+[data-section-numbers] mobile-starlight-toc .dropdown > ul > li > a::before { margin-inline-end: calc(-1 * var(--bd-space-2)); color: var(--sl-color-gray-3); }
+@media (max-width: 71.99rem) { [data-article] .reading-progress { top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) - 1px); } }
+
+/* Contents marker: a 2 px green line on the track beside the current entry (Starlight marks it
+   aria-current as the reader scrolls). CSS anchor positioning places it, so no script: it glides from
+   entry to entry in 240 ms and, under reduced motion, jumps. It moves top and height, not transform,
+   because an anchor's place is only known to inset properties; the line is one absolutely positioned
+   2 px box. Without a current entry (or without anchor positioning) there is no marker. */
+[data-article] starlight-toc a[aria-current="true"] { anchor-name: --bd-toc-current; }
+@supports (anchor-name: --bd-toc-current) {
+  [data-article] starlight-toc nav > ul::after {
+    content: "";
+    position: absolute;
+    position-anchor: --bd-toc-current;
+    top: anchor(top);
+    inset-inline-start: -1px;
+    width: 2px;
+    height: anchor-size(height);
+    background: var(--bd-place);
+    pointer-events: none;
+    transition: top var(--bd-dur-base) var(--bd-ease-out-soft), height var(--bd-dur-base) var(--bd-ease-out-soft);
+  }
+}
+
+/* Copy link, for the page (the title row's button) and for each section (its heading's link): the link
+   icon shrinks and fades out in 150 ms, a check draws in its place in 240 ms, holds 1.3 s and goes, and
+   the icon returns. The page's button turns green and says "Link copied" above itself (Title-Row E); a
+   section's copy shows the status line at the bottom of the window (Article board).
+   src/scripts/article-experience.ts keeps the state 1.7 s and announces the copy. Under reduced motion
+   the two swap without drawing. */
+:is([data-copy-page] .copy-link-icon, .wiki-recovered-article .sl-anchor-icon > svg) { transition: opacity var(--bd-dur-fast) var(--bd-ease-enter) calc(var(--bd-dur-fast) - 30ms), scale var(--bd-dur-fast) var(--bd-ease-enter) calc(var(--bd-dur-fast) - 30ms); }
+:is([data-copy-page][data-state="copied"] .copy-link-icon, .wiki-recovered-article [data-state="copied"] .sl-anchor-icon > svg) { opacity: 0; scale: 0.7; transition: opacity var(--bd-dur-fast) var(--bd-ease-exit, cubic-bezier(0.3, 0, 0.8, 0.15)), scale var(--bd-dur-fast) var(--bd-ease-exit, cubic-bezier(0.3, 0, 0.8, 0.15)); }
+[data-copy-page] .copy-check {
+  position: absolute;
+  color: var(--bd-ink-green);
+  stroke-dasharray: 1;
+  stroke-dashoffset: -1;
+  opacity: 0;
+  transition: stroke-dashoffset var(--bd-dur-fast) var(--bd-ease-exit, cubic-bezier(0.3, 0, 0.8, 0.15)), opacity 0s linear var(--bd-dur-fast);
+}
+[data-copy-page][data-state="copied"] .copy-check {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset var(--bd-dur-base) var(--bd-ease-enter) calc(var(--bd-dur-fast) - 20ms), opacity 0s linear calc(var(--bd-dur-fast) - 20ms);
+}
+[data-copy-page][data-state="copied"] { border-color: var(--bd-place); }
+[data-copy-page][data-state="copied"]::after {
+  content: "Link copied";
+  content: "Link copied" / "";
+  position: absolute;
+  inset-block-end: calc(100% + var(--bd-space-2));
+  inset-inline-start: 50%;
+  padding: calc(var(--bd-space-1) + var(--bd-space-1) / 2) calc(var(--bd-space-2) + var(--bd-space-1) / 2);
+  border-radius: var(--bd-radius-md);
+  background: var(--sl-color-text);
+  color: var(--sl-color-bg);
+  font-size: var(--bd-fs-sm);
+  font-weight: 500;
+  line-height: var(--bd-lh-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  transition: opacity var(--bd-dur-base) var(--bd-ease-enter), translate var(--bd-dur-base) var(--bd-ease-enter);
+  @starting-style { opacity: 0.4; translate: -50% var(--bd-space-1); }
+}
+/* A heading's link has Starlight's markup, so its check is a mask revealed from the left. */
+.wiki-recovered-article .sl-anchor-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: auto;
+  background: var(--bd-ink-green);
+  mask: var(--bd-icon-check) center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path var(--bd-dur-fast) var(--bd-ease-exit, cubic-bezier(0.3, 0, 0.8, 0.15));
+}
+.wiki-recovered-article .sl-anchor-link[data-state="copied"]::before { clip-path: inset(0); transition: clip-path var(--bd-dur-base) var(--bd-ease-enter) calc(var(--bd-dur-fast) - 20ms); }
+/* The status line: a pill at the bottom of the window while the check holds, rising 12 px as it appears.
+   Empty, it has no size but stays in the accessibility tree, so the next copy is announced; after the
+   page's own button it is only announced, since the button says it. */
+.copy-status { position: fixed; z-index: 30; inset-inline: 0; bottom: var(--bd-space-6); width: fit-content; max-width: calc(100% - 2 * var(--bd-space-4)); margin-inline: auto; padding: var(--bd-space-3) calc(var(--bd-space-4) + var(--bd-space-1) / 2); border-radius: calc(var(--bd-radius-md) + var(--bd-space-1) / 2); background: var(--sl-color-text); color: var(--sl-color-bg); font-size: var(--bd-fs-sm); font-weight: 500; line-height: var(--bd-lh-sm); box-shadow: var(--bd-shadow-toast); pointer-events: none; transition: opacity var(--bd-dur-base) var(--bd-ease-enter), translate var(--bd-dur-base) var(--bd-ease-enter); }
+.copy-status:empty { padding: 0; opacity: 0.4; translate: 0 var(--bd-space-3); box-shadow: none; transition: none; }
+body:has([data-copy-page][data-state="copied"]) > .copy-status { clip-path: inset(50%); opacity: 0; transition: none; }
+
+/* Arrival: a heading reached by a section link or an old wiki #Section link (its anchor sits right
+   before the heading) gets a green wash that holds while the page scrolls (0.45 s) and fades over
+   1.4 s. Opacity only; the browser does the scrolling. It is the one fade longer than --bd-dur-slow, so
+   the reader sees where they landed. */
+.wiki-recovered-article :is(.sl-heading-wrapper:has(> :target), .wiki-legacy-anchor:target + .sl-heading-wrapper) { position: relative; isolation: isolate; }
+.wiki-recovered-article :is(.sl-heading-wrapper:has(> :target), .wiki-legacy-anchor:target + .sl-heading-wrapper)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * (var(--bd-space-1) + var(--bd-space-1) / 2)) calc(-1 * var(--bd-space-4));
+  border-radius: calc(var(--bd-radius-md) + var(--bd-space-1) / 2);
+  background: var(--sl-color-accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: bd-arrival 1.4s var(--bd-ease-out-soft) 0.45s both;
+}
+@keyframes bd-arrival { from { opacity: var(--bd-arrival-from); } to { opacity: 0; } }
