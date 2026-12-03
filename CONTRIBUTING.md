@@ -15,7 +15,7 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 | Who | Does what |
 | --- | --- |
 | Anyone with a GitHub account | Reports problems, proposes wording changes and new articles. |
-| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor) and [pazza83](https://github.com/pazza83) (team `documentation-reviewers`) | Review and approve changes to the articles. Nobody approves their own change (GitHub does not allow it), so a change by one reviewer is approved by the other. The one exception: an article a reviewer [publishes with the issue form](#publish-your-own-article) is approved by that reviewer. |
+| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor), [pazza83](https://github.com/pazza83), [MwithM](https://github.com/MwithM) and [HenrikJannsen](https://github.com/HenrikJannsen) (team `documentation-reviewers`) | Review and approve changes to the articles. Nobody approves their own change (GitHub does not allow it), so a change by one reviewer is approved by another. The one exception: an article a reviewer [publishes with the issue form](#publish-your-own-article) is approved by that reviewer. |
 | Maintainers (the repository's administrators) | Start the checks for first-time contributors, review changes to the site, and merge. |
 
 ## Propose a change
@@ -72,7 +72,7 @@ An article the old wiki never had starts with the [Propose a new article](https:
 - Within a minute GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. The label is added even before the checks run.
 - On your first pull request to this repository, the checks start once a maintainer approves them.
 - `check` should turn green. If it fails, open **Details**: the log names the problem, for example a link to a section that does not exist. Fix it with another edit (in **Files changed**, the file's **⋯** menu, **Edit file**), or ask in the pull request.
-- GitHub asks both documentation reviewers for a review.
+- GitHub asks the documentation reviewers for a review.
 - Every further commit runs `check` again, and dismisses an approval given before it.
 - Once a reviewer has accepted the change and a maintainer has merged it, it is live on bisq.wiki within a few minutes. The link at the end of the article, "Originally published on the Bisq wiki", leads to its history on GitHub, which lists the change.
 
@@ -107,13 +107,13 @@ For the documentation reviewers: publish a new article you wrote, with no branch
 
 To change the text before it is published, edit the issue: the bot updates the pull request, GitHub dismisses your approval, and both steps are needed again. Once it is published, change it like any other article.
 
-This form is the one exception to "nobody approves their own change": an article a reviewer publishes with it is approved by that reviewer. Every other change still needs the other reviewer's approval. Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
+This form is the one exception to "nobody approves their own change": an article a reviewer publishes with it is approved by that reviewer. Every other change still needs another reviewer's approval. Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
 
 For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, and `.github/workflows/publish-article-merge.yml` merges it after the approval and starts the deployment. Both run `main`'s scripts with the workflow's own token; neither can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the branch. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
 
 ## Review and accept a change
 
-For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or the other reviewer before it can merge.
+For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or another reviewer before it can merge.
 
 1. **Read** the change in **Files changed**. For a Markdown file, **Display the rich diff** in the file's header shows the rendered text. Check the change against the source its author cites.
 2. **Discuss.** Comment on a line, or propose exact wording with **Add a suggestion** in the comment box. The author applies it with **Commit suggestion** or edits again.
