@@ -52,13 +52,19 @@ export function checkEditFiles(files) {
 }
 
 /**
- * The bot's commit: the pull request's title, where it comes from, and the reviewer as co-author, so
- * the article's history still shows who wrote the change. GitHub's no-reply address needs the
- * account's id.
+ * The bot's commit: the pull request's title, where it comes from (the pull request and the head commit
+ * copied, which the merge compares with the pull request's head before closing it), and the reviewer as
+ * co-author, so the article's history still shows who wrote the change. GitHub's no-reply address
+ * needs the account's id.
  */
-export function editCommitMessage({ title, number, login, id }) {
+export function editCommitMessage({ title, number, login, id, sha }) {
   return {
     headline: String(title).replace(/\s+/g, " ").trim(),
-    body: `From #${number} by @${login}.\n\nCo-authored-by: ${login} <${id}+${login}@users.noreply.github.com>`,
+    body: `From #${number} by @${login}, copied from ${sha}.\n\nCo-authored-by: ${login} <${id}+${login}@users.noreply.github.com>`,
   };
+}
+
+/** The reviewer's head commit a bot commit copied, from its message, or undefined. */
+export function copiedFrom(message) {
+  return /\bcopied from ([0-9a-f]{40})\./.exec(String(message ?? ""))?.[1];
 }

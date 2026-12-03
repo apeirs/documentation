@@ -118,7 +118,7 @@ For the documentation reviewers: publish a change you made to an existing articl
 1. [Edit the article yourself](#edit-it-yourself) and open the pull request as usual (from GitHub's editor, or from a fork).
 2. Comment `/publish` on it (the first line of the comment; you may write more below it). Within a minute a bot opens a pull request with the same title that copies your files, as they are in your latest commit, onto `main`, and links it in a comment. The commit names you as co-author, so the article's history shows who wrote the change. If something is wrong, the bot says why on your pull request instead.
 3. On the bot's pull request, in either order: click **Approve workflows to run** in the box at the bottom, so `check` runs, and approve the pull request (**Review changes → Approve**).
-4. Once both are done and `check` is green, it merges itself and starts the deployment. The change is live a few minutes later. The bot closes your pull request and, if its `<login>-patch-<n>` branch is in this repository, deletes the branch. If it has not merged within half an hour of your approval, approve again.
+4. Once both are done and `check` is green, it merges itself and starts the deployment. The change is live a few minutes later. The bot closes your pull request and, if its `<login>-patch-<n>` branch is in this repository, deletes the branch. If you pushed to your pull request after your last `/publish`, it stays open, and the bot says which commits are not published yet. If it has not merged within half an hour of your approval, approve again.
 
 To change it before it is published, push to your pull request and comment `/publish` again: the bot updates its pull request, GitHub dismisses your approval, and both steps are needed again.
 

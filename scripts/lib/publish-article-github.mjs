@@ -20,7 +20,7 @@ import {
   ARTICLE_DIRECTORY, BRANCH_PREFIX, FORM_TITLE_PREFIX, MANIFEST, PublishRefusal,
   parseIssueForm, planArticle, publishers,
 } from "./publish-article.mjs";
-import { COMMAND, EDIT_BRANCH_PREFIX, notEditFiles } from "./publish-edit.mjs";
+import { COMMAND, EDIT_BRANCH_PREFIX, copiedFrom, notEditFiles } from "./publish-edit.mjs";
 
 export const BOT = "github-actions[bot]";
 export const CHECK_WORKFLOW = "check.yml";
@@ -318,17 +318,29 @@ export async function mergeApprovedArticle({ github, context, core, sleep = (ms)
       // does; for an edit it closes the reviewer's pull request. The number is in the branch name.
       // Best effort only.
       const { number: origin } = source;
+      const published = `Published in #${number} (\`${short(merged.sha)}\`).`;
       let reviewerBranch;
       try {
-        await github.rest.issues.createComment({ owner, repo, issue_number: origin, body: `Published in #${number} (\`${short(merged.sha)}\`).` });
         if (source.edit) {
+          // Close the reviewer's pull request only if its head is still the commit the bot copied: a
+          // push after /publish holds changes this merge did not publish, so they stay open.
           const { data: original } = await github.rest.pulls.get({ owner, repo, pull_number: origin });
-          if (original.state === "open") await github.rest.pulls.update({ owner, repo, pull_number: origin, state: "closed" });
-          if (original.head?.repo?.full_name === `${owner}/${repo}` && EDITOR_BRANCH.test(original.head.ref ?? "")) reviewerBranch = original.head.ref;
+          const commits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: number, per_page: 100 });
+          const copied = commits.map((entry) => copiedFrom(entry.commit?.message)).filter(Boolean).at(-1);
+          if (copied && original.head?.sha === copied) {
+            await github.rest.issues.createComment({ owner, repo, issue_number: origin, body: published });
+            if (original.state === "open") await github.rest.pulls.update({ owner, repo, pull_number: origin, state: "closed" });
+            if (original.head?.repo?.full_name === `${owner}/${repo}` && EDITOR_BRANCH.test(original.head.ref ?? "")) reviewerBranch = original.head.ref;
+            core.info(`Closed #${origin}.`);
+          } else {
+            await github.rest.issues.createComment({ owner, repo, issue_number: origin, body: `${published} It holds this pull request as of \`${copied ? short(copied) : "an earlier commit"}\`; the commits after that, up to \`${short(original.head?.sha ?? "unknown")}\`, are not published. Comment \`${COMMAND}\` again to publish them, or close this pull request.` });
+            core.info(`Kept #${origin} open: its head ${short(original.head?.sha ?? "unknown")} is not the copied ${copied ? short(copied) : "commit"}.`);
+          }
         } else {
+          await github.rest.issues.createComment({ owner, repo, issue_number: origin, body: published });
           await github.rest.issues.update({ owner, repo, issue_number: origin, state: "closed", state_reason: "completed" });
+          core.info(`Closed #${origin}.`);
         }
-        core.info(`Closed #${origin}.`);
       } catch (error) {
         core.warning(`Could not comment on or close #${origin}: ${error.status ?? ""} ${error.message}`.trim());
       }

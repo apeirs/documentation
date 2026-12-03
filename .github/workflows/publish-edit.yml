@@ -7,11 +7,11 @@ name: Publish a reviewer's edit
 # /publish updates that pull request. Merging is publish-article-merge.yml's job, after the reviewer
 # approves, as for an article published with the issue form (publish-article.yml).
 #
-# Only comments on pull requests whose first line is /publish run the job, and only a pull request's
-# own author, when they are on the /src/content/docs/wiki/ line of .github/CODEOWNERS, gets a pull
-# request. It copies only changes to existing articles and new images in public/media/. That list
-# only cuts noise: main's rules require a documentation reviewer's approval and a green `check`
-# before anything merges.
+# Only comments on pull requests that contain /publish start the job, and the script acts only when
+# the comment's first line is /publish (spaces around it allowed). Only a pull request's own author,
+# when they are on the /src/content/docs/wiki/ line of .github/CODEOWNERS, gets a pull request, and
+# only for changes to existing articles and new images in public/media/. That list only cuts noise:
+# main's rules require a documentation reviewer's approval and a green `check` before anything merges.
 #
 # Pull requests and commits made with GITHUB_TOKEN start no workflows, except that `check`
 # (check.yml, pull_request) waits on the pull request until someone with write access clicks
@@ -41,7 +41,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/publish')
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/publish')
     runs-on: ubuntu-latest
     permissions:
       contents: write

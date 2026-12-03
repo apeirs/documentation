@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { PublishRefusal } from "./lib/publish-article.mjs";
 import {
-  COMMAND, EDIT_BRANCH_PREFIX, EDIT_LABEL, checkEditFiles, editCommitMessage, isAddedImage, isEditedArticle, isPublishCommand, notEditFiles,
+  COMMAND, EDIT_BRANCH_PREFIX, EDIT_LABEL, checkEditFiles, copiedFrom, editCommitMessage, isAddedImage, isEditedArticle, isPublishCommand, notEditFiles,
 } from "./lib/publish-edit.mjs";
 
 // What /publish copies from a documentation reviewer's own pull request (publish-edit.mjs).
@@ -61,12 +61,16 @@ test("the refusal says what /publish copies and where a new article goes", () =>
   });
 });
 
-test("the bot's commit keeps the title and names the reviewer as co-author", () => {
-  assert.deepEqual(editCommitMessage({ title: "Wallet: link the seed backup article", number: 241, login: "pazza83", id: 12345 }), {
+test("the bot's commit keeps the title, names the commit it copied and the reviewer as co-author", () => {
+  const sha = "c".repeat(40);
+  const message = editCommitMessage({ title: "Wallet: link the seed backup article", number: 241, login: "pazza83", id: 12345, sha });
+  assert.deepEqual(message, {
     headline: "Wallet: link the seed backup article",
-    body: "From #241 by @pazza83.\n\nCo-authored-by: pazza83 <12345+pazza83@users.noreply.github.com>",
+    body: `From #241 by @pazza83, copied from ${sha}.\n\nCo-authored-by: pazza83 <12345+pazza83@users.noreply.github.com>`,
   });
-  assert.equal(editCommitMessage({ title: "  Two\nlines  ", number: 1, login: "a", id: 1 }).headline, "Two lines");
+  assert.equal(editCommitMessage({ title: "  Two\nlines  ", number: 1, login: "a", id: 1, sha }).headline, "Two lines");
+  assert.equal(copiedFrom(`${message.headline}\n\n${message.body}`), sha, "the merge reads the copied commit back");
+  for (const other of [undefined, "", "Merge branch 'main' into publish-patch-pr-241", "copied from c0ffee."]) assert.equal(copiedFrom(other), undefined, String(other));
 });
 
 test("the bot's branch falls under the All branches ruleset's *-patch-* exclusion, and gets the label of a changed article", () => {

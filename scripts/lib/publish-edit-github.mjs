@@ -128,7 +128,7 @@ export async function publishEditFromComment({ github, context, core, root = pro
         input: {
           branch: { repositoryNameWithOwner: `${owner}/${repo}`, branchName: branch },
           expectedHeadOid: mainSha,
-          message: editCommitMessage({ title: pull.title, number, login: author, id: pull.user.id }),
+          message: editCommitMessage({ title: pull.title, number, login: author, id: pull.user.id, sha }),
           fileChanges: { additions, deletions: [] },
         },
       },

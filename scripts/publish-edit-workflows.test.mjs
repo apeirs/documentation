@@ -21,7 +21,8 @@ test("the /publish workflow runs main's script on /publish comments on pull requ
   assert.deepEqual(Object.keys(file.jobs), ["publish"]);
   const job = file.jobs.publish;
   assert.deepEqual(job.permissions, { contents: "write", issues: "write", "pull-requests": "write" });
-  assert.equal(job.if, "github.event.issue.pull_request && startsWith(github.event.comment.body, '/publish')");
+  // Every comment with /publish reaches the script, which applies the same rule as its tests (isPublishCommand).
+  assert.equal(job.if, "github.event.issue.pull_request && contains(github.event.comment.body, '/publish')");
   assert.deepEqual(file.concurrency, { group: "publish-edit-${{ github.event.issue.number }}", "cancel-in-progress": false });
   // A skipped job reports success; a job named `check` would count as the required check.
   assert.notEqual(job.name ?? "publish", "check");
@@ -152,7 +153,7 @@ test("a reviewer's /publish on their own pull request becomes a branch from main
   assert.deepEqual(fake.log[0], ["branch", "refs/heads/publish-patch-pr-41", MAIN_SHA]);
   const commit = fake.log[1][1];
   assert.equal(commit.headline, "Wallet: say where the backup goes");
-  assert.equal(commit.body, "From #41 by @Reviewer-One.\n\nCo-authored-by: Reviewer-One <4242+Reviewer-One@users.noreply.github.com>");
+  assert.equal(commit.body, `From #41 by @Reviewer-One, copied from ${HEAD_SHA}.\n\nCo-authored-by: Reviewer-One <4242+Reviewer-One@users.noreply.github.com>`);
   assert.deepEqual(Object.keys(commit.files), [WALLET, IMAGE]);
   assert.equal(commit.files[WALLET].toString(), "Wallet, edited by the reviewer.\n");
   assert.deepEqual(commit.files[IMAGE], IMAGE_BYTES, "binary files are copied byte for byte");
@@ -244,7 +245,7 @@ const editPull = (changes = {}) => ({
 });
 const editFiles = [{ filename: WALLET, status: "modified" }, { filename: IMAGE, status: "added" }];
 
-function fakeMerge({ pull = editPull(), files = editFiles, original = reviewerPull(), others = [{ number: 41 }], runs = [{ id: 9, status: "completed", conclusion: "success", head_sha: BOT_HEAD, head_branch: "publish-patch-pr-41", created_at: "2026-12-03T10:00:00Z", html_url: "https://github.com/x/runs/9" }], deleteError } = {}) {
+function fakeMerge({ pull = editPull(), files = editFiles, original = reviewerPull(), copied = HEAD_SHA, others = [{ number: 41 }], runs = [{ id: 9, status: "completed", conclusion: "success", head_sha: BOT_HEAD, head_branch: "publish-patch-pr-41", created_at: "2026-12-03T10:00:00Z", html_url: "https://github.com/x/runs/9" }], deleteError } = {}) {
   const log = [];
   const github = {
     paginate: async (method, params) => (await method(params)).data,
@@ -253,6 +254,7 @@ function fakeMerge({ pull = editPull(), files = editFiles, original = reviewerPu
         get: async ({ pull_number }) => ({ data: pull_number === 60 ? pull : original }),
         list: async ({ head, state }) => { assert.equal(state, "open"); log.push(["list", head]); return { data: others }; },
         listFiles: async () => ({ data: files }),
+        listCommits: async () => ({ data: [{ sha: BOT_HEAD, commit: { message: `Wallet: say where the backup goes\n\nFrom #41 by @Reviewer-One, copied from ${copied}.\n\nCo-authored-by: Reviewer-One <4242+Reviewer-One@users.noreply.github.com>` } }] }),
         listReviews: async () => ({ data: [{ user: { login: "Reviewer-One" }, state: "APPROVED", commit_id: BOT_HEAD }] }),
         merge: async (params) => { log.push(["merge", params.pull_number, params.sha]); return { data: { sha: "f".repeat(40) } }; },
         update: async ({ pull_number, state }) => { log.push(["close", pull_number, state]); },
@@ -324,4 +326,17 @@ test("an edit pull request that changes anything else is not merged, and a faile
   await merge(failed);
   assert.deepEqual(kinds(failed.log), ["comment"]);
   assert.match(failed.log[0][2], /^Not merged: `check` did not pass on `eeeeeee` \(failure\)\..* To fix it, push the fix to #41 and comment `\/publish` there again; the pull request is updated, and both steps are needed again\.$/);
+});
+
+test("a reviewer's pull request with commits after the copied one stays open, keeps its branch and says what is not published", async () => {
+  const moved = fakeMerge({ original: reviewerPull({ head: { sha: "9".repeat(40), ref: "Reviewer-One-patch-1", repo: { full_name: `${owner}/${repo}` } } }) });
+  await merge(moved);
+  assert.deepEqual(moved.log.map(([kind]) => kind), ["merge", "dispatch", "comment", "comment", "delete"], "no close, and only the bot's branch is deleted");
+  assert.deepEqual(moved.log.at(-1), ["delete", "heads/publish-patch-pr-41"]);
+  assert.equal(moved.log[3][1], 41);
+  assert.equal(moved.log[3][2], "Published in #60 (`fffffff`). It holds this pull request as of `ccccccc`; the commits after that, up to `9999999`, are not published. Comment `/publish` again to publish them, or close this pull request.");
+  const unknown = fakeMerge({ copied: "not-a-sha" });
+  await merge(unknown);
+  assert.ok(!unknown.log.some(([kind]) => kind === "close"), "without the copied commit in the message, nothing is closed");
+  assert.match(unknown.log.find(([kind, number]) => kind === "comment" && number === 41)[2], /as of `an earlier commit`/);
 });
