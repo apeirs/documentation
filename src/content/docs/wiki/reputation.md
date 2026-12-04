@@ -60,15 +60,15 @@ Starting with **[Bisq 2](../bisq-2/) version 2.1.1**, several important rules li
 
 To make reputation easy to compare quickly, [Bisq Easy](../bisq-easy/) displays scores using a simple **0 to 5 star system**.
 
-<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png"><img alt="Historical star display. In v2.1.15, stars correspond to fixed score bands, while rank is relative to other scored users." decoding="async" height="598" loading="lazy" src="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png" width="1601"></a><figcaption>Historical star display. In v2.1.15, stars correspond to fixed score bands, while rank is relative to other scored users.</figcaption></figure>
+<figure class="wiki-source-image" id="source-image-4"><a href="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png"><img alt="Historical star display. Stars correspond to fixed score bands, while rank is relative to other scored users." decoding="async" height="598" loading="lazy" src="../../media/wiki/487b180fd114aa377eff356e141ed66650ea58235b1d56ac356054fcabfc3900.png" width="1601"></a><figcaption>Historical star display. Stars correspond to fixed score bands, while rank is relative to other scored users.</figcaption></figure>
 
-- **How it Works (Fixed Score Bands):** In Bisq 2 v2.1.15, stars use fixed score bands: 0 below 1,200 points, then 0.5/1/1.5/2/2.5/3/3.5/4/4.5/5 stars at 1,200/5,000/15,000/20,000/25,000/30,000/35,000/40,000/60,000/100,000 points. The separate rank compares the profile with other scored users.
-- **Why Rank Changes:** Changes to the set of active users can affect relative rank. They do not move the fixed star-score thresholds in v2.1.15.
+- **How it Works (Fixed Score Bands):** Stars use fixed score bands: 0 below 1,200 points, then 0.5/1/1.5/2/2.5/3/3.5/4/4.5/5 stars at 1,200/5,000/15,000/20,000/25,000/30,000/35,000/40,000/60,000/100,000 points. The separate rank compares the profile with other scored users.
+- **Why Rank Changes:** Changes to the set of active users can affect relative rank. They do not move the fixed star-score thresholds.
 
 <dl>
 <dt></dt>
 <dd>
-<strong>User Inactivity:</strong> The source described roughly two-week inactive-profile exclusion. In Bisq 2 v2.1.15, UserProfile declares a 15-day record TTL; that metadata alone does not guarantee an exact inactivity, refresh or removal time. If a profile leaves the observed set, other users' relative ranks may change; the fixed star-score thresholds do not change.
+<strong>User Inactivity:</strong> The source described roughly two-week inactive-profile exclusion. UserProfile declares a 15-day record TTL; that metadata alone does not guarantee an exact inactivity, refresh or removal time. If a profile leaves the observed set, other users' relative ranks may change; the fixed star-score thresholds do not change.
 </dd>
 <dd>
 <strong>User Reactivation:</strong> When an inactive user returns, their reputation is factored back in, potentially changing relative ranks again.
