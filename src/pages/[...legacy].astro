@@ -5,6 +5,7 @@ import { loadIntegration } from "../../scripts/lib/documentation.mjs";
 import { buildPublicLegacyRoutes } from "../../scripts/lib/legacy-routes.mjs";
 import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "../../scripts/lib/recovered-link-aliases.mjs";
 import { recoveredCategoryRoutes } from "../../scripts/lib/recovered-categories.mjs";
+import { removedArticleRoutes } from "../../scripts/lib/removed-article-routes.mjs";
 import { legacyHeadScript, themeTokenCss, titleSections } from "../lib/legacy-page.mjs";
 import siteCss from "../styles/custom.css?raw";
 import logo from "../assets/bisq-logo.svg?url";
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
   const articles = loadIntegration();
   validateRecoveredAliases();
   const legacy = buildPublicLegacyRoutes(articles, headings);
-  const aliases = [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes()];
+  const aliases = [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes(), ...removedArticleRoutes(articles)];
   const paths = new Set();
   for (const alias of aliases) {
     if (paths.has(alias.path)) throw new Error(`Duplicate alias: ${alias.path}`);
@@ -29,7 +30,7 @@ export async function getStaticPaths() {
   return aliases.map((entry) => ({ params: { legacy: entry.path }, props: { ...entry, page: { title: entry.title, sections: titleSections(entry, headings) } } }));
 }
 
-const { target, fragments, autoRedirect = true, strictFragments = false, page } = Astro.props;
+const { target, fragments, autoRedirect = true, strictFragments = false, removed, page } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const href = `${base}${target}`;
 const canonical = Astro.site ? new URL(href, Astro.site).href : href;
@@ -57,8 +58,10 @@ const configuration = JSON.stringify({ base, target, fragments, autoRedirect, st
     <main>
       <p class="legacy-kicker">Old wiki link</p>
       <h1>{page.title}</h1>
-      <p>This topic is now part of the original documentation.</p>
-      <p><a id="continue-to-guide" class="legacy-primary" href={href}>Continue to the original article<Icon name="arrowRight" size={18} /></a></p>
+      {removed
+        ? <p>This page was removed from the wiki.</p>
+        : <p>This topic is now part of the original documentation.</p>}
+      <p><a id="continue-to-guide" class="legacy-primary" href={href}>{removed ? `Continue to ${removed.label}` : "Continue to the original article"}<Icon name="arrowRight" size={18} /></a></p>
       {page.sections.length > 0 && <details open>
         <summary><Icon name="chevronRight" size={16} />Find a saved section</summary>
         <ul class="legacy-list legacy-sections">{page.sections.map((section) => <li id={section.ids[0]}>
