@@ -7,7 +7,7 @@ import { AROUND, NAV_LINKS, around, footerLinks, isHome, pageId, siteFrame } fro
 import { sections } from "./lib/documentation.mjs";
 
 // Starlight's sidebar entries, as Astro.locals.starlightRoute.sidebar gives them (astro.config.mjs).
-const link = (label, slug, current) => ({ type: "link", label, href: `/documentation/wiki/${slug}/`, isCurrent: slug === current, badge: undefined, attrs: {} });
+const link = (label, slug, current) => ({ type: "link", label, href: `/documentation/${slug}/`, isCurrent: slug === current, badge: undefined, attrs: {} });
 const group = (label, entries, { collapsed = true, badge } = {}) => ({ type: "group", label, entries, collapsed, badge });
 const methods = ["ach", "bizum", "cash", "pix", "revolut", "strike", "upi", "wise"];
 const sidebarFor = (current) => [
@@ -28,33 +28,33 @@ const fixtureSections = [{ label: "Payments", directory: "payments", count: 24 }
 const frameFor = (current, id, extra = {}) => siteFrame({ sidebar: sidebarFor(current), id, sections: fixtureSections, base: "/documentation", ...extra });
 
 test("page ids: the home page is index or the empty id, extensions are dropped", () => {
-  assert.equal(pageId("wiki/zelle.md"), "wiki/zelle");
+  assert.equal(pageId("zelle.md"), "zelle");
   assert.equal(pageId("shared-values.mdx"), "shared-values");
   assert.ok(isHome("index") && isHome(""));
-  assert.ok(!isHome("browse/index") && !isHome("wiki/index-page"));
+  assert.ok(!isHome("browse/index") && !isHome("index-page"));
 });
 
 test("one header on every page: the four links, the current section underlined, nothing on an article", () => {
   const current = (frame) => frame.nav.filter((item) => item.current).map((item) => item.label);
   const home = frameFor("home", "index");
-  assert.deepEqual(home.nav.map((item) => [item.label, item.href]), [["Bisq 1", "/documentation/wiki/bisq-1/"], ["Bisq 2", "/documentation/wiki/bisq-2/"], ["All articles", "/documentation/browse/all/"], ["Contribute", "/documentation/review/"]]);
+  assert.deepEqual(home.nav.map((item) => [item.label, item.href]), [["Bisq 1", "/documentation/bisq-1/"], ["Bisq 2", "/documentation/bisq-2/"], ["All articles", "/documentation/browse/all/"], ["Contribute", "/documentation/review/"]]);
   assert.deepEqual(current(home), []);
   assert.deepEqual(current(frameFor("all", "browse/all")), ["All articles"]);
   assert.deepEqual(current(frameFor(undefined, "browse/wallet", { title: "Wallet" })), ["All articles"]);
   assert.deepEqual(current(frameFor("review", "review")), ["Contribute"]);
   assert.deepEqual(current(frameFor(undefined, "shared-values")), []);
   // Bisq 1 and Bisq 2 are articles: nothing is current on an article, the topic is in the kicker.
-  assert.deepEqual(current(frameFor(undefined, "wiki/bisq-1")), []);
-  assert.deepEqual(current(frameFor("restore", "wiki/restore")), []);
+  assert.deepEqual(current(frameFor(undefined, "bisq-1", { article: "bisq-1" })), []);
+  assert.deepEqual(current(frameFor("restore", "restore", { article: "restore" })), []);
 });
 
 test("the rail and the phone menu: the article's topic, its count and address, six articles around the current one", () => {
-  const frame = frameFor("restore", "wiki/restore");
+  const frame = frameFor("restore", "restore", { article: "restore" });
   assert.equal(frame.isArticle, true);
   assert.deepEqual([frame.topic.label, frame.topic.count, frame.topic.href], ["Wallet", 2, "/documentation/browse/wallet/"]);
   assert.deepEqual(frame.topic.around, [
-    { type: "link", label: "Backup", href: "/documentation/wiki/backup/", current: false },
-    { type: "link", label: "Restore", href: "/documentation/wiki/restore/", current: true },
+    { type: "link", label: "Backup", href: "/documentation/backup/", current: false },
+    { type: "link", label: "Restore", href: "/documentation/restore/", current: true },
   ]);
   assert.deepEqual(Object.keys(frame.topic).sort(), ["around", "count", "directory", "href", "label"], "no full list, folds or filter: the topic page lists the whole topic");
   assert.equal(AROUND, 6);
@@ -67,21 +67,21 @@ test("the rail and the phone menu: the article's topic, its count and address, s
 });
 
 test("a topic with parts and folded pairs: six around the current one in reading order, a pair once", () => {
-  const zelle = frameFor("zelle", "wiki/zelle").topic;
+  const zelle = frameFor("zelle", "zelle", { article: "zelle" }).topic;
   assert.equal(zelle.label, "Payments");
   assert.deepEqual(zelle.around.map((item) => item.label), ["REVOLUT", "STRIKE", "UPI", "WISE", "SEPA", "Zelle"]);
   assert.deepEqual(zelle.around.filter((item) => item.current).map((item) => item.label), ["Zelle"]);
-  assert.deepEqual(frameFor("limits", "wiki/limits").topic.around.map((item) => item.label), ["Limits", "Methods", "ACH", "BIZUM", "CASH", "PIX"], "across the parts");
-  assert.equal(frameFor("sepa-b", "wiki/sepa-b").topic.around.find((item) => item.current)?.href, "/documentation/wiki/sepa-b/", "the pair shows as its current page");
+  assert.deepEqual(frameFor("limits", "limits", { article: "limits" }).topic.around.map((item) => item.label), ["Limits", "Methods", "ACH", "BIZUM", "CASH", "PIX"], "across the parts");
+  assert.equal(frameFor("sepa-b", "sepa-b", { article: "sepa-b" }).topic.around.find((item) => item.current)?.href, "/documentation/sepa-b/", "the pair shows as its current page");
   // An article the sidebar leaves out (a language version) gets its topic from its directory, with
   // nothing marked.
-  const left = frameFor(undefined, "wiki/methods-es", { topicOfArticle: (slug) => (slug === "methods-es" ? "payments" : undefined) });
+  const left = frameFor(undefined, "methods-es", { article: "methods-es", topicOfArticle: (slug) => (slug === "methods-es" ? "payments" : undefined) });
   assert.equal(left.topic.label, "Payments");
   assert.deepEqual(left.topic.around.filter((item) => item.current), []);
 });
 
 test("no topic (fallback): the rail lists the topics, with All N articles", () => {
-  const lost = frameFor(undefined, "wiki/lost");
+  const lost = frameFor(undefined, "lost", { article: "lost" });
   assert.equal(lost.isArticle, true);
   assert.equal(lost.topic, undefined);
   assert.deepEqual(lost.topics.map(({ label, href, count, current }) => ({ label, href, count, current })), [
@@ -93,7 +93,7 @@ test("no topic (fallback): the rail lists the topics, with All N articles", () =
 
 test("the topic list marks the article's topic, or the topic whose own page this is", () => {
   const marked = (frame) => frame.topics.filter((topic) => topic.current).map((topic) => topic.label);
-  assert.deepEqual(marked(frameFor("ach", "wiki/ach")), ["Payments"]);
+  assert.deepEqual(marked(frameFor("ach", "ach", { article: "ach" })), ["Payments"]);
   // /browse/payment-methods/ is Payment methods' page too: browse pages match by title.
   assert.deepEqual(marked(frameFor(undefined, "browse/payment-methods", { title: "Payments" })), ["Payments"]);
   assert.deepEqual(marked(frameFor(undefined, "browse/all", { title: "Browse all documentation" })), []);
@@ -121,7 +121,8 @@ test("the site's topics and header links lead to pages that exist", () => {
   for (const section of sections) assert.ok(existsSync(`src/content/docs/browse/${section.directory}.md`), `browse page for ${section.label}`);
   for (const item of NAV_LINKS) {
     const page = item.path.replace(/^\/|\/$/g, "");
-    assert.ok([".md", ".mdx"].some((extension) => existsSync(`src/content/docs/${page}${extension}`)), `page for ${item.label}`);
+    // An article's address is /<slug>/ for src/content/docs/wiki/<slug>.md (scripts/lib/article-routes.mjs).
+    assert.ok([`src/content/docs/${page}.md`, `src/content/docs/${page}.mdx`, `src/content/docs/wiki/${page}.md`].some((file) => existsSync(file)), `page for ${item.label}`);
   }
 });
 

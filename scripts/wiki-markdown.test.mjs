@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSiteMarkdownRenderer } from "./lib/render-markdown.mjs";
-import { linkRawHeading } from "../src/markdown/wiki-markdown.mjs";
+import { articleDepth, linkRawHeading } from "../src/markdown/wiki-markdown.mjs";
 
 // Rendered with the site's own pipeline, including src/markdown/wiki-markdown.mjs.
 const render = await createSiteMarkdownRenderer();
@@ -64,6 +64,20 @@ test("external Markdown links get rel=\"noopener noreferrer\"; others do not", a
     await wiki("[a](https://bisq.network/) [b](http://example.com) [c](../trading-rules/) [d](#setup)\n"),
     '<p><a href="https://bisq.network/" rel="noopener noreferrer">a</a> <a href="http://example.com" rel="noopener noreferrer">b</a> <a href="../trading-rules/">c</a> <a href="#setup">d</a></p>\n',
   );
+});
+
+test("links written for /wiki/<slug>/ climb one folder less at /<slug>/; links to other articles stay", async () => {
+  const html = await wiki('<figure><a href="../../media/wiki/a.png"><img alt="" src="../../media/wiki/a.png"></a></figure>\n\n[Teams](../../categories/teams/) ![Logo](../../media/wiki/b.png) [Zelle](../zelle/#limits)\n');
+  assert.doesNotMatch(html, /\.\.\/\.\.\//);
+  assert.match(html, /<a href="\.\.\/media\/wiki\/a\.png"><img alt="" src="\.\.\/media\/wiki\/a\.png"><\/a>/);
+  assert.match(html, /<a href="\.\.\/categories\/teams\/">Teams<\/a>/);
+  assert.match(html, /<img src="\.\.\/media\/wiki\/b\.png" alt="Logo">/);
+  assert.match(html, /<a href="\.\.\/zelle\/#limits">Zelle<\/a>/);
+  // Shared blocks too (src/data/shared-blocks/ArbitrationCompensationTable.html has an image).
+  assert.doesNotMatch(await wiki("{{ArbitrationCompensationTable}}\n"), /="\.\.\/\.\.\//);
+  assert.equal(articleDepth('<img src="../../media/x.png"> <a href=\'../../y/\'>y</a> <a href="../z/">z</a> <a href="../../../w">w</a>'), '<img src="../media/x.png"> <a href=\'../y/\'>y</a> <a href="../z/">z</a> <a href="../../w">w</a>');
+  // Other pages are left as they are.
+  assert.match(await otherPage("[x](../../media/wiki/a.png)\n"), /href="\.\.\/\.\.\/media\/wiki\/a\.png"/);
 });
 
 test("other pages keep Starlight's heading links, automatic IDs and links", async () => {

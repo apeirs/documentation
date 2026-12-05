@@ -22,10 +22,11 @@ import ThemeSelect from "./ThemeSelect.astro";
 import { BISQ_NETWORK, DOWNLOAD_BISQ, pageId, siteFrame } from "../lib/site-frame.mjs";
 import { sections } from "../../scripts/lib/documentation.mjs";
 import { moreInSection } from "../../scripts/lib/more-in-section.mjs";
+import { articleSlugOf } from "../../scripts/lib/article-routes.mjs";
 
 const route = Astro.locals.starlightRoute;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const frame = siteFrame({ sidebar: route.sidebar, id: pageId(route.entry.id), title: route.entry.data.title, sections, base, topicOfArticle: (slug: string) => moreInSection(slug)?.section.directory });
+const frame = siteFrame({ sidebar: route.sidebar, id: pageId(route.entry.id), title: route.entry.data.title, article: articleSlugOf(route.entry), sections, base, topicOfArticle: (slug: string) => moreInSection(slug)?.section.directory });
 const { topic } = frame;
 const github = config.social?.find((link: { icon: string }) => link.icon === "github")?.href;
 const topicLinks = frame.topics.map((item) => ({ label: item.label, href: item.href, current: item.current, count: item.count }));

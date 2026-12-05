@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { additionalArticles } from "./additional-articles.mjs";
 import { newArticlesManifest, verifyNewArticles } from "./new-articles.mjs";
+import { articleRoute } from "./article-routes.mjs";
 
 const navigation = JSON.parse(readFileSync("src/data/article-groups.json", "utf8"));
 const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 34, 9];
@@ -61,7 +62,7 @@ export function loadIntegration() {
   const articles = JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items;
   if (articles.length !== 209 || new Set(articles.map((a) => a.slug)).size !== 209) throw new Error("Expected all 209 original wiki articles.");
   return [...articles, ...additionalArticles].map((article) => {
-    if (article.route !== `/wiki/${article.slug}/`) throw new Error(`Unexpected original route: ${article.title}`);
+    if (article.route !== articleRoute(article.slug)) throw new Error(`Unexpected original route: ${article.title}`);
     const fragment_map = {};
     for (const heading of article.headings || []) {
       for (const id of [heading.legacy_id, heading.anchor, heading.explicit_source_id].filter(Boolean)) fragment_map[id] = heading.anchor;

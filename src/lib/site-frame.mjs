@@ -6,14 +6,16 @@
 // (Astro.locals.starlightRoute.sidebar), whose top-level groups are the topics (astro.config.mjs).
 // Counts, topics and their parts come from that data; nothing here names a topic.
 
-/** The page's entry id without its file extension: "" or "index" for the home page, "wiki/zelle"… */
+import { articleRoute } from "../../scripts/lib/article-routes.mjs";
+
+/** The page's entry id without its file extension: "" or "index" for the home page, "zelle" for an article… */
 export const pageId = (entryId) => entryId.replace(/\.(md|mdx)$/, "");
 export const isHome = (id) => id === "" || id === "index";
 
 /** The header's links, on every page. `current` says which pages make a link the current section. */
 export const NAV_LINKS = [
-  { label: "Bisq 1", path: "/wiki/bisq-1/", current: () => false },
-  { label: "Bisq 2", path: "/wiki/bisq-2/", current: () => false },
+  { label: "Bisq 1", path: articleRoute("bisq-1"), current: () => false },
+  { label: "Bisq 2", path: articleRoute("bisq-2"), current: () => false },
   { label: "All articles", path: "/browse/all/", current: (id) => id === "browse" || id.startsWith("browse/") },
   { label: "Contribute", path: "/review/", current: (id) => id === "review" },
 ];
@@ -59,21 +61,22 @@ export function around(items, index, size = AROUND) {
 
 /**
  * What the frame shows on a page.
- * - sidebar: Starlight's sidebar entries for the page; id: the page's entry id (pageId()); title: its title.
+ * - sidebar: Starlight's sidebar entries for the page; id: the page's entry id (pageId()); title: its title;
+ *   article: the article's slug when the page is an article (scripts/lib/article-routes.mjs articleSlugOf()).
  * - sections: the topics (scripts/lib/documentation.mjs), for each topic's address and count.
  * - topicOfArticle(slug): the directory of an article the sidebar leaves out (a language version).
  * Returns the header's links, whether the page is an article, the article's topic with its six
  * articles around the current one, every topic, and the number of articles.
  */
-export function siteFrame({ sidebar, id, title = "", sections, base = "", topicOfArticle = () => undefined }) {
+export function siteFrame({ sidebar, id, title = "", article, sections, base = "", topicOfArticle = () => undefined }) {
   const topics = sidebar.filter((entry) => entry.type === "group").map((group) => {
     const section = sections.find((item) => item.label === group.label);
     if (!section) throw new Error(`The sidebar group "${group.label}" is not a topic in scripts/lib/documentation.mjs`);
     return { label: group.label, directory: section.directory, count: section.count, href: `${base}/browse/${section.directory}/`, group };
   });
-  const isArticle = id.startsWith("wiki/");
+  const isArticle = Boolean(article);
   const page = isArticle
-    ? topics.find((topic) => hasCurrent(topic.group)) ?? topics.find((topic) => topic.directory === topicOfArticle(id.slice("wiki/".length)))
+    ? topics.find((topic) => hasCurrent(topic.group)) ?? topics.find((topic) => topic.directory === topicOfArticle(article))
     : undefined;
   // A topic's own page (/browse/wallet/, and /browse/payment-methods/ for Payment methods) is the
   // current entry of the topic list.

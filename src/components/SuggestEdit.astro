@@ -13,6 +13,7 @@
 //   class  Classes added to the outer element, for placing it.
 import Icon from "./Icon.astro";
 import { articleFile, editUrl, reportUrl } from "../scripts/suggest-edit-links.mjs";
+import { articleRoute } from "../../scripts/lib/article-routes.mjs";
 
 interface Props {
   id?: string;
@@ -22,7 +23,7 @@ const { id = "suggest-edit-menu", class: className } = Astro.props;
 const file = articleFile(Astro.locals.starlightRoute.entry.filePath);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // Without a configured site (a local build), the script uses the address the page is read at.
-const page = file && Astro.site ? new URL(`${base}/wiki/${file.slug}/`, Astro.site).href : undefined;
+const page = file && Astro.site ? new URL(`${base}${articleRoute(file.slug)}`, Astro.site).href : undefined;
 ---
 {file && <div class:list={["suggest-edit", className]} data-suggest-edit data-page={page} data-pagefind-ignore>
   <button type="button" class="docs-button suggest-edit-button" popovertarget={id}><Icon name="squarePen" size={16} /><span class="suggest-edit-label">Suggest an edit</span></button>

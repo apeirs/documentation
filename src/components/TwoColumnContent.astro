@@ -10,11 +10,12 @@
 // (scripts/lib/section-numbers.mjs; "overview" when the opening is section 01). The reading-progress line is drawn by CSS alone. It sits
 // outside .main-pane, whose isolation would put it under the phone's "On this page" bar.
 import { routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
+import { articleSlugOf } from "../../scripts/lib/article-routes.mjs";
 
 const { entry } = Astro.locals.starlightRoute;
-// Every page under wiki/ is an article (scripts/check-rendered-articles.mjs checks that each has
-// one article container).
-const article = entry.id.startsWith("wiki/");
+// Every page from src/content/docs/wiki/ is an article (scripts/check-rendered-articles.mjs checks
+// that each has one article container).
+const article = Boolean(articleSlugOf(entry));
 const numbering = routeSectionNumbering(Astro.locals.starlightRoute);
 ---
 <div class="lg:sl-flex" data-article={article ? "" : undefined} data-section-numbers={numbering.numbered ? (numbering.overview ? "overview" : "") : undefined}>

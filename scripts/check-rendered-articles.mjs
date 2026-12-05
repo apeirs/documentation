@@ -26,10 +26,8 @@ import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { articlePageContent } from "./lib/article-page.mjs";
 import { builtArticleProblems, docsEntryProblems, pageChromeProblems, pageFileProblems, publicFileProblems } from "./lib/built-pages.mjs";
-import { loadIntegration } from "./lib/documentation.mjs";
-import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
-import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
-import { buildRecoveredAliasRoutes } from "./lib/recovered-link-aliases.mjs";
+import { loadIntegration, newArticles } from "./lib/documentation.mjs";
+import { oldAddresses } from "./lib/old-addresses.mjs";
 import { loadFrontmatterParser, renderArticle } from "./lib/render-markdown.mjs";
 import { documentParser, htmlParser } from "./lib/rendered-html.mjs";
 
@@ -46,11 +44,11 @@ try {
   const [parse, parseDocument] = [await htmlParser(), await documentParser()];
   const differ = pageFileProblems(filesBelow("src/pages").map((file) => relative("src/pages", file)).sort());
   differ.push(...publicFileProblems(filesBelow("public").map((file) => relative("public", file)).sort()));
-  // Every docs entry, by its route and front matter, against the old wiki addresses and aliases.
+  // Every docs entry, by its route and front matter, against the old addresses whose pages are
+  // folders (scripts/lib/old-addresses.mjs; those written as files, Zelle.html, take no folder).
   const parseFrontmatter = await loadFrontmatterParser();
   const integration = loadIntegration();
-  const originals = buildPublicLegacyRoutes(integration);
-  const reserved = [...originals, ...buildRecoveredAliasRoutes(integration, originals), ...recoveredCategoryRoutes()].map((route) => route.path);
+  const reserved = oldAddresses({ articles: integration, published: [...integration, ...newArticles] }).filter((route) => !route.file).map((route) => route.path);
   const entries = [...docs.values()].map((entry) => ({ id: entry.id, filePath: entry.filePath, ...parseFrontmatter(readFileSync(entry.filePath, "utf8")) }));
   const stored = new Set(entries.map((entry) => entry.filePath));
   for (const file of filesBelow("src/content/docs").map((path) => relative(".", path)).sort()) {
@@ -61,7 +59,7 @@ try {
   const files = readdirSync("src/content/docs/wiki").filter((name) => name.endsWith(".md")).sort();
   for (const name of files) {
     const path = `src/content/docs/wiki/${name}`;
-    const id = `wiki/${name.replace(/\.md$/, "")}`;
+    const id = name.replace(/\.md$/, "");
     const entry = docs.get(id);
     if (typeof entry?.rendered?.html !== "string") {
       differ.push(`${path}: not in the build's content store`);

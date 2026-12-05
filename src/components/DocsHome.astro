@@ -4,6 +4,7 @@ import Drawing from "./Drawing.astro";
 import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
 import { sections } from "../../scripts/lib/documentation.mjs";
+import { articleRoute } from "../../scripts/lib/article-routes.mjs";
 import { setupTasks, urgentTasks } from "../data/shortcuts.mjs";
 import { bisq2Article, productLines } from "../data/products.mjs";
 import bisq1Screen from "../assets/screens/bisq1-door.png";
@@ -22,8 +23,8 @@ const total = sections.reduce((sum, section) => sum + section.count, 0);
 interface Product { route: string; label: string; kicker: string; text: string; source?: string; screen: ImageMetadata; alt: string }
 const lines = productLines(bisq2Article());
 const products: Product[] = [
-  { route: "/wiki/bisq-1/", label: "Bisq 1", kicker: "Bisq 1 · Desktop", ...lines.bisq1, screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
-  { route: "/wiki/bisq-2/", label: "Bisq 2", kicker: "Bisq 2 · Bisq Easy", ...lines.bisq2, screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
+  { route: articleRoute("bisq-1"), label: "Bisq 1", kicker: "Bisq 1 · Desktop", ...lines.bisq1, screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
+  { route: articleRoute("bisq-2"), label: "Bisq 2", kicker: "Bisq 2 · Bisq Easy", ...lines.bisq2, screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
 ];
 // The doors sit below the first screen (at 1440×900 and on phones), so their screens load lazily.
 // Two doors share at most 27rem each (from 1024 px a 220 px screen beside the words); a phone shows

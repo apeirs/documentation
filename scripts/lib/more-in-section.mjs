@@ -2,10 +2,10 @@
 // articles from the article's sidebar section, its neighbours in sidebar order. It replaces
 // Starlight's previous and next cards, whose neighbours run across sections.
 import { readFileSync } from "node:fs";
+import { slugOfRoute as slugOf } from "./article-routes.mjs";
 import { collectGuides, sections } from "./documentation.mjs";
 
 const navigation = JSON.parse(readFileSync("src/data/navigation.json", "utf8"));
-const slugOf = (route) => route.replace(/^\/wiki\/|\/$/g, "");
 
 /**
  * The page that stands for a slug in the sidebar (astro.config.mjs): language versions after the

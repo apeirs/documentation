@@ -4,7 +4,7 @@
     {
       "title": "Emergency Multisig payout tool",
       "slug": "emergency-multisig-payout-tool",
-      "route": "/wiki/emergency-multisig-payout-tool/",
+      "route": "/emergency-multisig-payout-tool/",
       "original_url": "https://bisq.wiki/Emergency_Multisig_payout_tool",
       "source_language": "en",
       "headings": [
@@ -75,7 +75,7 @@
     {
       "title": "Bitcointalk Moderator",
       "slug": "bitcointalk-moderator",
-      "route": "/wiki/bitcointalk-moderator/",
+      "route": "/bitcointalk-moderator/",
       "original_url": "https://bisq.wiki/Bitcointalk_Moderator",
       "source_language": "en",
       "headings": [
@@ -128,7 +128,7 @@
     {
       "title": "在中国运行Bisq (Running Bisq in China)",
       "slug": "running-bisq-in-china-sstap",
-      "route": "/wiki/running-bisq-in-china-sstap/",
+      "route": "/running-bisq-in-china-sstap/",
       "original_url": "https://bisq.wiki/在中国运行Bisq_(Running_Bisq_in_China)",
       "source_language": "zh",
       "headings": [

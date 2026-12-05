@@ -2,36 +2,40 @@
 // (src/lib/recently-read.mjs, src/lib/not-found.mjs, src/lib/legacy-page.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 import { recentPages, RECENT_STORED } from "../src/lib/recently-read.mjs";
 import { searchWordsFromAddress } from "../src/lib/not-found.mjs";
-import { legacyHeadScript, readableId, themeTokenCss, titleSections, TOKENS } from "../src/lib/legacy-page.mjs";
-import { buildPublicLegacyRoutes, resolveLegacyDestination } from "./lib/legacy-routes.mjs";
+import { legacyDocument, legacyHeadScript, readableId, themeTokenCss, titleSections, TOKENS } from "../src/lib/legacy-page.mjs";
+import { buildEarlierArticleRoutes, buildPublicLegacyRoutes, resolveLegacyDestination } from "./lib/legacy-routes.mjs";
 import { buildRecoveredAliasRoutes } from "./lib/recovered-link-aliases.mjs";
 import { loadIntegration } from "./lib/documentation.mjs";
 
 test("recently read keeps only articles under the site, newest first, without the page being read", () => {
   const stored = JSON.stringify([
-    { path: "/documentation/wiki/arbitration/", title: "Arbitration" },
-    { path: "/documentation/wiki/zelle/", title: "  Zelle\n" },
-    { path: "/documentation/wiki/arbitration/", title: "Arbitration again" },
-    { path: "https://example.com/wiki/evil/", title: "Elsewhere" },
-    { path: "//example.com/wiki/evil/", title: "Elsewhere" },
+    { path: "/documentation/arbitration/", title: "Arbitration" },
+    { path: "/documentation/zelle/", title: "  Zelle\n" },
+    { path: "/documentation/arbitration/", title: "Arbitration again" },
+    { path: "https://example.com/evil/", title: "Elsewhere" },
+    { path: "//example.com/evil/", title: "Elsewhere" },
     { path: "/documentation/wiki/../browse/", title: "Not an article" },
-    { path: "/documentation/wiki/bisq-easy/", title: 42 },
-    { path: "/documentation/wiki/bisq-easy/", title: "" },
+    { path: "/documentation/browse/wallet/", title: "Not an article" },
+    { path: "/documentation/bisq-easy/", title: 42 },
+    { path: "/documentation/bisq-easy/", title: "" },
     null,
+    { path: "/documentation/bisq-easy/", title: "Bisq Easy" },
+    // Stored before December 2026, at the article's earlier address: read as its address now, once.
     { path: "/documentation/wiki/bisq-easy/", title: "Bisq Easy" },
     { path: "/documentation/wiki/wallet/", title: "Wallet" },
   ]);
-  assert.deepEqual(recentPages(stored, { base: "/documentation/", current: "/documentation/wiki/zelle/" }), [
-    { path: "/documentation/wiki/arbitration/", title: "Arbitration" },
-    { path: "/documentation/wiki/bisq-easy/", title: "Bisq Easy" },
-    { path: "/documentation/wiki/wallet/", title: "Wallet" },
+  assert.deepEqual(recentPages(stored, { base: "/documentation/", current: "/documentation/zelle/" }), [
+    { path: "/documentation/arbitration/", title: "Arbitration" },
+    { path: "/documentation/bisq-easy/", title: "Bisq Easy" },
+    { path: "/documentation/wallet/", title: "Wallet" },
   ]);
   assert.deepEqual(recentPages(stored, { base: "", current: "/" }), [], "paths under another base are not articles of this site");
-  assert.deepEqual(recentPages(JSON.stringify([{ path: "/wiki/zelle/", title: "Zelle" }]), { base: "/" }), [{ path: "/wiki/zelle/", title: "Zelle" }]);
+  assert.deepEqual(recentPages(JSON.stringify([{ path: "/zelle/", title: "Zelle" }]), { base: "/" }), [{ path: "/zelle/", title: "Zelle" }]);
+  assert.deepEqual(recentPages(JSON.stringify([{ path: "/wiki/zelle/", title: "Zelle" }]), { base: "/" }), [{ path: "/zelle/", title: "Zelle" }]);
   for (const broken of [null, "", "not json", "{}", '"text"', "[1,2]"]) assert.deepEqual(recentPages(broken, { base: "/" }), []);
   assert.equal(RECENT_STORED, 4, "three to show plus the page being read");
 });
@@ -53,12 +57,12 @@ test("page not found searches for the words in the address", () => {
 test("the old-link page's head script redirects exactly like resolveLegacyDestination", () => {
   const articles = loadIntegration();
   const originals = buildPublicLegacyRoutes(articles);
-  const routes = [...originals, ...buildRecoveredAliasRoutes(articles, originals)];
+  const routes = [...originals, ...buildRecoveredAliasRoutes(articles, originals), ...buildEarlierArticleRoutes(articles).slice(0, 20)];
   const script = new vm.Script(legacyHeadScript());
   let checked = 0;
   for (const route of routes) {
-    const config = { base: "/documentation", target: route.target, fragments: route.fragments, autoRedirect: route.autoRedirect ?? true, strictFragments: route.strictFragments ?? false };
-    const hashes = ["", "#not-a-known-section", ...Object.keys(route.fragments).slice(0, 6).map((id) => `#${encodeURIComponent(id)}`)];
+    const config = { base: "/documentation", target: route.target, fragments: route.fragments, autoRedirect: route.autoRedirect ?? true, strictFragments: route.strictFragments ?? false, ...(route.keepHash ? { keepHash: true } : {}) };
+    const hashes = ["", "#not-a-known-section", "#Caf%C3%A9_section", ...Object.keys(route.fragments).slice(0, 6).map((id) => `#${encodeURIComponent(id)}`)];
     for (const hash of hashes) {
       let replaced = null;
       const root = { dataset: {} };
@@ -96,8 +100,9 @@ test("the old-link page's head script applies the theme without storage", () => 
 });
 
 test("old-link pages take the site's colours from custom.css", () => {
-  const page = readFileSync("src/pages/[...legacy].astro", "utf8");
+  const page = readFileSync("src/styles/legacy-page.css", "utf8");
   const used = new Set([...page.matchAll(/var\(--([a-z0-9-]+)\)/g)].map((match) => match[1]));
+  assert.ok(used.size > 10, "the page's stylesheet uses the site's tokens");
   assert.deepEqual([...used].filter((name) => !TOKENS.includes(name)), [], "every token the page uses is copied from custom.css");
   const css = themeTokenCss(readFileSync("src/styles/custom.css", "utf8"));
   assert.match(css, /^:root \{ color-scheme: dark; .*--sl-color-bg: oklch\(0\.196 0 0\);/m);
@@ -109,18 +114,18 @@ test("old-link pages take the site's colours from custom.css", () => {
 });
 
 test("an old title lists each saved section once, named by its heading", () => {
-  const headings = new Map([["/wiki/arbitration/", [{ depth: 2, slug: "process", text: "Process" }, { depth: 2, slug: "avoiding-fraud", text: "Avoiding Fraud" }]]]);
+  const headings = new Map([["/arbitration/", [{ depth: 2, slug: "process", text: "Process" }, { depth: 2, slug: "avoiding-fraud", text: "Avoiding Fraud" }]]]);
   const sections = titleSections({
-    target: "/wiki/arbitration/",
+    target: "/arbitration/",
     anchors: ["Process", "process", "Avoiding_Fraud", "avoiding-fraud", "Installation", "Known_issues", "Don.27t_panic"],
-    fragments: { Process: "/wiki/arbitration/#process", process: "/wiki/arbitration/#process", Avoiding_Fraud: "/wiki/arbitration/#avoiding-fraud", "avoiding-fraud": "/wiki/arbitration/#avoiding-fraud" },
+    fragments: { Process: "/arbitration/#process", process: "/arbitration/#process", Avoiding_Fraud: "/arbitration/#avoiding-fraud", "avoiding-fraud": "/arbitration/#avoiding-fraud" },
   }, headings);
   assert.deepEqual(sections, [
-    { ids: ["Process", "process"], href: "/wiki/arbitration/#process", label: "Process" },
-    { ids: ["Avoiding_Fraud", "avoiding-fraud"], href: "/wiki/arbitration/#avoiding-fraud", label: "Avoiding Fraud" },
-    { ids: ["Installation"], href: "/wiki/arbitration/", label: "Installation" },
-    { ids: ["Known_issues"], href: "/wiki/arbitration/", label: "Known issues" },
-    { ids: ["Don.27t_panic"], href: "/wiki/arbitration/", label: "Don't panic" },
+    { ids: ["Process", "process"], href: "/arbitration/#process", label: "Process" },
+    { ids: ["Avoiding_Fraud", "avoiding-fraud"], href: "/arbitration/#avoiding-fraud", label: "Avoiding Fraud" },
+    { ids: ["Installation"], href: "/arbitration/", label: "Installation" },
+    { ids: ["Known_issues"], href: "/arbitration/", label: "Known issues" },
+    { ids: ["Don.27t_panic"], href: "/arbitration/", label: "Don't panic" },
   ]);
   assert.equal(readableId("where-to-go-next"), "Where to go next");
   assert.equal(readableId("Process,_In_Detail"), "Process, In Detail");
@@ -134,4 +139,42 @@ test("an old title lists each saved section once, named by its heading", () => {
   }
   const arbitration = titleSections(routes.find((route) => route.path === "Arbitration"));
   assert.ok(arbitration.length < routes.find((route) => route.path === "Arbitration").anchors.length);
+});
+
+test("an old-link page is one whole document: the redirect first, the page for readers without scripts", () => {
+  const route = { target: "/zelle/", fragments: { About_Zelle: "/zelle/#about-zelle" } };
+  const page = { title: "Zelle & <Co>", sections: [{ ids: ["About_Zelle", "about-zelle"], href: "/zelle/#about-zelle", label: "About Zelle" }] };
+  const html = legacyDocument({ route, page, base: "/documentation", site: new URL("https://bisq.wiki"), logo: "/_astro/logo.svg", css: "main { color: red; }", tokens: ":root { }" });
+  assert.match(html, /^<!DOCTYPE html>\n<html lang="en"><head>/);
+  const json = JSON.parse(html.match(/<script type="application\/json" id="legacy-destination">([^<]*)<\/script>/)[1]);
+  assert.deepEqual(json, { base: "/documentation", target: "/zelle/", fragments: route.fragments, autoRedirect: true, strictFragments: false });
+  assert.ok(html.indexOf('id="legacy-destination"') < html.indexOf(legacyHeadScript()), "the destination before the script that reads it");
+  assert.match(html, /<link rel="canonical" href="https:\/\/bisq\.wiki\/documentation\/zelle\/">/);
+  assert.match(html, /<title>Zelle &amp; &lt;Co&gt; \| Bisq documentation<\/title>/);
+  assert.equal(html.match(/<h1>/g).length, 1);
+  assert.match(html, /<p class="legacy-kicker">Old wiki link<\/p>/);
+  assert.match(html, /<li id="About_Zelle"><span id="about-zelle"><\/span><a href="\/documentation\/zelle\/#about-zelle"><span>About Zelle<\/span>/);
+  assert.match(html, /<style>main \{ color: red; \}<\/style>/);
+  // An article's earlier address: the same sections at the new address, said as a move.
+  const moved = legacyDocument({ route: { target: "/zelle/", fragments: {}, keepHash: true, moved: true }, page: { title: "Zelle", sections: [] }, logo: "/l.svg", css: "", tokens: "" });
+  assert.deepEqual(JSON.parse(moved.match(/id="legacy-destination">([^<]*)</)[1]), { base: "", target: "/zelle/", fragments: {}, autoRedirect: true, strictFragments: false, keepHash: true });
+  assert.match(moved, /<p class="legacy-kicker">Earlier address<\/p>/);
+  assert.match(moved, /<p>This article has a new address\.<\/p>/);
+  assert.match(moved, />Continue to the article<svg/);
+  assert.doesNotMatch(moved, /<details/, "no saved sections to list");
+  assert.doesNotMatch(moved, /rel="canonical"[^>]*https:/, "without a site, the canonical address is the path");
+  // A destination that would close the script stays inside it.
+  assert.doesNotMatch(legacyDocument({ route: { target: "/x/", fragments: { a: "</script><script>alert(1)" } }, page: { title: "x", sections: [] }, logo: "", css: "", tokens: "" }), /<\/script><script>alert/);
+});
+
+test("the old-link stylesheet's fonts are the site's, and the build fills in each one's address", () => {
+  const css = readFileSync("src/styles/legacy-page.css", "utf8");
+  const loader = readFileSync("src/lib/legacy-pages.ts", "utf8");
+  const files = [...css.matchAll(/url\("\.\.\/assets\/fonts\/([^"]+)"\)/g)].map((match) => match[1]);
+  assert.ok(files.length >= 4);
+  for (const file of files) {
+    assert.ok(existsSync(`src/assets/fonts/${file}`), file);
+    assert.match(loader, new RegExp(`"${file.replaceAll(".", "\\.")}": `), `src/lib/legacy-pages.ts loads ${file}`);
+  }
+  assert.doesNotMatch(css.replace(/url\("\.\.\/assets\/fonts\/[^"]+"\)/g, ""), /url\(/, "no other file the build would not see");
 });

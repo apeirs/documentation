@@ -2,14 +2,16 @@ import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 import articles from "./data/wiki-articles.json";
 import additional from "./data/wiki-articles-historical.json";
 import { articleDescription } from "../scripts/lib/article-description.mjs";
+import { articleSlugOf } from "../scripts/lib/article-routes.mjs";
 
 type TocItem = { depth: number; slug: string; text: string; children: TocItem[] };
-const originals = new Map([...articles.items, ...additional.items].map((article) => [`wiki/${article.slug}`, article]));
+const originals = new Map([...articles.items, ...additional.items].map((article) => [article.slug, article]));
 
 export const onRequest = defineRouteMiddleware(({ locals }) => {
   const route = locals.starlightRoute;
   const { entry } = route;
   const id = entry.id.replace(/\.(md|mdx)$/, "");
+  const slug = articleSlugOf(entry);
   // All originals remain searchable; directories and provenance would duplicate results.
   if (id.startsWith("browse/") || ["browse", "review", "shared-values", "categories/teams"].includes(id)) {
     entry.data.pagefind = false;
@@ -18,7 +20,7 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
   // other page has no sidebar, as with Starlight's splash template, and src/styles/pages.css lays it
   // out: without a contents list full width like the home page (browse pages, Shared values, 404),
   // with one in the article's reading frame (Contribute). The header brings the phone menu.
-  if (!id.startsWith("wiki/")) route.hasSidebar = false;
+  if (!slug) route.hasSidebar = false;
   // The header shows the Bisq logo next to the site title "Documentation"; a browser tab or a link
   // preview has no logo, so there every page names Bisq: "<page> | Bisq documentation".
   for (const item of route.head) {
@@ -41,7 +43,7 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
       if (item.tag === "meta" && item.attrs?.property === "og:title") item.attrs.content = "Bisq documentation: What do you need help with?";
     }
   }
-  const article = originals.get(id);
+  const article = slug ? originals.get(slug) : undefined;
   if (!article) return;
   // A description for search engines and link previews: the article's first sentence, at most
   // 155 characters, taken from the article at build time (scripts/lib/article-description.mjs).

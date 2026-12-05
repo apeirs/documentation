@@ -5,7 +5,9 @@
 // article container, a {#id} on each heading that has none (the site needs one on every heading,
 // src/markdown/wiki-markdown.mjs) and the list entry. Line ends become LF.
 //
-// Node's own modules only: the workflow runs this file from main without `npm ci`.
+// No packages, only Node's own modules and ./article-routes.mjs: the workflow runs this file from
+// main without `npm ci`.
+import { SITE_NAMES } from "./article-routes.mjs";
 
 export const FORM_TITLE_PREFIX = "Publish article: ";
 /** The form's field labels, in order. The issue body has a `### <label>` heading for each. */
@@ -266,9 +268,10 @@ export function planArticle(fields, { main, today, previous }) {
   const manifest = JSON.parse(main.manifestText);
   const articles = [...main.recovered, ...main.historical, ...manifest.items];
   const sameSlug = articles.find((article) => article.slug === slug);
-  if (sameSlug || main.files.includes(`${slug}.md`)) refuse(`The address /wiki/${slug}/ is already taken${sameSlug ? ` by "${sameSlug.title}"` : ""}. Choose another title.`);
+  if (sameSlug || main.files.includes(`${slug}.md`)) refuse(`The address /${slug}/ is already taken${sameSlug ? ` by "${sameSlug.title}"` : ""}. Choose another title.`);
+  if (SITE_NAMES.includes(slug)) refuse(`The address /${slug}/ is one of the site's own pages. Choose another title.`);
   const sameTitle = articles.find((article) => article.title === title);
-  if (sameTitle) refuse(`An article called "${title}" already exists (/wiki/${sameTitle.slug}/). Choose another title.`);
+  if (sameTitle) refuse(`An article called "${title}" already exists (/${sameTitle.slug}/). Choose another title.`);
   const { text, added: ids } = addHeadingIds(normalized);
   const entry = { slug, title, directory, added: previous?.added ?? today };
   return {

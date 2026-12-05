@@ -38,7 +38,8 @@ test("the other pages: kicker and title from the data, the 404 centred, nothing 
     assert.equal(head.drawing, undefined);
     assert.equal(head.lede, undefined);
   }
-  for (const id of ["", "index", "wiki/zelle"]) assert.equal(pageHead({ id, title: "x", sections }), undefined);
+  for (const id of ["", "index"]) assert.equal(pageHead({ id, title: "x", sections }), undefined);
+  assert.equal(pageHead({ id: "zelle", title: "Zelle", sections, article: true }), undefined, "an article has its own title block");
   assert.deepEqual(Object.keys(PAGE_KICKERS).sort(), ["404", "review", "shared-values"]);
 });
 
@@ -79,7 +80,7 @@ test("the letter index: first letters A to Z, accents folded, other scripts left
 
 test("only articles have the topic rail; the other pages are full width or in the reading frame", () => {
   const route = readFileSync("src/route-data.ts", "utf8");
-  assert.match(route, /if \(!id\.startsWith\("wiki\/"\)\) route\.hasSidebar = false;/);
+  assert.match(route, /const slug = articleSlugOf\(entry\);\n[\s\S]*if \(!slug\) route\.hasSidebar = false;/);
   assert.match(readFileSync("src/pages/404.astro", "utf8"), /<StarlightPage [^>]*hasSidebar=\{false\}/);
   const css = readFileSync("src/styles/pages.css", "utf8");
   assert.match(css, /:root:not\(\[data-has-sidebar\]\):not\(\[data-has-toc\]\) \.main-pane \{ --sl-content-width: 78rem; \}/, "full width: the home page's 1248 px container");

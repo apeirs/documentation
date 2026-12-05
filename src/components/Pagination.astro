@@ -5,9 +5,10 @@
 // nothing here, because Starlight's cards were all it showed on them.
 import Icon from "./Icon.astro";
 import { moreInSection } from "../../scripts/lib/more-in-section.mjs";
+import { articleSlugOf } from "../../scripts/lib/article-routes.mjs";
 
-const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
-const more = id.startsWith("wiki/") ? moreInSection(id.slice("wiki/".length)) : undefined;
+const slug = articleSlugOf(Astro.locals.starlightRoute.entry);
+const more = slug ? moreInSection(slug) : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 {more && <nav class="more-in-section print:hidden" aria-labelledby="docs-more-in-section">

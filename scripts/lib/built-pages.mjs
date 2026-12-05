@@ -2,11 +2,12 @@
 // article (scripts/check-rendered-articles.mjs runs them after astro build).
 import { createHash } from "node:crypto";
 import { attributeValue, classes, elementsOf, serialize, startTag, textContent } from "./rendered-html.mjs";
+import { docsEntryId } from "./article-routes.mjs";
 
 // The page files the site has. Anything else under src/pages/ could publish a page at
 // an article's route (a static file wins over the generated article), so a new page
 // file needs a deliberate change here.
-export const knownPageFiles = ["404.astro", "[...legacy].astro", "saved-wiki-links.json.ts"];
+export const knownPageFiles = ["404.astro", "[...legacy].astro", "[...oldTitle].html.ts", "saved-wiki-links.json.ts"];
 
 /** Problems with the files under src/pages/ (repository-relative to src/pages/). */
 export function pageFileProblems(files) {
@@ -51,15 +52,19 @@ const moduleStatement = /^(?:import\s+(?:[\w*{][^\n]*?\sfrom\s+)?["']|export\s+(
 
 /** The route of a docs entry id, as Starlight turns ids into routes ("browse/index" -> "browse"). */
 export const routeOfId = (id) => (id === "index" ? "" : id.replace(/\/index$/, ""));
-/** The route a docs file has by its path. */
-export const routeOfFile = (file) => routeOfId(file.replace(/^src\/content\/docs\//, "").replace(/\.mdx?$/, ""));
+/**
+ * The route a docs file has by its path (scripts/lib/article-routes.mjs): an article,
+ * src/content/docs/wiki/<slug>.md, at <slug>; any other page at its path. `data` is its front matter.
+ */
+export const routeOfFile = (file, data) => routeOfId(docsEntryId({ entry: file.replace(/^src\/content\/docs\//, ""), data }));
 
 /**
  * Problems with the docs entries of a build: entries [{ id, filePath, frontmatter, content }],
  * reservedRoutes the routes other pages generate (old wiki addresses and aliases).
- * Every entry is a known kind of file, keeps the route its path gives it (a slug in
- * the front matter may only repeat it), sets only known front-matter fields, has a
- * route of its own, and takes no reserved route.
+ * Every entry is a known kind of file, keeps the route its path gives it (an article's
+ * slug in the front matter may only name its file), sets only known front-matter fields,
+ * has a route of its own, and takes no reserved route (case-insensitively: a disk that
+ * ignores letter case cannot hold both).
  */
 export function docsEntryProblems(entries, reservedRoutes = []) {
   const problems = [];
@@ -70,10 +75,11 @@ export function docsEntryProblems(entries, reservedRoutes = []) {
     // Module statements run only in MDX, but no other entry may carry one either.
     if (!knownMdxEntries.includes(filePath) && moduleStatement.test(content)) problems.push(`${filePath} has an import or export statement; only the known MDX pages may`);
     const route = routeOfId(id);
-    if (route !== routeOfFile(filePath)) problems.push(`${filePath} is published at /${route}/, not at the route its path gives it (/${routeOfFile(filePath)}/)`);
+    let expected;
+    try { expected = routeOfFile(filePath, frontmatter); } catch (error) { problems.push(error.message); }
+    if (expected !== undefined && route !== expected) problems.push(`${filePath} is published at /${route}/, not at the route its path gives it (/${expected}/)`);
     const unknown = Object.keys(frontmatter).filter((key) => !knownFrontmatterFields.includes(key));
     if (unknown.length) problems.push(`${filePath} sets ${unknown.join(", ")} in its front matter, which could change the page outside its content`);
-    if ("slug" in frontmatter && frontmatter.slug !== routeOfFile(filePath)) problems.push(`${filePath} sets slug ${JSON.stringify(frontmatter.slug)}, not its path's route`);
     if (routes.has(route.toLowerCase())) problems.push(`${filePath} and ${routes.get(route.toLowerCase())} are both published at /${route}/`);
     routes.set(route.toLowerCase(), filePath);
     if (reserved.has(route.toLowerCase())) problems.push(`${filePath} is published at /${route}/, an old wiki address or alias`);

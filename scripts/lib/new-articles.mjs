@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
+import { articleRoute } from "./article-routes.mjs";
 
 // Articles written for this site after the wiki recovery (src/data/new-articles.json). They are
 // listed apart from the recovered articles: they have no source in the old wiki and no old
@@ -64,6 +65,6 @@ export function verifyNewArticles(items, { recoveredSlugs, sections, read = (pat
     assert(exists(file), `new article ${slug}: ${file} is missing`);
     const text = read(file);
     assert.equal(frontmatterTitle(text), title, `new article ${slug}: the title differs from the front matter of ${file}`);
-    return { slug, title, directory, added, file, route: `/wiki/${slug}/`, headings: markdownHeadings(text) };
+    return { slug, title, directory, added, file, route: articleRoute(slug), headings: markdownHeadings(text) };
   });
 }
