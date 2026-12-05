@@ -1,8 +1,8 @@
 ---
 // The end of every page: Starlight's edit link and last-updated date when the site turns them on
 // (it does not today), "More in <section>" on articles (./Pagination.astro), then the site footer as
-// the Claude Design canvas's Home board draws it: "The Bisq wiki", and its links in green at the
-// right: Contribute, GitHub and bisq.network, which the header shows only from 1152 px
+// the Claude Design canvas's Home board draws it: the site's address, bisq.wiki, linking to the home
+// page, and its links in green at the right: Contribute, GitHub and bisq.network, which the header shows only from 1152 px
 // (src/lib/site-frame.mjs; styles in src/styles/frame.css). Starlight's "Built with Starlight" credit
 // is off in the config, as before.
 import config from "virtual:starlight/user-config";
@@ -20,7 +20,7 @@ const github = config.social?.find((link: { icon: string }) => link.icon === "gi
   {(route.editUrl || route.lastUpdated) && <div class="docs-page-meta"><EditLink /><LastUpdated /></div>}
   <Pagination />
   <div class="docs-site-footer">
-    <p><span>The Bisq wiki</span></p>
+    <p><a href={`${base}/`}>bisq.wiki</a></p>
     <ul>{footerLinks({ base, github }).map((link) => <li><a href={link.href}>{link.label}{link.mark && <span class="frame-footer-mark" aria-hidden="true">↗</span>}</a></li>)}</ul>
   </div>
 </footer>

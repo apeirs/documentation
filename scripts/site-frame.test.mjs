@@ -66,13 +66,24 @@ test("the rail and the phone menu: the article's topic, its count and address, s
   assert.deepEqual(around(["a", "b"], 1), ["a", "b"]);
 });
 
-test("a topic with parts and folded pairs: six around the current one in reading order, a pair once", () => {
+test("a topic with parts (#261): the rail lists the whole part, the phone menu six around the current one, a pair once", () => {
   const zelle = frameFor("zelle", "zelle", { article: "zelle" }).topic;
   assert.equal(zelle.label, "Payments");
-  assert.deepEqual(zelle.around.map((item) => item.label), ["REVOLUT", "STRIKE", "UPI", "WISE", "SEPA", "Zelle"]);
+  assert.deepEqual(zelle.part, { label: "Methods A to Z", count: 11 }, "its articles, as the topic counts them: a folded pair counts twice");
+  assert.deepEqual(zelle.around.map((item) => item.label), ["ACH", "BIZUM", "CASH", "PIX", "REVOLUT", "STRIKE", "UPI", "WISE", "SEPA", "Zelle"], "every method, in reading order");
+  assert.deepEqual(zelle.around.filter((item) => item.near).map((item) => item.label), ["REVOLUT", "STRIKE", "UPI", "WISE", "SEPA", "Zelle"], "the phone menu's six");
   assert.deepEqual(zelle.around.filter((item) => item.current).map((item) => item.label), ["Zelle"]);
-  assert.deepEqual(frameFor("limits", "limits", { article: "limits" }).topic.around.map((item) => item.label), ["Limits", "Methods", "ACH", "BIZUM", "CASH", "PIX"], "across the parts");
+  const parts = [{ label: "Overview and limits", articles: [1, 2, 3, 4] }, { label: "Methods A to Z", articles: Array(20).fill(0) }];
+  const counted = siteFrame({ sidebar: sidebarFor("zelle"), id: "zelle", article: "zelle", sections: [{ ...fixtureSections[0], subgroups: parts }, fixtureSections[1]], base: "/documentation" });
+  assert.equal(counted.topic.part.count, 20, "from the topic's data, as the topic counts, language versions included");
+  const limits = frameFor("limits", "limits", { article: "limits" }).topic;
+  assert.deepEqual([limits.part, limits.around.map((item) => item.label)], [{ label: "Overview and limits", count: 2 }, ["Limits", "Methods"]], "only the part");
   assert.equal(frameFor("sepa-b", "sepa-b", { article: "sepa-b" }).topic.around.find((item) => item.current)?.href, "/documentation/sepa-b/", "the pair shows as its current page");
+  const sidebar = readFileSync("src/components/Sidebar.astro", "utf8");
+  assert.match(sidebar, /\{topic\.part && <p class="frame-rail-label frame-rail-part">\{topic\.part\.label\}/);
+  assert.match(sidebar, /box\.scrollHeight > box\.clientHeight && matchMedia\("\(min-width: 50rem\)"\)\.matches/, "a long part keeps the current article in view");
+  assert.match(readFileSync("src/components/RailList.astro", "utf8"), /<li class:list=\{\[\{ "frame-rail-far": item\.near === false \}\]\}>/);
+  assert.match(readFileSync("src/styles/frame.css", "utf8"), /@media \(width < 50rem\) \{[^}]*\n(?:  [^\n]*\n)*  \.frame-rail-far \{ display: none; \}/, "the phone menu hides the rest of the part");
   // An article the sidebar leaves out (a language version) gets its topic from its directory, with
   // nothing marked.
   const left = frameFor(undefined, "methods-es", { article: "methods-es", topicOfArticle: (slug) => (slug === "methods-es" ? "payments" : undefined) });
@@ -112,6 +123,8 @@ test("the footer: Contribute, GitHub and bisq.network, as the Home board draws i
   ]);
   // bisq.network carries ↗ only where it stands in for the header's link, 800–1151 px (Home-1024).
   assert.match(readFileSync("src/components/Footer.astro", "utf8"), /\{link\.mark && <span class="frame-footer-mark" aria-hidden="true">↗<\/span>\}/);
+  assert.match(readFileSync("src/components/Footer.astro", "utf8"), /<p><a href=\{`\$\{base\}\/`\}>bisq\.wiki<\/a><\/p>/, "the site's address at the left links to the home page (#257)");
+  assert.match(readFileSync("src/styles/frame.css", "utf8"), /\.docs-site-footer p > a \{ color: inherit; white-space: nowrap; \}/);
   assert.match(readFileSync("src/styles/frame.css", "utf8"), /\.frame-footer-mark \{ display: none; \}\n@media \(min-width: 50rem\) and \(width < 72rem\) \{ \.frame-footer-mark \{ display: inline; \} \}/);
   assert.deepEqual(footerLinks().map((item) => item.label), ["Contribute", "bisq.network"]);
 });
