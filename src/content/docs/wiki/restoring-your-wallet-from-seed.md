@@ -19,8 +19,6 @@ Note that such a recovery only restores funds (BTC and BSQ) but does not restore
 
 Before restoring from seed, please try [restoring your wallet from a backup](../troubleshooting-wallet-issues/#restore-a-wallet-backup) first.
 
-For routine recovery, the application warns you to finish trades, close open offers and empty the wallet first; do not mix an old seed with a funded wallet, as this can invalidate backups. If active trades or disputes prevent that, preserve the data and obtain qualified recovery help before replacing the wallet.
-
 To restore a wallet using seed words, go to <code class="wiki-source-code" id="source-code-1">Account</code> > <code class="wiki-source-code" id="source-code-2">Wallet Seed</code>, enter the seed words and date in the \"Restore wallet from seed words\" section, and then click <code class="wiki-source-code" id="source-code-3">Restore Wallets</code>.
 
 <dl>
