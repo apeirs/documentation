@@ -23,13 +23,13 @@ Sellers should look at how to maximize their reputation to ensure they get more 
 
 ## Minimum Reputation Score {#minimum-reputation-score}
 
-Bisq Easy uses 10,000 as the minimum reputation score.
+Seller reputation determines the allowed trade amount at {{ReputationScorePerUsd}}, within Bisq Easy's range of the equivalent of {{MinBisqEasyTrade}} to {{MaxBisqEasyTrade}}.
 
-Seller\'s with a reputation score of 10,000 or more will be able to have their offers taken from buyers. Seller\'s that have a reputation score of less than 10,000 will not be able to have their offers taken from buyers.
+A seller needs at least {{MinSellerReputationScore}} for the minimum amount, the equivalent of {{MinBisqEasyTrade}}. A score of 30,000 corresponds to 150 USD before the current currency conversion and validation.
 
-Traders can change this setting in their Bisq 2 client, but the default minimum reputation score is 10,000.
+The old configurable minimum-score setting is not the current amount-coverage rule; use the limit the app shows.
 
-Seller\'s wanting to sell bitcoin on Bisq Easy should look to obtain a reputation score of at least 10,000, but preferably higher to compete with the other sellers on the platform.
+Sellers seeking larger trades need a score that covers the proposed amount; more reputation does not guarantee buyers or a successful trade.
 
 <span class="wiki-legacy-anchor" id="Reputation_score_star_system" aria-hidden="true">
 </span>
@@ -266,9 +266,9 @@ On the bisq 2 app you will find this same information under \'User Options\' > \
 
 <pre><code class="wiki-source-code" id="source-code-3">
 Importing an account age from Bisq 1 the lowest impact on the reputation score.
-&#10;For every day old the user's account is they will receive a reputation score of 2.5. For example if a user imports a 300 day old account from Bisq 1 their reputation score will be increased by 750. Reputation obtained from importing their account age will be cumulative with all other reputation scores the user obtains.
-&#10;A user cannot obtain the minimum reputation score required from importing their account age alone, they would need to burn or bond BSQ to achieve this.
-&#10;The maximum reputation score a user can achieve from importing an account age is 5,000. This can be achieved when importing accounts of 2,000 days old, or older. &#10;</code></pre>
+&#10;Each day of imported account age contributes 4 points. A 300-day-old account therefore contributes 1,200 points. Reputation obtained from importing their account age will be cumulative with all other reputation scores the user obtains.
+&#10;Imported account age can cover a small trade, but its 8,000-point cap does not cover the maximum Bisq Easy trade amount.
+&#10;The maximum reputation score from imported account age is 8,000. This can be achieved when importing accounts of 2,000 days old, or older. &#10;</code></pre>
 
 <span class="wiki-legacy-anchor" id="Importing_the_Signed_Account_Age_from_Bisq_1" aria-hidden="true">
 </span>
@@ -316,9 +316,9 @@ On the bisq 2 app you will find this same information under \'User Options\' > \
 
 <pre><code class="wiki-source-code" id="source-code-4">
 Importing a signed account age from Bisq 1  has a low impact on the reputation score.
-&#10;For every day old the user's singed account is they will receive a reputation score of 5. For example if a user imports a 300 day old account from Bisq 1 their reputation score will be increased by 1500. Reputation obtained from importing their signed account age will be cumulative with all other reputation scores the user obtains.
-&#10;A user cannot obtain the minimum reputation score required from importing their signed account age alone, they would need to burn or bond BSQ to achieve this. &#10;
-The maximum reputation score a user can achieve from importing a signed account is 10,000. This can be achieved when importing accounts of 2,000 days old, or older.
+&#10;A signed witness must be at least 61 days old to score and contributes 10 points per day. A 300-day-old signed witness therefore contributes 3,000 points. Reputation obtained from importing their signed account age will be cumulative with all other reputation scores the user obtains.
+&#10;Imported signed-account age can cover a small trade, but its 20,000-point cap does not cover the maximum Bisq Easy trade amount. &#10;
+The maximum reputation score from imported signed account age is 20,000. This can be achieved when importing accounts of 2,000 days old, or older.
 </code></pre>
 
 <span class="wiki-legacy-anchor" id="Reputation_Simulation_Tool" aria-hidden="true">
