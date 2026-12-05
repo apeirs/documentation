@@ -213,14 +213,15 @@ body:has(#frame-menu:popover-open) { overflow: hidden; }
 .theme-segments label:has(input:checked) { background: var(--sl-color-gray-6); color: var(--sl-color-white); font-weight: 500; }
 .theme-segments label:has(input:focus-visible) { outline: 2px solid var(--bd-focus-ring); outline-offset: -2px; }
 
-/* Footer: "The Bisq wiki" at the left, its links in green at the right (the Home board); a hovered link
-   turns to the text colour (src/styles/home-nav.css, with the rows' hover). */
+/* Footer: the site's address, bisq.wiki, at the left in the footer's grey (it links to the home page),
+   its links in green at the right (the Home board); a hovered link turns to the text colour
+   (src/styles/home-nav.css, with the rows' hover). */
 .docs-site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--bd-space-5); padding-block: var(--bd-space-4); border-top: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); }
 .docs-site-footer p { margin: 0; }
-.docs-site-footer p > span { white-space: nowrap; }
 .docs-site-footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--bd-space-5); margin: 0; padding: 0; list-style: none; }
 .docs-site-footer li { margin: 0; }
 .docs-site-footer a { display: inline-flex; align-items: center; gap: var(--bd-space-1); min-height: 2.75rem; color: var(--sl-color-text-accent); text-decoration: none; }
+.docs-site-footer p > a { color: inherit; white-space: nowrap; }
 /* bisq.network's ↗ where it stands in for the header's link (800–1151 px, the Home-1024 board). */
 .frame-footer-mark { display: none; }
 @media (min-width: 50rem) and (width < 72rem) { .frame-footer-mark { display: inline; } }
