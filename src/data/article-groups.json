@@ -743,7 +743,7 @@
       "id": "contribute",
       "label": "Contributing",
       "blurb": "Roles, teams and project processes",
-      "count": 34,
+      "count": 33,
       "articles": [
         {
           "title": "Bisq 2 Roles",
@@ -862,10 +862,6 @@
           "route": "/wiki/teams/"
         },
         {
-          "title": "Templates as macros",
-          "route": "/wiki/templates-as-macros/"
-        },
-        {
           "title": "Translation",
           "route": "/wiki/translation/"
         },
@@ -887,31 +883,11 @@
       "id": "reference",
       "label": "Reference",
       "blurb": "Background articles and wiki history",
-      "count": 9,
+      "count": 3,
       "articles": [
-        {
-          "title": "Bisqpro",
-          "route": "/wiki/bisqpro/"
-        },
-        {
-          "title": "CBDC",
-          "route": "/wiki/cbdc/"
-        },
         {
           "title": "Data Privacy",
           "route": "/wiki/data-privacy/"
-        },
-        {
-          "title": "FOSS",
-          "route": "/wiki/foss/"
-        },
-        {
-          "title": "Fiat",
-          "route": "/wiki/fiat/"
-        },
-        {
-          "title": "Howto",
-          "route": "/wiki/howto/"
         },
         {
           "title": "Main Page",
@@ -920,10 +896,6 @@
         {
           "title": "Phase zero",
           "route": "/wiki/phase-zero/"
-        },
-        {
-          "title": "Ubiquitous law enforcement",
-          "route": "/wiki/ubiquitous-law-enforcement/"
         }
       ]
     }

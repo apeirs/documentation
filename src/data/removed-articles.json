@@ -1,0 +1,13 @@
+{
+  "_about": "Articles taken off the site after the restoration, and where their addresses lead now: an article (by its slug) or another page of the site. Their old addresses (the wiki's own title address and the site's article address) keep working and lead there. The restored text stays in the repository's history. source: snapshot for the 18 October 2026 capture (wiki-articles.json), older copy for wiki-articles-historical.json.",
+  "items": [
+    { "title": "Ubiquitous law enforcement", "slug": "ubiquitous-law-enforcement", "source": "snapshot", "to": { "page": "/browse/all/" }, "issue": 259 },
+    { "title": "Bisqpro", "slug": "bisqpro", "source": "snapshot", "to": { "page": "/browse/all/" }, "issue": 259 },
+    { "title": "CBDC", "slug": "cbdc", "source": "snapshot", "to": { "page": "/browse/all/" }, "issue": 259 },
+    { "title": "Fiat", "slug": "fiat", "source": "snapshot", "to": { "page": "/browse/all/" }, "issue": 259 },
+    { "title": "FOSS", "slug": "foss", "source": "snapshot", "to": { "page": "/browse/all/" }, "issue": 259 },
+    { "title": "Howto", "slug": "howto", "source": "snapshot", "to": { "page": "/browse/all/" }, "issue": 259 },
+    { "title": "Templates as macros", "slug": "templates-as-macros", "source": "snapshot", "to": { "page": "/shared-values/" }, "issue": 260 },
+    { "title": "Emergency Multisig payout tool", "slug": "emergency-multisig-payout-tool", "source": "older copy", "to": { "article": "manual-payout" }, "pull": 97 }
+  ]
+}

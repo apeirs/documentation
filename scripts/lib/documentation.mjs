@@ -3,7 +3,12 @@ import { additionalArticles } from "./additional-articles.mjs";
 import { newArticlesManifest, verifyNewArticles } from "./new-articles.mjs";
 
 const navigation = JSON.parse(readFileSync("src/data/article-groups.json", "utf8"));
-const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 34, 9];
+const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 33, 3];
+
+/** Articles taken off the site after the restoration, and where their addresses lead (src/data/removed-articles.json). */
+export const removedArticles = JSON.parse(readFileSync("src/data/removed-articles.json", "utf8")).items;
+/** The 18 October 2026 snapshot had 209 articles; the site serves those not removed since. */
+const ORIGINAL_ARTICLES = 209 - removedArticles.filter((article) => article.source === "snapshot").length;
 
 // The approved handoff lists are authoritative; no product classification is inferred.
 export const sections = navigation.groups.map((group, index) => {
@@ -54,12 +59,14 @@ for (const section of sections) {
     }
   }
 }
-if (placementByTitle.size !== 209 + additionalArticles.length + newArticles.length) throw new Error("Expected all original, additional and new navigation titles exactly once.");
+if (placementByTitle.size !== ORIGINAL_ARTICLES + additionalArticles.length + newArticles.length) throw new Error("Expected all original, additional and new navigation titles exactly once.");
 
 /** Load original and separately verified additional article metadata. */
 export function loadIntegration() {
   const articles = JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items;
-  if (articles.length !== 209 || new Set(articles.map((a) => a.slug)).size !== 209) throw new Error("Expected all 209 original wiki articles.");
+  if (articles.length !== ORIGINAL_ARTICLES || new Set(articles.map((a) => a.slug)).size !== ORIGINAL_ARTICLES) throw new Error(`Expected the ${ORIGINAL_ARTICLES} original wiki articles not removed since.`);
+  const served = new Set([...articles, ...additionalArticles].map((article) => article.slug));
+  for (const article of removedArticles) if (served.has(article.slug)) throw new Error(`A removed article is still listed: ${article.title}`);
   return [...articles, ...additionalArticles].map((article) => {
     if (article.route !== `/wiki/${article.slug}/`) throw new Error(`Unexpected original route: ${article.title}`);
     const fragment_map = {};

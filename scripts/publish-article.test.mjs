@@ -143,7 +143,7 @@ test("pasted front matter, the article container, an unknown section or a taken 
   refusal(() => plan({ section: "Elsewhere" }), /not a section/);
   refusal(() => plan({ title: "Zelle" }), /\/wiki\/zelle\/ is already taken by "Zelle"/);
   refusal(() => plan({ title: "Stablecoin payment methods" }), /\/wiki\/stablecoin-payment-methods\/ is already taken/);
-  refusal(() => plan({ title: "Emergency Multisig payout tool" }), /already taken/);
+  refusal(() => plan({ title: "Bitcointalk Moderator" }), /already taken/);
   refusal(() => plan({ title: "Bell\u0007" }), /"Article title" contains a control character/);
   // The issue's own article, once on its branch, is not on main: updating it is allowed and keeps its date.
   const updated = plan({ title: "Paying with gift cards" }, { previous: { slug: "paying-with-gift-cards", added: "2026-11-30" } });

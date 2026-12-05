@@ -26,6 +26,6 @@ Now you can trade. To sell BSQ follow these simple steps:
 
 BSQ/BTC swaps are **Atomic Swaps**. This means that they are either completed or not. They cannot be stuck or incomplete. They have no counterparty risk and require no **trusted third party** to be involved.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

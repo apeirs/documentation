@@ -32,6 +32,6 @@ Creating an offer to sell BTC is a slower way to sell than simply taking an exis
 
 10\. Confirm payment received and release BTC to buyer.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

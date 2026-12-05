@@ -20,6 +20,6 @@ NEVER GIVE THEM TO ANYBODY. Your wallet seed controls your keys, your keys contr
 
 Bisq has no access to your Bitcoin or your private data. It is your personal responsability to control and back up your funds.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

@@ -7,8 +7,7 @@
       "source_slugs": [
         "mediation",
         "manual-payout",
-        "mediator",
-        "emergency-multisig-payout-tool"
+        "mediator"
       ],
       "title": "Manual payout: local signing",
       "body": "The restored 2021 Emergency Multisig payout tool guide describes copying private keys into a text file and removing wallet password protection. Bisq 1 v1.10.11 includes a local Locate key in wallet action and local signature generation; the assembly step combines signatures. Sending a seed or private key to the mediator is not part of that workflow. This source check does not validate any payout, signature or broadcast.",
@@ -410,7 +409,6 @@
         "sepa-instant",
         "satispay",
         "strike",
-        "templates-as-macros",
         "tikkie",
         "verse",
         "wise-usd",

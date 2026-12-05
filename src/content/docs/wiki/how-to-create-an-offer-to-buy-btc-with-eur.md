@@ -32,6 +32,6 @@ Creating an offer to buy BTC is a slower way to buy than simply taking an existi
 
 10\. Seller confirms payment received and releases your BTC. The trade is complete and you can now withdraw your Bitcoin.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

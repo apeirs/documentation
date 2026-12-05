@@ -26,6 +26,6 @@ Make sure you have a fiat payment account set up.
 
 8\. When the seller confirms payment received the trade is complete and you can **withdraw your BTC**.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

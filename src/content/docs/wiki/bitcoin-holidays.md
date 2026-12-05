@@ -10,7 +10,7 @@ This page highlights significant dates and events in the Bitcoin ecosystem, ofte
 
 - **January 3rd** - **Proof of Keys Day:** On this day, Bitcoiners are encouraged to practice and celebrate **self-custody** by withdrawing their bitcoin from third-party services, reinforcing Bitcoin as a sovereign **store of value**.
 
-* **April 5th** - **Satoshi\'s Birthday:** This date is recognized by some as Satoshi Nakamoto\'s listed birthday. Bitcoiners may honor Satoshi\'s creation by contributing to **[Free and Open Source Software](../foss/)** projects, including Bitcoin and Bisq.
+* **April 5th** - **Satoshi\'s Birthday:** This date is recognized by some as Satoshi Nakamoto\'s listed birthday. Bitcoiners may honor Satoshi\'s creation by contributing to **Free and Open Source Software** projects, including Bitcoin and Bisq.
 
 - **May 22nd** - **Bitcoin Pizza Day:** Commemorates the first documented real-world purchase using Bitcoin (for two pizzas in 2010). On this day, users celebrate Bitcoin as a **medium of exchange** by spending bitcoin.
 

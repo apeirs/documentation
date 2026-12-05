@@ -26,6 +26,6 @@ Make sure you have a USDT payment account set up. For example see <span class="w
 
 8\. When you have received your USDT, click on \"**CONFIRM PAYMENT RECEIVED**\" to complete the trade.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>
