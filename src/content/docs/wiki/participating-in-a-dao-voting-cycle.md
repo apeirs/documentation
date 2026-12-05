@@ -41,7 +41,7 @@ You can see approximate start and end dates for the current voting cycle at <cod
 
 In order to participate in DAO voting, you will need BSQ. See how to acquire BSQ [in this article](../paying-trading-fees-with-bsq/#acquire-bsq).
 
-As of this writing, making a proposal costs 2 BSQ and casting a ballot (voting) costs 2 BSQ. You\'ll also need some plain BTC for transaction fees (each DAO action is a bitcoin transaction which requires mining fees to be paid), and if you will be [asking for compensation](../making-a-compensation-request/) or reimbursement, you\'ll need to include some plain BTC to be colored into BTC (precise amount is 100 satoshis × \[requested BSQ amount\]).
+As of this writing, making a proposal costs 2 BSQ and casting a ballot (voting) costs 2 BSQ. You\'ll also need some plain BTC for transaction fees (each DAO action is a bitcoin transaction which requires mining fees to be paid), and if you will be [asking for compensation](../making-a-compensation-request/) or reimbursement, you\'ll need to include some plain BTC to be colored into BSQ (precise amount is 100 satoshis × \[requested BSQ amount\]).
 
 Keep this in mind when buying BSQ to get started for the first time, and make sure you have a BTC balance in your Bisq wallet that\'s sufficient for what you want to do.
 
