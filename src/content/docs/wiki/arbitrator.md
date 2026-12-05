@@ -10,7 +10,7 @@ tableOfContents: false
 
 An **arbitrator** resolves disputes that could not be resolved by traders on their own or with a [mediator](../mediator/)\'s help.
 
-<p>Arbitrators investigate disputes, just like mediators. But unlike mediators, whose suggestions encourage traders to make payouts from their own escrowed funds, an arbitrator's findings determine proposed refund amounts; a refund agent may advance a separate payment, but it is not guaranteed.</p>
+<p>Arbitrators investigate disputes, just like mediators. But unlike mediators, whose suggestions encourage traders to make payouts from their own escrowed funds, an arbitrator's findings normally lead to a payout from the arbitrator themselves.</p>
 {{ArbitrationCompensationTable}}
 
 <span class="wiki-legacy-anchor" id="Role_Notes" aria-hidden="true">
