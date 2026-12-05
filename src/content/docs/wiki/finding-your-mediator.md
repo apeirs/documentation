@@ -55,8 +55,6 @@ Alternatively, you can look for your mediator since the trade starts:
 
 This is the onion address of the mediator for your trade.
 
-Bisq 1 also shows **Selected mediator** in trade details. Its public lookup recognizes `luis3672`, `pazza83` and `suddenwhipvapor`; compare the full address assigned to your trade, not just a display name. Consult the official mediator-role reports for dated activity, and use the assigned in-app dispute channel first.
-
 <span class="wiki-legacy-anchor" id="In_Bisq_2" aria-hidden="true">
 </span>
 
