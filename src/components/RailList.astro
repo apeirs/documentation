@@ -8,6 +8,8 @@ interface Item {
   href: string;
   current?: boolean;
   count?: number;
+  /** false: listed in the rail only; the phone menu shows the six around the current article. */
+  near?: boolean;
 }
 interface Props {
   items: Item[];
@@ -22,5 +24,5 @@ interface Props {
 const { items, label, class: className, current = "page", counts = false } = Astro.props;
 ---
 <ul class:list={["frame-rail-list", className]} aria-label={label}>
-  {items.map((item) => <li><a href={item.href} aria-current={item.current ? current : undefined}><span>{item.label}</span>{counts && item.count !== undefined && <span class="frame-rail-count"><span class="sr-only">, </span>{item.current && current === "true" ? <><Icon name="check" size={16} /><span class="sr-only">{item.count}</span></> : item.count}<span class="sr-only"> articles</span></span>}</a></li>)}
+  {items.map((item) => <li class:list={[{ "frame-rail-far": item.near === false }]}><a href={item.href} aria-current={item.current ? current : undefined}><span>{item.label}</span>{counts && item.count !== undefined && <span class="frame-rail-count"><span class="sr-only">, </span>{item.current && current === "true" ? <><Icon name="check" size={16} /><span class="sr-only">{item.count}</span></> : item.count}<span class="sr-only"> articles</span></span>}</a></li>)}
 </ul>
