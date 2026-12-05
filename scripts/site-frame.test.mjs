@@ -112,6 +112,8 @@ test("the footer: Contribute, GitHub and bisq.network, as the Home board draws i
   ]);
   // bisq.network carries ↗ only where it stands in for the header's link, 800–1151 px (Home-1024).
   assert.match(readFileSync("src/components/Footer.astro", "utf8"), /\{link\.mark && <span class="frame-footer-mark" aria-hidden="true">↗<\/span>\}/);
+  assert.match(readFileSync("src/components/Footer.astro", "utf8"), /<p><a href=\{`\$\{base\}\/`\}>bisq\.wiki<\/a><\/p>/, "the site's address at the left links to the home page (#257)");
+  assert.match(readFileSync("src/styles/frame.css", "utf8"), /\.docs-site-footer p > a \{ color: inherit; white-space: nowrap; \}/);
   assert.match(readFileSync("src/styles/frame.css", "utf8"), /\.frame-footer-mark \{ display: none; \}\n@media \(min-width: 50rem\) and \(width < 72rem\) \{ \.frame-footer-mark \{ display: inline; \} \}/);
   assert.deepEqual(footerLinks().map((item) => item.label), ["Contribute", "bisq.network"]);
 });
