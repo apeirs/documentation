@@ -1,0 +1,26 @@
+---
+// The end of every page: Starlight's edit link and last-updated date when the site turns them on
+// (it does not today), "More in <section>" on articles (./Pagination.astro), then the site footer as
+// the Claude Design canvas's Home board draws it: "The Bisq wiki", and its links in green at the
+// right: Contribute, GitHub and bisq.network, which the header shows only from 1152 px
+// (src/lib/site-frame.mjs; styles in src/styles/frame.css). Starlight's "Built with Starlight" credit
+// is off in the config, as before.
+import config from "virtual:starlight/user-config";
+import EditLink from "virtual:starlight/components/EditLink";
+import LastUpdated from "virtual:starlight/components/LastUpdated";
+import Pagination from "virtual:starlight/components/Pagination";
+import { footerLinks } from "../lib/site-frame.mjs";
+
+const route = Astro.locals.starlightRoute;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// The GitHub link from astro.config.mjs (social), so it follows a repository transfer.
+const github = config.social?.find((link: { icon: string }) => link.icon === "github")?.href;
+---
+<footer class="docs-page-end" data-pagefind-ignore>
+  {(route.editUrl || route.lastUpdated) && <div class="docs-page-meta"><EditLink /><LastUpdated /></div>}
+  <Pagination />
+  <div class="docs-site-footer">
+    <p><span>The Bisq wiki</span></p>
+    <ul>{footerLinks({ base, github }).map((link) => <li><a href={link.href}>{link.label}{link.mark && <span class="frame-footer-mark" aria-hidden="true">↗</span>}</a></li>)}</ul>
+  </div>
+</footer>

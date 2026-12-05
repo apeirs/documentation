@@ -1,0 +1,17 @@
+---
+import Default from "@astrojs/starlight/components/TableOfContents.astro";
+import AboutPage from "./AboutPage.astro";
+import { loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
+
+// Every article has a contents list (src/route-data.ts) so the right rail is always there;
+// it lists sections only when the page has headings, and holds the About this page card (the
+// article's history) on every article.
+const { headings, entry } = Astro.locals.starlightRoute;
+const id = entry.id.replace(/\.(md|mdx)$/, "");
+const isArticle = loadIntegration().some((item) => item.route === `/${id}/`) || newArticles.some((item) => item.route === `/${id}/`);
+---
+{headings.length > 0 && <Default />}
+{isArticle && <section class="about-page about-page-rail" aria-labelledby="docs-about-page-rail" data-pagefind-ignore>
+  <h2 id="docs-about-page-rail">About this page</h2>
+  <AboutPage />
+</section>}

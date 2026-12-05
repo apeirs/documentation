@@ -8,7 +8,7 @@ Find articles by topic or name, or use the [complete title index](all/).
 ## Browse by subject
 
 - [Get started](start/) (10): Products, installation and first steps
-- [Trading](trade/) (29): Offers, fees, deposits and reputation
+- [Trading](trade/) (30): Offers, fees, deposits and reputation
 - [Payment methods](payments/) (45): Payment accounts, limits and method guides
 - [Wallet, backup and recovery](wallet/) (23): Seeds, data directories and restores
 - [Disputes and support](disputes/) (14): Mediation, arbitration and reimbursements
@@ -20,8 +20,8 @@ Find articles by topic or name, or use the [complete title index](all/).
 
 ## Saved wiki links
 
-Exported wiki paths such as `/Finding_your_mediator` and `/Last_resort_restore` open the corresponding original articles. Links to the previous edited guides lead to the relevant originals or a list of their source articles.
+Exported wiki paths such as `/Finding_your_mediator` and `/Last_resort_restore` open the corresponding original articles.
 
-## Editorial review
+## Contribute
 
-Proposed wording changes are reviewed separately. See [review status](../review/) for the comparison material and remaining recovery gaps.
+See [Help improve this documentation](../review/) to report a correction or propose a new article.

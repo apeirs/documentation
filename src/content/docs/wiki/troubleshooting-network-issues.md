@@ -22,7 +22,7 @@ Bisq generally needs a strong, fast connection to work properly. Tethering on mo
 
 ## 3/4 connection problem {#3-4-connection-problem}
 
-If Bisq stalls at step 3/4 of the startup sequence for more than 5 minutes it means the initial data download from seednodes has failed, or is taking too long. This can happen on weak or slow internet connections, or if Tor is having issues relaying the large data download to your node. Proposed mitigation is to clear the Tor cachefiles. (Close Bisq first). All files except <code class="wiki-source-code" id="source-code-1">hiddenservice</code> can be deleted from <code class="wiki-source-code" id="source-code-2">btc_mainnet/tor</code> beneath the \[[data directory](../data-directory/#default-locations)\], they will be re-created as necessary at startup. <code class="wiki-source-code" id="source-code-3">hiddenservice</code> should be kept as it defines your onion address.
+If Bisq stalls at step 3/4 of the startup sequence for more than 5 minutes it means the initial data download from seednodes has failed, or is taking too long. This can happen on weak or slow internet connections, or if Tor is having issues relaying the large data download to your node. Proposed mitigation is to clear the Tor cachefiles. (Close Bisq first). In Bisq 1 v1.10.11, preserve both <code class="wiki-source-code" id="source-code-1">hiddenservice</code> and `external_tor.config` when clearing Tor runtime files; the other runtime entries can be deleted from <code class="wiki-source-code" id="source-code-2">btc_mainnet/tor</code> beneath the \[[data directory](../data-directory/#default-locations)\], they will be re-created as necessary at startup. <code class="wiki-source-code" id="source-code-3">hiddenservice</code> should be kept as it defines your onion address.
 
 See [https://github.com/bisq-network/bisq/issues/2547#issuecomment-1016787843](https://github.com/bisq-network/bisq/issues/2547#issuecomment-1016787843)
 
@@ -51,7 +51,7 @@ In certain situations, Bisq may fail to start because your ISP or network provid
 
 Tor is tries to fight such obstacles by providing *bridges*. Bridges help you connect to the Tor network through a less well-known node. If you know someone who runs a bridge, you can ask to use their bridge, or you can go to [https://bridges.torproject.org/bridges](https://bridges.torproject.org/bridges) to pick a bridge listed by the Tor Project.
 
-If you\'re in China, <span class="wiki-link-gap">this method using SStap <small>[unrecovered article: 在中国运行Bisq (Running Bisq in China)]</small></span> has worked to get around the Great Firewall.
+If you\'re in China, <a href="../running-bisq-in-china/">this method using SStap</a> has worked to get around the Great Firewall.
 
 <span class="wiki-legacy-anchor" id="Tor_bridges_that_don&#x27;t_work" aria-hidden="true">
 </span>

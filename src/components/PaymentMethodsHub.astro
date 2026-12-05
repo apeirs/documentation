@@ -1,0 +1,200 @@
+---
+// The payment methods hub: what applies to every method first, then a tile per method from A to
+// Z. The whole list is server-rendered, so every article in the topic is a plain link without
+// JavaScript; the filter and the Bisq 1 chip are a small enhancement on top.
+import navigation from "../data/navigation.json";
+import { collectGuides, loadIntegration, sections } from "../../scripts/lib/documentation.mjs";
+import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const section = sections.find((item) => item.directory === "payments")!;
+const guides = new Map(collectGuides().map((guide) => [guide.slug, guide]));
+const originals = new Map(loadIntegration().map((article) => [article.slug, article]));
+const slugOf = (route: string) => route.replace(/^\/wiki\/|\/$/g, "");
+const guide = (slug: string) => {
+  const found = guides.get(slug);
+  if (!found || found.directory !== "payments") throw new Error(`Payment methods hub: ${slug} is not a payment methods article`);
+  return found;
+};
+const hub = navigation.paymentsHub;
+const startHere = hub.startHere.map((item) => ({ ...item, guide: guide(item.slug) }));
+const languages = navigation.languageVersions.find((group) => group.pages.some((page) => page.slug === "payment-methods"))!;
+const fold = navigation.folded.find((group) => group.slugs.includes("sepa-p551"))!;
+const methodSlugs = section.subgroups!.find((subgroup: { label: string }) => subgroup.label === "Methods A to Z")!.articles.map((article: { route: string }) => slugOf(article.route));
+const setup = hub.setupGuides as Record<string, string>;
+const tiles = methodSlugs
+  .filter((slug: string) => !fold.slugs.slice(1).includes(slug))
+  .map((slug: string) => {
+    const pages = fold.slugs[0] === slug ? fold.slugs.map(guide) : [guide(slug)];
+    const products = productEvidence(originals.get(slug)).map((product: { label: string }) => product.label);
+    return { slug, title: pages[0].title, pages, products, setup: setup[slug] ? guide(setup[slug]) : undefined };
+  })
+  .sort((a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
+const letterOf = (title: string) => title[0].toUpperCase();
+const letters = [...new Set(tiles.map((tile: { title: string }) => letterOf(tile.title)))];
+const bisq1 = tiles.filter((tile: { products: string[] }) => tile.products.includes("Bisq 1")).length;
+// Every article in the topic appears on this page exactly once.
+const shown = new Set([...startHere.map((item) => item.slug), ...languages.pages.map((page) => page.slug), ...tiles.flatMap((tile: { pages: { slug: string }[]; setup?: { slug: string } }) => [...tile.pages.map((page) => page.slug), ...(tile.setup ? [tile.setup.slug] : [])])]);
+const missing = section.articles.map((article: { route: string }) => slugOf(article.route)).filter((slug: string) => !shown.has(slug));
+if (missing.length) throw new Error(`Payment methods hub leaves out: ${missing.join(", ")}`);
+---
+<div class="pm-hub not-content" data-pm-hub>
+  <section aria-labelledby="pm-start">
+    <h2 id="pm-start" class="sr-only">Start here</h2>
+    <ul class="pm-start">{startHere.map((item) => <li><a href={`${base}${item.guide.route}`}><small>{item.kicker}</small><strong>{item.guide.title}</strong><span>{item.blurb}</span></a></li>)}</ul>
+    <p class="pm-overview">{languages.pages.map((page, index) => <>{index > 0 && <span aria-hidden="true"> · </span>}<a href={`${base}/wiki/${page.slug}/`} lang={page.lang} hreflang={page.lang}>{index === 0 ? "Payment methods overview" : page.label}</a></>)}</p>
+  </section>
+  <section aria-labelledby="pm-methods">
+    <h2 id="pm-methods">Methods A to Z</h2>
+    <div class="pm-tools" data-pm-tools>
+      <label for="pm-filter">Filter methods</label>
+      <input id="pm-filter" type="search" autocomplete="off" placeholder="Zelle, SEPA, Revolut…" />
+      <button type="button" aria-pressed="false" data-pm-product="Bisq 1">Names Bisq 1 <span class="bd-count">{bisq1}</span></button>
+      <p class="pm-count" role="status" aria-live="polite" data-pm-count>All {tiles.length} methods</p>
+    </div>
+    <nav class="pm-letters" aria-label="Methods by first letter">{letters.map((letter) => <a href={`#pm-letter-${letter.toLowerCase()}`}>{letter}</a>)}</nav>
+    <ul class="pm-tiles">{tiles.map((tile, index) => <li id={index === 0 || letterOf(tiles[index - 1].title) !== letterOf(tile.title) ? `pm-letter-${letterOf(tile.title).toLowerCase()}` : undefined} data-pm-tile data-name={[...tile.pages.map((page) => page.title), tile.setup?.title ?? ""].join(" ").toLowerCase()} data-products={tile.products.join("|")}>
+      <a class="pm-tile-title" href={`${base}${tile.pages[0].route}`}>{tile.title}</a>
+      {tile.products.map((product) => <span class="docs-chip product">{product}</span>)}
+      {tile.pages.length > 1 && <span class="pm-more">{tile.pages.length} pages: {tile.pages.slice(1).map((page) => <a href={`${base}${page.route}`}>{page.title}</a>)}</span>}
+      {tile.setup && <a class="pm-setup" href={`${base}${tile.setup.route}`}>Setup guide<span class="sr-only">: {tile.setup.title}</span></a>}
+    </li>)}</ul>
+    <p class="pm-empty" data-pm-empty hidden>No method matches. <a href={`${base}/browse/all/`}>Browse all articles</a></p>
+  </section>
+</div>
+<script>
+  import { ease, loadFlip, reducedMotion } from "../scripts/motion";
+
+  const hub = document.querySelector<HTMLElement>("[data-pm-hub]");
+  if (hub) {
+    const input = hub.querySelector<HTMLInputElement>("#pm-filter")!;
+    const chip = hub.querySelector<HTMLButtonElement>("[data-pm-product]")!;
+    const grid = hub.querySelector<HTMLElement>(".pm-tiles")!;
+    const tiles = [...grid.querySelectorAll<HTMLElement>("[data-pm-tile]")];
+    const count = hub.querySelector<HTMLElement>("[data-pm-count]")!;
+    const fold = (text: string) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+    /** Which tiles the filter and the chip let through, in tile order. */
+    const matches = () => {
+      const query = fold(input.value.trim());
+      const product = chip.getAttribute("aria-pressed") === "true" ? chip.dataset.pmProduct! : "";
+      return tiles.map((tile) => fold(tile.dataset.name ?? "").includes(query) && (!product || (tile.dataset.products ?? "").split("|").includes(product)));
+    };
+    const update = (show = matches()) => {
+      tiles.forEach((tile, index) => { tile.hidden = !show[index]; });
+      const shown = show.filter(Boolean).length;
+      count.textContent = shown === tiles.length ? `All ${tiles.length} methods` : `${shown} of ${tiles.length} methods`;
+      // A letter link points at the first tile of its letter, which a filter can hide.
+      hub.querySelector<HTMLElement>(".pm-letters")!.hidden = shown !== tiles.length;
+      hub.querySelector<HTMLElement>("[data-pm-empty]")!.hidden = shown > 0;
+    };
+    // The tiles glide to their new places with GSAP's Flip, fetched on the first chip press or
+    // keystroke. Until it arrives, and under reduced motion, the filter works as it always has.
+    let motion: Awaited<ReturnType<typeof loadFlip>> | undefined;
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    let flights = 0;
+    // Once GSAP is here, flip the count onto itself (nothing moves), so that a slow phone's first
+    // real flip runs on compiled code.
+    const prepare = () => {
+      if (motion || reducedMotion()) return;
+      loadFlip().then((loaded) => {
+        if (motion) return;
+        motion = loaded;
+        loaded.Flip.from(loaded.Flip.getState(count, { simple: true }), { duration: 0, simple: true });
+      }, () => {});
+    };
+    // Flip measures the tiles with their rows unstretched: in the same places, at heights that don't
+    // depend on the row, so it only has to move them. To resize a tile it inserts probe elements,
+    // and every insertion restyles much of this page; the row heights are animated below instead.
+    const unstretched = (on: boolean) => on ? grid.style.setProperty("align-items", "start") : grid.style.removeProperty("align-items");
+    const inSight = ({ top, bottom }: DOMRect) => bottom > 0 && top < innerHeight;
+    const filter = () => {
+      clearTimeout(wait);
+      const show = matches();
+      // No motion: a running flip jumps to its end first. Nothing to move: it carries on.
+      if (!motion || reducedMotion()) {
+        motion?.Flip.killFlipsOf(tiles);
+        return update(show);
+      }
+      if (show.every((on, index) => on !== tiles[index].hidden)) return update(show);
+      const { gsap, Flip } = motion;
+      // Flip moves only the tiles in sight, before or after. The others leave unseen, or wait in the
+      // flow, hidden, until the flip lands: Flip's work grows with every tile it moves.
+      const seen = new Map<HTMLElement, DOMRect>();
+      const scales = new Map<HTMLElement, number>();
+      const fades = new Map<HTMLElement, number>();
+      for (const tile of tiles) {
+        if ((tile.hidden && !Flip.isFlipping(tile)) || tile.style.visibility) continue;
+        // A tile caught mid-flip: note its scale and opacity, and measure it unscaled.
+        if (Flip.isFlipping(tile)) {
+          scales.set(tile, gsap.getProperty(tile, "scaleX") as number);
+          fades.set(tile, gsap.getProperty(tile, "opacity") as number);
+          gsap.set(tile, { scale: 1 });
+        }
+        const box = tile.getBoundingClientRect();
+        if (inSight(box)) seen.set(tile, box);
+      }
+      // A running flip ends here, so Flip measures the tiles in the flow (measuring them mid-flight
+      // would make it resize them); the tiles it moved then carry on from where they were (below).
+      Flip.killFlipsOf(tiles);
+      unstretched(true);
+      const before = [...seen.keys()].filter((tile) => !tile.hidden);
+      // `simple`: no tile is rotated or scaled, so their boxes are enough.
+      const state = Flip.getState(before, { simple: true });
+      update(show);
+      unstretched(false);
+      const to = new Map<HTMLElement, number>();
+      const hush: HTMLElement[] = [];
+      for (const tile of tiles) {
+        if (tile.hidden) continue;
+        const box = tile.getBoundingClientRect();
+        if (seen.has(tile) || inSight(box)) to.set(tile, box.height);
+        else hush.push(tile);
+      }
+      const { height } = grid.getBoundingClientRect();
+      unstretched(true);
+      const of = (values: Map<HTMLElement, number>, otherwise?: number) => (_: number, tile: HTMLElement) => values.get(tile) ?? otherwise!;
+      const from = new Map([...seen].map(([tile, box]) => [tile, box.height]));
+      const flight = ++flights;
+      const land = () => {
+        for (const tile of hush) tile.style.removeProperty("visibility");
+        if (flight === flights) grid.style.removeProperty("height");
+      };
+      const moving = tiles.filter((tile) => to.has(tile) || before.includes(tile));
+      const flip = Flip.from(state, {
+        targets: moving,
+        absolute: true,
+        simple: true,
+        duration: 0.4,
+        ease: ease.standard,
+        onEnter: (entering) => gsap.fromTo(entering, { opacity: of(fades, 0), scale: of(scales, 0.92), height: of(to) }, { opacity: 1, scale: 1, duration: 0.24, ease: ease.enter }),
+        onLeave: (leaving) => gsap.fromTo(leaving, { opacity: of(fades, 1), scale: of(scales, 1), height: of(from) }, { opacity: 0, scale: 0.92, duration: 0.15, ease: ease.exit }),
+        onComplete: land,
+        onInterrupt: land,
+      });
+      unstretched(false);
+      for (const tile of hush) tile.style.visibility = "hidden";
+      // Flip holds each tile between its two (unstretched) heights; the row heights below need room.
+      for (const tile of moving) tile.style.minHeight = tile.style.maxHeight = "";
+      // Tiles caught mid-flip start from where they were, not from where that flip would have left
+      // them (Flip's tween reads its start on the first frame); and tiles that stay take their new
+      // row's height as they go.
+      for (const tile of before) {
+        const { left, top } = state.getElementState(tile).bounds;
+        const box = seen.get(tile)!;
+        if (box.left !== left || box.top !== top) gsap.set(tile, { x: `+=${box.left - left}`, y: `+=${box.top - top}` });
+      }
+      flip.fromTo(before.filter((tile) => to.has(tile)), { height: of(from), opacity: of(fades, 1), scale: of(scales, 1) }, { height: of(to), opacity: 1, scale: 1, duration: 0.4, ease: ease.standard }, 0);
+      // The moving tiles are out of the flow: the grid keeps its new height, so nothing below it moves.
+      grid.style.height = `${height}px`;
+    };
+    input.addEventListener("input", () => {
+      prepare();
+      if (motion && !reducedMotion()) {
+        clearTimeout(wait);
+        wait = setTimeout(filter, 120);
+      } else filter();
+    });
+    chip.addEventListener("click", () => { prepare(); chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true")); filter(); });
+    hub.dataset.pmReady = "";
+  }
+</script>

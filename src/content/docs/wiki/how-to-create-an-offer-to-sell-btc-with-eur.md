@@ -10,7 +10,7 @@ First download, install Bisq and create a backup (copy seed words - see [How to 
 
 Make sure you have a fiat payment account set up. For example see [Set up a SEPA payment account](../set-up-a-sepa-payment-account/) or [Set up a Revolut payment account](../set-up-a-revolut-payment-account/).
 
-Creating an offer to sell BTC is a slower way to sell than simply taking an existing offer, see <span class="wiki-link-gap">How to sell BTC on Bisq with EUR <small>[unrecovered article: How to sell BTC on Bisq with EUR]</small></span>, because you have to stay online on the Bisq network and wait for someone to take your offer. But it does allow you to set the price and other conditions of your trade. By creating an offer you also help improve the liquidity of Bisq.
+Creating an offer to sell BTC is a slower way to sell than simply taking an existing offer, see <span class="wiki-link-gap">How to sell BTC on Bisq with EUR <small>[unresolved link: How to sell BTC on Bisq with EUR]</small></span>, because you have to stay online on the Bisq network and wait for someone to take your offer. But it does allow you to set the price and other conditions of your trade. By creating an offer you also help improve the liquidity of Bisq.
 
 1\. On **Market** tab select EUR - Euro
 
@@ -28,7 +28,7 @@ Creating an offer to sell BTC is a slower way to sell than simply taking an exis
 
 8\. When your offer is taken you will be notified. Wait for a blockchain confirmation for the trade contract to be confirmed.
 
-9\. Wait for the buyer to make the fiat payment. Confirm that you have received your EUR.
+9\. Wait for the buyer to make the fiat payment. Check your own bank/payment-provider account to confirm the EUR receipt, amount and matching sender details. Mediation can be opened in case there are mismatching details or other issues.
 
 10\. Confirm payment received and release BTC to buyer.
 

@@ -30,7 +30,7 @@ Los métodos de pago varían según el riesgo de reversión de cargos, disponibi
 
 Agradecemos sugerencias de nuevos métodos de pago en Bisq, especialmente para habilitar nuevos mercados. La documentación sobre los criterios y proceso de adición de nuevos métodos de pago se encuentra en [forthcoming](https://github.com/bisq-network/bisq-docs/issues/172). Por ahora, realiza sugerencias contactando en el canal [#Growth](https://matrix.to/#/#bisq.growth:bitcoin.kyoto) de [bisq.chat](../matrix-bisq-chat/).
 
-A continuación mostramos una lista de métodos de pago soportados actualmente por Bisq.
+A continuación mostramos una lista de métodos de pago soportados actualmente por Bisq. Los importes BTC de esta tabla son valores históricos de referencia. En Bisq 1, el límite efectivo depende del método y del estado de la cuenta; el cálculo del protocolo aplica un máximo de 0,25 BTC. Comprueba el importe permitido en el cliente.
 
 *Ten en cuenta: Los tamaños máximos de intercambio listados abajo no están disponibles para la mayoría de cuentas de pago recientemente creadas. Por favor consulta [Account signing](https://bisq.wiki/Account_signing) para obtener detalles acerca de cómo habilitar tamaños mayores para tus métodos de pago.*
 
@@ -63,7 +63,7 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 | Western Union | Global | 4 días | 0.50 BTC | |
 | Zelle | USA | 4 días | 0.25 BTC | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
 |-
 ! Méotodo de pago !! Región !! Periodo de intercambio !! Límite por intercambio !! Notas
 |-
@@ -99,7 +99,7 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 | Western Union || Global || 4 días  || 0.50 BTC || &#10;|-
 | Zelle || USA || 4 días  || 0.25 BTC || &#10;|}</code></pre></details>
 
-<code class="wiki-source-code" id="source-code-1">\*</code> Estos métodos de pago no tienen que estar firmados para elevear el límite de compra de 0.01 BTC (ver [account signing](https://bisq.wiki/Account_signing) para más detalles).
+<code class="wiki-source-code" id="source-code-1">\*</code> Estos métodos de pago no tienen que estar firmados para elevear el límite de compra de {{MaxTradeSizeUnsigned}} (ver [account signing](https://bisq.wiki/Account_signing) para más detalles).
 
 <span class="wiki-legacy-anchor" id="Guías_de_métodos_de_pago" aria-hidden="true">
 </span>
@@ -108,10 +108,10 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 
 <div>
 <li>
-<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png"><img alt="EUR payment methods overview." decoding="async" height="1958" loading="lazy" src="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png" width="1046"></a><figcaption>EUR payment methods overview.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png"><img alt="EUR payment methods overview." decoding="async" height="1958" loading="lazy" src="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png" width="1046"></a><figcaption>EUR payment methods overview.</figcaption></figure>
 </li>
 <li>
-<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png"><img alt="USD payment methods overview." decoding="async" height="1956" loading="lazy" src="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png" width="1046"></a><figcaption>USD payment methods overview.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure>
+<figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png"><img alt="USD payment methods overview." decoding="async" height="1956" loading="lazy" src="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png" width="1046"></a><figcaption>USD payment methods overview.</figcaption></figure>
 </li>
 </div>
 <div>
@@ -122,7 +122,7 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 
 ## Métodos de pago altcoin {#metodos-de-pago-altcoin}
 
-Bisq también sporta una [variedad (eng)](https://bisq.network/markets/) de criptomonedas para comprar y vender bitcoin, como <span class="wiki-link-gap">XMR <small>[unrecovered article: XMR]</small></span>, <span class="wiki-link-gap">ETH <small>[unrecovered article: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unrecovered article: ZEC]</small></span>, <span class="wiki-link-gap">L-BTC <small>[unrecovered article: L-BTC]</small></span> or <span class="wiki-link-gap">LTC <small>[unrecovered article: LTC]</small></span>.
+Bisq también sporta una [variedad (eng)](https://bisq.network/markets/) de criptomonedas para comprar y vender bitcoin, como <a href="../trading-monero/">XMR</a>, <span class="wiki-link-gap">ETH <small>[unresolved link: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unresolved link: ZEC]</small></span>, <a href="../trading-l-btc/">L-BTC</a> or <span class="wiki-link-gap">LTC <small>[unresolved link: LTC]</small></span>.
 
 Debido a que las transferencias altcoin son reversibles y relativamente rápidas, los intercambios de altcoin pueden ser hasta de 2BTC desde el inicio (no es necesario esperar al envejecimiento o firmado de la cuenta).
 
@@ -131,7 +131,7 @@ Debido a que las transferencias altcoin son reversibles y relativamente rápidas
 | Altcoins | 1 día | 2.00 BTC |
 | Altcoins Instant | 1 hora | 2.00 BTC |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
 ! Método de pago !! Periodo de intercambio !! Límite por intercambio
 |-

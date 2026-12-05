@@ -31,7 +31,7 @@ Fiat payment methods vary significantly in characteristics like chargeback risk,
 
 Suggestions for new payment methods, especially those enabling new markets, are welcome. See the criteria and process for adding methods [here on GitHub](https://github.com/bisq-network/growth/issues/new?assignees=&labels=re%3Apayment-method&template=add_payment_method.md&title=), or discuss them on [Matrix](https://bisq.chat) in the #payment-methods channel.
 
-Below is a list of fiat payment methods currently supported in Bisq v1.
+Below is a list of fiat payment methods currently supported in Bisq v1. The BTC amounts in this source table are historical reference figures, not a universal allowance for a current account. Bisq 1 calculates method and account limits from protocol/DAO parameters, with a maximum of 0.25 BTC; confirm the amount shown by the client.
 
 **Note on Signing Requirement:** Methods marked with an asterisk (\*) **do not** require [account signing](../account-limits/#account-signing) to lift the initial low buying limit. All other listed fiat methods generally require signing.
 
@@ -50,7 +50,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1.
 </thead>
 <tbody>
 <tr>
-<td><span class="wiki-link-gap">ACH <small>[unrecovered article: ACH]</small></span>*</td>
+<td><a href="../ach-transfer/">ACH</a>*</td>
 <td>USA</td>
 <td>5 days</td>
 <td>0.0624</td>
@@ -408,7 +408,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1.
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable sortable"
 |+ Supported Fiat Payment Methods (Bisq v1)
 |-
 ! Payment Method [* = Signing Not Required] !! Region !! Trading Period !! Per-Trade Limit (BTC) !! Notes
@@ -491,7 +491,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1.
 
 ### Payment method guides {#payment-method-guides}
 
-<div class="wiki-gallery"><figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png"><img alt="EUR payment methods overview." decoding="async" height="1958" loading="lazy" src="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png" width="1046"></a><figcaption>EUR payment methods overview.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure><figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png"><img alt="USD payment methods overview." decoding="async" height="1956" loading="lazy" src="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png" width="1046"></a><figcaption>USD payment methods overview.<br><small>Historical full-size recovered source. <a href="../../recovered-media/">Provenance catalogue</a>.</small></figcaption></figure></div>
+<div class="wiki-gallery"><figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png"><img alt="EUR payment methods overview." decoding="async" height="1958" loading="lazy" src="../../media/wiki/2200cb7e4e0e0b35eb276a25047fee62559487ee2c8deedf35458c186bc9adcb.png" width="1046"></a><figcaption>EUR payment methods overview.</figcaption></figure><figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png"><img alt="USD payment methods overview." decoding="async" height="1956" loading="lazy" src="../../media/wiki/88410f93192e7e3b20e5f65179f304332e8e8728b7431b14700fe7cfd6c9b5ef.png" width="1046"></a><figcaption>USD payment methods overview.</figcaption></figure></div>
 
 <span class="wiki-legacy-anchor" id="Altcoin_payment_methods" aria-hidden="true">
 </span>
@@ -524,7 +524,7 @@ Because cryptocurrency transfers are generally irreversible and fast, altcoin tr
 </tr>
 </tbody>
 </table>
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |+ Supported Altcoin Payment Methods (Bisq v1)
 |-
 ! Payment Method !! Trading Period !! Per-Trade Limit (BTC)

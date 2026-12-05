@@ -1,0 +1,227 @@
+/* Site frame (design and motion review, PR 9): the header, the topic rail, the phone menu and the footer
+   as the Claude Design canvas draws them (Home and Article boards at 1440; Header-States, Topic-Nav and
+   Phone-Menu for the other widths and states). Breakpoints: phone header below 800 px (Starlight's 50rem),
+   both article rails from 1152 px (72rem). At 1440 the frame is 1248 px wide with 96 px gutters (rail 232,
+   gap 32, reading column 720, gap 32, right rail 232), 32 px gutters at 1024; wider windows centre it.
+   Components: src/components/Header.astro, SocialIcons.astro, ThemeSelect.astro, Sidebar.astro,
+   RailList.astro, Footer.astro; what they show: src/lib/site-frame.mjs. Mono labels use PR 1's
+   --bd-font-meta (IBM Plex Mono), focus and raised surfaces PR 1's --bd-focus-ring and --bd-shadow-raised,
+   each with a fallback until PR 1 lands. */
+:root {
+  --bd-frame-width: 78rem;
+  --bd-frame-rail: 14.5rem;
+  --bd-frame-between: 2rem;
+  /* The frame's outer edge: Starlight's header padding on phones, the gutter from 800 px. */
+  --bd-frame-edge: var(--sl-nav-pad-x);
+  --bd-frame-meta: var(--bd-font-meta, var(--sl-font-system-mono));
+  --bd-frame-focus: var(--bd-focus-ring, var(--sl-color-text-accent));
+  /* Fields and the switcher: the boards' #333/#3a3a3a line and 8 px radius on the raised #1b1b1b. */
+  --bd-frame-field-line: color-mix(in oklab, var(--sl-color-hairline-light) 40%, var(--sl-color-hairline));
+  --bd-radius-field: 0.5rem;
+  /* The current article's dot: the accent fill in both themes (STATES §3). */
+  --bd-frame-dot: var(--sl-color-accent);
+}
+
+/* Header ------------------------------------------------------------------------------------------- */
+.frame-header { display: flex; align-items: center; justify-content: space-between; gap: var(--bd-space-5); height: 100%; }
+.frame-header-start { display: flex; align-items: center; gap: calc(9 * var(--bd-space-1)); }
+.frame-home { display: flex; flex: none; align-items: center; gap: calc(2.5 * var(--bd-space-1)); min-height: 2.75rem; text-decoration: none; }
+.frame-home img { display: block; width: auto; height: 1.5rem; }
+.frame-wordmark { color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.08em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+.frame-nav ul { display: flex; gap: var(--bd-space-5); margin: 0; padding: 0; list-style: none; }
+.frame-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-gray-1); font-size: var(--bd-fs-ui); text-decoration: underline transparent; text-underline-offset: 6px; white-space: nowrap; }
+.frame-nav a:hover { color: var(--sl-color-white); text-decoration-color: var(--sl-color-gray-3); }
+.frame-nav a[aria-current="page"] { color: var(--sl-color-white); text-decoration: underline 2px var(--sl-color-accent); text-underline-offset: 6px; }
+/* Focus: a tight rounded ring around the link's words (Header-States), not the 44 px target around them. */
+.frame-nav a:focus-visible { outline: none; }
+.frame-nav a:focus-visible > span { border-radius: var(--bd-radius-sm); outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
+:root[data-theme="light"] .frame-nav a[aria-current="page"] { text-decoration-color: var(--sl-color-text-accent); }
+.frame-header-end { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: calc(3.5 * var(--bd-space-1)); min-width: 0; }
+.frame-header-links { display: flex; align-items: center; gap: calc(3.5 * var(--bd-space-1)); }
+.frame-external { display: inline-flex; align-items: center; gap: var(--bd-space-1); min-height: 2.75rem; color: var(--sl-color-gray-1); font-size: var(--bd-fs-ui); text-decoration: none; white-space: nowrap; }
+.frame-external:hover { color: var(--sl-color-white); text-decoration: underline; text-underline-offset: 6px; }
+.frame-external-mark { font-size: var(--bd-fs-sm); }
+.header-download { display: inline-flex; align-items: center; height: 2.25rem; padding: 0 calc(3.5 * var(--bd-space-1)); border-radius: var(--bd-radius-md); background: var(--sl-color-accent); color: var(--bd-on-accent); font-size: var(--bd-fs-ui); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.header-download:hover { background: var(--bd-accent-hover); color: var(--bd-on-accent); }
+/* Starlight's GitHub icon, as a 40 px icon button. */
+.frame-header-links > a.sl-flex { align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin: 0; padding: 0; border-radius: var(--bd-radius-md); color: var(--sl-color-gray-2); }
+.frame-header-links > a.sl-flex:hover { color: var(--sl-color-white); }
+.frame-header-links > a.sl-flex svg { width: 1.25rem; height: 1.25rem; }
+/* The theme switch: Starlight's select under an icon that shows the choice (src/components/ThemeSelect.astro). */
+.theme-select { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--bd-space-1); width: 3.25rem; height: 2.5rem; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-md); color: var(--sl-color-gray-2); cursor: pointer; }
+.theme-select:hover { border-color: var(--bd-frame-field-line); color: var(--sl-color-white); }
+.theme-select:has(select:focus-visible) { outline: 2px solid var(--bd-focus-ring); outline-offset: 2px; }
+.theme-select svg { flex: none; }
+.theme-select select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: var(--bd-fs-body); cursor: pointer; appearance: none; }
+@media (width < 50rem) {
+  .frame-nav, .frame-header-links, .frame-header-end > .theme-toggle { display: none; }
+  .frame-home img { height: 1.375rem; }
+  .frame-home { gap: var(--bd-space-2); }
+  /* The phone header's buttons are 44 px targets; the menu button has a hairline (Header-States). */
+  .frame-header site-search > button[data-open-modal] { justify-content: center; width: 2.75rem; height: 2.75rem; color: var(--sl-color-white); }
+  .frame-header site-search > button > svg { width: 1.25rem; height: 1.25rem; }
+  .sl-menu-button { border: 1px solid var(--sl-color-hairline-light); }
+}
+@media (min-width: 50rem) {
+  :root { --bd-frame-edge: max(2rem, (100% - var(--bd-frame-width)) / 2); }
+  header.header { padding-inline: var(--bd-frame-edge); border-bottom-color: var(--sl-color-hairline-light); }
+  /* The search field: 260 × 40 px; narrower windows narrow it, down to 150 px. */
+  .frame-header site-search > button[data-open-modal] { flex: 0 1 auto; width: 16.25rem; min-width: 9.375rem; max-width: none; height: 2.5rem; min-height: 0; gap: var(--bd-space-2); padding-inline: var(--bd-space-3) calc(2.5 * var(--bd-space-1)); border: 1px solid var(--bd-frame-field-line); border-radius: var(--bd-radius-field); background: var(--sl-color-bg-sidebar); color: var(--sl-color-gray-3); font-size: var(--bd-fs-ui); }
+  .frame-header site-search > button[data-open-modal]:hover { border-color: var(--bd-control-line); color: var(--sl-color-white); }
+  .frame-header site-search > button > svg { flex: none; width: 1rem; height: 1rem; }
+  .frame-header site-search > button > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .frame-header site-search > button > kbd { flex: none; gap: var(--bd-space-1); padding: 0 calc(1.5 * var(--bd-space-1)); border: 1px solid var(--bd-frame-field-line); border-radius: var(--bd-radius-sm); background: transparent; color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); line-height: 1.5; }
+  .frame-header site-search > button > kbd > kbd { font-family: inherit; }
+}
+/* 800–1151 px (Header-States at 1024): bisq.network moves to the footer, the search field is 150 px, the
+   theme switch shows only its icon. */
+@media (min-width: 50rem) and (width < 72rem) {
+  .frame-header-start { gap: calc(7 * var(--bd-space-1)); }
+  .frame-nav ul { gap: calc(5 * var(--bd-space-1)); }
+  .frame-header-end, .frame-header-links { gap: calc(2.5 * var(--bd-space-1)); }
+  .frame-header site-search > button[data-open-modal] { width: 9.375rem; }
+  .frame-external { display: none; }
+  .theme-select { width: 2.5rem; border-color: transparent; }
+  .theme-select-caret { display: none; }
+}
+/* Interim, below the board's 1024: from 800 to 924 px everything fits only with the search field as an
+   icon button and tighter gaps. */
+@media (min-width: 50rem) and (width < 57.75rem) {
+  .frame-header { gap: var(--bd-space-4); }
+  .frame-header-start { gap: var(--bd-space-5); }
+  .frame-nav ul { gap: var(--bd-space-4); }
+  .frame-header site-search > button[data-open-modal] { justify-content: center; width: 2.5rem; min-width: 0; padding: 0; }
+  .frame-header site-search > button > :not(svg) { display: none; }
+}
+
+/* The menu for a page without Starlight's sidebar (a splash page), as Starlight's menu works. */
+.frame-menu-button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--sl-menu-button-size); height: var(--sl-menu-button-size); padding: 0; border: 1px solid var(--sl-color-hairline-light); border-radius: var(--bd-radius-md); background: transparent; color: var(--sl-color-white); cursor: pointer; }
+.frame-menu-button:has(+ :popover-open) { background: var(--sl-color-bg-sidebar); }
+/* Its display above overrides Starlight's md:sl-hidden, so it hides itself from 800 px. */
+@media (min-width: 50rem) { .frame-menu-button { display: none; } }
+.frame-menu-button:has(+ :popover-open) .frame-menu-open, .frame-menu-button:not(:has(+ :popover-open)) .frame-menu-close { display: none; }
+.frame-menu-pane { position: fixed; inset: var(--sl-nav-height) 0 0; width: 100%; height: auto; margin: 0; padding: 0; border: 0; background: var(--sl-color-black); color: inherit; overflow-y: auto; }
+.frame-menu-content { display: flex; flex-direction: column; gap: var(--bd-space-4); min-height: 100%; padding: var(--bd-space-2) var(--sl-sidebar-pad-x) var(--bd-space-4); }
+body:has(#frame-menu:popover-open) { overflow: hidden; }
+
+/* Frame: the rail in the first column from 800 px, without a panel or dividing lines ------------------ */
+@media (min-width: 50rem) {
+  :root[data-has-sidebar] { --sl-content-inline-start: calc(var(--bd-frame-edge) + var(--bd-frame-rail) + var(--bd-frame-between) - var(--sl-content-pad-x)); }
+  :root[data-has-sidebar] .main-frame { padding-inline-end: var(--bd-frame-edge); }
+  .sidebar-pane { inset-inline-start: var(--bd-frame-edge); width: var(--bd-frame-rail); border-inline-end: 0; background: transparent; scrollbar-width: thin; }
+  .sidebar-content { gap: 0; padding: var(--bd-space-7) 0 var(--bd-space-6); }
+  .frame-menu { display: none; }
+}
+@media (min-width: 72rem) {
+  /* The reading column starts level with the rail, 48 px below the header. (Below 1152 px Starlight's
+     "On this page" bar sits above the column.) */
+  .main-pane .content-panel:first-child { padding-top: var(--bd-space-7); }
+  .right-sidebar { border-inline-start: 0; }
+}
+
+/* Rail (the 1440 Article board): "IN THIS TOPIC · 23", which opens the topic switcher, then six of the
+   topic's articles around the current one and "All 23 in this topic ›" ----------------------------- */
+.frame-rail { display: flex; flex-direction: column; }
+.frame-rail-label { margin: 0; color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; }
+.frame-rail-pages > .frame-rail-label { margin-bottom: calc(2.5 * var(--bd-space-1)); }
+.frame-rail-head { display: flex; flex-direction: column; }
+/* The heading as a button: the board's mono label with a small ▾, a 24 px target over the same line. */
+.frame-topic-heading { display: inline-flex; align-self: flex-start; align-items: center; gap: var(--bd-space-1); min-height: 1.5rem; margin: calc(-0.5 * (1.5rem - 1.05rem)) 0 calc(2.5 * var(--bd-space-1)); padding: 0; border: 0; background: none; color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; line-height: var(--bd-lh-xs); text-transform: uppercase; cursor: pointer; }
+.frame-topic-heading:hover { color: var(--sl-color-white); }
+.frame-topic-heading > svg { flex: none; transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
+.frame-rail:has(#frame-topics:popover-open) .frame-topic-heading { color: var(--sl-color-white); }
+.frame-rail:has(#frame-topics:popover-open) :is(.frame-topic-heading, .frame-topic-switch) > svg { transform: rotate(180deg); }
+/* In the phone menu: TOPIC above a button with the topic's name and count (Phone-Menu). */
+.frame-topic-switch { display: flex; align-items: center; gap: var(--bd-space-2); min-height: 2.75rem; margin: var(--bd-space-1) 0; padding: 0 var(--bd-space-3); border: 1px solid var(--bd-frame-field-line); border-radius: var(--bd-radius-field); background: var(--sl-color-bg-sidebar); color: var(--sl-color-white); font-size: var(--bd-fs-ui); font-weight: 500; text-align: start; cursor: pointer; }
+.frame-topic-switch:hover { border-color: var(--bd-control-line); }
+.frame-rail:has(#frame-topics:popover-open) .frame-topic-switch { border-color: var(--bd-frame-focus); }
+.frame-topic-name { flex: 1 1 auto; min-width: 0; }
+.frame-topic-count { color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); font-weight: 400; }
+.frame-topic-switch > svg { flex: none; color: var(--sl-color-gray-3); transition: transform var(--bd-dur-fast) var(--bd-ease-standard); }
+.frame-rail-list { display: flex; flex-direction: column; gap: var(--bd-space-1); margin: 0; padding: 0; list-style: none; }
+.frame-rail-list li { margin: 0; }
+.frame-rail-list a { display: flex; align-items: center; gap: var(--bd-space-2); padding-block: calc(1.5 * var(--bd-space-1)); color: var(--sl-color-gray-2); font-size: var(--bd-fs-sm); line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.frame-rail-list a:hover { color: var(--sl-color-white); }
+.frame-rail-list a[aria-current] { color: var(--sl-color-white); font-weight: 500; }
+.frame-rail-list a[aria-current]::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: var(--bd-radius-full); background: var(--bd-frame-dot); }
+.frame-rail-count { flex: none; margin-inline-start: auto; color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); font-weight: 400; }
+.frame-rail-more { display: flex; align-items: center; min-height: 2rem; margin-top: var(--bd-space-1); color: var(--sl-color-text-accent); font-size: var(--bd-fs-sm); text-decoration: none; }
+.frame-rail-more:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+/* From 800 px the heading opens the switcher; TOPIC and its button are the phone menu's. */
+@media (min-width: 50rem) { .frame-topic-switch, .frame-topic-menu-label { display: none; } }
+
+/* The topic switcher's list: a popover below the switcher (Topic-Nav A). */
+.frame-topics { position: fixed; inset: auto; top: calc(var(--sl-nav-height) + var(--bd-space-7) + 1.75rem); left: var(--bd-frame-edge); width: 18.75rem; max-height: calc(100dvh - var(--sl-nav-height) - 8rem); margin: 0; padding: calc(1.5 * var(--bd-space-1)); overflow-y: auto; border: 1px solid var(--bd-frame-field-line); border-radius: var(--bd-radius-lg); background: var(--bd-raised); box-shadow: var(--bd-shadow-raised, var(--bd-shadow-overlay)); color: var(--sl-color-text); }
+@supports (anchor-name: --a) {
+  /* Whichever of the two buttons shows (the rail's heading, or the phone menu's button). */
+  :is(.frame-topic-heading, .frame-topic-switch) { anchor-name: --bd-topic-switch; }
+  .frame-topics { position-anchor: --bd-topic-switch; top: calc(anchor(bottom) + var(--bd-space-1)); left: anchor(left); max-height: calc(100dvh - anchor(bottom) - var(--bd-space-4)); }
+}
+.frame-topics .frame-rail-list { gap: 0; }
+.frame-topics .frame-rail-list a { min-height: 2.25rem; padding: 0 calc(2.5 * var(--bd-space-1)); border-radius: var(--bd-radius-md); color: var(--sl-color-gray-1); }
+.frame-topics .frame-rail-list a:hover { background: var(--bd-hover-band, var(--sl-color-gray-6)); color: var(--sl-color-white); }
+.frame-topics .frame-rail-list a[aria-current] { background: var(--sl-color-gray-6); }
+.frame-topics .frame-rail-list a[aria-current]::before { content: none; }
+.frame-topics .frame-rail-list a[aria-current] .frame-rail-count { color: var(--sl-color-text-accent); }
+.frame-topics > .frame-rail-more { margin-top: var(--bd-space-1); padding: var(--bd-space-1) calc(2.5 * var(--bd-space-1)) 0; border-top: 1px solid var(--sl-color-hairline-light); }
+
+/* Phone menu sheet (Phone-Menu): below 800 px Starlight's sidebar pane is the menu ------------------- */
+@media (width < 50rem) {
+  .sidebar-content { gap: var(--bd-space-1); padding: var(--bd-space-2) var(--bd-space-4) var(--bd-space-4); }
+  .sidebar-content::after { content: none; }
+  .frame-rail-pages, .frame-topic-heading { display: none; }
+  .frame-rail-head > .frame-rail-label { margin-top: var(--bd-space-1); }
+  .frame-rail-around { padding-inline-start: var(--bd-space-1); }
+  .frame-rail-around.frame-rail-list { gap: 0; }
+  .frame-rail-around a { min-height: 2.25rem; padding-block: 0; font-size: var(--bd-fs-ui); }
+  .frame-rail-article > .frame-rail-more { min-height: 2.75rem; margin: 0; padding-inline-start: var(--bd-space-1); font-size: var(--bd-fs-ui); }
+  .frame-topics { left: var(--bd-space-4); right: var(--bd-space-4); width: auto; }
+  .frame-menu { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--bd-space-1); }
+  .frame-menu-nav { margin: 0; padding: 0; list-style: none; }
+  .frame-menu-nav li { margin: 0; }
+  .frame-menu-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; border-bottom: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-white); font-size: var(--bd-fs-body); font-weight: 600; text-decoration: none; }
+  .frame-menu-nav a > svg { color: var(--sl-color-gray-3); }
+  .frame-menu-nav a[aria-current="page"] { text-decoration: underline 2px var(--sl-color-accent); text-underline-offset: 6px; }
+  .frame-menu-end { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--bd-space-1); padding-top: var(--bd-space-5); }
+  .frame-menu-download { display: flex; align-items: center; justify-content: center; height: 3rem; border-radius: var(--bd-radius-field); background: var(--sl-color-accent); color: var(--bd-on-accent); font-size: var(--bd-fs-ui); font-weight: 600; text-decoration: none; }
+  .frame-menu-links { margin: 0; padding: 0; list-style: none; }
+  .frame-menu-links li { margin: 0; }
+  .frame-menu-links a { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; color: var(--sl-color-gray-1); font-size: var(--bd-fs-ui); text-decoration: none; }
+  .frame-menu-links a > span { color: var(--sl-color-gray-3); }
+  .theme-toggle-menu { margin-top: auto; }
+  /* On an article the topic comes first, then the links in two columns, and the project links and the
+     theme share the last row. */
+  .frame-menu-article { padding-top: var(--bd-space-2); border-top: 1px solid var(--sl-color-hairline-light); }
+  .frame-menu-article .frame-menu-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--bd-space-4); }
+  .frame-menu-article .frame-menu-nav a { min-height: 2.75rem; border: 0; font-size: var(--bd-fs-ui); font-weight: 400; }
+  .frame-menu-article .frame-menu-end { display: grid; grid-template-columns: auto auto; align-content: end; align-items: center; justify-content: space-between; gap: var(--bd-space-2) var(--bd-space-3); }
+  .frame-menu-article .frame-menu-download { grid-column: 1 / -1; height: 2.75rem; }
+  .frame-menu-article .frame-menu-links { display: flex; gap: var(--bd-space-4); }
+  .frame-menu-article .frame-menu-links a { gap: var(--bd-space-1); color: var(--sl-color-text-accent); }
+  .frame-menu-article .frame-menu-links a > span { color: inherit; }
+  .frame-menu-article .theme-toggle-menu { width: 9.375rem; margin: 0; }
+  .frame-menu-article .theme-segments-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .frame-menu-article .theme-segments label { height: 2.25rem; font-size: var(--bd-fs-sm); }
+}
+/* The theme as three buttons (radio buttons) in the phone menu. */
+.theme-segments { display: flex; flex-direction: column; gap: var(--bd-space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.theme-segments-label { padding: 0; color: var(--sl-color-gray-3); font-family: var(--bd-frame-meta); font-size: var(--bd-fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.theme-segments > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--bd-frame-field-line); border-radius: var(--bd-radius-field); }
+.theme-segments label { position: relative; display: flex; align-items: center; justify-content: center; height: 2.5rem; color: var(--sl-color-gray-1); font-size: var(--bd-fs-ui); cursor: pointer; }
+.theme-segments label + label { border-inline-start: 1px solid var(--bd-frame-field-line); }
+.theme-segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.theme-segments label:has(input:checked) { background: var(--sl-color-gray-6); color: var(--sl-color-white); font-weight: 500; }
+.theme-segments label:has(input:focus-visible) { outline: 2px solid var(--bd-focus-ring); outline-offset: -2px; }
+
+/* Footer: "The Bisq wiki" at the left, its links in green at the right (the Home board); a hovered link
+   turns to the text colour (src/styles/home-nav.css, with the rows' hover). */
+.docs-site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--bd-space-5); padding-block: var(--bd-space-4); border-top: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-gray-3); font-size: var(--bd-fs-sm); }
+.docs-site-footer p { margin: 0; }
+.docs-site-footer p > span { white-space: nowrap; }
+.docs-site-footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--bd-space-5); margin: 0; padding: 0; list-style: none; }
+.docs-site-footer li { margin: 0; }
+.docs-site-footer a { display: inline-flex; align-items: center; gap: var(--bd-space-1); min-height: 2.75rem; color: var(--sl-color-text-accent); text-decoration: none; }
+/* bisq.network's ↗ where it stands in for the header's link (800–1151 px, the Home-1024 board). */
+.frame-footer-mark { display: none; }
+@media (min-width: 50rem) and (width < 72rem) { .frame-footer-mark { display: inline; } }
+@media (max-width: 40rem) { .docs-site-footer ul { column-gap: var(--bd-space-4); } }

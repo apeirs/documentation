@@ -1,0 +1,61 @@
+---
+// The theme switch (the design canvas's Header-States and Phone-Menu boards): Starlight's theme select
+// (Light, Dark, Auto; stored under "starlight-theme", Auto follows the system and is the default),
+// drawn as an icon button that shows the current choice. The select is native and lies over the icon,
+// so the browser's own list opens and keyboards work as on any select. In the phone menu
+// (menu={true}) the same choice is three buttons in a row, as radio buttons. ThemeProvider.astro
+// keeps both in step with the stored theme before the first paint. Styles: src/styles/frame.css.
+import Icon from "./Icon.astro";
+
+interface Props {
+  /** Draw the choice as three buttons in a row (the phone menu) instead of an icon button. */
+  menu?: boolean;
+}
+const { menu = false } = Astro.props;
+const options = [["light", "Light"], ["dark", "Dark"], ["auto", "Auto"]] as const;
+---
+<starlight-theme-select class:list={["theme-toggle", { "theme-toggle-menu": menu }]}>
+  {menu
+    ? <fieldset class="theme-segments"><legend class="theme-segments-label">Theme</legend><div>{options.map(([value, label]) => <label><input type="radio" name="bd-theme" value={value} checked={value === "auto"} autocomplete="off" /><span>{label}</span></label>)}</div></fieldset>
+    : <label class="theme-select">
+        <span class="sr-only">Theme</span>
+        <Icon name="laptop" size={18} class="label-icon" />
+        <Icon name="chevronDown" size={12} class="theme-select-caret" />
+        <select autocomplete="off">{options.map(([value, label]) => <option value={value} selected={value === "auto"}>{label}</option>)}</select>
+      </label>}
+</starlight-theme-select>
+
+{/* Inlined so the icon and the choice match the stored theme before the first paint. */}
+<script is:inline>StarlightThemeProvider.updatePickers();</script>
+
+<script>
+  type Theme = "auto" | "dark" | "light";
+  const storageKey = "starlight-theme";
+  const parseTheme = (theme: unknown): Theme => (theme === "dark" || theme === "light" ? theme : "auto");
+  const loadTheme = (): Theme => { try { return parseTheme(localStorage.getItem(storageKey)); } catch { return "auto"; } };
+  // The theme in use; kept here as well, so the switch keeps working when storage cannot be written.
+  let current: Theme = loadTheme();
+  const preferred = (): Theme => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+
+  /** Apply a theme to the page and every switch, and store it as Starlight does. */
+  function applyTheme(theme: Theme) {
+    current = theme;
+    StarlightThemeProvider.updatePickers(theme);
+    document.documentElement.dataset.theme = theme === "auto" ? preferred() : theme;
+    try { localStorage.setItem(storageKey, theme === "auto" ? "" : theme); } catch { /* storage blocked: the theme lasts for this page */ }
+  }
+
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { if (current === "auto") applyTheme("auto"); });
+
+  class ThemeSelect extends HTMLElement {
+    constructor() {
+      super();
+      applyTheme(current);
+      this.addEventListener("change", (event) => {
+        const field = event.target;
+        if (field instanceof HTMLSelectElement || field instanceof HTMLInputElement) applyTheme(parseTheme(field.value));
+      });
+    }
+  }
+  customElements.define("starlight-theme-select", ThemeSelect);
+</script>

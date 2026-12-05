@@ -1,0 +1,75 @@
+---
+// Starlight's TwoColumnContent (@astrojs/starlight/components/TwoColumnContent.astro, Starlight
+// 0.42.10) with the article first in the document: keyboard and screen reader users reach the
+// title and text before the contents rail. The rail still sits on the right (order: 2) and its
+// styles are Starlight's, unchanged.
+//
+// It holds both the article and its contents rail, so on articles it also carries what the two
+// share (src/styles/custom.css): data-article scopes the reading-progress timeline and the
+// contents marker, data-section-numbers numbers the sections in both places
+// (scripts/lib/section-numbers.mjs; "overview" when the opening is section 01). The reading-progress line is drawn by CSS alone. It sits
+// outside .main-pane, whose isolation would put it under the phone's "On this page" bar.
+import { routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
+
+const { entry } = Astro.locals.starlightRoute;
+// Every page under wiki/ is an article (scripts/check-rendered-articles.mjs checks that each has
+// one article container).
+const article = entry.id.startsWith("wiki/");
+const numbering = routeSectionNumbering(Astro.locals.starlightRoute);
+---
+<div class="lg:sl-flex" data-article={article ? "" : undefined} data-section-numbers={numbering.numbered ? (numbering.overview ? "overview" : "") : undefined}>
+	{article && <div class="reading-progress" aria-hidden="true"></div>}
+	<div class="main-pane"><slot /></div>
+	{Astro.locals.starlightRoute.toc && <aside class="right-sidebar-container print:hidden">
+		<div class="right-sidebar"><slot name="right-sidebar" /></div>
+	</aside>}
+</div>
+
+<style>
+	@layer starlight.core {
+		.main-pane {
+			isolation: isolate;
+		}
+
+		@media (min-width: 72rem) {
+			.right-sidebar-container {
+				order: 2;
+				position: relative;
+				margin-inline-start: auto;
+				width: max(
+					var(--sl-sidebar-width),
+					calc(
+						var(--sl-sidebar-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2
+					)
+				);
+			}
+
+			.right-sidebar {
+				position: fixed;
+				top: 0;
+				border-inline-start: 1px solid var(--sl-color-hairline);
+				padding-top: var(--sl-nav-height);
+				width: 100%;
+				height: 100vh;
+				overflow-y: auto;
+				scrollbar-width: none;
+			}
+
+			.main-pane {
+				width: 100%;
+			}
+
+			:global([data-has-sidebar][data-has-toc]) .main-pane {
+				--sl-content-margin-inline: auto 0;
+
+				order: 1;
+				width: min(
+					calc(100% - var(--sl-sidebar-width)),
+					calc(
+						var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2
+					)
+				);
+			}
+		}
+	}
+</style>

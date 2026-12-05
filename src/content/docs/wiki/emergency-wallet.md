@@ -29,7 +29,7 @@ Make a [backup](../backing-up-application-data/) of your Bisq data before using 
 
 This tool allows you to send all funds to a BTC or BSQ address. It should be used only when Bisq wallet is corrupted. You can access to external wallet through shortkey <code class="wiki-source-code" id="source-code-1">\'Ctrl + e\' or \'alt + e\' or \'cmd + e\'</code> for BTC, and <code class="wiki-source-code" id="source-code-2">\'Ctrl + b\' or \'alt + b\' or \'cmd + b\'</code> for BSQ.
 
-<figure class="wiki-image-gap" id="source-image-1"><p><strong>Image not recovered: Emergency Wallet.png</strong></p><p>The original file is unavailable in this local recovery.</p></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4e56566c307ab84280e69daa5bf905bac2de6af76aeca9e0ed3a25452115bb09.png"><img alt="Emergency Wallet.png" decoding="async" height="428" loading="lazy" src="../../media/wiki/4e56566c307ab84280e69daa5bf905bac2de6af76aeca9e0ed3a25452115bb09.png" width="609"></a></figure>
 <div>
 </div>
 
@@ -38,6 +38,6 @@ This tool allows you to send all funds to a BTC or BSQ address. It should be use
 
 ## Restore wallet from seed {#restore-wallet-from-seed}
 
-If the emergency wallet tool produces a transaction that fails to broadcast (you can see that at *Funds > Transactions*) you can import private keys to a [new Bisq instance](../switching-to-a-new-data-directory/) at *Accounts > Wallet Seed - Restore wallet from seed*. Importing seeds to an external wallet should be used only if this method fails, and is extremely recommended to report it to support.
+If the emergency wallet tool produces a transaction that fails to broadcast (you can see that at *Funds > Transactions*) you can restore your seed words and wallet date to a [new Bisq instance](../switching-to-a-new-data-directory/) at *Accounts > Wallet Seed - Restore wallet from seed*. Importing seeds to an external wallet should be used only if this method fails, and is extremely recommended to report it to support.
 
 </div>

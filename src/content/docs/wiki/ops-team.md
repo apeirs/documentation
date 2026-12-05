@@ -10,27 +10,22 @@ tableOfContents: false
 
 The **Ops Team** is responsible for operating Bisq infrastructure nodes and other Bisq services with high availability, in a decentralized and censorship-resistant manner, while respecting the privacy and freedom of all Bisq users.
 
-See the individual <a href="../ops-team/#roles"></a>
-
-<ol><a href="../ops-team/#roles">
-<li>Roles</li>
-</a></ol><a href="../ops-team/#roles">
-</a> below for further details.<p></p>
+See the individual [Roles](../ops-team/#roles) below for further details.
 
 <span class="wiki-legacy-anchor" id="Roles" aria-hidden="true">
 </span>
 
 ## Roles {#roles}
 
-- <span class="wiki-link-gap">Bitcoin Node Operator <small>[unrecovered article: Bitcoin Node Operator]</small></span>
-- <span class="wiki-link-gap">Bisq Seednode Operator <small>[unrecovered article: Bisq Seednode Operator]</small></span>
+- <span class="wiki-link-gap">Bitcoin Node Operator <small>[unresolved link: Bitcoin Node Operator]</small></span>
+- <span class="wiki-link-gap">Bisq Seednode Operator <small>[unresolved link: Bisq Seednode Operator]</small></span>
 - [Bisq Pricenode Operator](../pricenode-operator/)
-- <span class="wiki-link-gap">Bisq Markets Operator <small>[unrecovered article: Bisq Markets Operator]</small></span>
-- <span class="wiki-link-gap">Bisq Website Operator <small>[unrecovered article: Bisq Website Operator]</small></span>
-- <span class="wiki-link-gap">Bisq Analytics Operator <small>[unrecovered article: Bisq Analytics Operator]</small></span>
-- <span class="wiki-link-gap">Bisq Forum Operator <small>[unrecovered article: Bisq Forum Operator]</small></span>
-- <span class="wiki-link-gap">BSQ Explorer Operator <small>[unrecovered article: BSQ Explorer Operator]</small></span>
-- <span class="wiki-link-gap">Tor Relay Operator <small>[unrecovered article: Tor Relay Operator]</small></span>
+- <span class="wiki-link-gap">Bisq Markets Operator <small>[unresolved link: Bisq Markets Operator]</small></span>
+- <span class="wiki-link-gap">Bisq Website Operator <small>[unresolved link: Bisq Website Operator]</small></span>
+- <span class="wiki-link-gap">Bisq Analytics Operator <small>[unresolved link: Bisq Analytics Operator]</small></span>
+- <span class="wiki-link-gap">Bisq Forum Operator <small>[unresolved link: Bisq Forum Operator]</small></span>
+- <span class="wiki-link-gap">BSQ Explorer Operator <small>[unresolved link: BSQ Explorer Operator]</small></span>
+- <span class="wiki-link-gap">Tor Relay Operator <small>[unresolved link: Tor Relay Operator]</small></span>
 - [Bisq Wiki Operator](../wiki-operator/)
 - [Bisq Mempool Explorer Operator](../mempool-explorer-operator/)
 - [Monero Explorer Operator](../monero-explorer-operator/)
@@ -65,6 +60,6 @@ See the individual <a href="../ops-team/#roles"></a>
 
 ### Chat {#chat}
 
-- <span class="wiki-link-gap">Matrix <small>[unrecovered article: Matrix]</small></span> [https://matrix.to/#/!TwAZqiZiZbDvHoaPco:matrix.org?via=matrix.org&via=bitcoin.kyoto&via=matrix.cccgoe.de](https://matrix.to/#/!TwAZqiZiZbDvHoaPco:matrix.org?via=matrix.org&via=bitcoin.kyoto&via=matrix.cccgoe.de)
+- <a href="../matrix-bisq-chat/">Matrix</a> [https://matrix.to/#/!TwAZqiZiZbDvHoaPco:matrix.org?via=matrix.org&via=bitcoin.kyoto&via=matrix.cccgoe.de](https://matrix.to/#/!TwAZqiZiZbDvHoaPco:matrix.org?via=matrix.org&via=bitcoin.kyoto&via=matrix.cccgoe.de)
 
 </div>

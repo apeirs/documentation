@@ -32,7 +32,7 @@ The purpose of the project management process is to ensure we:
 
 ### Most work is project work {#most-work-is-project-work}
 
-Many efforts under the Bisq DAO require multiple tasks to be carried out by multiple contributors, possibly across multiple <span class="wiki-link-gap">teams <small>[unrecovered article: :Category:Teams]</small></span> and a span of time. Such efforts are best managed as *projects* having a beginning and an end, with clear criteria for delivery and a strong owner who takes responsibility for its success.
+Many efforts under the Bisq DAO require multiple tasks to be carried out by multiple contributors, possibly across multiple <a href="../../categories/teams/">teams</a> and a span of time. Such efforts are best managed as *projects* having a beginning and an end, with clear criteria for delivery and a strong owner who takes responsibility for its success.
 
 <span class="wiki-legacy-anchor" id="Identifying_candidate_projects" aria-hidden="true">
 </span>
@@ -86,9 +86,8 @@ A project owner:
 
 ### Stakeholders and users {#stakeholders-and-users}
 
-DAO [stakeholders](../stakeholder/) and Bisq users are responsible for providing approval feedback on project proposals.
-
-\<span id=\"Committee\">
+<p>DAO <a href="../stakeholder/">stakeholders</a> and Bisq users are responsible for providing approval feedback on project proposals.</p>
+<span id="Committee" class="wiki-legacy-anchor" aria-hidden="true"></span>
 
 <span class="wiki-legacy-anchor" id="Project_management_committee" aria-hidden="true">
 </span>

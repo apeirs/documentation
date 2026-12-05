@@ -60,7 +60,7 @@ In instances like the above ideally the trade would end up in mediation and the 
 
 Any user that has lost trade and miner fees is eligible for reimbursement.
 
-Trades are also only eligible for reimbursement if submitted within 3 months from the date of the trade.
+Under the accepted policy in proposal 369, submit fee-agent requests within three months of the latest of trade completion, trade failure, the proposed mediation summary or the received arbitration summary. The proposal routes older cases to the DAO with an explanation and trader-prepared evidence.
 
 <span class="wiki-legacy-anchor" id="When_to_consider_reimbursement?" aria-hidden="true">
 </span>
@@ -87,7 +87,7 @@ You should also be aware of what miner fees and reimbursement fees you have lost
 
 Please also make sure you know how much miner fees you lost for a trade. This can be checked on blockchain explorer.
 
-<figure class="wiki-image-gap" id="source-image-1"><p><strong>Image not recovered: Miner fees.png</strong></p><figcaption>This shows where you can find your miner fees on a blockchain explorer such as mempool.space</figcaption><p>The original file is unavailable in this local recovery.</p></figure>
+<figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/4b2b72cef127daa8ff78c800fe019c3801bbf6d009555008f5e7d0e77ca29f78.png"><img alt="Miner fees.png" decoding="async" height="898" loading="lazy" src="../../media/wiki/4b2b72cef127daa8ff78c800fe019c3801bbf6d009555008f5e7d0e77ca29f78.png" width="1472"></a><figcaption>This shows where you can find your miner fees on a blockchain explorer such as mempool.space</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="How_do_I_know_what_my_trader_fees_were?" aria-hidden="true">
 </span>
@@ -96,7 +96,7 @@ Please also make sure you know how much miner fees you lost for a trade. This ca
 
 Please also make sure you know how much trade fees you lost for a trade. This will be a percentage of the trade amount and differs depending on whether you were the maker or taker or chose BTC or BSQ to pay the trade fees.
 
-- BTC trade fees are 0.15% of the trade amount for the maker and 1.15% of the trade amount for the taker.
+- BTC trade fees are {{TradeFeeBtcMaker}} of the trade amount for the maker and {{TradeFeeBtcTaker}} of the trade amount for the taker.
 - BSQ trade fees are 0.075% of the trade amount for the maker and 0.575% of the trade amount for the taker.
 
 You can check the latest trading fees [here](../trading-fees/).

@@ -31,7 +31,7 @@ Below is a list of current support agents and their user names on the various su
 | suddenwhipvapor | [@suddenwhipvapor:matrix.org](https://matrix.to/#/@suddenwhipvapor:matrix.org) | [suddenwhipvapor](https://github.com/suddenwhipvapor) | [suddenwhipvapor](https://bisq.community/u/suddenwhipvapor/summary) |
 | | | | |
 
-<details class="wiki-table-source"><summary>Original table source</summary><pre><code>{| class="wikitable"
+<details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 ! Name !! [http://bisq.chat Matrix] !! [https://github.com/bisq-network GitHub] !! [https://bisq.community/c/support/18 Bisq Community]
 |-
 | darawhelan || [https://matrix.to/#/@darawhelan:matrix.org @darawhelan:matrix.org] || [https://github.com/darawhelan darawhelan] || [https://bisq.community/u/darawheelan/summary darawheelan]
@@ -66,19 +66,14 @@ Bisq support agents play a vital role in assisting users who encounter issues. I
 - Dedicate 10 hours per week to monitor various support channels and provide assistance.
 - Be familiar with Bisq\'s current \[knowledge base\] documents.
 
-If you\'re interested in becoming a support agent, see the <a href="../support-agent/#internship"></a>
-
-<ol><a href="../support-agent/#internship">
-<li>Internship</li>
-</a></ol><a href="../support-agent/#internship">
-</a> section below.<p></p>
+If you\'re interested in becoming a support agent, see the [Internship](../support-agent/#internship) section below.
 
 <span class="wiki-legacy-anchor" id="Infrastructure" aria-hidden="true">
 </span>
 
 ## Infrastructure{#infrastructure}
 
-Includes all of <a href="../support-team/">Support Team#Infrastructure</a> <small class="wiki-link-gap">[section not recovered: Infrastructure]</small>, plus the following:
+Includes all of <a href="../support-team/#resources">Support Team#Infrastructure</a>, plus the following:
 
 <span class="wiki-legacy-anchor" id="Calendar" aria-hidden="true">
 </span>
@@ -128,7 +123,7 @@ Required data to request support from developers:
 - Add a short description in a plain text file of the problem/bug. Use BTC buyer/BTC seller if you refer to any trader. Ask user when the issue happened so its easier to find the issue in the logs.
 - Ask them if they have done anything non-standard or had past issues.
 - Add all available trade tx IDs of both traders as plain text to the report.
-- Get a screenshot of the trade details window (click on trade ID). Tell users to only blur out the payment account details but not the tx IDs or other data. There is no relevant privacy issue with exposing trade ID, tx IDs or onion address.
+- Get a screenshot of the trade details window (click on trade ID). Tell users to only blur out the payment account details but not the tx IDs or other data. Trade IDs, transaction IDs and onion addresses can reveal or link sensitive activity. Share only the details needed, through an agreed private channel with a verified recipient.
 - Add a screenshot from the mediators dispute details window. The contract as json data is not required initially and only needed if the dev requests it. The payment account data in the json file should be removed before handing over to a dev to protect traders privacy.
 - Get all log files from both users (at Account/Backup there is a button for opening the data dir) - its up to 11 files.
 - Put all logs from one user into a directory named buyer and seller
@@ -156,7 +151,7 @@ Bisq support agents will submit a report each DAO Cycle via the [GitHub roles pa
 ## Rights{#rights}
 
 - Writer access to the <code class="wiki-source-code" id="source-code-1">Support - Private</code> Matrix room
-- [Triage](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level) access to <a href="../support-team/">Support Team#Repositories</a> <small class="wiki-link-gap">[section not recovered: Repositories]</small>
+- [Triage](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization#repository-access-for-each-permission-level) access to <a href="../support-team/#github-repositories">Support Team#Repositories</a>
 
 <span class="wiki-legacy-anchor" id="Policies" aria-hidden="true">
 </span>

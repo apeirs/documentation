@@ -29,6 +29,6 @@ To trade, you need to find another user who agrees with you (selling BTC while y
 
 #### There might be a way to buy BTC with credit card on Bisq though {#there-might-be-a-way-to-buy-btc-with-credit-card-on-bisq-though}
 
-Technically, you could say you can buy BTC with your credit card on Bisq, even if that\'s a little more convoluted than what you normally see on e-commerce websites: you would need to setup a payment method that supports receiving deposits from cards, like [Revolut](../revolut/), <span class="wiki-link-gap">Wise <small>[unrecovered article: TransferWise]</small></span> (ex TransferWise), [Amazon eGift card](../amazon-egift-card/) to say a few, send money from your credit card to those accounts, and then make, or take, an offer that uses one of those methods.
+Technically, you could say you can buy BTC with your credit card on Bisq, even if that\'s a little more convoluted than what you normally see on e-commerce websites: you would need to setup a payment method that supports receiving deposits from cards, like [Revolut](../revolut/), <a href="../wise/">Wise</a> (ex TransferWise), [Amazon eGift card](../amazon-egift-card/) to say a few, send money from your credit card to those accounts, and then make, or take, an offer that uses one of those methods.
 
 </div>

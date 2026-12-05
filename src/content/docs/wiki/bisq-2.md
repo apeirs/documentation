@@ -8,11 +8,11 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-Bisq 2 is the successor to the original Bisq ([Bisq v1](../bisq-1/)). It has been developed from the ground up to allow for multiple trade protocols to be accessed via a single decentralized exchange platform, and it also sports a proper mobile version, <span class="wiki-link-gap">Bisq 2 mobile <small>[unrecovered article: Bisq 2 mobile]</small></span>.
+Bisq 2 is preparing to become the successor to the original Bisq ([Bisq v1](../bisq-1/)). It has been developed from the ground up to allow for multiple trade protocols to be accessed via a single decentralized exchange platform, and it also sports a proper mobile version, <a href="../bisq-2-mobile-applications/">Bisq 2 mobile</a>.
 
-At the initial launch of Bisq 2 will support only one trading protocol \'[Bisq Easy](../bisq-easy/)\'. Over time more trading protocols will be added.
+Currently Bisq 2 supports only \'[Bisq Easy](../bisq-easy/)\'. Over time more trading protocols will be added.
 
-Once the Bisq Multisig protocol is implemented in Bisq 2, the old version of Bisq can fade out. [Bisq 1](../bisq-1/) will still find its usage as Bisq DAO management tool and for BSQ-BTC trading.
+Once the Bisq Multisig protocol is implemented in Bisq 2, the old version of Bisq can fade out. [Bisq 1](../bisq-1/) will still be used as Bisq DAO management tool and for BSQ-BTC trading.
 
 Similar to Bisq v1, Bisq 2 will be a decentralized bitcoin exchange that allows anyone to buy and sell bitcoin in exchange for national currencies or other cryptocurrencies.
 
@@ -217,9 +217,9 @@ GPG will return \"This key is not certified with a trusted signature!\", this is
 
 To verify the installer against the signature:
 
-<code><code class="wiki-source-code" id="source-code-2">gpg -\-digest-algo SHA256 -\-verify BINARY{.asc\*,}</code></code>
+<code><code class="wiki-source-code" id="source-code-2">gpg -\-verify INSTALLER.asc INSTALLER</code></code>
 
-Replace BINARY with the name of the file you downloaded.
+Replace INSTALLER.asc with the exact matching detached-signature filename and INSTALLER with the exact installer filename. Require a good signature from the expected key; stop for bad signatures, a wrong signer, a missing key or unresolved expiry.
 
 In case you receive an error for an expired key, you can refresh the keys on your system from an official keyserver:
 

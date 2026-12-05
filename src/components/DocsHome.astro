@@ -1,47 +1,71 @@
 ---
+import { Image } from "astro:assets";
+import Drawing from "./Drawing.astro";
+import Icon from "./Icon.astro";
 import SavedWikiLink from "./SavedWikiLink.astro";
-import { collectGuides, sections } from "../../scripts/lib/documentation.mjs";
+import { sections } from "../../scripts/lib/documentation.mjs";
+import { setupTasks, urgentTasks } from "../data/shortcuts.mjs";
+import { bisq2Article, productLines } from "../data/products.mjs";
+import bisq1Screen from "../assets/screens/bisq1-door.png";
+import bisq2Screen from "../assets/screens/bisq2-door.png";
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const guides = collectGuides();
-const tasks = [
-  ["Install Bisq and verify the download", "downloading-and-installing"],
-  ["Start trading with Bisq Easy", "bisq-easy"],
-  ["Choose and set up a payment method", "payment-methods"],
-  ["Contact the mediator for a trade", "finding-your-mediator"],
-  ["Back up your wallet seed", "backing-up-your-wallet-seed"],
-  ["Recover data when Bisq won’t start", "last-resort-restore"],
-  ["Fix connection problems", "troubleshooting-network-issues"],
-  ["Start contributing to Bisq", "contributor-checklist"],
-].map(([label, slug]) => ({ label, guide: guides.find((guide) => guide.slug === slug)! }));
+const urgent = urgentTasks();
+const setup = setupTasks();
+const total = sections.reduce((sum, section) => sum + section.count, 0);
+// Which Bisq: one door per product, Bisq 1 first (the documentation reviewers' order, 2 Dec 2026),
+// each with a screen of the app (captured 2 Dec 2026 from Bisq 1 v1.10.12 and Bisq 2 v2.1.16,
+// private details blacked out) and the words that describe it. The words follow the Bisq 2 article
+// (src/data/products.mjs): a line quoted from it sits in quote marks with its `source`; a line
+// without a source is the site's own wording. The kicker above the name is the design canvas's label;
+// it repeats the name, so screen readers and search skip it.
+interface Product { route: string; label: string; kicker: string; text: string; source?: string; screen: ImageMetadata; alt: string }
+const lines = productLines(bisq2Article());
+const products: Product[] = [
+  { route: "/wiki/bisq-1/", label: "Bisq 1", kicker: "Bisq 1 · Desktop", ...lines.bisq1, screen: bisq1Screen, alt: "Bisq 1 desktop app, Market offer book" },
+  { route: "/wiki/bisq-2/", label: "Bisq 2", kicker: "Bisq 2 · Bisq Easy", ...lines.bisq2, screen: bisq2Screen, alt: "Bisq 2 desktop app, Bisq Easy getting started" },
+];
+// The doors sit below the first screen (at 1440×900 and on phones), so their screens load lazily.
+// Two doors share at most 27rem each (from 1024 px a 220 px screen beside the words); a phone shows
+// one per row. The three widths cover one to three device pixels per CSS pixel.
+const screenWidths = [480, 960, 1440];
+const screenSizes = "(min-width: 36rem) 27rem, calc(100vw - 2rem)";
 ---
-<div class="docs-home">
-  <div class="home-search">
-    <p class="home-lede">Find help with installing Bisq, trading, payment methods, wallet recovery, the DAO and contributing.</p>
-    <button class="home-search-field" type="button" data-docs-search="" aria-haspopup="dialog" hidden><span aria-hidden="true">⌕</span><span>Search articles, sections, people…</span><kbd>⌘ / Ctrl K</kbd></button>
-    <div class="home-try" data-pagefind-ignore data-search-controls hidden><span>Try</span>{["Last resort restore", "luis3672", "Zelle", "verify signature"].map((query) => <button type="button" data-docs-search={query}>{query}</button>)}</div>
-    <noscript><p><a href={`${base}/browse/all/`}>Browse all article titles</a></p></noscript>
+<div class="docs-home not-content">
+  <div class="home-start">
+    <section class="home-urgent" aria-labelledby="home-urgent">
+      <h2 id="home-urgent"><Icon name="triangleAlert" size={20} />Something is wrong right now</h2>
+      {/* The article's name ends in a green arrow that stays on its last word; phones show a chevron instead. */}
+      <ul class="home-urgent-cards">{urgent.map(({ label, guide }, index) => <li style={`--i:${index}`}><a href={`${base}${guide.route}`}><span class="home-row-label">{label}</span><small class="home-urgent-guide">{guide.title}<span class="home-arrow" aria-hidden="true">&nbsp;→</span></small><Icon name="chevronRight" size={16} /></a></li>)}</ul>
+    </section>
+    {/* Set up and trade, then the doors; from 1152 px the doors sit to the left of the steps (home-nav.css). */}
+    <section class="home-setup" aria-labelledby="home-setup">
+      <h2 id="home-setup">Set up and trade</h2>
+      <ol class="home-steps">{setup.map(({ label, guide }, index) => <li><a href={`${base}${guide.route}`}><span class="home-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span class="home-row-text"><span class="home-row-label">{label}</span><small>{guide.title}</small></span><Icon name="chevronRight" size={16} /></a></li>)}</ol>
+    </section>
+    <section class="home-products" aria-labelledby="home-products">
+      <h2 id="home-products">Which Bisq do you use?</h2>
+      <ul class="home-doors">{products.map((product) => <li><a href={`${base}${product.route}`}>
+        <Image class="home-door-screen" src={product.screen} alt={product.alt} widths={screenWidths} sizes={screenSizes} format="webp" quality={80} loading="lazy" decoding="async" />
+        <span class="home-row-text"><span class="home-door-kicker" aria-hidden="true" data-pagefind-ignore>{product.kicker}</span><span class="home-row-label">{product.label}<Icon name="arrowRight" size={16} /></span><span class="home-row-quote">{product.source ? `“${product.text}”` : product.text}</span>{product.source && <small>{product.source}</small>}</span>
+      </a></li>)}</ul>
+    </section>
   </div>
-  <section aria-labelledby="which-bisq">
-    <h2 id="which-bisq">Which Bisq is this about?</h2>
-    <p class="section-intro">Product labels show what the article names in its title, section headings or migration grouping.</p>
-    <div class="home-products">
-      <article><h3>Bisq 2</h3><blockquote>“Bisq 2 is the successor to the original Bisq (Bisq v1).”<cite>From the article Bisq 2</cite></blockquote><a href={`${base}/wiki/bisq-2/`}>Read about Bisq 2</a></article>
-      <article><h3>Bisq Easy</h3><blockquote>“Bisq Easy is a trade protocol for Bisq 2, designed to facilitate the acquisition of bitcoin with zero trade fees and without the requirement of a security deposit.”<cite>From the article Bisq Easy</cite></blockquote><a href={`${base}/wiki/bisq-easy/`}>Read about Bisq Easy</a></article>
-      <article><h3>Bisq 1</h3><blockquote>The original Bisq desktop application, called “Bisq v1” in the Bisq 2 article.</blockquote><a href={`${base}/wiki/bisq-1/`}>Read about Bisq 1</a></article>
-    </div>
+  {/* One card per topic: its drawing, name, what it covers and how many articles it has. */}
+  <section class="home-topics-section" aria-labelledby="home-topics">
+    {/* Phones show "All <N>" and each topic's count alone; "articles" stays for screen readers. */}
+    <div class="home-section-head"><h2 id="home-topics">Browse by topic</h2><a href={`${base}/browse/all/`}>All {total}<span class="home-all-unit"> articles</span> <span class="home-all-arrow" aria-hidden="true">→</span></a></div>
+    <ul class="home-topic-list">{sections.map((section) => <li><a href={`${base}/browse/${section.directory}/`}>
+      <Drawing name={`topic-${section.directory}`} />
+      <span class="home-row-label">{section.label}</span>
+      <small>{section.intro}</small>
+      <span class="home-topic-count">{section.count}<span class="home-topic-count-unit"> articles</span></span>
+    </a></li>)}</ul>
   </section>
-  <section aria-labelledby="common-tasks">
-    <h2 id="common-tasks">Common tasks</h2>
-    <ul class="home-tasks">{tasks.map(({ label, guide }) => <li><a href={`${base}${guide.route}`}><span>{label}</span><small>{guide.title} · {sections.find((section) => section.directory === guide.directory)?.label}</small><span class="task-arrow" aria-hidden="true">→</span></a></li>)}</ul>
+  {/* The last section: the old-link lookup, then the article titles and the contribution guide. */}
+  <section class="home-help" aria-labelledby="home-help">
+    <h2 id="home-help">Old links and help</h2>
+    <SavedWikiLink id="home"><a slot="links" href={`${base}/review/`}>Help improve this documentation</a></SavedWikiLink>
   </section>
-  <section aria-labelledby="browse-by-topic">
-    <h2 id="browse-by-topic">Browse by topic</h2>
-    <p class="section-intro"><a href={`${base}/browse/all/`}>Browse all articles</a> or choose a topic below.</p>
-    <div class="home-topics">{sections.map((section) => <a href={`${base}/browse/${section.directory}/`}><strong>{section.label}</strong><span>{section.intro}</span><em>{section.count}</em></a>)}</div>
-  </section>
-  <section aria-labelledby="about-preview" class="home-about">
-    <div><h2 id="about-preview">Help improve the documentation</h2><p><a href={`${base}/review/`}>How to contribute a review</a> · <a href={`${base}/recovery-status/`}>Source recovery details</a> · <a href={`${base}/recovered-media/`}>Recovered media catalogue</a></p></div>
-  </section>
-  <SavedWikiLink id="home" />
 </div>
 <script src="../scripts/docs-discovery.ts"></script>

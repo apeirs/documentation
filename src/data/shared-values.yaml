@@ -1,0 +1,136 @@
+# Values and blocks of text that several articles share, kept in one place. The site lists them,
+# with the articles that use each, on its Shared values page (/shared-values/).
+#
+# An article shows one by its name in double braces, as on the old wiki: {{MaxTradeSizeBisq1}}.
+# A block with parameters takes them after the name, separated by |:
+# {{Run with command line options|--dumpDelayedPayoutTxs=true}}. In its file, {{{1}}} is the
+# first parameter and {{{2}}} the second. Underscores and spaces in a name are the same, and so
+# is a lower-case first letter. Inside code, double braces stay as they are.
+#
+# - value: a short text, shown where the name is written.
+# - file: a block of HTML in src/data/shared-blocks/, shown in place of the name.
+# - inline: true for a block shown inside a sentence.
+# - source (optional): one https:// link where the value can be checked.
+# - checked (optional): the date it was last checked against that source, YYYY-MM-DD.
+#
+# Changing an entry changes every article that uses it: npm run build lists them under
+# "Shared values", and the build fails for a name that is not here or an entry no article uses.
+# These are the Bisq wiki's templates as captured on 14 October 2026.
+#
+# To add a value, copy these lines below the last entry that has a value:, remove the # at
+# the start of each line, keep the two spaces before value:, description:, source: and checked:,
+# and fill in the quotes. Then write {{TheName}} in at least one article in the same pull request.
+#
+# - name: "TheName"
+#   value: "what readers should see, for example 0.0624 BTC"
+#   description: "One line: what the value is and where it comes from."
+#   source: "https://github.com/bisq-network/... (optional)"
+#   checked: "2026-11-30"
+
+- name: "BsqFeeDiscount"
+  value: "25%"
+  description: "The discount the DAO aims for on trading fees paid in BSQ, compared with fees paid in BTC."
+  source: "https://github.com/bisq-network/proposals/issues/502"
+  checked: "2026-11-30"
+- name: "BsqFeeDiscountMin"
+  value: "15%"
+  description: "When the BSQ fee discount falls below this, new BSQ fees are proposed to restore BsqFeeDiscount."
+  source: "https://github.com/bisq-network/proposals/issues/502"
+  checked: "2026-11-30"
+- name: "BsqFeeDiscountMax"
+  value: "35%"
+  description: "When the BSQ fee discount rises above this, new BSQ fees are proposed to restore BsqFeeDiscount."
+  source: "https://github.com/bisq-network/proposals/issues/502"
+  checked: "2026-11-30"
+- name: "TradeFeeBtcMaker"
+  value: "0.15%"
+  description: "Trading fee rate paid in BTC by the maker of an offer (a DAO parameter)."
+- name: "TradeFeeBtcTaker"
+  value: "1.15%"
+  description: "Trading fee rate paid in BTC by the taker of an offer (a DAO parameter)."
+- name: "TradeFeeBtcCombined"
+  value: "1.3%"
+  description: "Maker and taker BTC fee rates together; keep it the sum of TradeFeeBtcMaker and TradeFeeBtcTaker."
+- name: "TradeFeeBsqMaker"
+  value: "0.1125%"
+  description: "Trading fee rate paid in BSQ by the maker of an offer (a DAO parameter, updated to keep BsqFeeDiscount)."
+- name: "TradeFeeBsqTaker"
+  value: "0.8625%"
+  description: "Trading fee rate paid in BSQ by the taker of an offer (a DAO parameter, updated to keep BsqFeeDiscount)."
+- name: "TradeFeeBsqCombined"
+  value: "0.975%"
+  description: "Maker and taker BSQ fee rates together; keep it the sum of TradeFeeBsqMaker and TradeFeeBsqTaker."
+- name: "MaxTradeSizeBisq1"
+  value: "0.0624 BTC"
+  description: "Displays the max trade size for Bisq 1 trade (keeping separate for more flexibility with Bisq 2 protocols). MaxTradeSizeBisq1Half must stay half of it."
+  source: "https://github.com/bisq-network/bisq/commit/5424ffb9be20f7e334cc9746442a59eb429b9df2"
+  checked: "2026-11-30"
+- name: "MaxTradeSizeBisq1Half"
+  value: "0.0312 BTC"
+  description: "What a signed account may buy 30 to 60 days after signing: half of MaxTradeSizeBisq1, and it must stay half of it."
+  source: "https://github.com/bisq-network/bisq/blob/11813dd3f95cc122c2cbf0061b301abda1fa6075/core/src/main/java/bisq/core/account/witness/AccountAgeWitnessService.java#L475-L511"
+  checked: "2026-11-30"
+- name: "MaxTradeSizeAltcoin"
+  value: "0.25 BTC"
+  description: "The max trade size for altcoin trades in Bisq 1: the DAO parameter \"Max. trade limit in BTC\". If a DAO vote raises it to 0.5 BTC (one vote can at most double it), three values change together: this one to 0.50 BTC, MaxTradeSizeBisq1 to 0.1252 BTC and MaxTradeSizeBisq1Half to 0.0626 BTC."
+  source: "https://github.com/bisq-network/bisq/commit/5424ffb9be20f7e334cc9746442a59eb429b9df2"
+  checked: "2026-11-30"
+- name: "MaxTradeSizeUnsigned"
+  value: "0.002 BTC"
+  description: "Displays the max trade amount for an unsigned buyer."
+  source: "https://github.com/bisq-network/bisq/blob/11813dd3f95cc122c2cbf0061b301abda1fa6075/core/src/main/java/bisq/core/offer/OfferRestrictions.java#L37"
+  checked: "2026-11-30"
+- name: "MinTradeSizeToBeSigned"
+  value: ".0005"
+  description: "Displays the min trade amount for an account to be signed"
+- name: "XmrAutoConfirmDefaultLimit"
+  value: "0.125 BTC"
+  description: "Default of the largest trade Bisq 1 auto-confirms for XMR (Settings > Preferences, which users can change). Not a trade limit."
+  source: "https://github.com/bisq-network/bisq/blob/11813dd3f95cc122c2cbf0061b301abda1fa6075/core/src/main/java/bisq/core/user/AutoConfirmSettings.java#L51"
+  checked: "2026-12-02"
+- name: "MaxBisqEasyTrade"
+  value: "600 USD"
+  description: "Displays the max trade amount for a Bisq Easy trade (in USD; sentences add \"the equivalent of\" where they need it)"
+- name: "MinBisqEasyTrade"
+  value: "6 USD"
+  description: "Displays the min trade amount for a Bisq Easy trade (in USD; sentences add \"the equivalent of\" where they need it)"
+- name: "ReputationScorePerUsd"
+  value: "200 points per USD"
+  description: "The reputation score a Bisq Easy seller needs for each USD of the trade amount (Bisq 2)."
+  source: "https://github.com/bisq-network/bisq2/blob/d8fa3821e38a8461cbe850f3ddb933e7a6dbf601/trade/src/main/java/bisq/trade/bisq_easy/BisqEasyTradeAmountLimits.java#L59"
+  checked: "2026-12-02"
+- name: "MinSellerReputationScore"
+  value: "1,200 points"
+  description: "The lowest reputation score with which a Bisq Easy seller can create a sell offer (Bisq 2); keep it MinBisqEasyTrade times ReputationScorePerUsd."
+  source: "https://github.com/bisq-network/bisq2/blob/d8fa3821e38a8461cbe850f3ddb933e7a6dbf601/trade/src/main/java/bisq/trade/bisq_easy/BisqEasyTradeAmountLimits.java#L63"
+  checked: "2026-12-02"
+- name: "ArbitrationCompensationTable"
+  file: "ArbitrationCompensationTable.html"
+  description: "Warning about the Burning Men protocol and the table of how arbitration cases are compensated."
+- name: "BSQ Token Intro"
+  file: "BSQ_Token_Intro.html"
+  description: "What a BSQ token is."
+- name: "Default data directory locations"
+  file: "Default_data_directory_locations.html"
+  description: "Where Bisq keeps its data directory on Windows, macOS and Linux."
+- name: "MainPage Intro"
+  file: "MainPage_Intro.html"
+  description: "The introduction to Bisq on the Bisq 1 page."
+- name: "MainPage Reasons"
+  file: "MainPage_Reasons.html"
+  description: "Why Bisq exists and who it is for, on the Bisq 1 page."
+- name: "Run with command line options"
+  file: "Run_with_command_line_options.html"
+  parameters: ["The options to start Bisq with"]
+  description: "How to start Bisq from the command line on Windows, macOS and Linux with the given options."
+- name: "Run with Java options"
+  file: "Run_with_Java_options.html"
+  parameters: ["The Java options", "The sentence before the command (no colon)"]
+  description: "How to start Bisq with the given Java options, from the command line and from the desktop launcher."
+- name: "Wallet date explainer"
+  file: "Wallet_date_explainer.html"
+  inline: true
+  description: "Why a wallet date speeds up restoring a wallet from its seed (one paragraph, used inside a sentence)."
+- name: "Wallet derivation paths"
+  file: "Wallet_derivation_paths.html"
+  description: "The derivation paths of the BTC and BSQ wallets, and a warning about sending BSQ elsewhere."

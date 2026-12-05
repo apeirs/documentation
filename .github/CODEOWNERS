@@ -1,6 +1,11 @@
-# GitHub asks the documentation reviewers to review any change to the wording of
-# the restored articles or to their accepted-edit receipts. Who may approve, and
-# how many approvals a receipt needs: CONTRIBUTING.md ("Accepted editorial changes").
-/src/content/docs/wiki/ @suddenwhipvapor @pazza83
-/migration/accepted-edits.json @suddenwhipvapor @pazza83
-/migration/accepted-edits/ @suddenwhipvapor @pazza83
+# GitHub asks the documentation reviewers to review any change to the articles, their images,
+# the shared values the articles show (src/data/shared-values.yaml and shared-blocks/) and the
+# notes shown on articles. A repository rule requires one approval from them (team
+# documentation-reviewers) for changes to the articles and their images before they merge:
+# CONTRIBUTING.md ("Review and accept a change").
+/src/content/docs/wiki/ @suddenwhipvapor @pazza83 @MwithM @HenrikJannsen
+/public/media/ @suddenwhipvapor @pazza83 @MwithM @HenrikJannsen
+/src/data/shared-values.yaml @suddenwhipvapor @pazza83 @MwithM @HenrikJannsen
+/src/data/shared-blocks/ @suddenwhipvapor @pazza83 @MwithM @HenrikJannsen
+/src/data/source-code-checks.json @suddenwhipvapor @pazza83 @MwithM @HenrikJannsen
+/src/data/before-you-start.json @suddenwhipvapor @pazza83 @MwithM @HenrikJannsen

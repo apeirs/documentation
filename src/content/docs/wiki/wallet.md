@@ -38,7 +38,7 @@ Just to have an idea, the transactions that are markedly different because they 
 
 - The multisig transaction (which happens when an offer is taken from the Bisq order book)
 
-The purpose here is not to detail how these transactions work or are structured, if you want to go deeper in this topic, look at this article about <span class="wiki-link-gap">the anatomy of a bisq trade <small>[unrecovered article: the anatomy of a bisq trade]</small></span>.
+The purpose here is not to detail how these transactions work or are structured, if you want to go deeper in this topic, look at this article about <span class="wiki-link-gap">the anatomy of a bisq trade <small>[unresolved link: the anatomy of a bisq trade]</small></span>.
 
 <span class="wiki-legacy-anchor" id="Understanding_the_Bisq_Wallet" aria-hidden="true">
 </span>
@@ -52,7 +52,7 @@ If you navigate to the tab called Funds in the Bisq wallet you will notice that 
 <li>Reserved - balance that is under your full control, but that was marked as not spendable by the wallet (for your convenience, so for example, you don't start a sell trade and transfer all the funds out, which would cause you to pay more mining fees to fulfill what you initially intended)</li>
 <li>Locked - This is outside of your full control. It can relate to balance that you have locked in a trade either because you're selling that BTC or because it is related to the <a href="../security-deposit/">security deposit</a> (which in most cases will simply go back to your wallet after the trade is done)</li>
 </ul>
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Wallet_derivation_paths]</strong> <code>{{Wallet_derivation_paths}}</code></span>
+{{Wallet_derivation_paths}}
 
 In Bisq 1 v1.10.11, the BSQ path above is not the only one: BSQ native SegWit (P2WPKH) addresses use `m/44'/142'/1'`, and `m/44'/142'/0'` is the legacy BSQ path. That version creates new wallets with SegWit keychains and adds them to older legacy wallets, so these paths are not a complete recipe for restoring a Bisq wallet in other software. Other wallets show BSQ as ordinary bitcoin, and spending it there will probably lose the BSQ.
 

@@ -8,6 +8,6 @@ tableOfContents: false
 
 **Running Bisq on a HiDPI screen** (2k, 4k, etc) with default settings often leads to small text.
 
-<p>This article covers how to fix this issue on Linux.</p>&#10;<span class="wiki-template-gap" role="note"><strong>[Unresolved template: Run_with_Java_options]</strong> <code>{{Run_with_Java_options|&lt;nowiki&gt;-Dglass.gtk.uiScale=1.4&lt;/nowiki&gt;|Adjust scaling with the following prefix}}</code></span>
+<p>This article covers how to fix this issue on Linux.</p>&#10;{{Run_with_Java_options|-Dglass.gtk.uiScale=1.4|Adjust scaling with the following prefix}}
 
 </div>

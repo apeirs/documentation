@@ -1,0 +1,86 @@
+---
+// The Shared values page (src/content/docs/shared-values.mdx): every entry of
+// src/data/shared-values.yaml with the name to write, its value, the articles that use it and a
+// link to change it (scripts/lib/shared-values-review.mjs puts it together at build time).
+import { readFileSync } from "node:fs";
+import Icon from "./Icon.astro";
+import { loadSharedValues } from "../markdown/shared-values.mjs";
+import { overview } from "../../scripts/lib/shared-values-review.mjs";
+import { collectGuides } from "../../scripts/lib/documentation.mjs";
+import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
+
+const values = loadSharedValues(`${process.cwd()}/src/data/`);
+const articles = collectGuides().map((guide) => ({ slug: guide.slug, title: guide.title, route: guide.route, text: readFileSync(guide.file, "utf8") }));
+const entries = overview(values, articles);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const list = "src/data/shared-values.yaml";
+// GitHub's editor opens a file at its top (a #L line anchor does not move it), so the line is named.
+const editUrl = (entry) => `${REPOSITORY}/edit/main/${entry.file ? `src/data/shared-blocks/${entry.file}` : list}`;
+const viewUrl = (entry) => `${REPOSITORY}/blob/main/${list}#L${entry.line}`;
+const written = (entry) => `{{${entry.name}${entry.parameters?.map(() => "|…").join("") ?? ""}}}`;
+const anchor = (name) => `value-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+const date = (value) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
+---
+{/* A wide table from 800 px, as the design canvas's Other-Pages board draws it: the name to write and
+    what it is, the value, the articles that use it, and its source with the link to change it; names
+    and values in the metadata face. Below 800 px each entry is a card with the same parts, labelled,
+    instead of a table that scrolls sideways. One list for both: every part carries its label, which
+    the table's head row shows once from 800 px (src/styles/pages.css). */}
+<div class="shared-values not-content">
+  <div class="shared-values-head" aria-hidden="true"><span>Name</span><span>Value</span><span>Used in</span><span>Source</span></div>
+  <ul class="shared-values-list" role="list">
+    {entries.map((entry) => <li class="shared-value" id={anchor(entry.name)}>
+      <div class="shared-value-name">
+        <p class="shared-value-label">Name</p>
+        <div class="shared-value-written">
+          <code>{written(entry)}</code>
+          <button type="button" class="docs-icon-button" data-copy-value={written(entry)} aria-label={`Copy ${written(entry)}`} title="Copy" hidden><Icon name="copy" size={16} /></button>
+        </div>
+        <p class="shared-value-description">{entry.description}</p>
+        {entry.parameters?.length > 0 && <p class="shared-value-parameters">After the name, each after a |: {entry.parameters.map((parameter, index) => <>{index > 0 && "; "}{index + 1}. {parameter}</>)}</p>}
+      </div>
+      <div class="shared-value-current">
+        <p class="shared-value-label">{entry.value !== undefined ? "Value" : "Text block"}</p>
+        {entry.value !== undefined ? <p class="shared-value-shows">{entry.value}</p> : <p class="shared-value-excerpt">{entry.excerpt}</p>}
+      </div>
+      <div class="shared-value-uses">
+        <p class="shared-value-label">Used in</p>
+        <p>{entry.places === 0 ? "Not used in any article." : <>{entry.places} {entry.places === 1 ? "time" : "times"}: {entry.articles.map((article, index) => <>{index > 0 && ", "}<a href={`${base}${article.route}`}>{article.title}</a>{article.count > 1 && ` (${article.count})`}</>)}</>}</p>
+      </div>
+      <div class="shared-value-source">
+        <p class="shared-value-label">Source</p>
+        <p class="shared-value-meta">
+          {entry.checked ? <span>Checked {date(entry.checked)}{entry.source && <> against <a href={entry.source}>its source</a></>}</span> : entry.source ? <span><a href={entry.source}>Source</a></span> : <span>Not checked against a source yet</span>}
+          {entry.longAgo && <span class="docs-chip review">Not checked for over a year</span>}
+        </p>
+        <p class="shared-value-actions">
+          <a class="docs-button" href={editUrl(entry)}><Icon name="squarePen" size={16} />{entry.file ? "Edit the block" : "Edit"}</a>
+          <span>{entry.file ? <>Its name and description: <a href={viewUrl(entry)}>line {entry.line}</a> of the list</> : <>Line {entry.line} of <a href={viewUrl(entry)}>the list</a></>}</span>
+        </p>
+      </div>
+    </li>)}
+  </ul>
+</div>
+<script>
+  // Copy the name to write into an article; without the clipboard, select it instead.
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-value]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const text = button.dataset.copyValue ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        button.dataset.state = "copied";
+      } catch {
+        const code = button.parentElement?.querySelector("code");
+        if (code) {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          window.getSelection()?.removeAllRanges();
+          window.getSelection()?.addRange(range);
+        }
+        button.dataset.state = "failed";
+      }
+      setTimeout(() => { delete button.dataset.state; }, 1600);
+    });
+  });
+</script>

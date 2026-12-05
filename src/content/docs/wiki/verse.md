@@ -16,7 +16,7 @@ tableOfContents: false
 
 </aside>
 
-**Verse** is a payment method added in Bisq v1.7.5.
+**Verse** is a payment method added in Bisq v1.7.5. Bisq 1 explicitly marks it as shut down and excludes it from the new fiat-account selector; the remaining instructions below are historical, not new-account guidance.
 
 Verse is a mobile payment app based in Europe owned by Square. Users can pay and request money from your friends. Payments are immediate and free. It is easy to use.
 
@@ -80,7 +80,7 @@ Users making withdrawals from Verse (sending funds to their bank account) should
 
 ## What is the maximum BTC limit for an Verse trade? {#what-is-the-maximum-btc-limit-for-an-verse-trade}
 
-<span class="wiki-template-gap" role="note"><strong>[Unresolved template: MaxTradeSizeBisq1]</strong> <code>{{MaxTradeSizeBisq1}}</code></span>.
+{{MaxTradeSizeBisq1}}.
 
 <span class="wiki-legacy-anchor" id="Is_Verse_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
@@ -202,6 +202,6 @@ If a dispute occurs the mediator may ask the buyer to send them information show
 
 The mediator may ask the seller to send them information to prove their account details are correct, or in the case of the BTC Buyer making a payment late, or of the wrong amount.
 
-For more information see <span class="wiki-link-gap">dispute resolution <small>[unrecovered article: dispute resolution]</small></span>.
+For more information see <a href="../dispute-resolution-in-bisq-1/">dispute resolution</a>.
 
 </div>

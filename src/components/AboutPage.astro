@@ -1,0 +1,27 @@
+---
+// The body of "About this page": where the article comes from, how many changes it has had since and
+// when the latest was, the latest changes with who made them and the pull request, and its full
+// history on GitHub (scripts/lib/about-page.mjs). The changes come from git at build time; the
+// restoration and the cleanup that touched every article are left out (scripts/lib/article-history.mjs).
+// TableOfContents.astro shows it as a card in the right rail from 72rem up; PageTitle.astro shows it
+// as a closed row under the title below that.
+import { loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
+import { aboutPage } from "../../scripts/lib/about-page.mjs";
+
+const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
+const article = loadIntegration().find((item) => item.route === `/${id}/`);
+const newArticle = article ? undefined : newArticles.find((item) => item.route === `/${id}/`);
+const about = aboutPage({ article, newArticle });
+---
+{about && <div class="about-page-body">
+  <p class="about-origin">{about.origin}</p>
+  {about.summary && <p class="about-kind">{about.summary}</p>}
+  {about.latest.length > 0 && <ol class="about-changes">
+    {about.latest.map((change) => <li>
+      <span class="about-change-date">{change.date}</span>
+      {change.who && <span class="about-change-who">{change.who}</span>}
+      <a href={change.href}>{change.title}</a>
+    </li>)}
+  </ol>}
+  <a class="about-history-link" href={about.historyHref}>Full history on GitHub</a>
+</div>}
