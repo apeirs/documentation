@@ -8,6 +8,14 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
+<aside class="wiki-admonition" role="note">
+
+**Retired**
+
+The Get your first BTC room has been retired and replaced by [Bisq Easy](../bisq-easy/).
+
+</aside>
+
 To help new Bisq users who don\'t already have enough bitcoin to use Bisq, there is an **informal market for small BTC trades**.
 
 Trades take place on the [Matrix bisq.chat](../matrix-bisq-chat/) space, in the [Get your first BTC](https://matrix.to/#/#bisq.btc:bitcoin.kyoto) room. You need to join [bisq.chat](https://www.bisq.chat) first to be allowed to join the *Get your first BTC* room.
