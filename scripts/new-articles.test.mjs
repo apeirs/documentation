@@ -12,7 +12,7 @@ const item = { slug: "a-guide", title: "A guide", directory: "trade", added: "20
 const verify = (items) => verifyNewArticles(items, options);
 
 test("a listed new article gets its file and route", () => {
-  assert.deepEqual(verify([item]), [{ ...item, file: "src/content/docs/wiki/a-guide.md", route: "/wiki/a-guide/", headings: [] }]);
+  assert.deepEqual(verify([item]), [{ ...item, file: "src/content/docs/wiki/a-guide.md", route: "/a-guide/", headings: [] }]);
 });
 
 test("headings are read from Markdown, without IDs and outside code blocks", () => {

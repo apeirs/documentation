@@ -64,16 +64,24 @@ test("noscript and template are refused: a browser shows them differently than t
 });
 
 test("only an article's own file publishes at its route, with known front matter", () => {
-  const wiki = { id: "wiki/teams", filePath: "src/content/docs/wiki/teams.md", frontmatter: { title: "Teams", slug: "wiki/teams", tableOfContents: false } };
+  // An article, src/content/docs/wiki/teams.md, is published at /teams/ (scripts/lib/article-routes.mjs);
+  // its front matter's slug names its file. Its earlier address, wiki/teams, is an old address.
+  const wiki = { id: "teams", filePath: "src/content/docs/wiki/teams.md", frontmatter: { title: "Teams", slug: "wiki/teams", tableOfContents: false } };
   const browse = { id: "browse", filePath: "src/content/docs/browse/index.md", frontmatter: { title: "Browse", description: "x" } };
   const home = { id: "index", filePath: "src/content/docs/index.mdx", frontmatter: { title: "Home", prev: false, next: false } };
-  assert.deepEqual(docsEntryProblems([wiki, browse, home], ["Teams"]), []);
-  // The confirmed attack: a docs entry elsewhere with slug "wiki/teams/index" and a head script.
+  assert.deepEqual(docsEntryProblems([wiki, browse, home], ["Arbitration", "wiki/teams"]), []);
+  // The confirmed attack: a docs entry elsewhere with slug "wiki/teams/index" and a head script, now
+  // at the article's earlier address.
   const shadow = { id: "wiki/teams/index", filePath: "src/content/docs/zz/teams-shadow.md", frontmatter: { title: "Teams", slug: "wiki/teams/index", head: [{ tag: "script", content: "x" }] } };
-  const problems = docsEntryProblems([wiki, shadow], []);
-  assert.ok(problems.some((problem) => /zz\/teams-shadow\.md is published at \/wiki\/teams\/, not at the route its path gives it/.test(problem)), problems.join("\n"));
+  const problems = docsEntryProblems([wiki, shadow], ["wiki/teams"]);
+  assert.ok(problems.some((problem) => /zz\/teams-shadow\.md: only articles may set a slug/.test(problem)), problems.join("\n"));
   assert.ok(problems.some((problem) => /sets head in its front matter/.test(problem)));
-  assert.ok(problems.some((problem) => /are both published at \/wiki\/teams\//.test(problem)));
+  assert.ok(problems.some((problem) => /teams-shadow\.md is published at \/wiki\/teams\/, an old wiki address or alias/.test(problem)));
+  // An article file published at another address, or with a slug that names another file.
+  assert.match(docsEntryProblems([{ ...wiki, id: "elsewhere" }]).join("\n"), /wiki\/teams\.md is published at \/elsewhere\/, not at the route its path gives it \(\/teams\/\)/);
+  assert.match(docsEntryProblems([{ ...wiki, frontmatter: { title: "Teams", slug: "wiki/other" } }]).join("\n"), /its slug is "wiki\/other"; an article's slug must name its file/);
+  // A page at the top of the site next to an article of the same name.
+  assert.match(docsEntryProblems([wiki, { id: "teams", filePath: "src/content/docs/teams.md", frontmatter: { title: "x" } }]).join("\n"), /are both published at \/teams\//);
   // An entry at an old wiki address, and an MDX entry nobody knows.
   assert.match(docsEntryProblems([{ id: "teams", filePath: "src/content/docs/Teams.md", frontmatter: { title: "x" } }], ["Teams"]).join("\n"), /an old wiki address or alias/);
   assert.match(docsEntryProblems([{ id: "x", filePath: "src/content/docs/x.mdx", frontmatter: { title: "x" } }]).join("\n"), /not a Markdown docs entry or a known MDX entry/);

@@ -9,43 +9,43 @@
       "articles": [
         {
           "title": "Bisq 1",
-          "route": "/wiki/bisq-1/"
+          "route": "/bisq-1/"
         },
         {
           "title": "Bisq 2",
-          "route": "/wiki/bisq-2/"
+          "route": "/bisq-2/"
         },
         {
           "title": "Bisq Easy",
-          "route": "/wiki/bisq-easy/"
+          "route": "/bisq-easy/"
         },
         {
           "title": "Downloading and installing",
-          "route": "/wiki/downloading-and-installing/"
+          "route": "/downloading-and-installing/"
         },
         {
           "title": "Frequently asked questions",
-          "route": "/wiki/frequently-asked-questions/"
+          "route": "/frequently-asked-questions/"
         },
         {
           "title": "Getting your first BTC",
-          "route": "/wiki/getting-your-first-btc/"
+          "route": "/getting-your-first-btc/"
         },
         {
           "title": "Glossary",
-          "route": "/wiki/glossary/"
+          "route": "/glossary/"
         },
         {
           "title": "Introduction",
-          "route": "/wiki/introduction/"
+          "route": "/introduction/"
         },
         {
           "title": "Trading rules",
-          "route": "/wiki/trading-rules/"
+          "route": "/trading-rules/"
         },
         {
           "title": "Updating Bisq",
-          "route": "/wiki/updating-bisq/"
+          "route": "/updating-bisq/"
         }
       ]
     },
@@ -57,119 +57,119 @@
       "articles": [
         {
           "title": "Atomic swap",
-          "route": "/wiki/atomic-swap/"
+          "route": "/atomic-swap/"
         },
         {
           "title": "Bisq Price Indices",
-          "route": "/wiki/bisq-price-indices/"
+          "route": "/bisq-price-indices/"
         },
         {
           "title": "Bitcoin holidays",
-          "route": "/wiki/bitcoin-holidays/"
+          "route": "/bitcoin-holidays/"
         },
         {
           "title": "Bitcoin units",
-          "route": "/wiki/bitcoin-units/"
+          "route": "/bitcoin-units/"
         },
         {
           "title": "Cloning an offer",
-          "route": "/wiki/cloning-an-offer/"
+          "route": "/cloning-an-offer/"
         },
         {
           "title": "Deposit transaction",
-          "route": "/wiki/deposit-transaction/"
+          "route": "/deposit-transaction/"
         },
         {
           "title": "How do I send fiat to Bisq",
-          "route": "/wiki/how-do-i-send-fiat-to-bisq/"
+          "route": "/how-do-i-send-fiat-to-bisq/"
         },
         {
           "title": "How to be a market maker on Bisq",
-          "route": "/wiki/how-to-be-a-market-maker-on-bisq/"
+          "route": "/how-to-be-a-market-maker-on-bisq/"
         },
         {
           "title": "How to buy BTC on Bisq with CAD",
-          "route": "/wiki/how-to-buy-btc-on-bisq-with-cad/"
+          "route": "/how-to-buy-btc-on-bisq-with-cad/"
         },
         {
           "title": "How to buy BTC on Bisq with EUR",
-          "route": "/wiki/how-to-buy-btc-on-bisq-with-eur/"
+          "route": "/how-to-buy-btc-on-bisq-with-eur/"
         },
         {
           "title": "How to buy USDT on Bisq",
-          "route": "/wiki/how-to-buy-usdt-on-bisq/"
+          "route": "/how-to-buy-usdt-on-bisq/"
         },
         {
           "title": "How to create an offer to buy BTC with EUR",
-          "route": "/wiki/how-to-create-an-offer-to-buy-btc-with-eur/"
+          "route": "/how-to-create-an-offer-to-buy-btc-with-eur/"
         },
         {
           "title": "How to create an offer to sell BTC with EUR",
-          "route": "/wiki/how-to-create-an-offer-to-sell-btc-with-eur/"
+          "route": "/how-to-create-an-offer-to-sell-btc-with-eur/"
         },
         {
           "title": "How to do arbitrage on Bisq",
-          "route": "/wiki/how-to-do-arbitrage-on-bisq/"
+          "route": "/how-to-do-arbitrage-on-bisq/"
         },
         {
           "title": "How to do remittance on Bisq",
-          "route": "/wiki/how-to-do-remittance-on-bisq/"
+          "route": "/how-to-do-remittance-on-bisq/"
         },
         {
           "title": "Identity",
-          "route": "/wiki/identity/"
+          "route": "/identity/"
         },
         {
           "title": "Local reputation",
-          "route": "/wiki/local-reputation/"
+          "route": "/local-reputation/"
         },
         {
           "title": "Mining fees",
-          "route": "/wiki/mining-fees/"
+          "route": "/mining-fees/"
         },
         {
           "title": "MuSig-tradelimits",
-          "route": "/wiki/musig-tradelimits/"
+          "route": "/musig-tradelimits/"
         },
         {
           "title": "Reputation",
-          "route": "/wiki/reputation/"
+          "route": "/reputation/"
         },
         {
           "title": "Reputation2",
-          "route": "/wiki/reputation2/"
+          "route": "/reputation2/"
         },
         {
           "title": "Security deposit",
-          "route": "/wiki/security-deposit/"
+          "route": "/security-deposit/"
         },
         {
           "title": "Taking an offer",
-          "route": "/wiki/taking-an-offer/"
+          "route": "/taking-an-offer/"
         },
         {
           "title": "Trade Protocols",
-          "route": "/wiki/trade-protocols/"
+          "route": "/trade-protocols/"
         },
         {
           "title": "Trading GRIN",
-          "route": "/wiki/trading-grin/"
+          "route": "/trading-grin/"
         },
         {
           "title": "Trading L-BTC",
-          "route": "/wiki/trading-l-btc/"
+          "route": "/trading-l-btc/"
         },
         {
           "title": "Trading Monero",
-          "route": "/wiki/trading-monero/"
+          "route": "/trading-monero/"
         },
         {
           "title": "Trading costs",
-          "route": "/wiki/trading-costs/"
+          "route": "/trading-costs/"
         },
         {
           "title": "Trading fees",
-          "route": "/wiki/trading-fees/"
+          "route": "/trading-fees/"
         }
       ]
     },
@@ -184,39 +184,39 @@
           "articles": [
             {
               "title": "Account limits",
-              "route": "/wiki/account-limits/"
+              "route": "/account-limits/"
             },
             {
               "title": "Creating a payment account",
-              "route": "/wiki/creating-a-payment-account/"
+              "route": "/creating-a-payment-account/"
             },
             {
               "title": "Issues with fiat payments",
-              "route": "/wiki/issues-with-fiat-payments/"
+              "route": "/issues-with-fiat-payments/"
             },
             {
               "title": "Payment account age witness",
-              "route": "/wiki/payment-account-age-witness/"
+              "route": "/payment-account-age-witness/"
             },
             {
               "title": "Payment methods",
-              "route": "/wiki/payment-methods/"
+              "route": "/payment-methods/"
             },
             {
               "title": "Payment methods/en",
-              "route": "/wiki/payment-methods-en/"
+              "route": "/payment-methods-en/"
             },
             {
               "title": "Payment methods/es",
-              "route": "/wiki/payment-methods-es/"
+              "route": "/payment-methods-es/"
             },
             {
               "title": "Set up a Revolut payment account",
-              "route": "/wiki/set-up-a-revolut-payment-account/"
+              "route": "/set-up-a-revolut-payment-account/"
             },
             {
               "title": "Set up a SEPA payment account",
-              "route": "/wiki/set-up-a-sepa-payment-account/"
+              "route": "/set-up-a-sepa-payment-account/"
             }
           ]
         },
@@ -225,147 +225,147 @@
           "articles": [
             {
               "title": "ACH Transfer",
-              "route": "/wiki/ach-transfer/"
+              "route": "/ach-transfer/"
             },
             {
               "title": "Altcoins",
-              "route": "/wiki/altcoins/"
+              "route": "/altcoins/"
             },
             {
               "title": "Altcoins Instant",
-              "route": "/wiki/altcoins-instant/"
+              "route": "/altcoins-instant/"
             },
             {
               "title": "Amazon eGift card",
-              "route": "/wiki/amazon-egift-card/"
+              "route": "/amazon-egift-card/"
             },
             {
               "title": "Bizum",
-              "route": "/wiki/bizum/"
+              "route": "/bizum/"
             },
             {
               "title": "Capitual",
-              "route": "/wiki/capitual/"
+              "route": "/capitual/"
             },
             {
               "title": "Cash by mail",
-              "route": "/wiki/cash-by-mail/"
+              "route": "/cash-by-mail/"
             },
             {
               "title": "CelPay",
-              "route": "/wiki/celpay/"
+              "route": "/celpay/"
             },
             {
               "title": "Domestic Wire Transfer",
-              "route": "/wiki/domestic-wire-transfer/"
+              "route": "/domestic-wire-transfer/"
             },
             {
               "title": "Face-to-face (payment method)",
-              "route": "/wiki/face-to-face-payment-method/"
+              "route": "/face-to-face-payment-method/"
             },
             {
               "title": "Faster Payments",
-              "route": "/wiki/faster-payments/"
+              "route": "/faster-payments/"
             },
             {
               "title": "Faster Payments System SBP",
-              "route": "/wiki/faster-payments-system-sbp/"
+              "route": "/faster-payments-system-sbp/"
             },
             {
               "title": "IMPS",
-              "route": "/wiki/imps/"
+              "route": "/imps/"
             },
             {
               "title": "Monese",
-              "route": "/wiki/monese/"
+              "route": "/monese/"
             },
             {
               "title": "NEFT",
-              "route": "/wiki/neft/"
+              "route": "/neft/"
             },
             {
               "title": "Nequi",
-              "route": "/wiki/nequi/"
+              "route": "/nequi/"
             },
             {
               "title": "Paxum",
-              "route": "/wiki/paxum/"
+              "route": "/paxum/"
             },
             {
               "title": "PayTM",
-              "route": "/wiki/paytm/"
+              "route": "/paytm/"
             },
             {
               "title": "Paysera",
-              "route": "/wiki/paysera/"
+              "route": "/paysera/"
             },
             {
               "title": "Pix",
-              "route": "/wiki/pix/"
+              "route": "/pix/"
             },
             {
               "title": "RTGS",
-              "route": "/wiki/rtgs/"
+              "route": "/rtgs/"
             },
             {
               "title": "Revolut",
-              "route": "/wiki/revolut/"
+              "route": "/revolut/"
             },
             {
               "title": "SEPA",
-              "route": "/wiki/sepa-p551/"
+              "route": "/sepa-p551/"
             },
             {
               "title": "SEPA Instant",
-              "route": "/wiki/sepa-instant/"
+              "route": "/sepa-instant/"
             },
             {
               "title": "SWIFT",
-              "route": "/wiki/swift/"
+              "route": "/swift/"
             },
             {
               "title": "Satispay",
-              "route": "/wiki/satispay/"
+              "route": "/satispay/"
             },
             {
               "title": "Sepa",
-              "route": "/wiki/sepa-p550/"
+              "route": "/sepa-p550/"
             },
             {
               "title": "Skrill",
-              "route": "/wiki/skrill/"
+              "route": "/skrill/"
             },
             {
               "title": "Strike",
-              "route": "/wiki/strike/"
+              "route": "/strike/"
             },
             {
               "title": "Tikkie",
-              "route": "/wiki/tikkie/"
+              "route": "/tikkie/"
             },
             {
               "title": "UPI",
-              "route": "/wiki/upi/"
+              "route": "/upi/"
             },
             {
               "title": "US Postal Money Order",
-              "route": "/wiki/us-postal-money-order/"
+              "route": "/us-postal-money-order/"
             },
             {
               "title": "Verse",
-              "route": "/wiki/verse/"
+              "route": "/verse/"
             },
             {
               "title": "Wise",
-              "route": "/wiki/wise/"
+              "route": "/wise/"
             },
             {
               "title": "Wise-USD",
-              "route": "/wiki/wise-usd/"
+              "route": "/wise-usd/"
             },
             {
               "title": "Zelle",
-              "route": "/wiki/zelle/"
+              "route": "/zelle/"
             }
           ]
         }
@@ -379,91 +379,91 @@
       "articles": [
         {
           "title": "Automatic backup",
-          "route": "/wiki/automatic-backup/"
+          "route": "/automatic-backup/"
         },
         {
           "title": "Automatic backup script",
-          "route": "/wiki/automatic-backup-script/"
+          "route": "/automatic-backup-script/"
         },
         {
           "title": "Backing up application data",
-          "route": "/wiki/backing-up-application-data/"
+          "route": "/backing-up-application-data/"
         },
         {
           "title": "Backing up your wallet seed",
-          "route": "/wiki/backing-up-your-wallet-seed/"
+          "route": "/backing-up-your-wallet-seed/"
         },
         {
           "title": "Backup",
-          "route": "/wiki/backup/"
+          "route": "/backup/"
         },
         {
           "title": "Bisq 2 Wallet",
-          "route": "/wiki/bisq-2-wallet/"
+          "route": "/bisq-2-wallet/"
         },
         {
           "title": "Changing your onion address",
-          "route": "/wiki/changing-your-onion-address/"
+          "route": "/changing-your-onion-address/"
         },
         {
           "title": "Create a new wallet for your data directory",
-          "route": "/wiki/create-a-new-wallet-for-your-data-directory/"
+          "route": "/create-a-new-wallet-for-your-data-directory/"
         },
         {
           "title": "Data directory",
-          "route": "/wiki/data-directory/"
+          "route": "/data-directory/"
         },
         {
           "title": "Dumping delayed payout transactions",
-          "route": "/wiki/dumping-delayed-payout-transactions/"
+          "route": "/dumping-delayed-payout-transactions/"
         },
         {
           "title": "Emergency wallet",
-          "route": "/wiki/emergency-wallet/"
+          "route": "/emergency-wallet/"
         },
         {
           "title": "Encrypting your wallet",
-          "route": "/wiki/encrypting-your-wallet/"
+          "route": "/encrypting-your-wallet/"
         },
         {
           "title": "Funding your wallet",
-          "route": "/wiki/funding-your-wallet/"
+          "route": "/funding-your-wallet/"
         },
         {
           "title": "How to back up your Bisq wallet seed",
-          "route": "/wiki/how-to-back-up-your-bisq-wallet-seed/"
+          "route": "/how-to-back-up-your-bisq-wallet-seed/"
         },
         {
           "title": "Import Bisq wallet as watch only wallet in Sparrow",
-          "route": "/wiki/import-bisq-wallet-as-watch-only-wallet-in-sparrow/"
+          "route": "/import-bisq-wallet-as-watch-only-wallet-in-sparrow/"
         },
         {
           "title": "Last resort restore",
-          "route": "/wiki/last-resort-restore/"
+          "route": "/last-resort-restore/"
         },
         {
           "title": "Restoring application data",
-          "route": "/wiki/restoring-application-data/"
+          "route": "/restoring-application-data/"
         },
         {
           "title": "Restoring your wallet from seed",
-          "route": "/wiki/restoring-your-wallet-from-seed/"
+          "route": "/restoring-your-wallet-from-seed/"
         },
         {
           "title": "Resyncing SPV file",
-          "route": "/wiki/resyncing-spv-file/"
+          "route": "/resyncing-spv-file/"
         },
         {
           "title": "Switching to a new data directory",
-          "route": "/wiki/switching-to-a-new-data-directory/"
+          "route": "/switching-to-a-new-data-directory/"
         },
         {
           "title": "Wallet",
-          "route": "/wiki/wallet/"
+          "route": "/wallet/"
         },
         {
           "title": "Watch keys",
-          "route": "/wiki/watch-keys/"
+          "route": "/watch-keys/"
         }
       ]
     },
@@ -475,59 +475,59 @@
       "articles": [
         {
           "title": "Arbitration",
-          "route": "/wiki/arbitration/"
+          "route": "/arbitration/"
         },
         {
           "title": "Arbitrator",
-          "route": "/wiki/arbitrator/"
+          "route": "/arbitrator/"
         },
         {
           "title": "Dispute Resolution in Bisq 1",
-          "route": "/wiki/dispute-resolution-in-bisq-1/"
+          "route": "/dispute-resolution-in-bisq-1/"
         },
         {
           "title": "Dispute Resolution in Bisq 2",
-          "route": "/wiki/dispute-resolution-in-bisq-2/"
+          "route": "/dispute-resolution-in-bisq-2/"
         },
         {
           "title": "Failed Trades - Reimbursement of Trade Fees and Miner Fees",
-          "route": "/wiki/failed-trades-reimbursement-of-trade-fees-and-miner-fees/"
+          "route": "/failed-trades-reimbursement-of-trade-fees-and-miner-fees/"
         },
         {
           "title": "Finding your arbitrator",
-          "route": "/wiki/finding-your-arbitrator/"
+          "route": "/finding-your-arbitrator/"
         },
         {
           "title": "Finding your mediator",
-          "route": "/wiki/finding-your-mediator/"
+          "route": "/finding-your-mediator/"
         },
         {
           "title": "Making a reimbursement request",
-          "route": "/wiki/making-a-reimbursement-request/"
+          "route": "/making-a-reimbursement-request/"
         },
         {
           "title": "Manual payout",
-          "route": "/wiki/manual-payout/"
+          "route": "/manual-payout/"
         },
         {
           "title": "Matrix bisq.chat",
-          "route": "/wiki/matrix-bisq-chat/"
+          "route": "/matrix-bisq-chat/"
         },
         {
           "title": "Mediation",
-          "route": "/wiki/mediation/"
+          "route": "/mediation/"
         },
         {
           "title": "Mediator",
-          "route": "/wiki/mediator/"
+          "route": "/mediator/"
         },
         {
           "title": "Table of penalties",
-          "route": "/wiki/table-of-penalties/"
+          "route": "/table-of-penalties/"
         },
         {
           "title": "User support",
-          "route": "/wiki/user-support/"
+          "route": "/user-support/"
         }
       ]
     },
@@ -539,55 +539,55 @@
       "articles": [
         {
           "title": "BuyerVerifiesPreparedDelayedPayoutTx Exception error",
-          "route": "/wiki/buyerverifiesprepareddelayedpayouttx-exception-error/"
+          "route": "/buyerverifiesprepareddelayedpayouttx-exception-error/"
         },
         {
           "title": "Critical bugs",
-          "route": "/wiki/critical-bugs/"
+          "route": "/critical-bugs/"
         },
         {
           "title": "Delayed payout transaction pending in mempool and CPFP",
-          "route": "/wiki/delayed-payout-transaction-pending-in-mempool-and-cpfp/"
+          "route": "/delayed-payout-transaction-pending-in-mempool-and-cpfp/"
         },
         {
           "title": "Deposit transaction pending in mempool and CPFP",
-          "route": "/wiki/deposit-transaction-pending-in-mempool-and-cpfp/"
+          "route": "/deposit-transaction-pending-in-mempool-and-cpfp/"
         },
         {
           "title": "Fix Arch release",
-          "route": "/wiki/fix-arch-release/"
+          "route": "/fix-arch-release/"
         },
         {
           "title": "Linux memory arenas",
-          "route": "/wiki/linux-memory-arenas/"
+          "route": "/linux-memory-arenas/"
         },
         {
           "title": "Performance Tips",
-          "route": "/wiki/performance-tips/"
+          "route": "/performance-tips/"
         },
         {
           "title": "Reducing memory usage",
-          "route": "/wiki/reducing-memory-usage/"
+          "route": "/reducing-memory-usage/"
         },
         {
           "title": "Running on HiDPI screen",
-          "route": "/wiki/running-on-hidpi-screen/"
+          "route": "/running-on-hidpi-screen/"
         },
         {
           "title": "Trade payout address reuse issue",
-          "route": "/wiki/trade-payout-address-reuse-issue/"
+          "route": "/trade-payout-address-reuse-issue/"
         },
         {
           "title": "Troubleshooting",
-          "route": "/wiki/troubleshooting/"
+          "route": "/troubleshooting/"
         },
         {
           "title": "Troubleshooting network issues",
-          "route": "/wiki/troubleshooting-network-issues/"
+          "route": "/troubleshooting-network-issues/"
         },
         {
           "title": "Troubleshooting wallet issues",
-          "route": "/wiki/troubleshooting-wallet-issues/"
+          "route": "/troubleshooting-wallet-issues/"
         }
       ]
     },
@@ -599,55 +599,55 @@
       "articles": [
         {
           "title": "Bisq 2 mobile applications",
-          "route": "/wiki/bisq-2-mobile-applications/"
+          "route": "/bisq-2-mobile-applications/"
         },
         {
           "title": "Command line options",
-          "route": "/wiki/command-line-options/"
+          "route": "/command-line-options/"
         },
         {
           "title": "Connecting to your own Bitcoin node",
-          "route": "/wiki/connecting-to-your-own-bitcoin-node/"
+          "route": "/connecting-to-your-own-bitcoin-node/"
         },
         {
           "title": "Installing your own Bitcoin node",
-          "route": "/wiki/installing-your-own-bitcoin-node/"
+          "route": "/installing-your-own-bitcoin-node/"
         },
         {
           "title": "Manually select seednodes",
-          "route": "/wiki/manually-select-seednodes/"
+          "route": "/manually-select-seednodes/"
         },
         {
           "title": "Mobile notifications",
-          "route": "/wiki/mobile-notifications/"
+          "route": "/mobile-notifications/"
         },
         {
           "title": "Network status indicator",
-          "route": "/wiki/network-status-indicator/"
+          "route": "/network-status-indicator/"
         },
         {
           "title": "Remote control via web browser using xpra",
-          "route": "/wiki/remote-control-via-web-browser-using-xpra/"
+          "route": "/remote-control-via-web-browser-using-xpra/"
         },
         {
           "title": "Running Bisq in China",
-          "route": "/wiki/running-bisq-in-china/"
+          "route": "/running-bisq-in-china/"
         },
         {
           "title": "Running Bisq on Linux using VNC",
-          "route": "/wiki/running-bisq-on-linux-using-vnc/"
+          "route": "/running-bisq-on-linux-using-vnc/"
         },
         {
           "title": "Running Bisq on Qubes",
-          "route": "/wiki/running-bisq-on-qubes/"
+          "route": "/running-bisq-on-qubes/"
         },
         {
           "title": "Running Bisq on Tails",
-          "route": "/wiki/running-bisq-on-tails/"
+          "route": "/running-bisq-on-tails/"
         },
         {
           "title": "Running from the command line",
-          "route": "/wiki/running-from-the-command-line/"
+          "route": "/running-from-the-command-line/"
         }
       ]
     },
@@ -659,83 +659,83 @@
       "articles": [
         {
           "title": "BSQ",
-          "route": "/wiki/bsq/"
+          "route": "/bsq/"
         },
         {
           "title": "BSQ swaps",
-          "route": "/wiki/bsq-swaps/"
+          "route": "/bsq-swaps/"
         },
         {
           "title": "Burning Men",
-          "route": "/wiki/burning-men/"
+          "route": "/burning-men/"
         },
         {
           "title": "Compensation",
-          "route": "/wiki/compensation/"
+          "route": "/compensation/"
         },
         {
           "title": "Contributor checklist",
-          "route": "/wiki/contributor-checklist/"
+          "route": "/contributor-checklist/"
         },
         {
           "title": "DAO technical overview",
-          "route": "/wiki/dao-technical-overview/"
+          "route": "/dao-technical-overview/"
         },
         {
           "title": "DAO user reference",
-          "route": "/wiki/dao-user-reference/"
+          "route": "/dao-user-reference/"
         },
         {
           "title": "Decentralized autonomous organization",
-          "route": "/wiki/decentralized-autonomous-organization/"
+          "route": "/decentralized-autonomous-organization/"
         },
         {
           "title": "How to buy BSQ on Bisq",
-          "route": "/wiki/how-to-buy-bsq-on-bisq/"
+          "route": "/how-to-buy-bsq-on-bisq/"
         },
         {
           "title": "How to run pricenode",
-          "route": "/wiki/how-to-run-pricenode/"
+          "route": "/how-to-run-pricenode/"
         },
         {
           "title": "How to sell BSQ on Bisq",
-          "route": "/wiki/how-to-sell-bsq-on-bisq/"
+          "route": "/how-to-sell-bsq-on-bisq/"
         },
         {
           "title": "Introduction to the DAO",
-          "route": "/wiki/introduction-to-the-dao/"
+          "route": "/introduction-to-the-dao/"
         },
         {
           "title": "Making a compensation request",
-          "route": "/wiki/making-a-compensation-request/"
+          "route": "/making-a-compensation-request/"
         },
         {
           "title": "Participating in a DAO voting cycle",
-          "route": "/wiki/participating-in-a-dao-voting-cycle/"
+          "route": "/participating-in-a-dao-voting-cycle/"
         },
         {
           "title": "Paying trading fees with BSQ",
-          "route": "/wiki/paying-trading-fees-with-bsq/"
+          "route": "/paying-trading-fees-with-bsq/"
         },
         {
           "title": "Proposals",
-          "route": "/wiki/proposals/"
+          "route": "/proposals/"
         },
         {
           "title": "Roles",
-          "route": "/wiki/roles/"
+          "route": "/roles/"
         },
         {
           "title": "Stakeholder",
-          "route": "/wiki/stakeholder/"
+          "route": "/stakeholder/"
         },
         {
           "title": "Trading BSQ",
-          "route": "/wiki/trading-bsq/"
+          "route": "/trading-bsq/"
         },
         {
           "title": "Updating BSQ trading fees",
-          "route": "/wiki/updating-bsq-trading-fees/"
+          "route": "/updating-bsq-trading-fees/"
         }
       ]
     },
@@ -747,135 +747,135 @@
       "articles": [
         {
           "title": "Bisq 2 Roles",
-          "route": "/wiki/bisq-2-roles/"
+          "route": "/bisq-2-roles/"
         },
         {
           "title": "Bisq Maintainer",
-          "route": "/wiki/bisq-maintainer/"
+          "route": "/bisq-maintainer/"
         },
         {
           "title": "Community Manager",
-          "route": "/wiki/community-manager/"
+          "route": "/community-manager/"
         },
         {
           "title": "Compensation Maintainer",
-          "route": "/wiki/compensation-maintainer/"
+          "route": "/compensation-maintainer/"
         },
         {
           "title": "Contributor privacy and opsec",
-          "route": "/wiki/contributor-privacy-and-opsec/"
+          "route": "/contributor-privacy-and-opsec/"
         },
         {
           "title": "Dev Team",
-          "route": "/wiki/dev-team/"
+          "route": "/dev-team/"
         },
         {
           "title": "Development process",
-          "route": "/wiki/development-process/"
+          "route": "/development-process/"
         },
         {
           "title": "Donation Address Owner",
-          "route": "/wiki/donation-address-owner/"
+          "route": "/donation-address-owner/"
         },
         {
           "title": "Events calendar",
-          "route": "/wiki/events-calendar/"
+          "route": "/events-calendar/"
         },
         {
           "title": "Fee Reimbursement Agent",
-          "route": "/wiki/fee-reimbursement-agent/"
+          "route": "/fee-reimbursement-agent/"
         },
         {
           "title": "Growth Team",
-          "route": "/wiki/growth-team/"
+          "route": "/growth-team/"
         },
         {
           "title": "How to run seednode",
-          "route": "/wiki/how-to-run-seednode/"
+          "route": "/how-to-run-seednode/"
         },
         {
           "title": "Mempool Explorer Operator",
-          "route": "/wiki/mempool-explorer-operator/"
+          "route": "/mempool-explorer-operator/"
         },
         {
           "title": "Monero Explorer Operator",
-          "route": "/wiki/monero-explorer-operator/"
+          "route": "/monero-explorer-operator/"
         },
         {
           "title": "Ops Team",
-          "route": "/wiki/ops-team/"
+          "route": "/ops-team/"
         },
         {
           "title": "Payment Method Maintainer",
-          "route": "/wiki/payment-method-maintainer/"
+          "route": "/payment-method-maintainer/"
         },
         {
           "title": "Pricenode",
-          "route": "/wiki/pricenode/"
+          "route": "/pricenode/"
         },
         {
           "title": "Pricenode Operator",
-          "route": "/wiki/pricenode-operator/"
+          "route": "/pricenode-operator/"
         },
         {
           "title": "Project management",
-          "route": "/wiki/project-management/"
+          "route": "/project-management/"
         },
         {
           "title": "Proposals Maintainer",
-          "route": "/wiki/proposals-maintainer/"
+          "route": "/proposals-maintainer/"
         },
         {
           "title": "Roles Maintainer",
-          "route": "/wiki/roles-maintainer/"
+          "route": "/roles-maintainer/"
         },
         {
           "title": "Security Team",
-          "route": "/wiki/security-team/"
+          "route": "/security-team/"
         },
         {
           "title": "Security Team Lead",
-          "route": "/wiki/security-team-lead/"
+          "route": "/security-team-lead/"
         },
         {
           "title": "Standup",
-          "route": "/wiki/standup/"
+          "route": "/standup/"
         },
         {
           "title": "Support Agent",
-          "route": "/wiki/support-agent/"
+          "route": "/support-agent/"
         },
         {
           "title": "Support Agent Knowledge Base",
-          "route": "/wiki/support-agent-knowledge-base/"
+          "route": "/support-agent-knowledge-base/"
         },
         {
           "title": "Support Team",
-          "route": "/wiki/support-team/"
+          "route": "/support-team/"
         },
         {
           "title": "Support Team Lead",
-          "route": "/wiki/support-team-lead/"
+          "route": "/support-team-lead/"
         },
         {
           "title": "Teams",
-          "route": "/wiki/teams/"
+          "route": "/teams/"
         },
         {
           "title": "Translation",
-          "route": "/wiki/translation/"
+          "route": "/translation/"
         },
         {
           "title": "Wiki Operator",
-          "route": "/wiki/wiki-operator/"
+          "route": "/wiki-operator/"
         },
         {
           "title": "Wiki style guidelines",
-          "route": "/wiki/wiki-style-guidelines/"
+          "route": "/wiki-style-guidelines/"
         },
         {
           "title": "YouTube Admin",
-          "route": "/wiki/youtube-admin/"
+          "route": "/youtube-admin/"
         }
       ]
     },
@@ -887,15 +887,15 @@
       "articles": [
         {
           "title": "Data Privacy",
-          "route": "/wiki/data-privacy/"
+          "route": "/data-privacy/"
         },
         {
           "title": "Main Page",
-          "route": "/wiki/main-page/"
+          "route": "/main-page/"
         },
         {
           "title": "Phase zero",
-          "route": "/wiki/phase-zero/"
+          "route": "/phase-zero/"
         }
       ]
     }

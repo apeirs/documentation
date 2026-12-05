@@ -1,11 +1,10 @@
 import { readFileSync } from "node:fs";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
-import { collectGuides, loadIntegration } from "./lib/documentation.mjs";
+import { collectGuides, loadIntegration, newArticles } from "./lib/documentation.mjs";
 import { containsFlip, containsGsap, firstLoadScripts, laterScripts } from "./lib/first-load-scripts.mjs";
-import { recoveredCategoryRoutes } from "./lib/recovered-categories.mjs";
-import { buildRecoveredAliasRoutes, validateRecoveredAliases } from "./lib/recovered-link-aliases.mjs";
-import { buildPublicLegacyRoutes } from "./lib/legacy-routes.mjs";
+import { validateRecoveredAliases } from "./lib/recovered-link-aliases.mjs";
+import { oldAddresses } from "./lib/old-addresses.mjs";
 
 const root = resolve(process.env.DOCS_DIST || "dist");
 const base = `/${(process.env.DOCS_BASE || "/").replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "");
@@ -118,16 +117,19 @@ const tabTitle = documents.get(homeFile)?.match(/<title>([^<]*) \| Bisq document
 if (!homeTitle || !/\sid="_top"/.test(homeTitle[1]) || !/<span class="bd-word" style="--i:0">/.test(homeTitle[2]) || decodeAttribute(homeTitle[2].replace(/<[^>]*>/g, "")) !== decodeAttribute(tabTitle ?? "")) failures.push("home page: the title is not its words in spans under id _top, reading as the page title");
 for (const [file, html] of documents) if (file !== homeFile && html.includes('class="bd-word"')) failures.push(`${file}: splits its title into words`);
 validateRecoveredAliases();
-const originals = buildPublicLegacyRoutes(migration);
-const legacy = [...originals, ...buildRecoveredAliasRoutes(migration, originals), ...recoveredCategoryRoutes()];
+// Every old address has its page (scripts/lib/old-addresses.mjs): a folder, or a file (Zelle.html)
+// where the address differs from an article's only in letter case.
+const legacy = oldAddresses({ articles: migration, published: [...migration, ...newArticles] });
 for (const route of legacy) {
-  const html = await documentForRoute(`/${route.path}/`);
+  const html = route.file
+    ? await readFile(join(root, `${route.path}.html`), "utf8").catch(() => null)
+    : await documentForRoute(`/${route.path}/`);
   if (!html || !html.includes('id="legacy-destination"') || !html.includes("data-pagefind-ignore")) failures.push(`missing compatibility route: ${route.path}`);
   if (html) {
     const json = html.match(/<script[^>]*id="legacy-destination"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     try {
       const config = JSON.parse(json);
-      if (config.target !== route.target || config.base !== base || config.autoRedirect !== (route.autoRedirect ?? true)) failures.push(`wrong compatibility destination: ${route.path}`);
+      if (config.target !== route.target || config.base !== base || config.autoRedirect !== (route.autoRedirect ?? true) || Boolean(config.keepHash) !== Boolean(route.keepHash)) failures.push(`wrong compatibility destination: ${route.path}`);
       for (const target of new Set([route.target, ...Object.values(config.fragments), ...(route.choices || []).map((choice) => choice.target), ...(route.fragmentChoices || []).flatMap((section) => section.targets.map((choice) => choice.target))])) {
         const content = await documentForRoute(target);
         const fragment = target.split("#")[1];
@@ -137,4 +139,4 @@ for (const route of legacy) {
   }
 }
 if (failures.length) { console.error([...new Set(failures)].join("\n")); process.exitCode = 1; }
-else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old wiki addresses, links and fragments, and that no page loads GSAP up front and only the payment methods filter fetches its Flip plugin.`);
+else console.log(`Checked ${documents.size} HTML pages, ${guides.length} searchable articles, ${legacy.length} old addresses, links and fragments, and that no page loads GSAP up front and only the payment methods filter fetches its Flip plugin.`);

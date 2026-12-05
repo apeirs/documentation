@@ -15,6 +15,10 @@
 //   converted HTML had, so browsers keep not sending a Referer.
 // - sharedValues (src/markdown/shared-values.mjs): {{Name}} shows the shared value of that name
 //   from src/data/shared-values.yaml, as the old wiki's templates did.
+// - articleDepthLinks: the articles' relative links were written for their earlier address,
+//   /wiki/<slug>/, one folder deeper than /<slug>/ (scripts/lib/article-routes.mjs). A link that
+//   climbs two folders (../../media/wiki/…) climbs one now (../media/wiki/…), so it reaches the same
+//   file under any base path; links to other articles (../<slug>/) already land on their new address.
 // Other pages keep Starlight's defaults. The site's Markdown engine is Sätteri: the first
 // rule runs on the Markdown tree (mdast), the others on the HTML tree (hast).
 
@@ -111,6 +115,28 @@ export function rawHeadingLinks() {
   };
 }
 
+/** Raw HTML with each href or src that climbs two folders (../../) climbing one (../) instead. */
+export const articleDepth = (html) => html.replace(/(\s(?:href|src)=["'])\.\.\/(?=\.\.\/)/g, "$1");
+
+export function articleDepthLinks() {
+  return {
+    name: "wiki-article-depth-links",
+    element: {
+      filter: ["a", "img"],
+      visit(node, ctx) {
+        for (const name of ["href", "src"]) {
+          const value = node.properties?.[name];
+          if (typeof value === "string" && value.startsWith("../../")) ctx.setProperty(node, name, value.slice("../".length));
+        }
+      },
+    },
+    raw(node, ctx) {
+      const value = articleDepth(node.value);
+      if (value !== node.value) ctx.setField(node, "value", value);
+    },
+  };
+}
+
 export const EXTERNAL_URL = /^https?:\/\//i;
 
 export function externalLinkRel() {
@@ -137,7 +163,7 @@ export function wikiMarkdown() {
         const processor = config.markdown?.processor;
         if (processor?.name !== "satteri") throw new Error("wiki-markdown needs Astro's Sätteri Markdown processor");
         processor.options.mdastPlugins.push(({ fileURL }) => (isWikiArticle(fileURL) ? explicitHeadingIds(fileURL) : null));
-        processor.options.hastPlugins.push(({ fileURL }) => (isWikiArticle(fileURL) ? [sharedValues(fileURL, linkRawHeading), rawHeadingLinks(), headingLinkLabels(), externalLinkRel()] : null));
+        processor.options.hastPlugins.push(({ fileURL }) => (isWikiArticle(fileURL) ? [sharedValues(fileURL, (html) => articleDepth(linkRawHeading(html))), articleDepthLinks(), rawHeadingLinks(), headingLinkLabels(), externalLinkRel()] : null));
       },
     },
   };

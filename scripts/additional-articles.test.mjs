@@ -41,10 +41,9 @@ test("a removed article's old addresses lead to the page that replaces it", asyn
   const of = (path) => routes.find((route) => route.path === path);
   assert.deepEqual([of("Howto").target, of("wiki/howto").target, of("Howto").removed.label], ["/browse/all/", "/browse/all/", "All articles"]);
   assert.deepEqual([of("Templates_as_macros").target, of("wiki/templates-as-macros").removed.label], ["/shared-values/", "Shared values"]);
-  assert.deepEqual([of("Emergency_Multisig_payout_tool").target, of("wiki/emergency-multisig-payout-tool").removed.label], ["/wiki/manual-payout/", "Manual payout"]);
+  assert.deepEqual([of("Emergency_Multisig_payout_tool").target, of("wiki/emergency-multisig-payout-tool").removed.label], ["/manual-payout/", "Manual payout"]);
   assert.throws(() => removedArticleRoutes([], [{ title: "X", slug: "x", wiki_address: "X", to: { article: "gone" } }]), /leads to a missing article/);
-  const page = readFileSync("src/pages/[...legacy].astro", "utf8");
-  assert.match(page, /\.\.\.removedArticleRoutes\(articles\)\]/);
-  assert.match(page, /This page was removed from the wiki\./);
+  assert.match(readFileSync("scripts/lib/old-addresses.mjs", "utf8"), /\.\.\.removedArticleRoutes\(articles\)\];/, "their old-link pages");
+  assert.match(readFileSync("src/lib/legacy-page.mjs", "utf8"), /removed \? "This page was removed from the wiki\."/);
   assert.match(readFileSync("scripts/lib/saved-wiki-links.mjs", "utf8"), /\.\.\.removedArticleRoutes\(articles\)\]\) add\(entry\.path, entry\);/, "the saved-link box knows them too");
 });

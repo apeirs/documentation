@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { additionalArticles } from "./additional-articles.mjs";
 import { newArticlesManifest, verifyNewArticles } from "./new-articles.mjs";
+import { articleRoute } from "./article-routes.mjs";
 
 const navigation = JSON.parse(readFileSync("src/data/article-groups.json", "utf8"));
 const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 33, 3];
@@ -68,7 +69,7 @@ export function loadIntegration() {
   const served = new Set([...articles, ...additionalArticles].map((article) => article.slug));
   for (const article of removedArticles) if (served.has(article.slug)) throw new Error(`A removed article is still listed: ${article.title}`);
   return [...articles, ...additionalArticles].map((article) => {
-    if (article.route !== `/wiki/${article.slug}/`) throw new Error(`Unexpected original route: ${article.title}`);
+    if (article.route !== articleRoute(article.slug)) throw new Error(`Unexpected original route: ${article.title}`);
     const fragment_map = {};
     for (const heading of article.headings || []) {
       for (const id of [heading.legacy_id, heading.anchor, heading.explicit_source_id].filter(Boolean)) fragment_map[id] = heading.anchor;

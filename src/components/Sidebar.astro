@@ -9,8 +9,10 @@
 //   to the topic's page, which lists them all. The heading opens the topic switcher (Topic-Nav: a
 //   popover with the ten topics and their counts, and "All N articles →"; picking one opens the
 //   topic's page), marked only by a small ▾. An article in no topic lists the topics under "TOPICS".
+//   On an article in a part of a topic (#261: a topic split into parts, such as the list of methods) the rail lists the
+//   whole part under its name and count, and keeps the current article in view.
 // - Phone menu (Phone-Menu board): on an article "TOPIC" and the switcher as a button first, the same
-//   six articles and "All N in this topic ›"; then the four links, Download Bisq, bisq.network,
+//   six articles (also in a part) and "All N in this topic ›"; then the four links, Download Bisq, bisq.network,
 //   GitHub and the theme as three buttons.
 // Pages that are not articles have no sidebar (src/route-data.ts), so no rail: the header shows this
 // in its own menu (./Header.astro), where only the links and the end of the menu show (the topics
@@ -22,10 +24,11 @@ import ThemeSelect from "./ThemeSelect.astro";
 import { BISQ_NETWORK, DOWNLOAD_BISQ, pageId, siteFrame } from "../lib/site-frame.mjs";
 import { sections } from "../../scripts/lib/documentation.mjs";
 import { moreInSection } from "../../scripts/lib/more-in-section.mjs";
+import { articleSlugOf } from "../../scripts/lib/article-routes.mjs";
 
 const route = Astro.locals.starlightRoute;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const frame = siteFrame({ sidebar: route.sidebar, id: pageId(route.entry.id), title: route.entry.data.title, sections, base, topicOfArticle: (slug: string) => moreInSection(slug)?.section.directory });
+const frame = siteFrame({ sidebar: route.sidebar, id: pageId(route.entry.id), title: route.entry.data.title, article: articleSlugOf(route.entry), sections, base, topicOfArticle: (slug: string) => moreInSection(slug)?.section.directory });
 const { topic } = frame;
 const github = config.social?.find((link: { icon: string }) => link.icon === "github")?.href;
 const topicLinks = frame.topics.map((item) => ({ label: item.label, href: item.href, current: item.current, count: item.count }));
@@ -52,7 +55,8 @@ const allArticles = `${base}/browse/all/`;
         <a class="frame-rail-more" href={allArticles}>All {frame.total} articles →</a>
       </div>
     </div>
-    <RailList items={topic.around} label={`In ${topic.label}`} class="frame-rail-around" />
+    {topic.part && <p class="frame-rail-label frame-rail-part">{topic.part.label}<span aria-hidden="true"> · </span><span class="sr-only">, </span>{topic.part.count}<span class="sr-only"> articles</span></p>}
+    <RailList items={topic.around} label={`In ${topic.part?.label ?? topic.label}`} class="frame-rail-around" />
     <a class="frame-rail-more frame-rail-all" href={topic.href}>All {topic.count} in this topic ›</a>
   </> : <>
     <p class="frame-rail-label">Topics</p>
@@ -82,6 +86,13 @@ const allArticles = `${base}/browse/all/`;
     const rail = document.currentScript?.parentElement?.querySelector(".frame-rail") ?? document.querySelector(".frame-rail");
     if (!rail) return;
     const pane = rail.closest("[popover]");
+    // A whole part of a topic can be longer than the rail (from 800 px): keep the current article in view.
+    const here = rail.querySelector(".frame-rail-around [aria-current]");
+    const box = rail.closest(".sidebar-pane");
+    if (here && box && box.scrollHeight > box.clientHeight && matchMedia("(min-width: 50rem)").matches) {
+      const offset = here.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      if (offset > box.clientHeight - 64) box.scrollTop += offset - box.clientHeight / 3;
+    }
     pane?.addEventListener("toggle", (event) => {
       if (event.newState !== "closed" || !(pane.contains(document.activeElement) || document.activeElement === document.body)) return;
       document.querySelector(`[popovertarget="${pane.id}"]`)?.focus();

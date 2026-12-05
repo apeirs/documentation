@@ -6,14 +6,16 @@
 // (Astro.locals.starlightRoute.sidebar), whose top-level groups are the topics (astro.config.mjs).
 // Counts, topics and their parts come from that data; nothing here names a topic.
 
-/** The page's entry id without its file extension: "" or "index" for the home page, "wiki/zelle"… */
+import { articleRoute } from "../../scripts/lib/article-routes.mjs";
+
+/** The page's entry id without its file extension: "" or "index" for the home page, "zelle" for an article… */
 export const pageId = (entryId) => entryId.replace(/\.(md|mdx)$/, "");
 export const isHome = (id) => id === "" || id === "index";
 
 /** The header's links, on every page. `current` says which pages make a link the current section. */
 export const NAV_LINKS = [
-  { label: "Bisq 1", path: "/wiki/bisq-1/", current: () => false },
-  { label: "Bisq 2", path: "/wiki/bisq-2/", current: () => false },
+  { label: "Bisq 1", path: articleRoute("bisq-1"), current: () => false },
+  { label: "Bisq 2", path: articleRoute("bisq-2"), current: () => false },
   { label: "All articles", path: "/browse/all/", current: (id) => id === "browse" || id.startsWith("browse/") },
   { label: "Contribute", path: "/review/", current: (id) => id === "review" },
 ];
@@ -50,6 +52,9 @@ function rows(entries) {
   });
 }
 
+/** The part of a topic that holds the current page: an open group inside it (Payment methods' "Methods A to Z"). */
+const partOf = (topicGroup) => topicGroup.entries.find((entry) => entry.type === "group" && !entry.collapsed && hasCurrent(entry));
+
 /** `size` items of a list around the item at `index` (the first `size` when there is none). */
 export function around(items, index, size = AROUND) {
   const count = Math.min(size, items.length);
@@ -59,34 +64,43 @@ export function around(items, index, size = AROUND) {
 
 /**
  * What the frame shows on a page.
- * - sidebar: Starlight's sidebar entries for the page; id: the page's entry id (pageId()); title: its title.
+ * - sidebar: Starlight's sidebar entries for the page; id: the page's entry id (pageId()); title: its title;
+ *   article: the article's slug when the page is an article (scripts/lib/article-routes.mjs articleSlugOf()).
  * - sections: the topics (scripts/lib/documentation.mjs), for each topic's address and count.
  * - topicOfArticle(slug): the directory of an article the sidebar leaves out (a language version).
  * Returns the header's links, whether the page is an article, the article's topic with its six
- * articles around the current one, every topic, and the number of articles.
+ * articles around the current one, every topic, and the number of articles. On an article in a part
+ * of a topic (Payment methods' "Overview and limits" or "Methods A to Z", #261) the rail lists the
+ * whole part instead, and the phone menu still shows six of them: `part` names it, and `near` marks
+ * the six around the current one.
  */
-export function siteFrame({ sidebar, id, title = "", sections, base = "", topicOfArticle = () => undefined }) {
+export function siteFrame({ sidebar, id, title = "", article, sections, base = "", topicOfArticle = () => undefined }) {
   const topics = sidebar.filter((entry) => entry.type === "group").map((group) => {
     const section = sections.find((item) => item.label === group.label);
     if (!section) throw new Error(`The sidebar group "${group.label}" is not a topic in scripts/lib/documentation.mjs`);
-    return { label: group.label, directory: section.directory, count: section.count, href: `${base}/browse/${section.directory}/`, group };
+    return { label: group.label, directory: section.directory, count: section.count, href: `${base}/browse/${section.directory}/`, group, parts: section.subgroups };
   });
-  const isArticle = id.startsWith("wiki/");
+  const isArticle = Boolean(article);
   const page = isArticle
-    ? topics.find((topic) => hasCurrent(topic.group)) ?? topics.find((topic) => topic.directory === topicOfArticle(id.slice("wiki/".length)))
+    ? topics.find((topic) => hasCurrent(topic.group)) ?? topics.find((topic) => topic.directory === topicOfArticle(article))
     : undefined;
   // A topic's own page (/browse/wallet/, and /browse/payment-methods/ for Payment methods) is the
   // current entry of the topic list.
   const browsed = !isArticle && id.startsWith("browse/") ? topics.find((topic) => topic.label === title) : undefined;
   let topic;
   if (page) {
-    const list = rows(page.group.entries);
+    const part = partOf(page.group);
+    const list = rows((part ?? page.group).entries);
+    const near = around(list, list.findIndex((link) => link.isCurrent));
+    const entry = (link) => ({ type: "link", label: link.label, href: link.href, current: Boolean(link.isCurrent) });
     topic = {
       label: page.label,
       directory: page.directory,
       count: page.count,
       href: page.href,
-      around: around(list, list.findIndex((link) => link.isCurrent)).map((link) => ({ type: "link", label: link.label, href: link.href, current: Boolean(link.isCurrent) })),
+      around: part ? list.map((link) => ({ ...entry(link), near: near.includes(link) })) : near.map(entry),
+      // A part counts its articles as the topic does: language versions and both pages of a folded pair.
+      ...(part && { part: { label: part.label, count: page.parts?.find((item) => item.label === part.label)?.articles.length ?? linksOf(part).length } }),
     };
   }
   return {

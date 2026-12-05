@@ -20,7 +20,7 @@ body:
     id: article-title
     attributes:
       label: Article title
-      description: What the article is called in the sidebar. Its address is made from it, for example /wiki/stablecoin-payment-methods/.
+      description: What the article is called in the sidebar. Its address is made from it, for example /stablecoin-payment-methods/.
       placeholder: "Stablecoin payment methods"
     validations:
       required: true

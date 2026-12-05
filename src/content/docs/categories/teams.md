@@ -19,10 +19,10 @@ The original category also listed `Category:DAO` as its parent.
 
 These five recovered main-namespace articles explicitly name `Category:Teams`. They are the known members in the recovered source set, not a complete historical membership list.
 
-- [Dev Team](../../wiki/dev-team/)
-- [Growth Team](../../wiki/growth-team/)
-- [Ops Team](../../wiki/ops-team/)
-- [Security Team](../../wiki/security-team/)
-- [Support Team](../../wiki/support-team/)
+- [Dev Team](../../dev-team/)
+- [Growth Team](../../growth-team/)
+- [Ops Team](../../ops-team/)
+- [Security Team](../../security-team/)
+- [Support Team](../../support-team/)
 
 The archived `Category:Roles` also names `Category:Teams` as its parent. Its historical members have not been reconstructed here.

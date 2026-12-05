@@ -23,6 +23,8 @@ The site is served at `https://bisq.wiki/`, the original wiki's domain, so saved
 - The custom domain `bisq.wiki` under **Settings → Pages**, with **Enforce HTTPS**. The domain is verified for the bisq-network organization, so no other account can claim it. GitHub redirects `bisq-network.github.io/documentation/` links to the same path on bisq.wiki.
 - The domain's DNS, held outside this repository, points `bisq.wiki` at GitHub Pages.
 
+Articles are published at `bisq.wiki/<name>/`, at the top of the site as the wiki's own pages were. From 18 November 2026 until December 2026 they were at `bisq.wiki/wiki/<name>/`; those addresses still lead to the article and section (`scripts/lib/article-routes.mjs`). A wiki title that differs from an article's address only in letter case, such as `bisq.wiki/Zelle` next to `bisq.wiki/zelle/`, has its page written as a file, `Zelle.html`, which GitHub Pages serves at `/Zelle` (`scripts/lib/old-addresses.mjs`).
+
 Set the custom domain only while the DNS points at GitHub Pages; otherwise GitHub sends visitors to an address that does not answer. After changing any of these, run the deployment workflow by hand and check old wiki links on the live site.
 
 References: [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [manual workflow execution](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).

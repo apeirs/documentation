@@ -9,6 +9,7 @@ import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
 import navigation from "../data/navigation.json";
 import { articlePageContent } from "../../scripts/lib/article-page.mjs";
 import { REPOSITORY } from "../scripts/suggest-edit-links.mjs";
+import { articleRoute } from "../../scripts/lib/article-routes.mjs";
 import { OVERVIEW_ID, routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "").replace(/(?:^|\/)index$/, "");
@@ -32,7 +33,7 @@ const history = article ? `${REPOSITORY}/commits/main/src/content/docs/wiki/${ar
 ---
 {languages && <nav class="language-switch" aria-label="Language versions" data-pagefind-ignore>
   <span>Also in</span>
-  <ul>{languages.pages.filter((page) => page.slug !== article!.slug).map((page) => <li><a href={`${base}/wiki/${page.slug}/`} lang={page.lang} hreflang={page.lang}>{page.label}</a></li>)}</ul>
+  <ul>{languages.pages.filter((page) => page.slug !== article!.slug).map((page) => <li><a href={`${base}${articleRoute(page.slug)}`} lang={page.lang} hreflang={page.lang}>{page.label}</a></li>)}</ul>
 </nav>}
 {/* An article that opens with text before its first section shows that text as section 01,
     Overview, as the contents list names it (scripts/lib/section-numbers.mjs). The heading is the

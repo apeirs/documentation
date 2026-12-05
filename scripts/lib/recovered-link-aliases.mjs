@@ -2,24 +2,25 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import articlesData from "../../src/data/wiki-articles.json" with { type: "json" };
 import { normalizeWikiTitle, resolveArchivedRedirects } from "./archived-redirects.mjs";
+import { slugOfRoute } from "./article-routes.mjs";
 
 // Each entry identifies a recovered wiki target: old wiki addresses with this title lead to
 // it (buildRecoveredAliasRoutes), and the recovery wrote the links it repaired into the
 // articles. Sources record why the old target refers to this particular original article.
 export const recoveredAliases = [
-  { name: "rading rules", target: "/wiki/trading-rules/", evidence: "Account limits calls this link trading rules, the title of the recovered article." },
-  { name: "TransferWise", target: "/wiki/wise/", evidence: "The original How do I send fiat to Bisq article says Wise was formerly TransferWise." },
-  { name: "ACH", target: "/wiki/ach-transfer/", evidence: "Domestic Wire Transfer calls ACH the other US bank transfer method; the recovered ACH Transfer article documents that method." },
-  { name: "Delete and resync SPV file", target: "/wiki/resyncing-spv-file/", evidence: "Troubleshooting cites resync to fix an incorrect balance; Resyncing SPV file describes the same operation." },
-  { name: "Reduce JVM MAXRam", target: "/wiki/reducing-memory-usage/", evidence: "Troubleshooting links a JVM RAM cap; Reducing memory usage documents that setting." },
-  { name: "DAO", target: "/wiki/decentralized-autonomous-organization/", evidence: "Teams and Trading fees use DAO for Bisq governance, as defined by the recovered decentralized autonomous organization article." },
-  { name: "Altcoins Instant this article", target: "/wiki/altcoins-instant/", evidence: "Paying trading fees with BSQ uses a malformed title when linking to the instant altcoin payment account." },
-  { name: "Burning Ben", target: "/wiki/burning-men/", evidence: "Contributor privacy and opsec uses this singular name under Burning Men considerations." },
-  { name: "Create a payment account", target: "/wiki/creating-a-payment-account/", evidence: "Three payment-method articles link the account-creation procedure documented by Creating a payment account." },
-  { name: "update BSQ trading fees", target: "/wiki/updating-bsq-trading-fees/", evidence: "Trading fees links its update process, documented in Updating BSQ trading fees." },
-  { name: "Bisq 2 mobile", target: "/wiki/bisq-2-mobile-applications/", evidence: "Bisq 2 links from its mobile-version context to the mobile application subject; an archived page marks the title as a redirect." },
-  { name: "role", target: "/wiki/roles/", evidence: "Support Team Lead describes its subject as a role; the recovered Roles article describes contributor roles." },
-  { name: "Role", target: "/wiki/roles/", evidence: "Security Team Lead describes its subject as a role; the recovered Roles article describes contributor roles." },
+  { name: "rading rules", target: "/trading-rules/", evidence: "Account limits calls this link trading rules, the title of the recovered article." },
+  { name: "TransferWise", target: "/wise/", evidence: "The original How do I send fiat to Bisq article says Wise was formerly TransferWise." },
+  { name: "ACH", target: "/ach-transfer/", evidence: "Domestic Wire Transfer calls ACH the other US bank transfer method; the recovered ACH Transfer article documents that method." },
+  { name: "Delete and resync SPV file", target: "/resyncing-spv-file/", evidence: "Troubleshooting cites resync to fix an incorrect balance; Resyncing SPV file describes the same operation." },
+  { name: "Reduce JVM MAXRam", target: "/reducing-memory-usage/", evidence: "Troubleshooting links a JVM RAM cap; Reducing memory usage documents that setting." },
+  { name: "DAO", target: "/decentralized-autonomous-organization/", evidence: "Teams and Trading fees use DAO for Bisq governance, as defined by the recovered decentralized autonomous organization article." },
+  { name: "Altcoins Instant this article", target: "/altcoins-instant/", evidence: "Paying trading fees with BSQ uses a malformed title when linking to the instant altcoin payment account." },
+  { name: "Burning Ben", target: "/burning-men/", evidence: "Contributor privacy and opsec uses this singular name under Burning Men considerations." },
+  { name: "Create a payment account", target: "/creating-a-payment-account/", evidence: "Three payment-method articles link the account-creation procedure documented by Creating a payment account." },
+  { name: "update BSQ trading fees", target: "/updating-bsq-trading-fees/", evidence: "Trading fees links its update process, documented in Updating BSQ trading fees." },
+  { name: "Bisq 2 mobile", target: "/bisq-2-mobile-applications/", evidence: "Bisq 2 links from its mobile-version context to the mobile application subject; an archived page marks the title as a redirect." },
+  { name: "role", target: "/roles/", evidence: "Support Team Lead describes its subject as a role; the recovered Roles article describes contributor roles." },
+  { name: "Role", target: "/roles/", evidence: "Security Team Lead describes its subject as a role; the recovered Roles article describes contributor roles." },
 ];
 
 /** Combine contextual repairs with authoritative archived redirect destinations. */
@@ -34,10 +35,10 @@ export function allRecoveredAliases(articles = articlesData.items) {
 export function validateRecoveredAliases(aliases = recoveredAliases) {
   const names = new Set();
   for (const alias of aliases) {
-    if (!alias.name || names.has(alias.name) || !alias.evidence || !/^\/wiki\/[a-z0-9-]+\/(?:#[a-zA-Z0-9_.:%-]+)?$/.test(alias.target)) throw new Error(`Invalid recovered alias: ${alias.name}`);
+    if (!alias.name || names.has(alias.name) || !alias.evidence || !/^\/[a-z0-9-]+\/(?:#[a-zA-Z0-9_.:%-]+)?$/.test(alias.target)) throw new Error(`Invalid recovered alias: ${alias.name}`);
     names.add(alias.name);
     const [route, fragment] = alias.target.split("#");
-    const slug = route.slice("/wiki/".length, -1);
+    const slug = slugOfRoute(route);
     const content = readFileSync(resolve(process.cwd(), `src/content/docs/wiki/${slug}.md`), "utf8");
     if (fragment && !content.includes(`id="${fragment}"`)) throw new Error(`Missing exact alias fragment: ${alias.name} ${fragment}`);
   }

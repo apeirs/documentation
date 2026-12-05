@@ -1,6 +1,6 @@
 /* Search dialog and page not found (round 3 design review, F1 and F12). Scripts:
    src/scripts/search-results.ts and src/scripts/pagefind-ui-on-open.ts; the page: src/pages/404.astro.
-   The old-link pages stand alone and style themselves (src/pages/[...legacy].astro). */
+   The old-link pages stand alone and style themselves (src/styles/legacy-page.css). */
 
 /* Results first. Filters take at most two rows above the results: Product starts open, Topic closed,
    and each group's name sits beside its chips. Values without results are left out

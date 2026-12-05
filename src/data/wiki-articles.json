@@ -4,7 +4,7 @@
     {
       "title": "ACH Transfer",
       "slug": "ach-transfer",
-      "route": "/wiki/ach-transfer/",
+      "route": "/ach-transfer/",
       "original_url": "https://bisq.wiki/ACH_Transfer",
       "source_language": "en",
       "headings": [
@@ -67,7 +67,7 @@
     {
       "title": "Account limits",
       "slug": "account-limits",
-      "route": "/wiki/account-limits/",
+      "route": "/account-limits/",
       "original_url": "https://bisq.wiki/Account_limits",
       "source_language": "en",
       "headings": [
@@ -131,7 +131,7 @@
     {
       "title": "Altcoins",
       "slug": "altcoins",
-      "route": "/wiki/altcoins/",
+      "route": "/altcoins/",
       "original_url": "https://bisq.wiki/Altcoins",
       "source_language": "en",
       "headings": []
@@ -139,7 +139,7 @@
     {
       "title": "Altcoins Instant",
       "slug": "altcoins-instant",
-      "route": "/wiki/altcoins-instant/",
+      "route": "/altcoins-instant/",
       "original_url": "https://bisq.wiki/Altcoins_Instant",
       "source_language": "en",
       "headings": []
@@ -147,7 +147,7 @@
     {
       "title": "Amazon eGift card",
       "slug": "amazon-egift-card",
-      "route": "/wiki/amazon-egift-card/",
+      "route": "/amazon-egift-card/",
       "original_url": "https://bisq.wiki/Amazon_eGift_card",
       "source_language": "en",
       "headings": [
@@ -214,7 +214,7 @@
     {
       "title": "Arbitration",
       "slug": "arbitration",
-      "route": "/wiki/arbitration/",
+      "route": "/arbitration/",
       "original_url": "https://bisq.wiki/Arbitration",
       "source_language": "en",
       "headings": [
@@ -280,7 +280,7 @@
     {
       "title": "Arbitrator",
       "slug": "arbitrator",
-      "route": "/wiki/arbitrator/",
+      "route": "/arbitrator/",
       "original_url": "https://bisq.wiki/Arbitrator",
       "source_language": "en",
       "headings": [
@@ -343,7 +343,7 @@
     {
       "title": "Atomic swap",
       "slug": "atomic-swap",
-      "route": "/wiki/atomic-swap/",
+      "route": "/atomic-swap/",
       "original_url": "https://bisq.wiki/Atomic_swap",
       "source_language": "en",
       "headings": []
@@ -351,7 +351,7 @@
     {
       "title": "Automatic backup",
       "slug": "automatic-backup",
-      "route": "/wiki/automatic-backup/",
+      "route": "/automatic-backup/",
       "original_url": "https://bisq.wiki/Automatic_backup",
       "source_language": "en",
       "headings": [],
@@ -362,7 +362,7 @@
     {
       "title": "Automatic backup script",
       "slug": "automatic-backup-script",
-      "route": "/wiki/automatic-backup-script/",
+      "route": "/automatic-backup-script/",
       "original_url": "https://bisq.wiki/Automatic_backup_script",
       "source_language": "en",
       "headings": [
@@ -425,7 +425,7 @@
     {
       "title": "BSQ",
       "slug": "bsq",
-      "route": "/wiki/bsq/",
+      "route": "/bsq/",
       "original_url": "https://bisq.wiki/BSQ",
       "source_language": "en",
       "headings": [
@@ -464,7 +464,7 @@
     {
       "title": "BSQ swaps",
       "slug": "bsq-swaps",
-      "route": "/wiki/bsq-swaps/",
+      "route": "/bsq-swaps/",
       "original_url": "https://bisq.wiki/BSQ_swaps",
       "source_language": "en",
       "headings": [
@@ -506,7 +506,7 @@
     {
       "title": "Backing up application data",
       "slug": "backing-up-application-data",
-      "route": "/wiki/backing-up-application-data/",
+      "route": "/backing-up-application-data/",
       "original_url": "https://bisq.wiki/Backing_up_application_data",
       "source_language": "en",
       "headings": [
@@ -579,7 +579,7 @@
     {
       "title": "Backing up your wallet seed",
       "slug": "backing-up-your-wallet-seed",
-      "route": "/wiki/backing-up-your-wallet-seed/",
+      "route": "/backing-up-your-wallet-seed/",
       "original_url": "https://bisq.wiki/Backing_up_your_wallet_seed",
       "source_language": "en",
       "headings": [
@@ -609,7 +609,7 @@
     {
       "title": "Backup",
       "slug": "backup",
-      "route": "/wiki/backup/",
+      "route": "/backup/",
       "original_url": "https://bisq.wiki/Backup",
       "source_language": "en",
       "headings": [
@@ -642,7 +642,7 @@
     {
       "title": "Bisq 1",
       "slug": "bisq-1",
-      "route": "/wiki/bisq-1/",
+      "route": "/bisq-1/",
       "original_url": "https://bisq.wiki/Bisq_1",
       "source_language": "en",
       "headings": [
@@ -705,7 +705,7 @@
     {
       "title": "Bisq 2",
       "slug": "bisq-2",
-      "route": "/wiki/bisq-2/",
+      "route": "/bisq-2/",
       "original_url": "https://bisq.wiki/Bisq_2",
       "source_language": "en",
       "headings": [
@@ -816,7 +816,7 @@
     {
       "title": "Bisq 2 Roles",
       "slug": "bisq-2-roles",
-      "route": "/wiki/bisq-2-roles/",
+      "route": "/bisq-2-roles/",
       "original_url": "https://bisq.wiki/Bisq_2_Roles",
       "source_language": "en",
       "headings": [
@@ -921,7 +921,7 @@
     {
       "title": "Bisq 2 Wallet",
       "slug": "bisq-2-wallet",
-      "route": "/wiki/bisq-2-wallet/",
+      "route": "/bisq-2-wallet/",
       "original_url": "https://bisq.wiki/Bisq_2_Wallet",
       "source_language": "en",
       "headings": [
@@ -942,7 +942,7 @@
     {
       "title": "Bisq 2 mobile applications",
       "slug": "bisq-2-mobile-applications",
-      "route": "/wiki/bisq-2-mobile-applications/",
+      "route": "/bisq-2-mobile-applications/",
       "original_url": "https://bisq.wiki/Bisq_2_mobile_applications",
       "source_language": "en",
       "headings": [
@@ -975,7 +975,7 @@
     {
       "title": "Bisq Easy",
       "slug": "bisq-easy",
-      "route": "/wiki/bisq-easy/",
+      "route": "/bisq-easy/",
       "original_url": "https://bisq.wiki/Bisq_Easy",
       "source_language": "en",
       "headings": [
@@ -1137,7 +1137,7 @@
     {
       "title": "Bisq Maintainer",
       "slug": "bisq-maintainer",
-      "route": "/wiki/bisq-maintainer/",
+      "route": "/bisq-maintainer/",
       "original_url": "https://bisq.wiki/Bisq_Maintainer",
       "source_language": "en",
       "headings": [
@@ -1176,7 +1176,7 @@
     {
       "title": "Bisq Price Indices",
       "slug": "bisq-price-indices",
-      "route": "/wiki/bisq-price-indices/",
+      "route": "/bisq-price-indices/",
       "original_url": "https://bisq.wiki/Bisq_Price_Indices",
       "source_language": "en",
       "headings": [
@@ -1197,7 +1197,7 @@
     {
       "title": "Bitcoin holidays",
       "slug": "bitcoin-holidays",
-      "route": "/wiki/bitcoin-holidays/",
+      "route": "/bitcoin-holidays/",
       "original_url": "https://bisq.wiki/Bitcoin_holidays",
       "source_language": "en",
       "headings": []
@@ -1205,7 +1205,7 @@
     {
       "title": "Bitcoin units",
       "slug": "bitcoin-units",
-      "route": "/wiki/bitcoin-units/",
+      "route": "/bitcoin-units/",
       "original_url": "https://bisq.wiki/Bitcoin_units",
       "source_language": "en",
       "headings": [
@@ -1220,7 +1220,7 @@
     {
       "title": "Bizum",
       "slug": "bizum",
-      "route": "/wiki/bizum/",
+      "route": "/bizum/",
       "original_url": "https://bisq.wiki/Bizum",
       "source_language": "en",
       "headings": [
@@ -1307,7 +1307,7 @@
     {
       "title": "Burning Men",
       "slug": "burning-men",
-      "route": "/wiki/burning-men/",
+      "route": "/burning-men/",
       "original_url": "https://bisq.wiki/Burning_Men",
       "source_language": "en",
       "headings": [
@@ -1376,7 +1376,7 @@
     {
       "title": "BuyerVerifiesPreparedDelayedPayoutTx Exception error",
       "slug": "buyerverifiesprepareddelayedpayouttx-exception-error",
-      "route": "/wiki/buyerverifiesprepareddelayedpayouttx-exception-error/",
+      "route": "/buyerverifiesprepareddelayedpayouttx-exception-error/",
       "original_url": "https://bisq.wiki/BuyerVerifiesPreparedDelayedPayoutTx_Exception_error",
       "source_language": "en",
       "headings": []
@@ -1384,7 +1384,7 @@
     {
       "title": "Capitual",
       "slug": "capitual",
-      "route": "/wiki/capitual/",
+      "route": "/capitual/",
       "original_url": "https://bisq.wiki/Capitual",
       "source_language": "en",
       "headings": [
@@ -1465,7 +1465,7 @@
     {
       "title": "Cash by mail",
       "slug": "cash-by-mail",
-      "route": "/wiki/cash-by-mail/",
+      "route": "/cash-by-mail/",
       "original_url": "https://bisq.wiki/Cash_by_mail",
       "source_language": "en",
       "headings": [
@@ -1510,7 +1510,7 @@
     {
       "title": "CelPay",
       "slug": "celpay",
-      "route": "/wiki/celpay/",
+      "route": "/celpay/",
       "original_url": "https://bisq.wiki/CelPay",
       "source_language": "en",
       "headings": [
@@ -1597,7 +1597,7 @@
     {
       "title": "Changing your onion address",
       "slug": "changing-your-onion-address",
-      "route": "/wiki/changing-your-onion-address/",
+      "route": "/changing-your-onion-address/",
       "original_url": "https://bisq.wiki/Changing_your_onion_address",
       "source_language": "en",
       "headings": [
@@ -1633,7 +1633,7 @@
     {
       "title": "Cloning an offer",
       "slug": "cloning-an-offer",
-      "route": "/wiki/cloning-an-offer/",
+      "route": "/cloning-an-offer/",
       "original_url": "https://bisq.wiki/Cloning_an_offer",
       "source_language": "en",
       "headings": [
@@ -1702,7 +1702,7 @@
     {
       "title": "Command line options",
       "slug": "command-line-options",
-      "route": "/wiki/command-line-options/",
+      "route": "/command-line-options/",
       "original_url": "https://bisq.wiki/Command_line_options",
       "source_language": "en",
       "headings": [
@@ -1747,7 +1747,7 @@
     {
       "title": "Community Manager",
       "slug": "community-manager",
-      "route": "/wiki/community-manager/",
+      "route": "/community-manager/",
       "original_url": "https://bisq.wiki/Community_Manager",
       "source_language": "en",
       "headings": [
@@ -1786,7 +1786,7 @@
     {
       "title": "Compensation",
       "slug": "compensation",
-      "route": "/wiki/compensation/",
+      "route": "/compensation/",
       "original_url": "https://bisq.wiki/Compensation",
       "source_language": "en",
       "headings": [
@@ -1819,7 +1819,7 @@
     {
       "title": "Compensation Maintainer",
       "slug": "compensation-maintainer",
-      "route": "/wiki/compensation-maintainer/",
+      "route": "/compensation-maintainer/",
       "original_url": "https://bisq.wiki/Compensation_Maintainer",
       "source_language": "en",
       "headings": [
@@ -1891,7 +1891,7 @@
     {
       "title": "Connecting to your own Bitcoin node",
       "slug": "connecting-to-your-own-bitcoin-node",
-      "route": "/wiki/connecting-to-your-own-bitcoin-node/",
+      "route": "/connecting-to-your-own-bitcoin-node/",
       "original_url": "https://bisq.wiki/Connecting_to_your_own_Bitcoin_node",
       "source_language": "en",
       "headings": [
@@ -1924,7 +1924,7 @@
     {
       "title": "Contributor checklist",
       "slug": "contributor-checklist",
-      "route": "/wiki/contributor-checklist/",
+      "route": "/contributor-checklist/",
       "original_url": "https://bisq.wiki/Contributor_checklist",
       "source_language": "en",
       "headings": [
@@ -1963,7 +1963,7 @@
     {
       "title": "Contributor privacy and opsec",
       "slug": "contributor-privacy-and-opsec",
-      "route": "/wiki/contributor-privacy-and-opsec/",
+      "route": "/contributor-privacy-and-opsec/",
       "original_url": "https://bisq.wiki/Contributor_privacy_and_opsec",
       "source_language": "en",
       "headings": [
@@ -2008,7 +2008,7 @@
     {
       "title": "Create a new wallet for your data directory",
       "slug": "create-a-new-wallet-for-your-data-directory",
-      "route": "/wiki/create-a-new-wallet-for-your-data-directory/",
+      "route": "/create-a-new-wallet-for-your-data-directory/",
       "original_url": "https://bisq.wiki/Create_a_new_wallet_for_your_data_directory",
       "source_language": "en",
       "headings": [
@@ -2059,7 +2059,7 @@
     {
       "title": "Creating a payment account",
       "slug": "creating-a-payment-account",
-      "route": "/wiki/creating-a-payment-account/",
+      "route": "/creating-a-payment-account/",
       "original_url": "https://bisq.wiki/Creating_a_payment_account",
       "source_language": "en",
       "headings": [
@@ -2104,7 +2104,7 @@
     {
       "title": "Critical bugs",
       "slug": "critical-bugs",
-      "route": "/wiki/critical-bugs/",
+      "route": "/critical-bugs/",
       "original_url": "https://bisq.wiki/Critical_bugs",
       "source_language": "en",
       "headings": [
@@ -2164,7 +2164,7 @@
     {
       "title": "DAO technical overview",
       "slug": "dao-technical-overview",
-      "route": "/wiki/dao-technical-overview/",
+      "route": "/dao-technical-overview/",
       "original_url": "https://bisq.wiki/DAO_technical_overview",
       "source_language": "en",
       "headings": [
@@ -2419,7 +2419,7 @@
     {
       "title": "DAO user reference",
       "slug": "dao-user-reference",
-      "route": "/wiki/dao-user-reference/",
+      "route": "/dao-user-reference/",
       "original_url": "https://bisq.wiki/DAO_user_reference",
       "source_language": "en",
       "headings": [
@@ -2521,7 +2521,7 @@
     {
       "title": "Data Privacy",
       "slug": "data-privacy",
-      "route": "/wiki/data-privacy/",
+      "route": "/data-privacy/",
       "original_url": "https://bisq.wiki/Data_Privacy",
       "source_language": "en",
       "headings": []
@@ -2529,7 +2529,7 @@
     {
       "title": "Data directory",
       "slug": "data-directory",
-      "route": "/wiki/data-directory/",
+      "route": "/data-directory/",
       "original_url": "https://bisq.wiki/Data_directory",
       "source_language": "en",
       "headings": [
@@ -2565,7 +2565,7 @@
     {
       "title": "Decentralized autonomous organization",
       "slug": "decentralized-autonomous-organization",
-      "route": "/wiki/decentralized-autonomous-organization/",
+      "route": "/decentralized-autonomous-organization/",
       "original_url": "https://bisq.wiki/Decentralized_autonomous_organization",
       "source_language": "en",
       "headings": [
@@ -2598,7 +2598,7 @@
     {
       "title": "Delayed payout transaction pending in mempool and CPFP",
       "slug": "delayed-payout-transaction-pending-in-mempool-and-cpfp",
-      "route": "/wiki/delayed-payout-transaction-pending-in-mempool-and-cpfp/",
+      "route": "/delayed-payout-transaction-pending-in-mempool-and-cpfp/",
       "original_url": "https://bisq.wiki/Delayed_payout_transaction_pending_in_mempool_and_CPFP",
       "source_language": "en",
       "headings": []
@@ -2606,7 +2606,7 @@
     {
       "title": "Deposit transaction",
       "slug": "deposit-transaction",
-      "route": "/wiki/deposit-transaction/",
+      "route": "/deposit-transaction/",
       "original_url": "https://bisq.wiki/Deposit_transaction",
       "source_language": "en",
       "headings": [
@@ -2626,7 +2626,7 @@
     {
       "title": "Deposit transaction pending in mempool and CPFP",
       "slug": "deposit-transaction-pending-in-mempool-and-cpfp",
-      "route": "/wiki/deposit-transaction-pending-in-mempool-and-cpfp/",
+      "route": "/deposit-transaction-pending-in-mempool-and-cpfp/",
       "original_url": "https://bisq.wiki/Deposit_transaction_pending_in_mempool_and_CPFP",
       "source_language": "en",
       "headings": [
@@ -2677,7 +2677,7 @@
     {
       "title": "Dev Team",
       "slug": "dev-team",
-      "route": "/wiki/dev-team/",
+      "route": "/dev-team/",
       "original_url": "https://bisq.wiki/Dev_Team",
       "source_language": "en",
       "headings": [
@@ -2728,7 +2728,7 @@
     {
       "title": "Development process",
       "slug": "development-process",
-      "route": "/wiki/development-process/",
+      "route": "/development-process/",
       "original_url": "https://bisq.wiki/Development_process",
       "source_language": "en",
       "headings": [
@@ -2761,7 +2761,7 @@
     {
       "title": "Dispute Resolution in Bisq 1",
       "slug": "dispute-resolution-in-bisq-1",
-      "route": "/wiki/dispute-resolution-in-bisq-1/",
+      "route": "/dispute-resolution-in-bisq-1/",
       "original_url": "https://bisq.wiki/Dispute_Resolution_in_Bisq_1",
       "source_language": "en",
       "headings": [
@@ -2907,7 +2907,7 @@
     {
       "title": "Dispute Resolution in Bisq 2",
       "slug": "dispute-resolution-in-bisq-2",
-      "route": "/wiki/dispute-resolution-in-bisq-2/",
+      "route": "/dispute-resolution-in-bisq-2/",
       "original_url": "https://bisq.wiki/Dispute_Resolution_in_Bisq_2",
       "source_language": "en",
       "headings": [
@@ -2952,7 +2952,7 @@
     {
       "title": "Domestic Wire Transfer",
       "slug": "domestic-wire-transfer",
-      "route": "/wiki/domestic-wire-transfer/",
+      "route": "/domestic-wire-transfer/",
       "original_url": "https://bisq.wiki/Domestic_Wire_Transfer",
       "source_language": "en",
       "headings": [
@@ -3033,7 +3033,7 @@
     {
       "title": "Donation Address Owner",
       "slug": "donation-address-owner",
-      "route": "/wiki/donation-address-owner/",
+      "route": "/donation-address-owner/",
       "original_url": "https://bisq.wiki/Donation_Address_Owner",
       "source_language": "en",
       "headings": [
@@ -3078,7 +3078,7 @@
     {
       "title": "Downloading and installing",
       "slug": "downloading-and-installing",
-      "route": "/wiki/downloading-and-installing/",
+      "route": "/downloading-and-installing/",
       "original_url": "https://bisq.wiki/Downloading_and_installing",
       "source_language": "en",
       "headings": [
@@ -3228,7 +3228,7 @@
     {
       "title": "Dumping delayed payout transactions",
       "slug": "dumping-delayed-payout-transactions",
-      "route": "/wiki/dumping-delayed-payout-transactions/",
+      "route": "/dumping-delayed-payout-transactions/",
       "original_url": "https://bisq.wiki/Dumping_delayed_payout_transactions",
       "source_language": "en",
       "headings": [
@@ -3255,7 +3255,7 @@
     {
       "title": "Emergency wallet",
       "slug": "emergency-wallet",
-      "route": "/wiki/emergency-wallet/",
+      "route": "/emergency-wallet/",
       "original_url": "https://bisq.wiki/Emergency_wallet",
       "source_language": "en",
       "headings": [
@@ -3291,7 +3291,7 @@
     {
       "title": "Encrypting your wallet",
       "slug": "encrypting-your-wallet",
-      "route": "/wiki/encrypting-your-wallet/",
+      "route": "/encrypting-your-wallet/",
       "original_url": "https://bisq.wiki/Encrypting_your_wallet",
       "source_language": "en",
       "headings": [],
@@ -3302,7 +3302,7 @@
     {
       "title": "Events calendar",
       "slug": "events-calendar",
-      "route": "/wiki/events-calendar/",
+      "route": "/events-calendar/",
       "original_url": "https://bisq.wiki/Events_calendar",
       "source_language": "en",
       "headings": []
@@ -3310,7 +3310,7 @@
     {
       "title": "Face-to-face (payment method)",
       "slug": "face-to-face-payment-method",
-      "route": "/wiki/face-to-face-payment-method/",
+      "route": "/face-to-face-payment-method/",
       "original_url": "https://bisq.wiki/Face-to-face_(payment_method)",
       "source_language": "en",
       "headings": [
@@ -3367,7 +3367,7 @@
     {
       "title": "Failed Trades - Reimbursement of Trade Fees and Miner Fees",
       "slug": "failed-trades-reimbursement-of-trade-fees-and-miner-fees",
-      "route": "/wiki/failed-trades-reimbursement-of-trade-fees-and-miner-fees/",
+      "route": "/failed-trades-reimbursement-of-trade-fees-and-miner-fees/",
       "original_url": "https://bisq.wiki/Failed_Trades_-_Reimbursement_of_Trade_Fees_and_Miner_Fees",
       "source_language": "en",
       "headings": [
@@ -3427,7 +3427,7 @@
     {
       "title": "Faster Payments",
       "slug": "faster-payments",
-      "route": "/wiki/faster-payments/",
+      "route": "/faster-payments/",
       "original_url": "https://bisq.wiki/Faster_Payments",
       "source_language": "en",
       "headings": [
@@ -3514,7 +3514,7 @@
     {
       "title": "Faster Payments System SBP",
       "slug": "faster-payments-system-sbp",
-      "route": "/wiki/faster-payments-system-sbp/",
+      "route": "/faster-payments-system-sbp/",
       "original_url": "https://bisq.wiki/Faster_Payments_System_SBP",
       "source_language": "en",
       "headings": [
@@ -3601,7 +3601,7 @@
     {
       "title": "Fee Reimbursement Agent",
       "slug": "fee-reimbursement-agent",
-      "route": "/wiki/fee-reimbursement-agent/",
+      "route": "/fee-reimbursement-agent/",
       "original_url": "https://bisq.wiki/Fee_Reimbursement_Agent",
       "source_language": "en",
       "headings": [
@@ -3640,7 +3640,7 @@
     {
       "title": "Finding your arbitrator",
       "slug": "finding-your-arbitrator",
-      "route": "/wiki/finding-your-arbitrator/",
+      "route": "/finding-your-arbitrator/",
       "original_url": "https://bisq.wiki/Finding_your_arbitrator",
       "source_language": "en",
       "headings": [
@@ -3685,7 +3685,7 @@
     {
       "title": "Finding your mediator",
       "slug": "finding-your-mediator",
-      "route": "/wiki/finding-your-mediator/",
+      "route": "/finding-your-mediator/",
       "original_url": "https://bisq.wiki/Finding_your_mediator",
       "source_language": "en",
       "headings": [
@@ -3745,7 +3745,7 @@
     {
       "title": "Fix Arch release",
       "slug": "fix-arch-release",
-      "route": "/wiki/fix-arch-release/",
+      "route": "/fix-arch-release/",
       "original_url": "https://bisq.wiki/Fix_Arch_release",
       "source_language": "en",
       "headings": [
@@ -3766,7 +3766,7 @@
     {
       "title": "Frequently asked questions",
       "slug": "frequently-asked-questions",
-      "route": "/wiki/frequently-asked-questions/",
+      "route": "/frequently-asked-questions/",
       "original_url": "https://bisq.wiki/Frequently_asked_questions",
       "source_language": "en",
       "headings": [
@@ -4093,7 +4093,7 @@
     {
       "title": "Funding your wallet",
       "slug": "funding-your-wallet",
-      "route": "/wiki/funding-your-wallet/",
+      "route": "/funding-your-wallet/",
       "original_url": "https://bisq.wiki/Funding_your_wallet",
       "source_language": "en",
       "headings": [
@@ -4143,7 +4143,7 @@
     {
       "title": "Getting your first BTC",
       "slug": "getting-your-first-btc",
-      "route": "/wiki/getting-your-first-btc/",
+      "route": "/getting-your-first-btc/",
       "original_url": "https://bisq.wiki/Getting_your_first_BTC",
       "source_language": "en",
       "headings": [
@@ -4176,7 +4176,7 @@
     {
       "title": "Glossary",
       "slug": "glossary",
-      "route": "/wiki/glossary/",
+      "route": "/glossary/",
       "original_url": "https://bisq.wiki/Glossary",
       "source_language": "en",
       "headings": [
@@ -4197,7 +4197,7 @@
     {
       "title": "Growth Team",
       "slug": "growth-team",
-      "route": "/wiki/growth-team/",
+      "route": "/growth-team/",
       "original_url": "https://bisq.wiki/Growth_Team",
       "source_language": "en",
       "headings": [
@@ -4272,7 +4272,7 @@
     {
       "title": "How do I send fiat to Bisq",
       "slug": "how-do-i-send-fiat-to-bisq",
-      "route": "/wiki/how-do-i-send-fiat-to-bisq/",
+      "route": "/how-do-i-send-fiat-to-bisq/",
       "original_url": "https://bisq.wiki/How_do_I_send_fiat_to_Bisq",
       "source_language": "en",
       "headings": [
@@ -4299,7 +4299,7 @@
     {
       "title": "How to back up your Bisq wallet seed",
       "slug": "how-to-back-up-your-bisq-wallet-seed",
-      "route": "/wiki/how-to-back-up-your-bisq-wallet-seed/",
+      "route": "/how-to-back-up-your-bisq-wallet-seed/",
       "original_url": "https://bisq.wiki/How_to_back_up_your_Bisq_wallet_seed",
       "source_language": "en",
       "headings": []
@@ -4307,7 +4307,7 @@
     {
       "title": "How to be a market maker on Bisq",
       "slug": "how-to-be-a-market-maker-on-bisq",
-      "route": "/wiki/how-to-be-a-market-maker-on-bisq/",
+      "route": "/how-to-be-a-market-maker-on-bisq/",
       "original_url": "https://bisq.wiki/How_to_be_a_market_maker_on_Bisq",
       "source_language": "en",
       "headings": []
@@ -4315,7 +4315,7 @@
     {
       "title": "How to buy BSQ on Bisq",
       "slug": "how-to-buy-bsq-on-bisq",
-      "route": "/wiki/how-to-buy-bsq-on-bisq/",
+      "route": "/how-to-buy-bsq-on-bisq/",
       "original_url": "https://bisq.wiki/How_to_buy_BSQ_on_Bisq",
       "source_language": "en",
       "headings": []
@@ -4323,7 +4323,7 @@
     {
       "title": "How to buy BTC on Bisq with CAD",
       "slug": "how-to-buy-btc-on-bisq-with-cad",
-      "route": "/wiki/how-to-buy-btc-on-bisq-with-cad/",
+      "route": "/how-to-buy-btc-on-bisq-with-cad/",
       "original_url": "https://bisq.wiki/How_to_buy_BTC_on_Bisq_with_CAD",
       "source_language": "en",
       "headings": []
@@ -4331,7 +4331,7 @@
     {
       "title": "How to buy BTC on Bisq with EUR",
       "slug": "how-to-buy-btc-on-bisq-with-eur",
-      "route": "/wiki/how-to-buy-btc-on-bisq-with-eur/",
+      "route": "/how-to-buy-btc-on-bisq-with-eur/",
       "original_url": "https://bisq.wiki/How_to_buy_BTC_on_Bisq_with_EUR",
       "source_language": "en",
       "headings": []
@@ -4339,7 +4339,7 @@
     {
       "title": "How to buy USDT on Bisq",
       "slug": "how-to-buy-usdt-on-bisq",
-      "route": "/wiki/how-to-buy-usdt-on-bisq/",
+      "route": "/how-to-buy-usdt-on-bisq/",
       "original_url": "https://bisq.wiki/How_to_buy_USDT_on_Bisq",
       "source_language": "en",
       "headings": []
@@ -4347,7 +4347,7 @@
     {
       "title": "How to create an offer to buy BTC with EUR",
       "slug": "how-to-create-an-offer-to-buy-btc-with-eur",
-      "route": "/wiki/how-to-create-an-offer-to-buy-btc-with-eur/",
+      "route": "/how-to-create-an-offer-to-buy-btc-with-eur/",
       "original_url": "https://bisq.wiki/How_to_create_an_offer_to_buy_BTC_with_EUR",
       "source_language": "en",
       "headings": []
@@ -4355,7 +4355,7 @@
     {
       "title": "How to create an offer to sell BTC with EUR",
       "slug": "how-to-create-an-offer-to-sell-btc-with-eur",
-      "route": "/wiki/how-to-create-an-offer-to-sell-btc-with-eur/",
+      "route": "/how-to-create-an-offer-to-sell-btc-with-eur/",
       "original_url": "https://bisq.wiki/How_to_create_an_offer_to_sell_BTC_with_EUR",
       "source_language": "en",
       "headings": []
@@ -4363,7 +4363,7 @@
     {
       "title": "How to do arbitrage on Bisq",
       "slug": "how-to-do-arbitrage-on-bisq",
-      "route": "/wiki/how-to-do-arbitrage-on-bisq/",
+      "route": "/how-to-do-arbitrage-on-bisq/",
       "original_url": "https://bisq.wiki/How_to_do_arbitrage_on_Bisq",
       "source_language": "en",
       "headings": [
@@ -4408,7 +4408,7 @@
     {
       "title": "How to do remittance on Bisq",
       "slug": "how-to-do-remittance-on-bisq",
-      "route": "/wiki/how-to-do-remittance-on-bisq/",
+      "route": "/how-to-do-remittance-on-bisq/",
       "original_url": "https://bisq.wiki/How_to_do_remittance_on_Bisq",
       "source_language": "en",
       "headings": []
@@ -4416,7 +4416,7 @@
     {
       "title": "How to run pricenode",
       "slug": "how-to-run-pricenode",
-      "route": "/wiki/how-to-run-pricenode/",
+      "route": "/how-to-run-pricenode/",
       "original_url": "https://bisq.wiki/How_to_run_pricenode",
       "source_language": "en",
       "headings": [
@@ -4485,7 +4485,7 @@
     {
       "title": "How to run seednode",
       "slug": "how-to-run-seednode",
-      "route": "/wiki/how-to-run-seednode/",
+      "route": "/how-to-run-seednode/",
       "original_url": "https://bisq.wiki/How_to_run_seednode",
       "source_language": "en",
       "headings": []
@@ -4493,7 +4493,7 @@
     {
       "title": "How to sell BSQ on Bisq",
       "slug": "how-to-sell-bsq-on-bisq",
-      "route": "/wiki/how-to-sell-bsq-on-bisq/",
+      "route": "/how-to-sell-bsq-on-bisq/",
       "original_url": "https://bisq.wiki/How_to_sell_BSQ_on_Bisq",
       "source_language": "en",
       "headings": []
@@ -4501,7 +4501,7 @@
     {
       "title": "IMPS",
       "slug": "imps",
-      "route": "/wiki/imps/",
+      "route": "/imps/",
       "original_url": "https://bisq.wiki/IMPS",
       "source_language": "en",
       "headings": [
@@ -4588,7 +4588,7 @@
     {
       "title": "Identity",
       "slug": "identity",
-      "route": "/wiki/identity/",
+      "route": "/identity/",
       "original_url": "https://bisq.wiki/Identity",
       "source_language": "en",
       "headings": [
@@ -4651,7 +4651,7 @@
     {
       "title": "Import Bisq wallet as watch only wallet in Sparrow",
       "slug": "import-bisq-wallet-as-watch-only-wallet-in-sparrow",
-      "route": "/wiki/import-bisq-wallet-as-watch-only-wallet-in-sparrow/",
+      "route": "/import-bisq-wallet-as-watch-only-wallet-in-sparrow/",
       "original_url": "https://bisq.wiki/Import_Bisq_wallet_as_watch_only_wallet_in_Sparrow",
       "source_language": "en",
       "headings": []
@@ -4659,7 +4659,7 @@
     {
       "title": "Installing your own Bitcoin node",
       "slug": "installing-your-own-bitcoin-node",
-      "route": "/wiki/installing-your-own-bitcoin-node/",
+      "route": "/installing-your-own-bitcoin-node/",
       "original_url": "https://bisq.wiki/Installing_your_own_Bitcoin_node",
       "source_language": "en",
       "headings": [
@@ -4746,7 +4746,7 @@
     {
       "title": "Introduction",
       "slug": "introduction",
-      "route": "/wiki/introduction/",
+      "route": "/introduction/",
       "original_url": "https://bisq.wiki/Introduction",
       "source_language": "en",
       "headings": [
@@ -4797,7 +4797,7 @@
     {
       "title": "Introduction to the DAO",
       "slug": "introduction-to-the-dao",
-      "route": "/wiki/introduction-to-the-dao/",
+      "route": "/introduction-to-the-dao/",
       "original_url": "https://bisq.wiki/Introduction_to_the_DAO",
       "source_language": "en",
       "headings": [
@@ -4863,7 +4863,7 @@
     {
       "title": "Issues with fiat payments",
       "slug": "issues-with-fiat-payments",
-      "route": "/wiki/issues-with-fiat-payments/",
+      "route": "/issues-with-fiat-payments/",
       "original_url": "https://bisq.wiki/Issues_with_fiat_payments",
       "source_language": "en",
       "headings": [
@@ -4908,7 +4908,7 @@
     {
       "title": "Last resort restore",
       "slug": "last-resort-restore",
-      "route": "/wiki/last-resort-restore/",
+      "route": "/last-resort-restore/",
       "original_url": "https://bisq.wiki/Last_resort_restore",
       "source_language": "en",
       "headings": [
@@ -4929,7 +4929,7 @@
     {
       "title": "Linux memory arenas",
       "slug": "linux-memory-arenas",
-      "route": "/wiki/linux-memory-arenas/",
+      "route": "/linux-memory-arenas/",
       "original_url": "https://bisq.wiki/Linux_memory_arenas",
       "source_language": "en",
       "headings": []
@@ -4937,7 +4937,7 @@
     {
       "title": "Local reputation",
       "slug": "local-reputation",
-      "route": "/wiki/local-reputation/",
+      "route": "/local-reputation/",
       "original_url": "https://bisq.wiki/Local_reputation",
       "source_language": "en",
       "headings": [],
@@ -4948,7 +4948,7 @@
     {
       "title": "Main Page",
       "slug": "main-page",
-      "route": "/wiki/main-page/",
+      "route": "/main-page/",
       "original_url": "https://bisq.wiki/Main_Page",
       "source_language": "en",
       "headings": [
@@ -4969,7 +4969,7 @@
     {
       "title": "Making a compensation request",
       "slug": "making-a-compensation-request",
-      "route": "/wiki/making-a-compensation-request/",
+      "route": "/making-a-compensation-request/",
       "original_url": "https://bisq.wiki/Making_a_compensation_request",
       "source_language": "en",
       "headings": [
@@ -5054,7 +5054,7 @@
     {
       "title": "Making a reimbursement request",
       "slug": "making-a-reimbursement-request",
-      "route": "/wiki/making-a-reimbursement-request/",
+      "route": "/making-a-reimbursement-request/",
       "original_url": "https://bisq.wiki/Making_a_reimbursement_request",
       "source_language": "en",
       "headings": [
@@ -5116,7 +5116,7 @@
     {
       "title": "Manual payout",
       "slug": "manual-payout",
-      "route": "/wiki/manual-payout/",
+      "route": "/manual-payout/",
       "original_url": "https://bisq.wiki/Manual_payout",
       "source_language": "en",
       "headings": [
@@ -5161,7 +5161,7 @@
     {
       "title": "Manually select seednodes",
       "slug": "manually-select-seednodes",
-      "route": "/wiki/manually-select-seednodes/",
+      "route": "/manually-select-seednodes/",
       "original_url": "https://bisq.wiki/Manually_select_seednodes",
       "source_language": "en",
       "headings": []
@@ -5169,7 +5169,7 @@
     {
       "title": "Matrix bisq.chat",
       "slug": "matrix-bisq-chat",
-      "route": "/wiki/matrix-bisq-chat/",
+      "route": "/matrix-bisq-chat/",
       "original_url": "https://bisq.wiki/Matrix_bisq.chat",
       "source_language": "en",
       "headings": [
@@ -5214,7 +5214,7 @@
     {
       "title": "Mediation",
       "slug": "mediation",
-      "route": "/wiki/mediation/",
+      "route": "/mediation/",
       "original_url": "https://bisq.wiki/Mediation",
       "source_language": "en",
       "headings": [
@@ -5235,7 +5235,7 @@
     {
       "title": "Mediator",
       "slug": "mediator",
-      "route": "/wiki/mediator/",
+      "route": "/mediator/",
       "original_url": "https://bisq.wiki/Mediator",
       "source_language": "en",
       "headings": [
@@ -5274,7 +5274,7 @@
     {
       "title": "Mempool Explorer Operator",
       "slug": "mempool-explorer-operator",
-      "route": "/wiki/mempool-explorer-operator/",
+      "route": "/mempool-explorer-operator/",
       "original_url": "https://bisq.wiki/Mempool_Explorer_Operator",
       "source_language": "en",
       "headings": [
@@ -5313,7 +5313,7 @@
     {
       "title": "Mining fees",
       "slug": "mining-fees",
-      "route": "/wiki/mining-fees/",
+      "route": "/mining-fees/",
       "original_url": "https://bisq.wiki/Mining_fees",
       "source_language": "en",
       "headings": [
@@ -5337,7 +5337,7 @@
     {
       "title": "Mobile notifications",
       "slug": "mobile-notifications",
-      "route": "/wiki/mobile-notifications/",
+      "route": "/mobile-notifications/",
       "original_url": "https://bisq.wiki/Mobile_notifications",
       "source_language": "en",
       "headings": [
@@ -5415,7 +5415,7 @@
     {
       "title": "Monero Explorer Operator",
       "slug": "monero-explorer-operator",
-      "route": "/wiki/monero-explorer-operator/",
+      "route": "/monero-explorer-operator/",
       "original_url": "https://bisq.wiki/Monero_Explorer_Operator",
       "source_language": "en",
       "headings": [
@@ -5454,7 +5454,7 @@
     {
       "title": "Monese",
       "slug": "monese",
-      "route": "/wiki/monese/",
+      "route": "/monese/",
       "original_url": "https://bisq.wiki/Monese",
       "source_language": "en",
       "headings": [
@@ -5541,7 +5541,7 @@
     {
       "title": "MuSig-tradelimits",
       "slug": "musig-tradelimits",
-      "route": "/wiki/musig-tradelimits/",
+      "route": "/musig-tradelimits/",
       "original_url": "https://bisq.wiki/MuSig-tradelimits",
       "source_language": "en",
       "headings": [
@@ -5592,7 +5592,7 @@
     {
       "title": "NEFT",
       "slug": "neft",
-      "route": "/wiki/neft/",
+      "route": "/neft/",
       "original_url": "https://bisq.wiki/NEFT",
       "source_language": "en",
       "headings": [
@@ -5679,7 +5679,7 @@
     {
       "title": "Nequi",
       "slug": "nequi",
-      "route": "/wiki/nequi/",
+      "route": "/nequi/",
       "original_url": "https://bisq.wiki/Nequi",
       "source_language": "en",
       "headings": [
@@ -5754,7 +5754,7 @@
     {
       "title": "Network status indicator",
       "slug": "network-status-indicator",
-      "route": "/wiki/network-status-indicator/",
+      "route": "/network-status-indicator/",
       "original_url": "https://bisq.wiki/Network_status_indicator",
       "source_language": "en",
       "headings": []
@@ -5762,7 +5762,7 @@
     {
       "title": "Ops Team",
       "slug": "ops-team",
-      "route": "/wiki/ops-team/",
+      "route": "/ops-team/",
       "original_url": "https://bisq.wiki/Ops_Team",
       "source_language": "en",
       "headings": [
@@ -5807,7 +5807,7 @@
     {
       "title": "Participating in a DAO voting cycle",
       "slug": "participating-in-a-dao-voting-cycle",
-      "route": "/wiki/participating-in-a-dao-voting-cycle/",
+      "route": "/participating-in-a-dao-voting-cycle/",
       "original_url": "https://bisq.wiki/Participating_in_a_DAO_voting_cycle",
       "source_language": "en",
       "headings": [
@@ -5872,7 +5872,7 @@
     {
       "title": "Paxum",
       "slug": "paxum",
-      "route": "/wiki/paxum/",
+      "route": "/paxum/",
       "original_url": "https://bisq.wiki/Paxum",
       "source_language": "en",
       "headings": [
@@ -5962,7 +5962,7 @@
     {
       "title": "PayTM",
       "slug": "paytm",
-      "route": "/wiki/paytm/",
+      "route": "/paytm/",
       "original_url": "https://bisq.wiki/PayTM",
       "source_language": "en",
       "headings": [
@@ -6049,7 +6049,7 @@
     {
       "title": "Paying trading fees with BSQ",
       "slug": "paying-trading-fees-with-bsq",
-      "route": "/wiki/paying-trading-fees-with-bsq/",
+      "route": "/paying-trading-fees-with-bsq/",
       "original_url": "https://bisq.wiki/Paying_trading_fees_with_BSQ",
       "source_language": "en",
       "headings": [
@@ -6106,7 +6106,7 @@
     {
       "title": "Payment Method Maintainer",
       "slug": "payment-method-maintainer",
-      "route": "/wiki/payment-method-maintainer/",
+      "route": "/payment-method-maintainer/",
       "original_url": "https://bisq.wiki/Payment_Method_Maintainer",
       "source_language": "en",
       "headings": [
@@ -6145,7 +6145,7 @@
     {
       "title": "Payment account age witness",
       "slug": "payment-account-age-witness",
-      "route": "/wiki/payment-account-age-witness/",
+      "route": "/payment-account-age-witness/",
       "original_url": "https://bisq.wiki/Payment_account_age_witness",
       "source_language": "en",
       "headings": [
@@ -6244,7 +6244,7 @@
     {
       "title": "Payment methods",
       "slug": "payment-methods",
-      "route": "/wiki/payment-methods/",
+      "route": "/payment-methods/",
       "original_url": "https://bisq.wiki/Payment_methods",
       "source_language": "en",
       "headings": [
@@ -6275,7 +6275,7 @@
     {
       "title": "Payment methods/en",
       "slug": "payment-methods-en",
-      "route": "/wiki/payment-methods-en/",
+      "route": "/payment-methods-en/",
       "original_url": "https://bisq.wiki/Payment_methods%2Fen",
       "source_language": "en",
       "headings": [
@@ -6306,7 +6306,7 @@
     {
       "title": "Payment methods/es",
       "slug": "payment-methods-es",
-      "route": "/wiki/payment-methods-es/",
+      "route": "/payment-methods-es/",
       "original_url": "https://bisq.wiki/Payment_methods%2Fes",
       "source_language": "es",
       "headings": [
@@ -6337,7 +6337,7 @@
     {
       "title": "Paysera",
       "slug": "paysera",
-      "route": "/wiki/paysera/",
+      "route": "/paysera/",
       "original_url": "https://bisq.wiki/Paysera",
       "source_language": "en",
       "headings": [
@@ -6424,7 +6424,7 @@
     {
       "title": "Performance Tips",
       "slug": "performance-tips",
-      "route": "/wiki/performance-tips/",
+      "route": "/performance-tips/",
       "original_url": "https://bisq.wiki/Performance_Tips",
       "source_language": "en",
       "headings": [
@@ -6445,7 +6445,7 @@
     {
       "title": "Phase zero",
       "slug": "phase-zero",
-      "route": "/wiki/phase-zero/",
+      "route": "/phase-zero/",
       "original_url": "https://bisq.wiki/Phase_zero",
       "source_language": "en",
       "headings": []
@@ -6453,7 +6453,7 @@
     {
       "title": "Pix",
       "slug": "pix",
-      "route": "/wiki/pix/",
+      "route": "/pix/",
       "original_url": "https://bisq.wiki/Pix",
       "source_language": "en",
       "headings": [
@@ -6534,7 +6534,7 @@
     {
       "title": "Pricenode",
       "slug": "pricenode",
-      "route": "/wiki/pricenode/",
+      "route": "/pricenode/",
       "original_url": "https://bisq.wiki/Pricenode",
       "source_language": "en",
       "headings": []
@@ -6542,7 +6542,7 @@
     {
       "title": "Pricenode Operator",
       "slug": "pricenode-operator",
-      "route": "/wiki/pricenode-operator/",
+      "route": "/pricenode-operator/",
       "original_url": "https://bisq.wiki/Pricenode_Operator",
       "source_language": "en",
       "headings": [
@@ -6581,7 +6581,7 @@
     {
       "title": "Project management",
       "slug": "project-management",
-      "route": "/wiki/project-management/",
+      "route": "/project-management/",
       "original_url": "https://bisq.wiki/Project_management",
       "source_language": "en",
       "headings": [
@@ -6782,7 +6782,7 @@
     {
       "title": "Proposals",
       "slug": "proposals",
-      "route": "/wiki/proposals/",
+      "route": "/proposals/",
       "original_url": "https://bisq.wiki/Proposals",
       "source_language": "en",
       "headings": [
@@ -6845,7 +6845,7 @@
     {
       "title": "Proposals Maintainer",
       "slug": "proposals-maintainer",
-      "route": "/wiki/proposals-maintainer/",
+      "route": "/proposals-maintainer/",
       "original_url": "https://bisq.wiki/Proposals_Maintainer",
       "source_language": "en",
       "headings": [
@@ -6884,7 +6884,7 @@
     {
       "title": "RTGS",
       "slug": "rtgs",
-      "route": "/wiki/rtgs/",
+      "route": "/rtgs/",
       "original_url": "https://bisq.wiki/RTGS",
       "source_language": "en",
       "headings": [
@@ -6971,7 +6971,7 @@
     {
       "title": "Reducing memory usage",
       "slug": "reducing-memory-usage",
-      "route": "/wiki/reducing-memory-usage/",
+      "route": "/reducing-memory-usage/",
       "original_url": "https://bisq.wiki/Reducing_memory_usage",
       "source_language": "en",
       "headings": [
@@ -6986,7 +6986,7 @@
     {
       "title": "Remote control via web browser using xpra",
       "slug": "remote-control-via-web-browser-using-xpra",
-      "route": "/wiki/remote-control-via-web-browser-using-xpra/",
+      "route": "/remote-control-via-web-browser-using-xpra/",
       "original_url": "https://bisq.wiki/Remote_control_via_web_browser_using_xpra",
       "source_language": "en",
       "headings": [
@@ -7049,7 +7049,7 @@
     {
       "title": "Reputation",
       "slug": "reputation",
-      "route": "/wiki/reputation/",
+      "route": "/reputation/",
       "original_url": "https://bisq.wiki/Reputation",
       "source_language": "en",
       "headings": [
@@ -7136,7 +7136,7 @@
     {
       "title": "Reputation2",
       "slug": "reputation2",
-      "route": "/wiki/reputation2/",
+      "route": "/reputation2/",
       "original_url": "https://bisq.wiki/Reputation2",
       "source_language": "en",
       "headings": [
@@ -7214,7 +7214,7 @@
     {
       "title": "Restoring application data",
       "slug": "restoring-application-data",
-      "route": "/wiki/restoring-application-data/",
+      "route": "/restoring-application-data/",
       "original_url": "https://bisq.wiki/Restoring_application_data",
       "source_language": "en",
       "headings": [
@@ -7265,7 +7265,7 @@
     {
       "title": "Restoring your wallet from seed",
       "slug": "restoring-your-wallet-from-seed",
-      "route": "/wiki/restoring-your-wallet-from-seed/",
+      "route": "/restoring-your-wallet-from-seed/",
       "original_url": "https://bisq.wiki/Restoring_your_wallet_from_seed",
       "source_language": "en",
       "headings": [
@@ -7289,7 +7289,7 @@
     {
       "title": "Resyncing SPV file",
       "slug": "resyncing-spv-file",
-      "route": "/wiki/resyncing-spv-file/",
+      "route": "/resyncing-spv-file/",
       "original_url": "https://bisq.wiki/Resyncing_SPV_file",
       "source_language": "en",
       "headings": [
@@ -7331,7 +7331,7 @@
     {
       "title": "Revolut",
       "slug": "revolut",
-      "route": "/wiki/revolut/",
+      "route": "/revolut/",
       "original_url": "https://bisq.wiki/Revolut",
       "source_language": "en",
       "headings": [
@@ -7397,7 +7397,7 @@
     {
       "title": "Roles",
       "slug": "roles",
-      "route": "/wiki/roles/",
+      "route": "/roles/",
       "original_url": "https://bisq.wiki/Roles",
       "source_language": "en",
       "headings": [
@@ -7562,7 +7562,7 @@
     {
       "title": "Roles Maintainer",
       "slug": "roles-maintainer",
-      "route": "/wiki/roles-maintainer/",
+      "route": "/roles-maintainer/",
       "original_url": "https://bisq.wiki/Roles_Maintainer",
       "source_language": "en",
       "headings": [
@@ -7601,7 +7601,7 @@
     {
       "title": "Running Bisq in China",
       "slug": "running-bisq-in-china",
-      "route": "/wiki/running-bisq-in-china/",
+      "route": "/running-bisq-in-china/",
       "original_url": "https://bisq.wiki/Running_Bisq_in_China",
       "source_language": "en",
       "headings": [
@@ -7628,7 +7628,7 @@
     {
       "title": "Running Bisq on Linux using VNC",
       "slug": "running-bisq-on-linux-using-vnc",
-      "route": "/wiki/running-bisq-on-linux-using-vnc/",
+      "route": "/running-bisq-on-linux-using-vnc/",
       "original_url": "https://bisq.wiki/Running_Bisq_on_Linux_using_VNC",
       "source_language": "en",
       "headings": []
@@ -7636,7 +7636,7 @@
     {
       "title": "Running Bisq on Qubes",
       "slug": "running-bisq-on-qubes",
-      "route": "/wiki/running-bisq-on-qubes/",
+      "route": "/running-bisq-on-qubes/",
       "original_url": "https://bisq.wiki/Running_Bisq_on_Qubes",
       "source_language": "en",
       "headings": [
@@ -7735,7 +7735,7 @@
     {
       "title": "Running Bisq on Tails",
       "slug": "running-bisq-on-tails",
-      "route": "/wiki/running-bisq-on-tails/",
+      "route": "/running-bisq-on-tails/",
       "original_url": "https://bisq.wiki/Running_Bisq_on_Tails",
       "source_language": "en",
       "headings": [
@@ -7822,7 +7822,7 @@
     {
       "title": "Running from the command line",
       "slug": "running-from-the-command-line",
-      "route": "/wiki/running-from-the-command-line/",
+      "route": "/running-from-the-command-line/",
       "original_url": "https://bisq.wiki/Running_from_the_command_line",
       "source_language": "en",
       "headings": [
@@ -7849,7 +7849,7 @@
     {
       "title": "Running on HiDPI screen",
       "slug": "running-on-hidpi-screen",
-      "route": "/wiki/running-on-hidpi-screen/",
+      "route": "/running-on-hidpi-screen/",
       "original_url": "https://bisq.wiki/Running_on_HiDPI_screen",
       "source_language": "en",
       "headings": []
@@ -7857,7 +7857,7 @@
     {
       "title": "SEPA",
       "slug": "sepa-p551",
-      "route": "/wiki/sepa-p551/",
+      "route": "/sepa-p551/",
       "original_url": "https://bisq.wiki/SEPA",
       "source_language": "en",
       "headings": [
@@ -7944,7 +7944,7 @@
     {
       "title": "SEPA Instant",
       "slug": "sepa-instant",
-      "route": "/wiki/sepa-instant/",
+      "route": "/sepa-instant/",
       "original_url": "https://bisq.wiki/SEPA_Instant",
       "source_language": "en",
       "headings": [
@@ -8031,7 +8031,7 @@
     {
       "title": "SWIFT",
       "slug": "swift",
-      "route": "/wiki/swift/",
+      "route": "/swift/",
       "original_url": "https://bisq.wiki/SWIFT",
       "source_language": "en",
       "headings": [
@@ -8088,7 +8088,7 @@
     {
       "title": "Satispay",
       "slug": "satispay",
-      "route": "/wiki/satispay/",
+      "route": "/satispay/",
       "original_url": "https://bisq.wiki/Satispay",
       "source_language": "en",
       "headings": [
@@ -8169,7 +8169,7 @@
     {
       "title": "Security Team",
       "slug": "security-team",
-      "route": "/wiki/security-team/",
+      "route": "/security-team/",
       "original_url": "https://bisq.wiki/Security_Team",
       "source_language": "en",
       "headings": [
@@ -8244,7 +8244,7 @@
     {
       "title": "Security Team Lead",
       "slug": "security-team-lead",
-      "route": "/wiki/security-team-lead/",
+      "route": "/security-team-lead/",
       "original_url": "https://bisq.wiki/Security_Team_Lead",
       "source_language": "en",
       "headings": [
@@ -8295,7 +8295,7 @@
     {
       "title": "Security deposit",
       "slug": "security-deposit",
-      "route": "/wiki/security-deposit/",
+      "route": "/security-deposit/",
       "original_url": "https://bisq.wiki/Security_deposit",
       "source_language": "en",
       "headings": [
@@ -8326,7 +8326,7 @@
     {
       "title": "Sepa",
       "slug": "sepa-p550",
-      "route": "/wiki/sepa-p550/",
+      "route": "/sepa-p550/",
       "original_url": "https://bisq.wiki/Sepa",
       "source_language": "en",
       "headings": []
@@ -8334,7 +8334,7 @@
     {
       "title": "Set up a Revolut payment account",
       "slug": "set-up-a-revolut-payment-account",
-      "route": "/wiki/set-up-a-revolut-payment-account/",
+      "route": "/set-up-a-revolut-payment-account/",
       "original_url": "https://bisq.wiki/Set_up_a_Revolut_payment_account",
       "source_language": "en",
       "headings": []
@@ -8342,7 +8342,7 @@
     {
       "title": "Set up a SEPA payment account",
       "slug": "set-up-a-sepa-payment-account",
-      "route": "/wiki/set-up-a-sepa-payment-account/",
+      "route": "/set-up-a-sepa-payment-account/",
       "original_url": "https://bisq.wiki/Set_up_a_SEPA_payment_account",
       "source_language": "en",
       "headings": []
@@ -8350,7 +8350,7 @@
     {
       "title": "Skrill",
       "slug": "skrill",
-      "route": "/wiki/skrill/",
+      "route": "/skrill/",
       "original_url": "https://bisq.wiki/Skrill",
       "source_language": "en",
       "headings": [
@@ -8431,7 +8431,7 @@
     {
       "title": "Stakeholder",
       "slug": "stakeholder",
-      "route": "/wiki/stakeholder/",
+      "route": "/stakeholder/",
       "original_url": "https://bisq.wiki/Stakeholder",
       "source_language": "en",
       "headings": [
@@ -8452,7 +8452,7 @@
     {
       "title": "Standup",
       "slug": "standup",
-      "route": "/wiki/standup/",
+      "route": "/standup/",
       "original_url": "https://bisq.wiki/Standup",
       "source_language": "en",
       "headings": []
@@ -8460,7 +8460,7 @@
     {
       "title": "Strike",
       "slug": "strike",
-      "route": "/wiki/strike/",
+      "route": "/strike/",
       "original_url": "https://bisq.wiki/Strike",
       "source_language": "en",
       "headings": [
@@ -8547,7 +8547,7 @@
     {
       "title": "Support Agent",
       "slug": "support-agent",
-      "route": "/wiki/support-agent/",
+      "route": "/support-agent/",
       "original_url": "https://bisq.wiki/Support_Agent",
       "source_language": "en",
       "headings": [
@@ -8670,7 +8670,7 @@
     {
       "title": "Support Agent Knowledge Base",
       "slug": "support-agent-knowledge-base",
-      "route": "/wiki/support-agent-knowledge-base/",
+      "route": "/support-agent-knowledge-base/",
       "original_url": "https://bisq.wiki/Support_Agent_Knowledge_Base",
       "source_language": "en",
       "headings": [
@@ -8720,7 +8720,7 @@
     {
       "title": "Support Team",
       "slug": "support-team",
-      "route": "/wiki/support-team/",
+      "route": "/support-team/",
       "original_url": "https://bisq.wiki/Support_Team",
       "source_language": "en",
       "headings": [
@@ -8759,7 +8759,7 @@
     {
       "title": "Support Team Lead",
       "slug": "support-team-lead",
-      "route": "/wiki/support-team-lead/",
+      "route": "/support-team-lead/",
       "original_url": "https://bisq.wiki/Support_Team_Lead",
       "source_language": "en",
       "headings": [
@@ -8810,7 +8810,7 @@
     {
       "title": "Switching to a new data directory",
       "slug": "switching-to-a-new-data-directory",
-      "route": "/wiki/switching-to-a-new-data-directory/",
+      "route": "/switching-to-a-new-data-directory/",
       "original_url": "https://bisq.wiki/Switching_to_a_new_data_directory",
       "source_language": "en",
       "headings": [
@@ -8861,7 +8861,7 @@
     {
       "title": "Table of penalties",
       "slug": "table-of-penalties",
-      "route": "/wiki/table-of-penalties/",
+      "route": "/table-of-penalties/",
       "original_url": "https://bisq.wiki/Table_of_penalties",
       "source_language": "en",
       "headings": [
@@ -8894,7 +8894,7 @@
     {
       "title": "Taking an offer",
       "slug": "taking-an-offer",
-      "route": "/wiki/taking-an-offer/",
+      "route": "/taking-an-offer/",
       "original_url": "https://bisq.wiki/Taking_an_offer",
       "source_language": "en",
       "headings": [
@@ -8948,7 +8948,7 @@
     {
       "title": "Teams",
       "slug": "teams",
-      "route": "/wiki/teams/",
+      "route": "/teams/",
       "original_url": "https://bisq.wiki/Teams",
       "source_language": "en",
       "headings": [
@@ -8990,7 +8990,7 @@
     {
       "title": "Tikkie",
       "slug": "tikkie",
-      "route": "/wiki/tikkie/",
+      "route": "/tikkie/",
       "original_url": "https://bisq.wiki/Tikkie",
       "source_language": "en",
       "headings": [
@@ -9071,7 +9071,7 @@
     {
       "title": "Trade Protocols",
       "slug": "trade-protocols",
-      "route": "/wiki/trade-protocols/",
+      "route": "/trade-protocols/",
       "original_url": "https://bisq.wiki/Trade_Protocols",
       "source_language": "en",
       "headings": [
@@ -9158,7 +9158,7 @@
     {
       "title": "Trade payout address reuse issue",
       "slug": "trade-payout-address-reuse-issue",
-      "route": "/wiki/trade-payout-address-reuse-issue/",
+      "route": "/trade-payout-address-reuse-issue/",
       "original_url": "https://bisq.wiki/Trade_payout_address_reuse_issue",
       "source_language": "en",
       "headings": [
@@ -9209,7 +9209,7 @@
     {
       "title": "Trading BSQ",
       "slug": "trading-bsq",
-      "route": "/wiki/trading-bsq/",
+      "route": "/trading-bsq/",
       "original_url": "https://bisq.wiki/Trading_BSQ",
       "source_language": "en",
       "headings": [
@@ -9247,7 +9247,7 @@
     {
       "title": "Trading GRIN",
       "slug": "trading-grin",
-      "route": "/wiki/trading-grin/",
+      "route": "/trading-grin/",
       "original_url": "https://bisq.wiki/Trading_GRIN",
       "source_language": "en",
       "headings": [
@@ -9286,7 +9286,7 @@
     {
       "title": "Trading L-BTC",
       "slug": "trading-l-btc",
-      "route": "/wiki/trading-l-btc/",
+      "route": "/trading-l-btc/",
       "original_url": "https://bisq.wiki/Trading_L-BTC",
       "source_language": "en",
       "headings": [
@@ -9331,7 +9331,7 @@
     {
       "title": "Trading Monero",
       "slug": "trading-monero",
-      "route": "/wiki/trading-monero/",
+      "route": "/trading-monero/",
       "original_url": "https://bisq.wiki/Trading_Monero",
       "source_language": "en",
       "headings": [
@@ -9406,7 +9406,7 @@
     {
       "title": "Trading costs",
       "slug": "trading-costs",
-      "route": "/wiki/trading-costs/",
+      "route": "/trading-costs/",
       "original_url": "https://bisq.wiki/Trading_costs",
       "source_language": "en",
       "headings": [
@@ -9433,7 +9433,7 @@
     {
       "title": "Trading fees",
       "slug": "trading-fees",
-      "route": "/wiki/trading-fees/",
+      "route": "/trading-fees/",
       "original_url": "https://bisq.wiki/Trading_fees",
       "source_language": "en",
       "headings": [
@@ -9463,7 +9463,7 @@
     {
       "title": "Trading rules",
       "slug": "trading-rules",
-      "route": "/wiki/trading-rules/",
+      "route": "/trading-rules/",
       "original_url": "https://bisq.wiki/Trading_rules",
       "source_language": "en",
       "headings": [
@@ -9562,7 +9562,7 @@
     {
       "title": "Translation",
       "slug": "translation",
-      "route": "/wiki/translation/",
+      "route": "/translation/",
       "original_url": "https://bisq.wiki/Translation",
       "source_language": "en",
       "headings": [
@@ -9601,7 +9601,7 @@
     {
       "title": "Troubleshooting",
       "slug": "troubleshooting",
-      "route": "/wiki/troubleshooting/",
+      "route": "/troubleshooting/",
       "original_url": "https://bisq.wiki/Troubleshooting",
       "source_language": "en",
       "headings": [
@@ -9652,7 +9652,7 @@
     {
       "title": "Troubleshooting network issues",
       "slug": "troubleshooting-network-issues",
-      "route": "/wiki/troubleshooting-network-issues/",
+      "route": "/troubleshooting-network-issues/",
       "original_url": "https://bisq.wiki/Troubleshooting_network_issues",
       "source_language": "en",
       "headings": [
@@ -9703,7 +9703,7 @@
     {
       "title": "Troubleshooting wallet issues",
       "slug": "troubleshooting-wallet-issues",
-      "route": "/wiki/troubleshooting-wallet-issues/",
+      "route": "/troubleshooting-wallet-issues/",
       "original_url": "https://bisq.wiki/Troubleshooting_wallet_issues",
       "source_language": "en",
       "headings": [
@@ -9730,7 +9730,7 @@
     {
       "title": "UPI",
       "slug": "upi",
-      "route": "/wiki/upi/",
+      "route": "/upi/",
       "original_url": "https://bisq.wiki/UPI",
       "source_language": "en",
       "headings": [
@@ -9817,7 +9817,7 @@
     {
       "title": "US Postal Money Order",
       "slug": "us-postal-money-order",
-      "route": "/wiki/us-postal-money-order/",
+      "route": "/us-postal-money-order/",
       "original_url": "https://bisq.wiki/US_Postal_Money_Order",
       "source_language": "en",
       "headings": [
@@ -9908,7 +9908,7 @@
     {
       "title": "Updating BSQ trading fees",
       "slug": "updating-bsq-trading-fees",
-      "route": "/wiki/updating-bsq-trading-fees/",
+      "route": "/updating-bsq-trading-fees/",
       "original_url": "https://bisq.wiki/Updating_BSQ_trading_fees",
       "source_language": "en",
       "headings": [
@@ -9941,7 +9941,7 @@
     {
       "title": "Updating Bisq",
       "slug": "updating-bisq",
-      "route": "/wiki/updating-bisq/",
+      "route": "/updating-bisq/",
       "original_url": "https://bisq.wiki/Updating_Bisq",
       "source_language": "en",
       "headings": [
@@ -9971,7 +9971,7 @@
     {
       "title": "User support",
       "slug": "user-support",
-      "route": "/wiki/user-support/",
+      "route": "/user-support/",
       "original_url": "https://bisq.wiki/User_support",
       "source_language": "en",
       "headings": [
@@ -10028,7 +10028,7 @@
     {
       "title": "Verse",
       "slug": "verse",
-      "route": "/wiki/verse/",
+      "route": "/verse/",
       "original_url": "https://bisq.wiki/Verse",
       "source_language": "en",
       "headings": [
@@ -10115,7 +10115,7 @@
     {
       "title": "Wallet",
       "slug": "wallet",
-      "route": "/wiki/wallet/",
+      "route": "/wallet/",
       "original_url": "https://bisq.wiki/Wallet",
       "source_language": "en",
       "headings": [
@@ -10154,7 +10154,7 @@
     {
       "title": "Watch keys",
       "slug": "watch-keys",
-      "route": "/wiki/watch-keys/",
+      "route": "/watch-keys/",
       "original_url": "https://bisq.wiki/Watch_keys",
       "source_language": "en",
       "headings": [
@@ -10172,7 +10172,7 @@
     {
       "title": "Wiki Operator",
       "slug": "wiki-operator",
-      "route": "/wiki/wiki-operator/",
+      "route": "/wiki-operator/",
       "original_url": "https://bisq.wiki/Wiki_Operator",
       "source_language": "en",
       "headings": [
@@ -10211,7 +10211,7 @@
     {
       "title": "Wiki style guidelines",
       "slug": "wiki-style-guidelines",
-      "route": "/wiki/wiki-style-guidelines/",
+      "route": "/wiki-style-guidelines/",
       "original_url": "https://bisq.wiki/Wiki_style_guidelines",
       "source_language": "en",
       "headings": [
@@ -10292,7 +10292,7 @@
     {
       "title": "Wise",
       "slug": "wise",
-      "route": "/wiki/wise/",
+      "route": "/wise/",
       "original_url": "https://bisq.wiki/Wise",
       "source_language": "en",
       "headings": [
@@ -10325,7 +10325,7 @@
     {
       "title": "Wise-USD",
       "slug": "wise-usd",
-      "route": "/wiki/wise-usd/",
+      "route": "/wise-usd/",
       "original_url": "https://bisq.wiki/Wise-USD",
       "source_language": "en",
       "headings": [
@@ -10385,7 +10385,7 @@
     {
       "title": "YouTube Admin",
       "slug": "youtube-admin",
-      "route": "/wiki/youtube-admin/",
+      "route": "/youtube-admin/",
       "original_url": "https://bisq.wiki/YouTube_Admin",
       "source_language": "en",
       "headings": [
@@ -10424,7 +10424,7 @@
     {
       "title": "Zelle",
       "slug": "zelle",
-      "route": "/wiki/zelle/",
+      "route": "/zelle/",
       "original_url": "https://bisq.wiki/Zelle",
       "source_language": "en",
       "headings": [

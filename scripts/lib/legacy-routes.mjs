@@ -1,4 +1,7 @@
-// Compatibility for exported MediaWiki titles and the earlier /wiki/ preview paths.
+// Old addresses that lead to an article: the wiki's titles (/Zelle, /Last_resort_restore, with their
+// saved #sections), and the articles' own earlier addresses, /wiki/<slug>/ (scripts/lib/article-routes.mjs).
+import { articleRoute, earlierArticlePath } from "./article-routes.mjs";
+
 export function normalizeFragment(value) {
   let result = value.replace(/^#/, "");
   try { result = decodeURIComponent(result); } catch { /* Keep a malformed saved fragment readable. */ }
@@ -9,7 +12,7 @@ export function normalizeFragment(value) {
 export function buildLegacyRoutes(articles, headingsByRoute = new Map()) {
   const routes = new Map();
   for (const article of articles) {
-    const canonicalTarget = (article.title === "Sepa" || article.title === "SEPA") ? "/wiki/sepa-p551/" : article.target;
+    const canonicalTarget = (article.title === "Sepa" || article.title === "SEPA") ? articleRoute("sepa-p551") : article.target;
     const [targetPath, targetFragment = ""] = canonicalTarget.split("#");
     const headings = headingsByRoute.get(targetPath) || [];
     const byNormalized = new Map(headings.flatMap((heading) => [[normalizeFragment(heading.text), heading.slug], [normalizeFragment(heading.slug), heading.slug]]));
@@ -70,13 +73,31 @@ export function buildLegacyRoutes(articles, headingsByRoute = new Map()) {
   return [...routes.values()];
 }
 
+/**
+ * The articles' earlier addresses, /wiki/<slug>/ (18 November to December 2026): each leads to the
+ * article at /<slug>/. The page is the same, so a saved #section keeps working as it is (keepHash).
+ * `articles` are the published articles ({ slug, title, route }), restored and new.
+ */
+export function buildEarlierArticleRoutes(articles) {
+  return articles.map((article) => {
+    if (article.route !== articleRoute(article.slug)) throw new Error(`Unexpected article route: ${article.title}`);
+    return { path: earlierArticlePath(article.slug), title: article.title, sourceSlug: article.slug, target: article.route, targetPath: article.route, targetFragment: "", fragments: {}, anchors: [], mappings: [], keepHash: true, moved: true };
+  });
+}
+
 /** Keep historical redirect titles separate from their preserved substantive tails. */
 export function buildPublicLegacyRoutes(articles, headingsByRoute = new Map()) {
   const tails = new Set(articles.filter((article) => article.source_has_substantive_redirect_tail).map((article) => article.slug));
   return buildLegacyRoutes(articles, headingsByRoute).filter((route) => !tails.has(route.sourceSlug));
 }
 
-export function resolveLegacyDestination({ base = "", target, fragments, autoRedirect = true, strictFragments = false }, hash = "") {
+export function resolveLegacyDestination({ base = "", target, fragments, autoRedirect = true, strictFragments = false, keepHash = false }, hash = "") {
+  // A page that moved has the same sections at its new address: keep the #fragment as it was written.
+  if (keepHash) {
+    if (typeof target !== "string" || !target.startsWith("/") || target.startsWith("//")) return null;
+    const kept = hash.replace(/^#/, "");
+    return `${base.replace(/\/$/, "")}${target}${kept ? `#${kept}` : ""}`;
+  }
   let decoded = hash.replace(/^#/, "");
   try { decoded = decodeURIComponent(decoded); } catch { /* Preserve malformed bookmarks for fallback. */ }
   const normalized = normalizeFragment(decoded);

@@ -1,7 +1,10 @@
-// Build-time helpers for the old-link pages (src/pages/[...legacy].astro): old wiki titles such as
-// /Arbitration/ that send the reader on to the article. Those pages stand alone (no Starlight
-// layout), so this module also gives them the site's colours and the redirect that runs in <head>.
+// Build-time helpers for the old-link pages (src/pages/[...legacy].astro, [...oldTitle].html.ts): old
+// wiki titles such as /Arbitration/ and earlier article addresses such as /wiki/arbitration/ that send
+// the reader on to the article. Those pages stand alone (no Starlight layout), so this module writes
+// the whole page (legacyDocument()), with the site's colours and the redirect that runs in <head>.
 import { normalizeFragment, resolveLegacyDestination } from "../../scripts/lib/legacy-routes.mjs";
+import { icon } from "../icons/icon.mjs";
+import { arrowRight, chevronRight } from "../icons/lucide.mjs";
 
 /**
  * The script that runs first in <head>, before anything is painted: it applies the reader's theme as
@@ -100,4 +103,50 @@ export function titleSections({ anchors = [], fragments = {}, target }, headings
     groups.get(key).ids.push(id);
   }
   return [...groups.values()].map(({ ids, href, heading }) => ({ ids, href, label: heading || readableId(preferredId(ids)) }));
+}
+
+const escapeHtml = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+/**
+ * The old-link page for one old address, as a whole HTML document. The same page is written as a
+ * folder (Last_resort_restore/index.html) or, where the address differs from an article's only in
+ * letter case, as a file (Zelle.html): scripts/lib/old-addresses.mjs.
+ * - route: the old address (scripts/lib/old-addresses.mjs): target, fragments, autoRedirect,
+ *   strictFragments, keepHash, moved (an article's earlier address rather than a wiki title);
+ * - page: { title, sections } (titleSections());
+ * - base: the site's base path without its last slash; site: the site's origin (Astro.site), if set;
+ * - logo: the logo's address; css: the page's stylesheet (src/styles/legacy-page.css with its fonts'
+ *   addresses); tokens: themeTokenCss() of the site's custom.css.
+ */
+export function legacyDocument({ route, page, base = "", site, logo, css, tokens }) {
+  const { target, fragments, autoRedirect = true, strictFragments = false, keepHash = false, moved = false, removed } = route;
+  const href = `${base}${target}`;
+  const canonical = site ? new URL(href, site).href : href;
+  const configuration = JSON.stringify({ base, target, fragments, autoRedirect, strictFragments, ...(keepHash ? { keepHash } : {}) }).replace(/</g, "\\u003c");
+  const arrow = icon(arrowRight, { size: 18 });
+  const sections = page.sections.length === 0 ? "" : `<details open><summary>${icon(chevronRight, { size: 16 })}Find a saved section</summary><ul class="legacy-list legacy-sections">${page.sections.map((section) => `<li id="${escapeHtml(section.ids[0])}">${section.ids.slice(1).map((id) => `<span id="${escapeHtml(id)}"></span>`).join("")}<a href="${escapeHtml(`${base}${section.href}`)}"><span>${escapeHtml(section.label)}</span>${arrow}</a></li>`).join("")}</ul></details>`;
+  return [
+    "<!DOCTYPE html>",
+    '<html lang="en"><head>',
+    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light">',
+    // First, before anything paints: the reader's theme, then the redirect (legacyHeadScript()).
+    `<script type="application/json" id="legacy-destination">${configuration}</script>`,
+    `<script>${legacyHeadScript()}</script>`,
+    '<meta name="robots" content="noindex,follow">',
+    `<title>${escapeHtml(page.title)} | Bisq documentation</title>`,
+    `<link rel="icon" type="image/x-icon" href="${escapeHtml(`${base}/favicon.ico`)}">`,
+    autoRedirect ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : "",
+    `<style>${tokens}</style>`,
+    `<style>${css}</style>`,
+    "</head><body data-pagefind-ignore>",
+    `<header class="legacy-header"><a href="${escapeHtml(`${base}/`)}"><img src="${escapeHtml(logo)}" width="98" height="34" alt="Bisq"><span>Documentation</span></a></header>`,
+    "<main>",
+    `<p class="legacy-kicker">${moved ? "Earlier address" : "Old wiki link"}</p>`,
+    `<h1>${escapeHtml(page.title)}</h1>`,
+    `<p>${removed ? "This page was removed from the wiki." : moved ? "This article has a new address." : "This topic is now part of the original documentation."}</p>`,
+    `<p><a id="continue-to-guide" class="legacy-primary" href="${escapeHtml(href)}">${removed ? `Continue to ${escapeHtml(removed.label)}` : `Continue to the ${moved ? "article" : "original article"}`}${arrow}</a></p>`,
+    sections,
+    "</main></body></html>",
+    "",
+  ].join("\n");
 }

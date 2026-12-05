@@ -141,8 +141,11 @@ test("pasted front matter, the article container, an unknown section or a taken 
   refusal(() => plan({ text: 'Intro.\n\n<div class="wiki-recovered-article" lang="en">\n\nText.\n\n</div>' }), /contains the <div class="wiki-recovered-article"> container/);
   refusal(() => plan({ section: "Payment methods" }), /"Payment methods" is not a section a new article can go in/);
   refusal(() => plan({ section: "Elsewhere" }), /not a section/);
-  refusal(() => plan({ title: "Zelle" }), /\/wiki\/zelle\/ is already taken by "Zelle"/);
-  refusal(() => plan({ title: "Stablecoin payment methods" }), /\/wiki\/stablecoin-payment-methods\/ is already taken/);
+  refusal(() => plan({ title: "Zelle" }), /The address \/zelle\/ is already taken by "Zelle"/);
+  refusal(() => plan({ title: "Stablecoin payment methods" }), /The address \/stablecoin-payment-methods\/ is already taken/);
+  // The site's own pages and folders (scripts/lib/article-routes.mjs SITE_NAMES).
+  refusal(() => plan({ title: "Review" }), /The address \/review\/ is one of the site's own pages/);
+  refusal(() => plan({ title: "Wiki" }), /The address \/wiki\/ is one of the site's own pages/);
   refusal(() => plan({ title: "Bitcointalk Moderator" }), /already taken/);
   refusal(() => plan({ title: "Bell\u0007" }), /"Article title" contains a control character/);
   // The issue's own article, once on its branch, is not on main: updating it is allowed and keeps its date.
@@ -175,20 +178,20 @@ test("an article is planned against a list that already has several articles, in
   const several = mainWith({ items: [MODEL_ENTRY, PUBLISHED_ENTRY] });
   const first = planArticle(parseIssueForm(formBody()), { main: several, today: TODAY });
   assert.deepEqual(JSON.parse(first.manifest).items, [MODEL_ENTRY, PUBLISHED_ENTRY, GIFT_CARDS]);
-  refusal(() => planArticle(parseIssueForm(formBody({ title: "Trial article one" })), { main: several, today: TODAY }), /\/wiki\/trial-article-one\/ is already taken by "Trial article one"/);
+  refusal(() => planArticle(parseIssueForm(formBody({ title: "Trial article one" })), { main: several, today: TODAY }), /The address \/trial-article-one\/ is already taken by "Trial article one"/);
   // main after the first one merged: its entry is the last line, as the bot wrote it.
   const merged = mainWith({ manifest: first.manifest });
   const second = planArticle(parseIssueForm(formBody({ title: "Paying with vouchers", section: "Reference" })), { main: merged, today: "2026-12-03" });
   const items = JSON.parse(second.manifest).items;
   assert.deepEqual(items, [MODEL_ENTRY, PUBLISHED_ENTRY, GIFT_CARDS, { slug: "paying-with-vouchers", title: "Paying with vouchers", directory: "reference", added: "2026-12-03" }]);
   assert.equal(second.manifest, manifestText(items));
-  refusal(() => planArticle(parseIssueForm(formBody()), { main: merged, today: TODAY }), /\/wiki\/paying-with-gift-cards\/ is already taken/);
+  refusal(() => planArticle(parseIssueForm(formBody()), { main: merged, today: TODAY }), /The address \/paying-with-gift-cards\/ is already taken/);
   // Every listed article passes the new-article checks.
   const files = new Map(items.map(({ slug, title }) => [`src/content/docs/wiki/${slug}.md`, articleFile({ title, slug, description: "D.", text: "Text." })]));
   files.set(second.path, second.contents);
   const recoveredSlugs = new Set([...merged.recovered, ...merged.historical].map((article) => article.slug));
   const verified = verifyNewArticles(items, { recoveredSlugs, sections, read: (path) => files.get(path), exists: (path) => files.has(path) });
-  assert.deepEqual(verified.map(({ route }) => route), items.map(({ slug }) => `/wiki/${slug}/`));
+  assert.deepEqual(verified.map(({ route }) => route), items.map(({ slug }) => `/${slug}/`));
 });
 
 test("the article file is front matter, the container and the text", () => {
@@ -223,7 +226,7 @@ test("an article made from an issue passes the new-article checks next to the li
   assert.equal(verified.length, JSON.parse(readFileSync(MANIFEST, "utf8")).items.length + 1);
   assert.deepEqual(verified.at(-1), {
     slug: "sample-article-from-the-publish-tests", title, directory: "trade", added: TODAY,
-    file: result.path, route: "/wiki/sample-article-from-the-publish-tests/",
+    file: result.path, route: "/sample-article-from-the-publish-tests/",
     headings: [{ text: "How it works" }, { text: "Seller's checklist" }, { text: "How it works" }, { text: "Fees" }],
   });
   const { html } = await (await createSiteMarkdownRenderer())(result.contents, result.path);

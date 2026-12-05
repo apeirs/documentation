@@ -31,12 +31,12 @@ export function topicOfPage({ id, title, sections }) {
 /**
  * What the title block shows, or undefined for an article and the home page (they have their own).
  * - id: the page's entry id without its extension ("browse/wallet", "review", "404");
- * - title: its title; sections: the topics.
+ * - title: its title; sections: the topics; article: whether the page is an article.
  * Returns the kicker, the title (Browse all counts the articles), a lede and a drawing for topic pages
  * (the drawing's name in src/drawings/) with the topic's directory, and whether the block is centred.
  */
-export function pageHead({ id, title, sections }) {
-  if (id === "" || id === "index" || id.startsWith("wiki/")) return undefined;
+export function pageHead({ id, title, sections, article = false }) {
+  if (id === "" || id === "index" || article) return undefined;
   const topic = topicOfPage({ id, title, sections });
   if (topic) {
     return {

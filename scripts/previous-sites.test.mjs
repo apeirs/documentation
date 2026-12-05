@@ -12,29 +12,33 @@ const moved = { origin: "https://bisq.wiki", base: "/", previousSites: PREVIOUS_
 test("preview links resolve after the site moves", () => {
   const article = resolveSavedWikiLink("https://hiciefte.github.io/bisq-docs/wiki/last-resort-restore/#import-raw-data-from-backup", map, moved);
   assert.equal(article.kind, "match");
-  assert.equal(article.target, "/wiki/last-resort-restore/#import-raw-data-from-backup");
+  assert.equal(article.target, "/last-resort-restore/#import-raw-data-from-backup");
   const legacy = resolveSavedWikiLink("https://hiciefte.github.io/bisq-docs/Last_resort_restore", map, moved);
   assert.equal(legacy.kind, "match");
-  assert.equal(legacy.target, "/wiki/last-resort-restore/");
+  assert.equal(legacy.target, "/last-resort-restore/");
 });
 
 test("current-site links keep working next to previous sites", () => {
-  const result = resolveSavedWikiLink("https://bisq.wiki/wiki/last-resort-restore/", map, moved);
+  const result = resolveSavedWikiLink("https://bisq.wiki/last-resort-restore/", map, moved);
   assert.equal(result.kind, "match");
-  assert.equal(result.target, "/wiki/last-resort-restore/");
+  assert.equal(result.target, "/last-resort-restore/");
+  // An article's earlier address on this site, /wiki/<slug>/ (scripts/lib/article-routes.mjs).
+  const earlier = resolveSavedWikiLink("https://bisq.wiki/wiki/last-resort-restore/#import-raw-data-from-backup", map, moved);
+  assert.equal(earlier.kind, "match");
+  assert.equal(earlier.target, "/last-resort-restore/#import-raw-data-from-backup");
 });
 
 test("original wiki links resolve on bisq.wiki itself", () => {
   const section = resolveSavedWikiLink("https://bisq.wiki/Last_resort_restore#Import_raw_data_from_backup", map, moved);
   assert.equal(section.kind, "match");
-  assert.equal(section.target, "/wiki/last-resort-restore/#import-raw-data-from-backup");
-  assert.equal(resolveSavedWikiLink("https://bisq.wiki/index.php?title=Last_resort_restore", map, moved).target, "/wiki/last-resort-restore/");
+  assert.equal(section.target, "/last-resort-restore/#import-raw-data-from-backup");
+  assert.equal(resolveSavedWikiLink("https://bisq.wiki/index.php?title=Last_resort_restore", map, moved).target, "/last-resort-restore/");
 });
 
 test("github.io/documentation links resolve after the move to bisq.wiki", () => {
   const section = resolveSavedWikiLink("https://bisq-network.github.io/documentation/wiki/last-resort-restore/#import-raw-data-from-backup", map, moved);
   assert.equal(section.kind, "match");
-  assert.equal(section.target, "/wiki/last-resort-restore/#import-raw-data-from-backup");
+  assert.equal(section.target, "/last-resort-restore/#import-raw-data-from-backup");
   for (const input of [
     "https://bisq-network.github.io/documentation/Last_resort_restore",
     "http://bisq-network.github.io/documentation/wiki/last-resort-restore/",
@@ -43,7 +47,7 @@ test("github.io/documentation links resolve after the move to bisq.wiki", () => 
   ]) {
     const result = resolveSavedWikiLink(input, map, moved);
     assert.equal(result.kind, "match", input);
-    assert.equal(result.target, "/wiki/last-resort-restore/", input);
+    assert.equal(result.target, "/last-resort-restore/", input);
   }
 });
 
@@ -58,10 +62,10 @@ test("preview links pasted as http, without a scheme, as a path or with index.ht
   ]) {
     const result = resolveSavedWikiLink(input, map, moved);
     assert.equal(result.kind, "match", input);
-    assert.equal(result.target, "/wiki/last-resort-restore/", input);
+    assert.equal(result.target, "/last-resort-restore/", input);
   }
   // Same-site paths outside the old base are looked up as before.
-  assert.equal(resolveSavedWikiLink("/Last_resort_restore", map, moved).target, "/wiki/last-resort-restore/");
+  assert.equal(resolveSavedWikiLink("/Last_resort_restore", map, moved).target, "/last-resort-restore/");
 });
 
 test("look-alike hosts are not treated as previous sites", () => {
