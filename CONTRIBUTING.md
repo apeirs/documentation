@@ -15,12 +15,12 @@ This site is the Bisq wiki. Many articles still have the wording they had on the
 | Who | Does what |
 | --- | --- |
 | Anyone with a GitHub account | Reports problems, proposes wording changes and new articles. |
-| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor) and [pazza83](https://github.com/pazza83) (team `documentation-reviewers`) | Review and approve changes to the articles. Nobody approves their own change (GitHub does not allow it), so a change by one reviewer is approved by the other. |
+| Documentation reviewers: [suddenwhipvapor](https://github.com/suddenwhipvapor), [pazza83](https://github.com/pazza83), [MwithM](https://github.com/MwithM) and [HenrikJannsen](https://github.com/HenrikJannsen) (team `documentation-reviewers`) | Review and approve changes to the articles. Review is for changes from outside the documentation reviewers: a reviewer merges their own edit ([Publish your own edit](#publish-your-own-edit)) and publishes their own new article ([the issue form](#publish-your-own-article)) without another reviewer's approval. |
 | Maintainers (the repository's administrators) | Start the checks for first-time contributors, review changes to the site, and merge. |
 
 ## Propose a change
 
-Every article has a **Suggest an edit** button with two choices. Both open GitHub, where you need an account. Issues and pull requests are public and stay visible: never include wallet seeds, private keys, payment details or private trade conversations.
+Every article has a **Suggest an edit** button with two choices. Both open GitHub, where you need an account. What you contribute is published under [CC BY-SA 4.0](LICENSE.md). Issues and pull requests are public and stay visible: never include wallet seeds, private keys, payment details or private trade conversations.
 
 ### Describe the fix
 
@@ -39,9 +39,9 @@ Without the button, open the form directly and link the section yourself: the li
    - **Title:** describe the change plainly, for example "Wallet: link the seed backup article". It is how the change appears in the article's history.
    - **Description:** why the change is needed, the product and version, and the source you checked (release notes, the application's code or screens).
 
-   Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` within a minute (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
+   Then click **Create pull request**. You don't need to set a label: GitHub adds `wording-proposal` once `check` has run, usually within a few minutes (workflow **Label pull requests**). CodeRabbit skips pull requests with that label and leaves the wording to the reviewers.
 
-Keep one article, or a few closely related ones, per pull request.
+Keep one article, or a few closely related ones, per pull request. Documentation reviewers then click **Enable auto-merge** on their own edit: [Publish your own edit](#publish-your-own-edit).
 
 ### Shared values
 
@@ -65,14 +65,14 @@ When a pull request types a figure by hand that equals a shared value, `check` a
 
 ### Propose a new article
 
-An article the old wiki never had starts with the [Propose a new article](https://github.com/bisq-network/documentation/issues/new?template=new-article.yml) issue form, also linked from the site's [Help improve this documentation](https://bisq.wiki/review/) page: the title, the sidebar section it belongs in, who it helps and why it is needed, an outline or draft in plain text, and the sources it rests on. A documentation reviewer reads the proposal and says whether it fits. The article is then written in a pull request, by you or by a reviewer from your outline. A pull request that adds a file to `src/content/docs/wiki/` gets the `new-article` label by itself, and a documentation reviewer approves it there. The site lists such articles once it supports articles written after the recovery (pull request #205); until then a proposal waits in its issue.
+An article the old wiki never had starts with the [Propose a new article](https://github.com/bisq-network/documentation/issues/new?template=new-article.yml) issue form, also linked from the site's [Help improve this documentation](https://bisq.wiki/review/) page: the title, the sidebar section it belongs in, who it helps and why it is needed, an outline or draft in plain text, and the sources it rests on. A documentation reviewer reads the proposal and says whether it fits. The article is then written in a pull request, by you or by a reviewer from your outline. A pull request that adds a file to `src/content/docs/wiki/` gets the `new-article` label by itself, and a documentation reviewer approves it there. How to write and list it: [Add a new article](#add-a-new-article).
 
 ### After you open the pull request
 
-- Within a minute GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. The label is added even before the checks run.
+- Once `check` has run, GitHub labels it: `wording-proposal` for a changed article, `new-article` for an added one. On your first pull request that is after a maintainer has started the checks.
 - On your first pull request to this repository, the checks start once a maintainer approves them.
 - `check` should turn green. If it fails, open **Details**: the log names the problem, for example a link to a section that does not exist. Fix it with another edit (in **Files changed**, the file's **⋯** menu, **Edit file**), or ask in the pull request.
-- GitHub asks both documentation reviewers for a review.
+- GitHub asks the documentation reviewers for a review.
 - Every further commit runs `check` again, and dismisses an approval given before it.
 - Once a reviewer has accepted the change and a maintainer has merged it, it is live on bisq.wiki within a few minutes. The link at the end of the article, "Originally published on the Bisq wiki", leads to its history on GitHub, which lists the change.
 
@@ -80,15 +80,49 @@ An article the old wiki never had starts with the [Propose a new article](https:
 
 For a focused correction, identify the article, affected product and version, the wording to change, and a supporting source or reproducible observation. Prefer immutable links to official application source, release notes or other primary material. Explain whether you inspected code, exercised the application, or both. Human review remains necessary, especially for payments, recovery and dispute instructions. Never perform a funded trade or irreversible operation merely to validate wording.
 
-Preserve prerequisites and warnings, identify old interfaces in images, and do not include secrets, payment details or private trade conversations in public material. When changing a route or heading, check that old wiki links still reach it, including saved sections. Content and media reuse terms and full authorship remain unresolved; see [where the content comes from](README.md#where-the-content-comes-from).
+Preserve prerequisites and warnings, identify old interfaces in images, and do not include secrets, payment details or private trade conversations in public material. When changing a route or heading, check that old wiki links still reach it, including saved sections. Add only text and images you may publish under CC BY-SA 4.0: your own, or material whose licence allows it, with its source named. See [where the content comes from](README.md#where-the-content-comes-from).
 
 ### Change the site or tooling
 
 Changes outside the articles (layout, scripts, workflows, these guides) are ordinary pull requests and get no label: CodeRabbit reviews them, and a maintainer reviews and merges them. A change to an image in `public/media/` also needs a documentation reviewer's approval. Like every pull request they must pass `check`; [run the checks locally](#run-the-checks-locally) first. Merging publishes them like any other change.
 
+### Add a new article
+
+A new article is one that was not in the old wiki, for example a guide to a feature added since. Documentation reviewers can publish one they wrote without these steps: [Publish your own article](#publish-your-own-article). It lives next to the recovered articles:
+
+1. Write it as `src/content/docs/wiki/<name>.md`: a `title` and a `description` between the two `---` at the top, a `{#id}` after each heading, and the text between `<div class="wiki-recovered-article" lang="en">` and `</div>`, as in [Stablecoin payment methods](src/content/docs/wiki/stablecoin-payment-methods.md). Link to other articles with `../<name>/`.
+2. List it in [`src/data/new-articles.json`](src/data/new-articles.json) with its `slug` (the `<name>`), `title`, sidebar section (`directory`, for example `trade`) and the date it is added (`added`). `check` fails for an article file that is not listed, and for a listed article whose file or title does not match.
+3. Open a pull request. GitHub labels it `new-article` by itself. A documentation reviewer approves it in the pull request, as every change under `src/content/docs/wiki/`.
+
+The page says it is a new article, not from the original wiki, and when it was added. A new article has no old wiki address; the recovered articles keep theirs.
+
+### Publish your own article
+
+For the documentation reviewers: publish a new article you wrote, with no branch or local copy.
+
+1. Open the [Publish an article](https://github.com/bisq-network/documentation/issues/new?template=publish-article.yml) issue form. Give the title, the sidebar section and a one-sentence description, and paste the article in Markdown: only the text, without the lines between `---` at the top and without the `<div class="wiki-recovered-article">` container. Start each section with `## Heading`, and link to other articles with `../<name>/`.
+2. Click **Create**. Within a minute a bot opens a pull request titled `New article: <title>` and links it in the issue. It copies your text unchanged and adds only the front matter and the container, a `{#id}` on each heading that has none (the pull request lists them), and the entry in `src/data/new-articles.json`. If something is wrong, for example the address is taken, the bot says why in the issue instead.
+3. On the pull request, in either order: click **Approve workflows to run** in the box at the bottom, so `check` runs, and approve the pull request (**Review changes → Approve**). A pull request a workflow opened runs its checks only after that first click.
+4. Once both are done and `check` is green, the pull request merges itself and starts the deployment. The article is live a few minutes later. The bot links the pull request in the issue and closes it. If it has not merged within half an hour of your approval, approve again.
+
+To change the text before it is published, edit the issue: the bot updates the pull request, GitHub dismisses your approval, and both steps are needed again. Once it is published, change it like any other article.
+
+Review is for changes from outside the documentation reviewers. A reviewer's own new article (this form) is approved by that reviewer: GitHub does not let anyone approve a pull request they opened, so the bot opens it. A reviewer's own edit needs no bot: [Publish your own edit](#publish-your-own-edit). Issues from anyone else get a pointer to [Propose a new article](#propose-a-new-article), and nothing is published.
+
+For the maintainers: `.github/workflows/publish-article.yml` turns the issue into the pull request, and `.github/workflows/publish-article-merge.yml` merges it after the approval and starts the deployment. Both run `main`'s scripts with the workflow's own token; neither can approve a pull request or bypass a rule, and GitHub still requires a documentation reviewer's approval and a green `check`. Who may use the form is the list on the `/src/content/docs/wiki/` line of `.github/CODEOWNERS`. They need **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. The bot's branches are called `publish-patch-issue-<number>`: like the web editor's `<login>-patch-<n>` branches, they are outside the "All branches" ruleset, which accepts changes only through pull requests. After the merge, the merge workflow closes the issue (GitHub does not do it for a pull request the bot opened, despite its `Closes #<number>`) and deletes the branch. If two published articles wait at the same time, the second one conflicts on `src/data/new-articles.json` once the first merges: resolve it on its pull request page (**Resolve conflicts**), and the reviewer approves again.
+
+### Publish your own edit
+
+For the documentation reviewers: your own change to an article needs no other reviewer's approval.
+
+1. [Edit the article yourself](#edit-it-yourself) and click **Create pull request** as usual.
+2. On the pull request, click **Enable auto-merge**, then **Confirm auto-merge**. You can close the page: GitHub merges it as soon as `check` is green, usually within a few minutes, and the change is live on bisq.wiki a few minutes after that.
+
+If `check` fails, nothing is merged: open **Details** to see why and fix it with another edit; auto-merge stays on. If `check` is already green, **Merge pull request** works too. To have another reviewer look at it first, leave auto-merge off and ask for their review as usual. Changes from anyone else still need a documentation reviewer's approval.
+
 ## Review and accept a change
 
-For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or the other reviewer before it can merge.
+For the documentation reviewers. GitHub asks for your review on every pull request that changes an article, and requires one approval from you or another reviewer before it can merge. Your own changes you merge yourself ([Publish your own edit](#publish-your-own-edit)).
 
 1. **Read** the change in **Files changed**. For a Markdown file, **Display the rich diff** in the file's header shows the rendered text. Check the change against the source its author cites.
 2. **Discuss.** Comment on a line, or propose exact wording with **Add a suggestion** in the comment box. The author applies it with **Commit suggestion** or edits again.
@@ -100,7 +134,7 @@ If the pull request changes after you approved, GitHub dismisses your approval: 
 
 For the maintainers.
 
-1. **Merge** once `check` is green and a documentation reviewer has approved. GitHub enforces both and allows only merge commits.
+1. **Merge** once `check` is green and a documentation reviewer has approved. GitHub enforces both and allows only merge commits. Documentation reviewers may merge their own article changes without an approval: the team `documentation-reviewers` is exempt from the ruleset "main: documentation reviewer approval", while the ruleset "main" (required `check`, signed commits, pull requests only) applies to everyone.
 2. **Publishing follows by itself.** Every merge to `main` starts **Build and deploy documentation** (`.github/workflows/pages.yml`), which tests and builds `main` again and deploys it to the `github-pages` environment, which accepts no other branch. Runs go one at a time, and each builds `main` as it is when the run starts, so after a series of merges the last run publishes the newest `main`, whatever order the runs start in. If the build fails, the site keeps the previous version. Run the workflow by hand (**Actions → Build and deploy documentation → Run workflow** on `main`) only to publish again without a merge, for example after changing the site address, or to retry a run that failed for a reason outside the repository.
 3. **Check the live article** a few minutes later. It shows the new wording, and the history its last line links to lists the change.
 
@@ -114,7 +148,7 @@ For the maintainers.
 
 ### What the checks cover
 
-`check` runs the tests and builds the whole site as it would be published: every article must render; links, images and section anchors must resolve, including the sections old wiki addresses point to; every article heading needs an explicit `{#id}`, unique on its page; and no page may take an article's address. Links from outside the site, such as saved links in support notes, are not checked, so keep a heading's `{#id}` when rewording it. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to the articles (`src/content/docs/wiki/**`) and their images (`public/media/**`); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
+`check` runs the tests and builds the whole site as it would be published: every article must render; links, images and section anchors must resolve, including the sections old wiki addresses point to; every article heading needs an explicit `{#id}`, unique on its page; no page may take an article's address; and no page may load the GSAP animation library up front (scripts get it from `src/scripts/motion.ts` when the reader acts; only the payment methods filter fetches its Flip plugin). Links from outside the site, such as saved links in support notes, are not checked, so keep a heading's `{#id}` when rewording it. It does not judge wording; that is the reviewers' decision. By the maintainers' decision, GitHub requires a documentation reviewer's approval for changes to the articles (`src/content/docs/wiki/**`) and their images (`public/media/**`); other changes (site code, scripts, styles) rely on the maintainers' review and on these checks.
 
 ## Run the checks locally
 

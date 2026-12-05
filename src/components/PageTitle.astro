@@ -1,43 +1,58 @@
 ---
 import Icon from "./Icon.astro";
-import Default from "@astrojs/starlight/components/PageTitle.astro";
+import Default from "./PageHead.astro"; // Pages that are not articles: kicker, title, lede, drawing.
 import AboutPage from "./AboutPage.astro";
+import HomeHero from "./HomeHero.astro";
 import SuggestEdit from "./SuggestEdit.astro";
-import { collectGuides, loadIntegration, sections } from "../../scripts/lib/documentation.mjs";
+import { collectGuides, loadIntegration, newArticles, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
-import notes from "../data/source-code-checks.json";
+import { articleFacts, articleKicker } from "../../scripts/lib/article-head.mjs";
+import { routeSectionNumbering } from "../../scripts/lib/section-numbers.mjs";
+import { aboutPage } from "../../scripts/lib/about-page.mjs";
 
 const id = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/, "");
+// The home page (src/route-data.ts gives it the title "What do you need help with?").
+const home = id === "" || id === "index";
 const article = loadIntegration().find((item) => item.route === `/${id}/`);
+// An article written after the recovery (src/data/new-articles.json) has no source revision.
+const newArticle = article ? undefined : newArticles.find((item) => item.route === `/${id}/`);
 const guide = article ? collectGuides().find((item) => item.slug === article.slug) : undefined;
-const section = sections.find((item) => item.directory === guide?.directory);
-const products = article ? productEvidence(article) : [];
-const checks = article ? notes.items.filter((note) => note.source_slugs.includes(article.slug)).length : 0;
+const section = sections.find((item) => item.directory === (guide?.directory ?? newArticle?.directory));
+const products = article ? productEvidence(article) : newArticle ? productEvidence(newArticle) : [];
+const about = aboutPage({ article, newArticle });
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// The kicker above the title and the meta row below the title row (scripts/lib/article-head.mjs).
+const kicker = articleKicker({ topic: section?.label, topicHref: section && `${base}/browse/${section.directory}/`, allHref: `${base}/browse/all/` });
+const facts = articleFacts({ sections: routeSectionNumbering(Astro.locals.starlightRoute).count, original: Boolean(article), added: newArticle?.added });
+const title = article?.title ?? newArticle?.title;
 ---
-{article ? <>
-  <nav class="article-crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
-    <ol><li><a href={`${base}/`}>Docs</a></li>{section && <li><a href={`${base}/browse/${section.directory}/`}>{section.label}</a></li>}</ol>
-  </nav>
-  <h1 id="_top" lang={article.source_language || undefined}>{article.title}</h1>
-  {/* The title block lines up with the reading column: the products the article names on the
-      left, the page's actions on the right. */}
+{title ? <>
+  <p class="article-kicker" data-pagefind-ignore><a href={kicker.href}>{kicker.text}</a></p>
+  <h1 id="_top" lang={article?.source_language || undefined}>{title}</h1>
+  {/* The title row: facts on the left (neutral product chips, then where the text comes from), the
+      page's actions on the right; the meta row below it. */}
   <div class="article-title-context" data-pagefind-ignore>
     <div class="article-meta">
       <p class="article-meta-info">
         {/* A chip only where the article names a product; no chip is shown without that evidence. */}
         {products.map((product) => <span class="docs-chip product" title={product.basis}>{product.label}</span>)}
+        {newArticle && <span class="docs-chip provenance new">New article, not from the original wiki</span>}
       </p>
       <div class="article-meta-actions">
-        <button type="button" class="docs-icon-button" data-copy-page hidden aria-label="Copy link to this page" title="Copy link to this page"><Icon name="link" size={18} /></button>
+        {/* After a copy the link icon gives way to a check that draws itself (src/styles/custom.css). */}
+        <button type="button" class="docs-icon-button" data-copy-page hidden aria-label="Copy link to this page" title="Copy link to this page"><Icon name="link" size={18} class="copy-link-icon" /><Icon name="check" size={18} class="copy-check" draw /></button>
         <SuggestEdit />
       </div>
     </div>
-    {/* Below 72rem the migration checks are a closed row here; from 72rem they are a card in the
-        right rail (TableOfContents.astro). Articles without checks have neither. */}
-    {checks > 0 && <details class="about-page about-page-row">
-      <summary><Icon name="chevronRight" size={16} class="disclosure-icon" /><span class="about-page-row-title">About this page</span><span class="about-page-row-count">{checks} migration {checks === 1 ? "check" : "checks"}</span></summary>
+    {facts.length > 0 && <p class="article-facts">{facts.join(" · ")}</p>}
+    {/* Below 72rem the article's history is a closed row here; from 72rem it is a card in the right
+        rail (TableOfContents.astro). */}
+    {about && <details class="about-page about-page-row">
+      <summary><Icon name="chevronRight" size={16} class="disclosure-icon" /><span class="about-page-row-title">About this page</span><span class="about-page-row-count">{about.rowLabel}</span></summary>
       <AboutPage />
     </details>}
   </div>
-</> : <Default />}
+</> : home ? (
+  /* The home page's hero, title included (./HomeHero.astro): its words settle into place on load. */
+  <HomeHero />
+) : <Default />}

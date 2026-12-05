@@ -1,0 +1,17 @@
+---
+// One line drawing from src/drawings/, inlined at build time so the theme colours it
+// (src/styles/drawings.css). Always decorative. The files' contract is in src/drawings/drawing.mjs.
+import "../styles/drawings.css";
+import { inlineDrawing } from "../drawings/drawing.mjs";
+
+interface Props {
+  /** The file name without .svg, e.g. "topic-wallet" or "hero-network". */
+  name: string;
+  class?: string;
+}
+const files = import.meta.glob<string>("../drawings/*.svg", { query: "?raw", import: "default", eager: true });
+const { name, class: className } = Astro.props;
+const source = files[`../drawings/${name}.svg`];
+if (source === undefined) throw new Error(`Unknown drawing: ${name}`);
+---
+<Fragment set:html={inlineDrawing(source, { className })} />

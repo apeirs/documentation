@@ -3,32 +3,7 @@ import { lightness, looksLikeProse } from "./article-repairs-helpers.mjs";
 
 const article = document.querySelector<HTMLElement>(".wiki-recovered-article");
 
-if (article) {
-  const progress = document.createElement("div");
-  progress.className = "reading-progress";
-  progress.setAttribute("aria-hidden", "true");
-  document.body.append(progress);
-  let scheduled = false;
-  /** Clamp reading progress to the article bounds, allowing for the fixed header. */
-  const updateProgress = () => {
-    const box = article.getBoundingClientRect();
-    const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-    const distance = Math.max(1, box.height - window.innerHeight + header);
-    const fraction = Math.max(0, Math.min(1, (header - box.top) / distance));
-    progress.style.transform = `scaleX(${fraction})`;
-    scheduled = false;
-  };
-  /** Coalesce scroll, resize and article-size changes into one animation frame. */
-  const requestProgress = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(updateProgress);
-  };
-  window.addEventListener("scroll", requestProgress, { passive: true });
-  window.addEventListener("resize", requestProgress);
-  new ResizeObserver(requestProgress).observe(article);
-  requestProgress();
-}
+// Reading progress and the contents marker are CSS (src/styles/custom.css), with no script.
 
 if (article) {
   const toast = document.createElement("div");
@@ -37,30 +12,38 @@ if (article) {
   toast.setAttribute("aria-live", "polite");
   toast.hidden = true;
   document.body.append(toast);
-  // Success is shown on the button itself ("Copied", src/styles/custom.css) and announced here.
+  // Success is shown on the control itself (a check draws in place of the link icon) and in this
+  // status line, a pill while it has text (src/styles/custom.css), which also announces it.
   const status = document.createElement("p");
-  status.className = "sr-only";
+  status.className = "copy-status";
   status.setAttribute("role", "status");
   document.body.append(status);
   let toastTimeout: ReturnType<typeof setTimeout>;
+  let copied: HTMLElement | undefined;
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
 
   /**
-   * Copy the canonical article URL. (Section links are Starlight's heading anchor links.)
-   * Announce success briefly; on denial keep a selectable URL available until
+   * Copy the canonical article URL, or a section's (`hash`, from its heading's link, which still
+   * goes to the section). Announce success briefly; on denial keep a selectable URL available until
    * dismissed, then return focus to the control that requested the copy.
    */
-  const copyLink = async (title: string, trigger: HTMLButtonElement) => {
+  const copyLink = async (title: string, trigger: HTMLElement, hash = "") => {
     const url = new URL(canonical);
-    url.hash = "";
+    url.hash = hash;
     clearTimeout(toastTimeout);
+    // Another control's check and status end when this one starts; a refused copy would otherwise
+    // leave the last "Copied link" on screen, since its timeout is cleared above.
+    if (copied) delete copied.dataset.state;
+    status.textContent = "";
     toast.replaceChildren();
     toast.hidden = true;
     try {
       await navigator.clipboard.writeText(url.href);
       trigger.dataset.state = "copied";
+      copied = trigger;
       status.textContent = `Copied link to “${title}”`;
-      toastTimeout = setTimeout(() => { delete trigger.dataset.state; status.textContent = ""; }, 1600);
+      // The check draws in 0.37 s and holds 1.3 s before the link icon returns.
+      toastTimeout = setTimeout(() => { delete trigger.dataset.state; status.textContent = ""; }, 1700);
     } catch {
       toast.hidden = false;
       const label = document.createElement("label");
@@ -86,6 +69,9 @@ if (article) {
   document.querySelectorAll<HTMLButtonElement>("[data-copy-page]").forEach((button) => {
     button.hidden = false;
     button.addEventListener("click", () => { void copyLink(document.querySelector("h1")?.textContent ?? "article", button); });
+  });
+  article.querySelectorAll<HTMLAnchorElement>(".sl-anchor-link").forEach((link) => {
+    link.addEventListener("click", () => { void copyLink(link.previousElementSibling?.textContent?.trim() ?? "section", link, link.hash); });
   });
 }
 

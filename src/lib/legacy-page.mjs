@@ -35,7 +35,7 @@ export const TOKENS = [
   "sl-color-hairline-light", "sl-color-hairline", "bd-control-line",
   "sl-font", "bd-fs-xs", "bd-fs-sm", "bd-fs-ui", "bd-fs-body", "bd-fs-h1", "bd-lh-sm", "bd-lh-body", "bd-lh-h1",
   "bd-space-1", "bd-space-2", "bd-space-3", "bd-space-4", "bd-space-5", "bd-space-6", "bd-space-7", "bd-space-8",
-  "bd-radius-sm", "bd-radius-md", "bd-radius-lg", "bd-dur-fast", "bd-ease-standard",
+  "bd-radius-sm", "bd-radius-md", "bd-radius-lg", "bd-dur-fast", "bd-ease-standard", "bd-focus-ring",
 ];
 
 /** The declarations of the first `selector { … }` rule in `css`. */

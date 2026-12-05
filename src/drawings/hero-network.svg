@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" width="500" height="440" class="bd-ill bd-net" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Home hero: the peer network, "your node" filled. Draw order in the file = animation order:
+       sphere, meridians, links, nodes, ring, your node. A stand-in until Pedro's drawing. -->
+  <circle class="bd-net-sphere bd-ill-shape" fill="#0a0a0a" stroke="#25b135" pathLength="1" cx="250" cy="220" r="150"/>
+  <ellipse style="--i:0" class="bd-net-meridian bd-ill-line" fill="none" stroke="#25b135" stroke-width="1" opacity="0.38" pathLength="1" cx="250" cy="220" rx="50" ry="150"/>
+  <ellipse style="--i:1" class="bd-net-meridian bd-ill-line" fill="none" stroke="#25b135" stroke-width="1" opacity="0.38" pathLength="1" cx="250" cy="220" rx="105" ry="150"/>
+  <ellipse style="--i:2" class="bd-net-meridian bd-ill-line" fill="none" stroke="#25b135" stroke-width="1" opacity="0.38" pathLength="1" cx="250" cy="220" rx="150" ry="44"/>
+  <ellipse style="--i:3" class="bd-net-meridian bd-ill-line" fill="none" stroke="#25b135" stroke-width="1" opacity="0.38" pathLength="1" cx="250" cy="141" rx="127" ry="34"/>
+  <ellipse style="--i:4" class="bd-net-meridian bd-ill-line" fill="none" stroke="#25b135" stroke-width="1" opacity="0.38" pathLength="1" cx="250" cy="299" rx="127" ry="34"/>
+  <path style="--i:0" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M199 208 L295 215"/>
+  <path style="--i:1" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M199 208 L280 281"/>
+  <path style="--i:2" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M141 278 L199 208"/>
+  <path style="--i:3" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M123 170 L199 208"/>
+  <path style="--i:4" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M141 278 L176 344"/>
+  <path style="--i:5" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M141 278 L121 359"/>
+  <path style="--i:6" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M123 170 L185 88"/>
+  <path style="--i:7" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M123 170 L76 147"/>
+  <path style="--i:8" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M252 346 L176 344"/>
+  <path style="--i:9" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M252 346 L280 281"/>
+  <path style="--i:10" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M252 346 L324 409"/>
+  <path style="--i:11" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M176 344 L121 359"/>
+  <path style="--i:12" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M362 246 L382 177"/>
+  <path style="--i:13" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M362 246 L295 215"/>
+  <path style="--i:14" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M362 246 L438 282"/>
+  <path style="--i:15" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M382 177 L309 127"/>
+  <path style="--i:16" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M382 177 L422 104"/>
+  <path style="--i:17" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M185 88 L201 19"/>
+  <path style="--i:18" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M280 281 L295 215"/>
+  <path style="--i:19" class="bd-net-link bd-ill-line" fill="none" stroke="#25b135" stroke-width="1.25" pathLength="1" d="M309 127 L295 215"/>
+  <circle style="--i:0" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="141" cy="278" r="5"/>
+  <circle style="--i:1" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="123" cy="170" r="5"/>
+  <circle style="--i:2" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="252" cy="346" r="5"/>
+  <circle style="--i:3" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="176" cy="344" r="5"/>
+  <circle style="--i:4" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="362" cy="246" r="5"/>
+  <circle style="--i:5" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="382" cy="177" r="5"/>
+  <circle style="--i:6" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="185" cy="88" r="5"/>
+  <circle style="--i:7" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="280" cy="281" r="5"/>
+  <circle style="--i:8" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="309" cy="127" r="5"/>
+  <circle style="--i:9" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="295" cy="215" r="5"/>
+  <circle style="--i:10" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="76" cy="147" r="6"/>
+  <circle style="--i:11" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="201" cy="19" r="6"/>
+  <circle style="--i:12" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="422" cy="104" r="6"/>
+  <circle style="--i:13" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="438" cy="282" r="6"/>
+  <circle style="--i:14" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="324" cy="409" r="6"/>
+  <circle style="--i:15" class="bd-net-node bd-ill-shape" fill="#0a0a0a" stroke="#25b135" cx="121" cy="359" r="6"/>
+  <circle class="bd-net-ring" fill="none" stroke="#25b135" stroke-width="1" opacity="0.55" cx="199" cy="208" r="15"/>
+  <circle class="bd-net-you bd-ill-dot" fill="#25b135" stroke="#25b135" cx="199" cy="208" r="7"/>
+</svg>

@@ -40,7 +40,7 @@ NEFT supports INR currency.
 
 ## What is the maximum trading duration for NEFT? {#what-is-the-maximum-trading-duration-for-neft}
 
-Bisq 1 v1.10.11 sets the NEFT trade period to 1 day. This is the client deadline, not a guaranteed bank processing time.
+Bisq 1 sets the NEFT trade period to 1 day. This is the client deadline, not a guaranteed bank processing time.
 
 <span class="wiki-legacy-anchor" id="What_is_the_maximum_BTC_limit_for_an_NEFT_trade?" aria-hidden="true">
 </span>

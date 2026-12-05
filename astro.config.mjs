@@ -35,6 +35,25 @@ export default defineConfig({
       // package name is replaced, so the stand-in can still import the real file.
       alias: [{ find: /^@pagefind\/default-ui$/, replacement: fileURLToPath(new URL("./src/scripts/pagefind-ui-on-open.ts", import.meta.url)) }],
     },
+    // Vite wraps each import() in a small preload helper. Starlight's search script, which every page
+    // loads, holds it. When a second page script fetches code on demand (the payment methods filter
+    // fetches GSAP through src/scripts/motion.ts), the bundler would move the helper into a file of its
+    // own that every page then loads too (0.2 KB gzipped more). This group keeps it in the search script,
+    // and the other scripts import it from there. If either pattern stops matching, the helper moves
+    // again and design-check's "script before search" budgets fail.
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [{ name: "search", test: /^\0vite\/preload-helper\.js$|[\\/]@astrojs[\\/]starlight[\\/]dist[\\/]components[\\/]Search\.astro\?astro&type=script/ }],
+              },
+            },
+          },
+        },
+      },
+    },
   },
   integrations: [
     starlight({
@@ -43,9 +62,12 @@ export default defineConfig({
       title: "Documentation",
       favicon: "/favicon.ico",
       logo: { src: "./src/assets/bisq-logo.svg", alt: "Bisq" },
-      customCss: ["./src/styles/custom.css", "./src/styles/article.css", "./src/styles/home-nav.css", "./src/styles/contribute.css", "./src/styles/search.css"],
+      customCss: ["./src/styles/custom.css", "./src/styles/article.css", "./src/styles/home-nav.css", "./src/styles/contribute.css", "./src/styles/search.css", "./src/styles/pages.css", "./src/styles/frame.css"],
       routeMiddleware: "./src/route-data.ts",
       components: {
+        // The site frame (src/styles/frame.css): header, topic rail (Starlight's sidebar) and footer.
+        Header: "./src/components/Header.astro",
+        Sidebar: "./src/components/Sidebar.astro",
         PageTitle: "./src/components/PageTitle.astro",
         Search: "./src/components/Search.astro",
         MarkdownContent: "./src/components/SourceHistory.astro",
@@ -62,8 +84,8 @@ export default defineConfig({
       social: [{ icon: "github", label: "GitHub", href: `https://github.com/${repository}` }],
       head: [
         // The browser's toolbar colour follows the page background in each system theme.
-        { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#fbfcfb" } },
-        { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#121513" } },
+        { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#fbfdfb" } },
+        { tag: "meta", attrs: { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#151515" } },
       ],
       sidebar: [
         { label: "Overview", link: "/" },

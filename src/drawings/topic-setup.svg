@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" class="bd-ill bd-ill-setup" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- Topic drawing: Advanced setup. Sketch in bisq.network's line style, 96 px grid; a stand-in until Pedro's set. -->
+  <rect class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" x="8" y="14" width="58" height="44" rx="3"/>
+  <path style="--i:0" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M8 23 H66"/>
+  <path style="--i:1" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M16 32 L22 37 L16 42"/>
+  <path style="--i:2" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M26 42 H36"/>
+  <rect class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" x="48" y="46" width="40" height="15" rx="2"/>
+  <rect class="bd-ill-shape" fill="#0a0a0a" stroke="#25b135" x="48" y="63" width="40" height="15" rx="2"/>
+  <circle class="bd-ill-dot" fill="#25b135" cx="56" cy="53.5" r="1.8"/>
+  <circle class="bd-ill-dot" fill="#25b135" cx="56" cy="70.5" r="1.8"/>
+  <path style="--i:3" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M70 53.5 H81"/>
+  <path style="--i:4" class="bd-ill-line" fill="none" stroke="#25b135" pathLength="1" d="M70 70.5 H81"/>
+</svg>
