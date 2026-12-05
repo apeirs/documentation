@@ -2,6 +2,9 @@
 import Default from "@astrojs/starlight/components/Search.astro";
 import { tryQueries } from "../data/shortcuts.mjs";
 import { RECENT_KEY, RECENT_STORED } from "../lib/recently-read.mjs";
+import { articleSlugOf } from "../../scripts/lib/article-routes.mjs";
+
+const article = Boolean(articleSlugOf(Astro.locals.starlightRoute.entry));
 ---
 <Default {...Astro.props} />
 {/* The home page's search suggestions, for the search dialog before typing and when nothing matches.
@@ -18,12 +21,12 @@ import { RECENT_KEY, RECENT_STORED } from "../lib/recently-read.mjs";
     - "Recently read" in the search dialog: once an article page has loaded, it adds itself to a short
       list in this browser's storage (src/lib/recently-read.mjs). Nothing is sent anywhere; without
       storage (private window, blocked) the list stays empty. */}
-<script is:inline define:vars={{ key: RECENT_KEY, stored: RECENT_STORED }}>
+<script is:inline define:vars={{ key: RECENT_KEY, stored: RECENT_STORED, article }}>
   document.querySelectorAll("site-search button[data-open-modal]").forEach((button) => {
     const keys = [...button.querySelectorAll(":scope > kbd > kbd")].map((item) => item.textContent.trim()).filter(Boolean).join(" ");
     if (keys) button.setAttribute("aria-label", `Search ${keys}`);
   });
-  if (/\/wiki\/[a-z0-9-]+\/$/.test(location.pathname)) {
+  if (article) {
     const remember = () => {
       try {
         const title = document.querySelector("h1")?.textContent.trim();

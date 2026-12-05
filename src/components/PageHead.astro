@@ -11,10 +11,11 @@ import Default from "@astrojs/starlight/components/PageTitle.astro";
 import { sections } from "../../scripts/lib/documentation.mjs";
 import { pageHead } from "../lib/page-head.mjs";
 import { pageId } from "../lib/site-frame.mjs";
+import { articleSlugOf } from "../../scripts/lib/article-routes.mjs";
 
 const drawing = Object.values(import.meta.glob<{ default: any }>("./Drawing.astro", { eager: true }))[0]?.default;
 const route = Astro.locals.starlightRoute;
-const head = pageHead({ id: pageId(route.entry.id), title: route.entry.data.title, sections });
+const head = pageHead({ id: pageId(route.entry.id), title: route.entry.data.title, sections, article: Boolean(articleSlugOf(route.entry)) });
 const Drawing = head?.drawing ? drawing : undefined;
 ---
 {head ? <div class:list={["page-head", { "page-head-drawn": Drawing, "page-head-centred": head.centred }]}>

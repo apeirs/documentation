@@ -5,6 +5,8 @@
 // heading above it. src/components/TwoColumnContent.astro marks the page when its sections are
 // numbered, and src/components/PageTitle.astro counts them in the title's meta row.
 
+import { articleSlugOf } from "./article-routes.mjs";
+
 /**
  * Whether an article's Markdown body has text before its first heading: its opening, which the
  * contents list calls Overview. Only the article container counts (the wiki's own contents box
@@ -39,8 +41,8 @@ export function sectionNumbering(headings, opening) {
 /** The id of the Overview heading above an article's opening; no article heading uses it (a test checks). */
 export const OVERVIEW_ID = "article-overview";
 
-/** The numbering of a page from its Starlight route data; pages outside wiki/ are not numbered. */
+/** The numbering of a page from its Starlight route data; only articles are numbered. */
 export function routeSectionNumbering({ entry, headings }) {
-  if (!entry.id.startsWith("wiki/")) return { numbered: false, overview: false, count: 0 };
+  if (!articleSlugOf(entry)) return { numbered: false, overview: false, count: 0 };
   return sectionNumbering(headings, hasOverview(entry.body));
 }

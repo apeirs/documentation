@@ -49,9 +49,9 @@ const themes = ["light", "dark"];
 // The pages every review looks at; 404 is any address the site does not have.
 const keyPages = [
   ["home", ""],
-  ["last-resort-restore", "wiki/last-resort-restore/"],
-  ["bisq-easy", "wiki/bisq-easy/"],
-  ["restoring-your-wallet-from-seed", "wiki/restoring-your-wallet-from-seed/"],
+  ["last-resort-restore", "last-resort-restore/"],
+  ["bisq-easy", "bisq-easy/"],
+  ["restoring-your-wallet-from-seed", "restoring-your-wallet-from-seed/"],
   ["browse-all", "browse/all/"],
   ["browse-payment-methods", "browse/payment-methods/"],
   ["review", "review/"],
@@ -67,10 +67,11 @@ if (!readFileSync(join(dist, "index.html"), "utf8").includes(`${base}_astro/`)) 
 const articles = [
   ...JSON.parse(readFileSync("src/data/wiki-articles.json", "utf8")).items,
   ...JSON.parse(readFileSync("src/data/wiki-articles-historical.json", "utf8")).items,
-].map((article) => ({ slug: article.slug, path: `wiki/${article.slug}/` }));
+].map((article) => ({ slug: article.slug, path: `${article.slug}/` }));
 
 // A static server for dist/ under the base path, like GitHub Pages: directories
-// redirect to their trailing slash, unknown addresses get 404.html with status 404.
+// redirect to their trailing slash, /Name serves Name.html (an old title written as a file,
+// scripts/lib/old-addresses.mjs), unknown addresses get 404.html with status 404.
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".wasm": "application/wasm" };
 const server = createServer((request, response) => {
   const url = new URL(request.url, "http://localhost");
@@ -85,6 +86,7 @@ const server = createServer((request, response) => {
     if (!url.pathname.endsWith("/")) { response.writeHead(301, { location: `${url.pathname}/` }); response.end(); return; }
     if (existsSync(join(file, "index.html"))) { send(join(file, "index.html")); return; }
   } else if (existsSync(file)) { send(file); return; }
+  else if (!url.pathname.endsWith("/") && existsSync(`${file}.html`)) { send(`${file}.html`); return; }
   send(join(dist, "404.html"), 404);
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
@@ -253,7 +255,7 @@ await sweep({ width: 1920, height: 1080 }, (article, measured) => { report.artic
   report.homeLayoutShift = { cls: cumulativeLayoutShift(shifts), shifts: shifts.map((shift) => ({ ...shift, value: Math.round(shift.value * 10000) / 10000, time: Math.round(shift.time) })) };
   await context.close();
 }
-for (const [name, path] of [["home", ""], ["article", "wiki/restoring-your-wallet-from-seed/"]]) {
+for (const [name, path] of [["home", ""], ["article", "restoring-your-wallet-from-seed/"]]) {
   const context = await newContext("desktop", "light");
   const page = await context.newPage();
   const reads = [];

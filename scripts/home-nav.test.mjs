@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { articleRoute } from "./lib/article-routes.mjs";
 import { collectGuides, sections } from "./lib/documentation.mjs";
 import { moreInSection, moreInSectionFrom, neighbours, sidebarRepresentative } from "./lib/more-in-section.mjs";
 import { bisq2Sentence, bisq2Source, plainText, productLines } from "../src/data/products.mjs";
@@ -25,7 +26,7 @@ const nav = {
   languageVersions: [{ pages: [{ slug: "methods" }, { slug: "methods-en" }, { slug: "methods-es" }] }],
   folded: [{ slugs: ["sepa-a", "sepa-b"] }],
 };
-const article = (slug) => ({ title: slug.toUpperCase(), route: `/wiki/${slug}/` });
+const article = (slug) => ({ title: slug.toUpperCase(), route: `/${slug}/` });
 const fixture = {
   sectionList: [
     { label: "Payments", directory: "payments", count: 8, articles: ["limits", "methods", "methods-en", "methods-es", "ach", "sepa-a", "sepa-b", "zelle"].map(article) },
@@ -37,7 +38,7 @@ const fixture = {
   ],
   nav,
 };
-const slugs = (result) => result.articles.map((item) => item.route.slice(6, -1));
+const slugs = (result) => result.articles.map((item) => item.route.slice(1, -1));
 
 test("pages the sidebar leaves out stand for the page it lists", () => {
   assert.equal(sidebarRepresentative("methods-es", nav), "methods");
@@ -51,7 +52,7 @@ test("More in lists other articles of the same section as the sidebar shows them
   assert.deepEqual(result.section, { label: "Payments", directory: "payments", count: 8 });
   // Language versions and the second SEPA page are not in the sidebar, so not among the neighbours.
   assert.deepEqual(slugs(result), ["limits", "methods", "sepa-a", "zelle"]);
-  assert.deepEqual(result.articles[0], { title: "LIMITS", route: "/wiki/limits/" });
+  assert.deepEqual(result.articles[0], { title: "LIMITS", route: "/limits/" });
   assert.deepEqual(slugs(moreInSectionFrom("zelle", fixture)), ["limits", "methods", "ach", "sepa-a"]);
   assert.deepEqual(slugs(moreInSectionFrom("one", fixture)), ["two"]);
 });
@@ -144,12 +145,12 @@ test("home topics: a card each with its drawing, the count in the metadata face,
 // evaluated with stand-ins for the imported screens and the lines a given Bisq 2 article gives.
 const home = readFileSync("src/components/DocsHome.astro", "utf8");
 const productsSource = home.match(/const products: Product\[\] = (\[[\s\S]*?\n\]);/)?.[1];
-const productsFor = (article) => productsSource && new Function("bisq1Screen", "bisq2Screen", "lines", `return ${productsSource};`)("bisq1-door", "bisq2-door", productLines(article));
+const productsFor = (article) => productsSource && new Function("bisq1Screen", "bisq2Screen", "lines", "articleRoute", `return ${productsSource};`)("bisq1-door", "bisq2-door", productLines(article), articleRoute);
 const products = productsFor("");
 
 test("Which Bisq: Bisq 1 comes first, on the home page and wherever the two products sit side by side", () => {
   assert.ok(products, "DocsHome.astro lists the products");
-  assert.deepEqual(products.map((product) => [product.label, product.route, product.screen]), [["Bisq 1", "/wiki/bisq-1/", "bisq1-door"], ["Bisq 2", "/wiki/bisq-2/", "bisq2-door"]]);
+  assert.deepEqual(products.map((product) => [product.label, product.route, product.screen]), [["Bisq 1", "/bisq-1/", "bisq1-door"], ["Bisq 2", "/bisq-2/", "bisq2-door"]]);
   assert.deepEqual(products.map((product) => product.alt), ["Bisq 1 desktop app, Market offer book", "Bisq 2 desktop app, Bisq Easy getting started"]);
   // The browse page's product filter follows the same order.
   const directory = readFileSync("src/components/ArticleDirectory.astro", "utf8");

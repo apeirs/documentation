@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { slugOfRoute as slugOf } from "./scripts/lib/article-routes.mjs";
 import { collectGuides, sections } from "./scripts/lib/documentation.mjs";
 import { wikiMarkdown } from "./src/markdown/wiki-markdown.mjs";
 import navigation from "./src/data/navigation.json" with { type: "json" };
@@ -11,7 +12,6 @@ const base = process.env.DOCS_BASE || "/";
 const guides = collectGuides();
 // Display-only sidebar changes from src/data/navigation.json: language versions after the first
 // leave the list (each page links them), and near-duplicate pages fold into one group.
-const slugOf = (route) => route.replace(/^\/wiki\/|\/$/g, "");
 const switchOnly = new Set(navigation.languageVersions.flatMap((group) => group.pages.slice(1).map((page) => page.slug)));
 const sidebarItems = (articles) => articles.flatMap((article) => {
   const slug = slugOf(article.route);

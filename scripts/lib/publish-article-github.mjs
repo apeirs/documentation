@@ -56,7 +56,7 @@ export function pullRequestBody(plan, { issue, author }) {
   return [
     `_Automated pull request, opened from #${issue} by the publish workflow._`,
     "",
-    `Adds **${plan.title}** to ${plan.section}, at \`/wiki/${plan.slug}/\`. The article text is copied unchanged from #${issue} by @${author}. The bot added only:`,
+    `Adds **${plan.title}** to ${plan.section}, at \`/${plan.slug}/\`. The article text is copied unchanged from #${issue} by @${author}. The bot added only:`,
     "",
     "- the front matter (title, address, description) and the article container;",
     `- ${ids}`,

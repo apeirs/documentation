@@ -3,17 +3,29 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Icon from "../components/Icon.astro";
 import SavedWikiLink from "../components/SavedWikiLink.astro";
 import { tryQueries, urgentTasks } from "../data/shortcuts.mjs";
+import { loadIntegration, newArticles } from "../../scripts/lib/documentation.mjs";
+import { oldAddresses } from "../../scripts/lib/old-addresses.mjs";
 
-// Old wiki titles (/Arbitration/) and earlier preview paths have pages of their own
-// (src/pages/[...legacy].astro), so this page is for every other address. Centred and full width, as
+// Old wiki titles (/Arbitration/) and earlier article addresses (/wiki/arbitration/) have pages of
+// their own (src/pages/[...legacy].astro), so this page is for every other address. One exception:
+// an old title that differs from an article's address only in letter case has its page at /Zelle,
+// a file (scripts/lib/old-addresses.mjs), so /Zelle/ arrives here and is sent on there first. Centred and full width, as
 // the design canvas's Other-Pages board draws it: the old-link box first (most missing addresses are
 // old wiki links that the box still resolves), then the search for the words in the address with the
 // home page's Try suggestions, then the urgent tasks. The kicker and title: src/components/PageHead.astro.
 // Styles: src/styles/pages.css.
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const urgent = urgentTasks();
+const integration = loadIntegration();
+const fileTitles = oldAddresses({ articles: integration, published: [...integration, ...newArticles] }).filter((route) => route.file).map((route) => route.path);
 ---
 <StarlightPage frontmatter={{ title: "Page not found", tableOfContents: false, pagefind: false, prev: false, next: false }} hasSidebar={false}>
+  <script is:inline define:vars={{ base, fileTitles }}>
+    try {
+      const title = /^\/(.+)\/$/.exec(decodeURIComponent(location.pathname.slice(base.length)))?.[1];
+      if (title && fileTitles.includes(title)) location.replace(`${base}/${encodeURI(title)}${location.search}${location.hash}`);
+    } catch {}
+  </script>
   <div class="not-found not-content">
     <div class="not-found-intro">
       <p>There is no page at this address.</p>

@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { invocationsIn, loadSharedValues, normalizeName, renderInvocation } from "../src/markdown/shared-values.mjs";
 import { addedLines, changedEntries, hintMessage, reviewSummary, typedValueHints } from "./lib/shared-values-review.mjs";
+import { articleRoute } from "./lib/article-routes.mjs";
 
 const wiki = "src/content/docs/wiki";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
@@ -32,7 +33,7 @@ const articles = readdirSync(wiki).filter((name) => name.endsWith(".md")).sort()
   const text = readFileSync(`${wiki}/${file}`, "utf8");
   const slug = file.replace(/\.md$/, "");
   const title = /^title:\s*"?(.*?)"?\s*$/m.exec(text)?.[1] ?? slug;
-  return { path: `${wiki}/${file}`, slug, title, route: `/wiki/${slug}/`, text };
+  return { path: `${wiki}/${file}`, slug, title, route: articleRoute(slug), text };
 });
 
 const uses = new Map([...values.keys()].map((key) => [key, []]));

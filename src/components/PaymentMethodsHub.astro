@@ -5,12 +5,12 @@
 import navigation from "../data/navigation.json";
 import { collectGuides, loadIntegration, sections } from "../../scripts/lib/documentation.mjs";
 import { productEvidence } from "../../scripts/lib/product-evidence.mjs";
+import { articleRoute, slugOfRoute as slugOf } from "../../scripts/lib/article-routes.mjs";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const section = sections.find((item) => item.directory === "payments")!;
 const guides = new Map(collectGuides().map((guide) => [guide.slug, guide]));
 const originals = new Map(loadIntegration().map((article) => [article.slug, article]));
-const slugOf = (route: string) => route.replace(/^\/wiki\/|\/$/g, "");
 const guide = (slug: string) => {
   const found = guides.get(slug);
   if (!found || found.directory !== "payments") throw new Error(`Payment methods hub: ${slug} is not a payment methods article`);
@@ -42,7 +42,7 @@ if (missing.length) throw new Error(`Payment methods hub leaves out: ${missing.j
   <section aria-labelledby="pm-start">
     <h2 id="pm-start" class="sr-only">Start here</h2>
     <ul class="pm-start">{startHere.map((item) => <li><a href={`${base}${item.guide.route}`}><small>{item.kicker}</small><strong>{item.guide.title}</strong><span>{item.blurb}</span></a></li>)}</ul>
-    <p class="pm-overview">{languages.pages.map((page, index) => <>{index > 0 && <span aria-hidden="true"> · </span>}<a href={`${base}/wiki/${page.slug}/`} lang={page.lang} hreflang={page.lang}>{index === 0 ? "Payment methods overview" : page.label}</a></>)}</p>
+    <p class="pm-overview">{languages.pages.map((page, index) => <>{index > 0 && <span aria-hidden="true"> · </span>}<a href={`${base}${articleRoute(page.slug)}`} lang={page.lang} hreflang={page.lang}>{index === 0 ? "Payment methods overview" : page.label}</a></>)}</p>
   </section>
   <section aria-labelledby="pm-methods">
     <h2 id="pm-methods">Methods A to Z</h2>
