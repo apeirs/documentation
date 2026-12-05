@@ -30,14 +30,14 @@ You can see the required deposits for an offer by clicking on the <code class="w
 
 ### For Buyers {#for-buyers}
 
-Buyers need to post a deposit of at least 15% of the trade amount, with an absolute minimum of 0.0003 BTC. The maximum possible deposit for a buyer is 50% of the trade amount. The offer maker sets this percentage when creating an offer.
+Buyers need to post a deposit of at least 15% of the trade amount, with an absolute minimum of {{MinSecurityDeposit}}. The maximum possible deposit for a buyer is 50% of the trade amount. The offer maker sets this percentage when creating an offer.
 
 <span class="wiki-legacy-anchor" id="For_Sellers" aria-hidden="true">
 </span>
 
 ### For Sellers {#for-sellers}
 
-The seller posts the same security-deposit percentage as the buyer, with an absolute minimum of 0.0003 BTC, in addition to 100% of the bitcoin being sold.
+The seller posts the same security-deposit percentage as the buyer, with an absolute minimum of {{MinSecurityDeposit}}, in addition to 100% of the bitcoin being sold.
 
 <span class="wiki-legacy-anchor" id="Notes_for_Buyers_and_Sellers" aria-hidden="true">
 </span>
@@ -53,7 +53,7 @@ If the size of an offer is a range, the required security deposit is calculated 
 
 If you don’t already own any bitcoin, you’ll need to obtain some—ideally, as privately and securely as possible.
 
-How much do you need? In addition to covering a security deposit (as described above), traders also need to cover mining fees and [trading fees](../trading-fees/). Estimates for both are shown in the interface when making or taking an offer. The earlier 0.002 BTC estimate is not a universal funding requirement: use the deposit, trading fee and mining fee shown for your chosen offer.
+How much do you need? In addition to covering a security deposit (as described above), traders also need to cover mining fees and [trading fees](../trading-fees/). Estimates for both are shown in the interface when making or taking an offer. As of this writing, a safe estimate for buying your first bitcoin on Bisq with fiat is **{{FirstTradeMinimum}}**.
 
 Here are some ideas for how to do that.
 
