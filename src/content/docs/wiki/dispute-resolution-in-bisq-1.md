@@ -107,6 +107,8 @@ If issues persist after discussing them with the counterparty, you may need to i
 
 **[Mediation](../mediation/) can be initiated at any point during or after the trade period. To do this, select the trade from the \'Open Trades\' list and press \'Ctrl\' + \'O\'.**
 
+Alt+O also opens this prompt (Option+O on macOS); Ctrl+O and the platform shortcut are accepted too.
+
 <figure class="wiki-source-image" id="source-image-2"><a href="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png"><img alt="Engage a mediator. This button only appears after the trade period has ended." decoding="async" height="695" loading="lazy" src="../../media/wiki/e9caae88518b826efe3c4a9a7487bd7e324d79ccab5066aabecb448d91d7265d.png" width="681"></a><figcaption>Engage a mediator. This button only appears after the trade period has ended.</figcaption></figure>
 
 <span class="wiki-legacy-anchor" id="How_Mediation_Works" aria-hidden="true">
@@ -207,7 +209,7 @@ Consider this transaction as a safeguard or fallback option, to be used only whe
 
 **Warning**
 
-[Mediation](../mediation/) is expected to be the best resolution for both traders. If a trade goes to [arbitration](../arbitration/), the [arbitrator](../arbitrator/) will pay out the trade amount plus one peer\'s [security deposit](../security-deposit/). This means the total [arbitration](../arbitration/) payout will be less than the [mediation](../mediation/) payout. Both traders agreeing to the [mediator\'s](../mediator/) suggestion is the preferred outcome. Requesting [arbitration](../arbitration/) should be reserved for exceptional circumstances, such as one peer not responding, or if a trader believes the [mediator](../mediator/) did not make a fair payout suggestion.
+[Mediation](../mediation/) is expected to be the best resolution for both traders. If a trade goes to [arbitration](../arbitration/), the [arbitrator](../arbitrator/) normally advances a discretionary refund, which will be missing of the amount or a peer\'s [security deposit](../security-deposit/). The total [arbitration](../arbitration/) payout normally differs from the [mediation](../mediation/) payout. Both traders agreeing to the [mediator\'s](../mediator/) suggestion is the preferred outcome. Requesting [arbitration](../arbitration/) should be reserved for exceptional circumstances, such as one peer not responding, or if a trader believes the [mediator](../mediator/) did not make a fair payout suggestion.
 
 This dynamic enables a form of mutually assured destruction, driving dispute resolution on Bisq without relying on trusted third parties.
 
