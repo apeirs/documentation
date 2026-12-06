@@ -17,6 +17,8 @@ Unlike most operating systems, <a href="https://tails.boum.org/about/" rel="noop
 
 [Tails runs *entirely* in memory.](https://tails.boum.org/about/)
 
+**Deprecated:** the script below is not valid anymore since Bisq 1 v1.10.11. That release rejects its `torControlPort`, `torControlCookieFile` and `torControlUseSafeCookieAuth` options outside special Whonix handling.
+
 <a href="https://tails.boum.org/about/" rel="noopener noreferrer">
 </a> When Tails shuts down, memory contents are deleted, restoring the OS to its original state. Only files saved to the <a href="https://tails.boum.org/doc/persistent_storage/" rel="noopener noreferrer">Persistent Storage</a> survive a reboot.<p></p>
 
