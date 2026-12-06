@@ -8,7 +8,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-For open trades, you should be able to get in touch with your mediator through Bisq mediation chat itself. This page also explains how you can find the mediator for a specific Bisq trade, and lists Bisq mediators and their onion addresses as the wiki recorded them.
+For open trades, you should be able to get in touch with your mediator through Bisq mediation chat itself. This page also explains how you can find the mediator for a specific Bisq trade, and lists Bisq mediators and their onion addresses as the wiki recorded them. The table is a source snapshot, not a guarantee that every listed person is currently available.
 
 If you need to find your arbitrator see [here](../finding-your-arbitrator/).
 
