@@ -180,7 +180,7 @@ A reimbursement request is technically the same as a compensation request. DAO s
 
 **Doesn\'t this dispute resolution mechanism incentivize Bisq to have more trades go to arbitration, since disputed BTC funds are sent to the burningmen, and thereby benefit BSQ holders and themselves?**
 
-It\'s the traders who open arbitration, the DAO can\'t start arbitration, although it could generate bugs and be unresponsive at mediation. In this case, traders will be fully reimbursed (which will generate a loss for the DAO, as arbitrator charges for every arbitration case) if they have done enough reporting the issue and trying to get [support](../user-support/) through Matrix or Github. Bugs and requiring arbitration is a bad user experience, so the DAO is also incentivized to keep arbitration and mediation cases at the minimum.
+It\'s the traders who open arbitration, the DAO can\'t start arbitration, although it could generate bugs and be unresponsive at mediation. In this case, traders may request reimbursement (which will generate a loss for the DAO, as arbitrator charges for every arbitration case) if they have done enough reporting the issue and trying to get [support](../user-support/) through Matrix or Github. Bugs and requiring arbitration is a bad user experience, so the DAO is also incentivized to keep arbitration and mediation cases at the minimum.
 
 \'\'\'How does an arbitrator spends their newly-issued BSQ?
 
