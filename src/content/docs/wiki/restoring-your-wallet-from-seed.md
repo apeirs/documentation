@@ -30,6 +30,8 @@ To restore a wallet using seed words, go to <code class="wiki-source-code" id="s
 
 Bisq will then restart and start to rebuild your wallet state. If you see a zero balance for BTC and/or BSQ after restoring from seed, wait until the program is done syncing with the Bitcoin network. You\'ll know syncing is done when the green bar on the bottom right labeled \"Synchronizing With Bitcoin Mainnet (using Tor) / Synchronizing DAO\" goes away.
 
+Restoring removes wallet encryption. After restarting and completing synchronization, set a new wallet password under `Account > Wallet Password`.
+
 <figure class="wiki-source-image" id="source-image-1"><a href="../../media/wiki/d078ae4a42402145bcd8aa7cd3a8bc96b24ef4049b31825edfb1730017c177b0.png"><img alt="Go here to restore a Bisq wallet from seed." decoding="async" height="710" loading="lazy" src="../../media/wiki/d078ae4a42402145bcd8aa7cd3a8bc96b24ef4049b31825edfb1730017c177b0.png" width="1200"></a><figcaption>Go here to restore a Bisq wallet from seed.</figcaption></figure>
 <div>
 </div>
