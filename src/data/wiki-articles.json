@@ -1,5 +1,5 @@
 {
-  "_about": "The 209 articles of the Bisq wiki as captured on 18 October 2026, in the order the site lists them: title, address, the wiki's own address (original_url), and the section and image IDs that old links to the wiki point at. Old wiki addresses (src/pages/[...legacy].astro, the saved-link box) and each article's contents list use them. Add a heading here when you add one to an article, so its contents list shows it.",
+  "_about": "The articles of the Bisq wiki as captured on 18 October 2026 that the site still serves (pages removed later are in removed-articles.json), in the order the site lists them: title, address, the wiki's own address (original_url), and the section and image IDs that old links to the wiki point at. Old wiki addresses (src/pages/[...legacy].astro, the saved-link box) and each article's contents list use them. Add a heading here when you add one to an article, so its contents list shows it.",
   "items": [
     {
       "title": "ACH Transfer",
@@ -1195,14 +1195,6 @@
       ]
     },
     {
-      "title": "Bisqpro",
-      "slug": "bisqpro",
-      "route": "/bisqpro/",
-      "original_url": "https://bisq.wiki/Bisqpro",
-      "source_language": "en",
-      "headings": []
-    },
-    {
       "title": "Bitcoin holidays",
       "slug": "bitcoin-holidays",
       "route": "/bitcoin-holidays/",
@@ -1388,27 +1380,6 @@
       "original_url": "https://bisq.wiki/BuyerVerifiesPreparedDelayedPayoutTx_Exception_error",
       "source_language": "en",
       "headings": []
-    },
-    {
-      "title": "CBDC",
-      "slug": "cbdc",
-      "route": "/cbdc/",
-      "original_url": "https://bisq.wiki/CBDC",
-      "source_language": "en",
-      "headings": [
-        {
-          "text": "CBDC programs around the world",
-          "anchor": "cbdc-programs-around-the-world",
-          "legacy_id": "CBDC_programs_around_the_world",
-          "html_level": 2
-        },
-        {
-          "text": "External links",
-          "anchor": "external-links",
-          "legacy_id": "External_links",
-          "html_level": 2
-        }
-      ]
     },
     {
       "title": "Capitual",
@@ -3337,14 +3308,6 @@
       "headings": []
     },
     {
-      "title": "FOSS",
-      "slug": "foss",
-      "route": "/foss/",
-      "original_url": "https://bisq.wiki/FOSS",
-      "source_language": "en",
-      "headings": []
-    },
-    {
       "title": "Face-to-face (payment method)",
       "slug": "face-to-face-payment-method",
       "route": "/face-to-face-payment-method/",
@@ -3673,14 +3636,6 @@
           "html_level": 2
         }
       ]
-    },
-    {
-      "title": "Fiat",
-      "slug": "fiat",
-      "route": "/fiat/",
-      "original_url": "https://bisq.wiki/Fiat",
-      "source_language": "en",
-      "headings": []
     },
     {
       "title": "Finding your arbitrator",
@@ -4542,21 +4497,6 @@
       "original_url": "https://bisq.wiki/How_to_sell_BSQ_on_Bisq",
       "source_language": "en",
       "headings": []
-    },
-    {
-      "title": "Howto",
-      "slug": "howto",
-      "route": "/howto/",
-      "original_url": "https://bisq.wiki/Howto",
-      "source_language": "en",
-      "headings": [
-        {
-          "text": "Bitcoin Wisdom",
-          "anchor": "bitcoin-wisdom",
-          "legacy_id": "Bitcoin_Wisdom",
-          "html_level": 2
-        }
-      ]
     },
     {
       "title": "IMPS",
@@ -9048,14 +8988,6 @@
       ]
     },
     {
-      "title": "Templates as macros",
-      "slug": "templates-as-macros",
-      "route": "/templates-as-macros/",
-      "original_url": "https://bisq.wiki/Templates_as_macros",
-      "source_language": "en",
-      "headings": []
-    },
-    {
       "title": "Tikkie",
       "slug": "tikkie",
       "route": "/tikkie/",
@@ -9971,21 +9903,6 @@
       "image_ids": [
         "source-image-1",
         "source-image-2"
-      ]
-    },
-    {
-      "title": "Ubiquitous law enforcement",
-      "slug": "ubiquitous-law-enforcement",
-      "route": "/ubiquitous-law-enforcement/",
-      "original_url": "https://bisq.wiki/Ubiquitous_law_enforcement",
-      "source_language": "en",
-      "headings": [
-        {
-          "text": "See Also",
-          "anchor": "see-also",
-          "legacy_id": "See_Also",
-          "html_level": 2
-        }
       ]
     },
     {

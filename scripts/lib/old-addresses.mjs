@@ -1,5 +1,6 @@
 // Every old address the site answers, in one list: the wiki's titles (/Last_resort_restore) with
-// their aliases, the Teams category, and the articles' earlier addresses (/wiki/<slug>/). Each gets a
+// their aliases, the Teams category, the articles' earlier addresses (/wiki/<slug>/), and both old
+// addresses of removed articles (src/data/removed-articles.json). Each gets a
 // page of its own that sends the reader on (src/pages/[...legacy].astro), and the saved-link box
 // looks them up (scripts/lib/saved-wiki-links.mjs). The build checks use the same list.
 //
@@ -14,6 +15,7 @@ import { docsEntryId } from "./article-routes.mjs";
 import { buildEarlierArticleRoutes, buildPublicLegacyRoutes } from "./legacy-routes.mjs";
 import { recoveredCategoryRoutes } from "./recovered-categories.mjs";
 import { buildRecoveredAliasRoutes } from "./recovered-link-aliases.mjs";
+import { removedArticleRoutes } from "./removed-article-routes.mjs";
 
 const trimmed = (route) => route.replace(/^\/+|\/+$/g, "");
 
@@ -51,7 +53,7 @@ export function placeOldAddresses(routes, pageRoutes) {
  */
 export function oldAddresses({ articles, published = articles, headings = new Map(), pageRoutes = docsRoutes() }) {
   const legacy = buildPublicLegacyRoutes(articles, headings);
-  const routes = [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes(), ...buildEarlierArticleRoutes(published)];
+  const routes = [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes(), ...buildEarlierArticleRoutes(published), ...removedArticleRoutes(articles)];
   const paths = new Set();
   for (const route of routes) {
     if (paths.has(route.path)) throw new Error(`Duplicate old address: ${route.path}`);

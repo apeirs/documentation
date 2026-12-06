@@ -6,7 +6,7 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-**International remittance** is the transfer of money from one country to another. Bitcoin of course makes it trivial and fast to send value anywhere in the world, but not everyone is on the Bitcoin standard yet and some people still want to be paid in [fiat](../fiat/). Bisq can help you create a remittance channel to facilitate fast, cheap international transfers while at the same time earning some profit for your services.
+**International remittance** is the transfer of money from one country to another. Bitcoin of course makes it trivial and fast to send value anywhere in the world, but not everyone is on the Bitcoin standard yet and some people still want to be paid in fiat. Bisq can help you create a remittance channel to facilitate fast, cheap international transfers while at the same time earning some profit for your services.
 
 By using Bisq you can turn an expensive, slow international transfer into two fast, local transfers.
 
@@ -28,6 +28,6 @@ Both fiat transactions are local. The example uses two 1% price margins, not a g
 
 This business model is perfect for someone who has a physical shop as you can even make the offers **F2F (in person)** cash deals and avoid financial institutions altogether.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

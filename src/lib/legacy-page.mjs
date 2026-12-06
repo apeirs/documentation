@@ -119,7 +119,7 @@ const escapeHtml = (value) => String(value).replaceAll("&", "&amp;").replaceAll(
  *   addresses); tokens: themeTokenCss() of the site's custom.css.
  */
 export function legacyDocument({ route, page, base = "", site, logo, css, tokens }) {
-  const { target, fragments, autoRedirect = true, strictFragments = false, keepHash = false, moved = false } = route;
+  const { target, fragments, autoRedirect = true, strictFragments = false, keepHash = false, moved = false, removed } = route;
   const href = `${base}${target}`;
   const canonical = site ? new URL(href, site).href : href;
   const configuration = JSON.stringify({ base, target, fragments, autoRedirect, strictFragments, ...(keepHash ? { keepHash } : {}) }).replace(/</g, "\\u003c");
@@ -143,8 +143,8 @@ export function legacyDocument({ route, page, base = "", site, logo, css, tokens
     "<main>",
     `<p class="legacy-kicker">${moved ? "Earlier address" : "Old wiki link"}</p>`,
     `<h1>${escapeHtml(page.title)}</h1>`,
-    `<p>${moved ? "This article has a new address." : "This topic is now part of the original documentation."}</p>`,
-    `<p><a id="continue-to-guide" class="legacy-primary" href="${escapeHtml(href)}">Continue to the ${moved ? "article" : "original article"}${arrow}</a></p>`,
+    `<p>${removed ? "This page was removed from the wiki." : moved ? "This article has a new address." : "This topic is now part of the original documentation."}</p>`,
+    `<p><a id="continue-to-guide" class="legacy-primary" href="${escapeHtml(href)}">${removed ? `Continue to ${escapeHtml(removed.label)}` : `Continue to the ${moved ? "article" : "original article"}`}${arrow}</a></p>`,
     sections,
     "</main></body></html>",
     "",

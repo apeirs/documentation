@@ -90,7 +90,7 @@ test("unchanged, older and new articles, and a build without history", () => {
     origin: "Restored from the Bisq wiki snapshot of 18 Oct 2026", summary: "No changes since", latest: [], rowLabel: "No changes",
     historyHref: "https://github.com/bisq-network/documentation/commits/main/src/content/docs/wiki/bisq-2.md",
   });
-  assert.equal(aboutPage({ article: { slug: "emergency-multisig-payout-tool" }, history: () => ({ available: true, edits: [] }) }).origin, "Restored from an older copy of the Bisq wiki");
+  assert.equal(aboutPage({ article: { slug: "bitcointalk-moderator" }, history: () => ({ available: true, edits: [] }) }).origin, "Restored from an older copy of the Bisq wiki");
   const fresh = aboutPage({ newArticle: { added: "2026-11-18", file: "src/content/docs/wiki/stablecoin-payment-methods.md" }, history: () => ({ available: true, edits: [] }) });
   assert.equal(fresh.origin, "Written for this site, added 18 Nov 2026");
   const shallow = aboutPage({ article, history: () => ({ available: false, edits: [] }) });

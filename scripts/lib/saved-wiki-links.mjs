@@ -2,6 +2,7 @@ import { recoveredCategoryRoutes } from "./recovered-categories.mjs";
 import { buildRecoveredAliasRoutes } from "./recovered-link-aliases.mjs";
 import { buildLegacyRoutes, buildPublicLegacyRoutes, normalizeFragment } from "./legacy-routes.mjs";
 import { earlierArticlePath } from "./article-routes.mjs";
+import { removedArticleRoutes } from "./removed-article-routes.mjs";
 
 /**
  * Build the browser's versioned lookup from the old wiki addresses. Preserve ambiguous choices, add canonical article paths, and intern
@@ -31,7 +32,7 @@ export function buildSavedWikiLinks(articles, headingsByRoute = new Map()) {
         if (Object.hasOwn(routes, path)) throw new Error(`Duplicate saved-link path: ${path}`);
         routes[path] = interned.get(key);
     };
-    for (const entry of [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes()]) add(entry.path, entry);
+    for (const entry of [...legacy, ...buildRecoveredAliasRoutes(articles, legacy), ...recoveredCategoryRoutes(), ...removedArticleRoutes(articles)]) add(entry.path, entry);
     for (const article of articles) {
         const sections = Object.create(null);
         for (const heading of article.headings || []) sections[heading.anchor] = heading.text;

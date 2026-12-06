@@ -146,7 +146,7 @@ test("pasted front matter, the article container, an unknown section or a taken 
   // The site's own pages and folders (scripts/lib/article-routes.mjs SITE_NAMES).
   refusal(() => plan({ title: "Review" }), /The address \/review\/ is one of the site's own pages/);
   refusal(() => plan({ title: "Wiki" }), /The address \/wiki\/ is one of the site's own pages/);
-  refusal(() => plan({ title: "Emergency Multisig payout tool" }), /already taken/);
+  refusal(() => plan({ title: "Bitcointalk Moderator" }), /already taken/);
   refusal(() => plan({ title: "Bell\u0007" }), /"Article title" contains a control character/);
   // The issue's own article, once on its branch, is not on main: updating it is allowed and keeps its date.
   const updated = plan({ title: "Paying with gift cards" }, { previous: { slug: "paying-with-gift-cards", added: "2026-11-30" } });

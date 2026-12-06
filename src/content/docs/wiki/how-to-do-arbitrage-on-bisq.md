@@ -108,6 +108,6 @@ While arbitrage aims to be low-risk by locking in profits from existing price di
 
 Successful arbitrage requires careful calculation, quick execution, and a good understanding of the platforms and payment methods involved.
 
-- For more short guides see [Howto](../howto/). You can also find support on **[Matrix](https://bisq.chat)**.
+- You can find support on **[Matrix](https://bisq.chat)**.
 
 </div>

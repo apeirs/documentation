@@ -18,7 +18,7 @@ test("articles are the Markdown files in src/content/docs/wiki/, and each opens 
   }
   assert.equal(editUrl("src/content/docs/wiki/wallet.md"), "https://github.com/bisq-network/documentation/edit/main/src/content/docs/wiki/wallet.md");
   const files = readdirSync("src/content/docs/wiki");
-  assert.ok(files.length >= 212);
+  assert.ok(files.length >= 200);
   for (const name of files) {
     const file = articleFile(`src/content/docs/wiki/${name}`);
     assert.ok(file, `src/content/docs/wiki/${name} is an article the button covers`);

@@ -63,14 +63,14 @@ test("a page the sidebar leaves out gets the neighbours of the page that stands 
   assert.equal(moreInSectionFrom("missing", fixture), undefined);
 });
 
-test("every article ends with four other articles from its own section", () => {
+test("every article ends with four other articles from its own section, or all of them in a smaller one", () => {
   const guides = collectGuides();
   for (const guide of guides) {
     const result = moreInSection(guide.slug);
     assert.ok(result, `${guide.slug} has a More in list`);
     const section = sections.find((item) => item.directory === guide.directory);
     assert.equal(result.section.label, section.label);
-    assert.equal(result.articles.length, 4, `${guide.slug} lists four articles`);
+    assert.equal(result.articles.length, Math.min(4, section.articles.length - 1), `${guide.slug} lists four articles, or every other one in its section`);
     assert.ok(!result.articles.some((item) => item.route === guide.route), `${guide.slug} does not list itself`);
     const routes = section.articles.map((item) => item.route);
     for (const item of result.articles) assert.ok(routes.includes(item.route), `${item.route} is in ${section.label}`);
