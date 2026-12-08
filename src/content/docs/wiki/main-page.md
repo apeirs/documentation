@@ -17,7 +17,7 @@ Bisq offers two software versions providing different trading experiences:
 
 ## Bisq 1 {#bisq-1}
 
-[Bisq 1](../bisq-1/) is the original, well-established peer-to-peer exchange platform launched in 2016 (initially as BitSquare). It allows users to trade Bitcoin for fiat currencies and various altcoins using a robust [multisig deposit system](../security-deposit/) for security between strangers. Individual trade sizes on Bisq 1 can reach up to {{MaxTradeSizeBisq1}} for fiat trades and {{MaxTradeSizeAltcoin}} for altcoin trades.
+[Bisq 1](../bisq-1/) is the original, well-established peer-to-peer exchange platform launched in 2016 (initially as BitSquare). It allows users to trade Bitcoin for fiat currencies and various altcoins using a robust [multisig deposit system](../security-deposit/) for security between strangers. Individual trade sizes on Bisq 1 can reach up to {{MaxTradeSizeBisq1}} for most fiat payment methods, more for some lower-risk ones, and {{MaxTradeSizeAltcoin}} for altcoin trades.
 
 **[Learn more about Bisq 1](../bisq-1/)**
 

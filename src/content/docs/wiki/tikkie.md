@@ -38,7 +38,7 @@ Bisq 1 sets the Tikkie trade period to 1 day. This is the client deadline; provi
 
 ## What is the maximum BTC limit for an Tikkie trade? {#what-is-the-maximum-btc-limit-for-an-tikkie-trade}
 
-{{MaxTradeSizeBisq1}}.
+0.00625 BTC. Tikkie has a lower limit of its own in Bisq 1: 1/40 of the DAO's maximum trade limit ({{MaxTradeSizeAltcoin}}), so it changes when a DAO vote changes that limit.
 
 <span class="wiki-legacy-anchor" id="Is_Tikkie_a_payment_method_that_can_be_signed?" aria-hidden="true">
 </span>
