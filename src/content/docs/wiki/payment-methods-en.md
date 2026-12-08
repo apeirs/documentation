@@ -124,12 +124,12 @@ Below is a list of fiat payment methods Bisq currently supports. The BTC amounts
 
 Bisq also supports a [variety](https://bisq.network/markets/) of cryptocurrencies for buying and selling bitcoin, like <a href="../trading-monero/">XMR</a>, <span class="wiki-link-gap">ETH <small>[unresolved link: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unresolved link: ZEC]</small></span>, <a href="../trading-l-btc/">L-BTC</a> or <span class="wiki-link-gap">LTC <small>[unresolved link: LTC]</small></span>.
 
-Because altcoin transfers are irreversible and relatively quick, altcoin trades can be up to 2 BTC in size right away (no need to wait for account aging or account signing).
+Because altcoin transfers are irreversible and relatively quick, altcoin trades can be up to {{MaxTradeSizeAltcoin}} in size right away (no need to wait for account aging or account signing).
 
 | Payment Method | Trading Period | Per-Trade Limit |
 | --- | --- | --- |
-| Altcoins | 1 day | 2.00 BTC |
-| Altcoins Instant | 1 hour | 2.00 BTC |
+| Altcoins | 1 day | {{MaxTradeSizeAltcoin}} |
+| Altcoins Instant | 1 hour | {{MaxTradeSizeAltcoin}} |
 
 <details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
