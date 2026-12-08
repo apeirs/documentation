@@ -28,7 +28,7 @@ This article is a stub pending the adaptation of the current [Mediator#Duties](.
 
 - Contact both parties of the trade (BTC buyer and BTC seller) to find out what the problem is and why the Support ticket was opened.
 - Check: Maker Fee Transaction ID, Taker Fee Transaction ID and Deposit Transaction ID to make sure the transaction was published and funds are not stuck.
-- If needed, the Mediator will require the private keys from both traders to carry out a manual payout.
+- If needed, the Mediator arranges a [manual payout](../manual-payout/): each trader signs it on their own computer and sends only the signature. Never send your private keys or seed words to anyone, including the Mediator.
 - In case of disagreement or unclear information, verified proof of payment may be required to either party by the Mediator.
 - Be available on Matrix to help users that may not be able to reach out through the Bisq app.
 - Respond within 24 hours.
