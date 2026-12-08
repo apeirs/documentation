@@ -27,7 +27,7 @@ Close Bisq again: we are going to use the freshly created Data Directory as a st
 Open your renamed folder, get into the <code class="wiki-source-code" id="source-code-4">btc_mainnet/db</code> folder, and sort files by \"last modified\" descending, you are looking for those files that were modified most recently, all of them in the same day (presumably the last day your Bisq was operational).\
 The list should include:<br>
 
-<pre><code class="wiki-source-code" id="source-code-5">&#10;BsqSwapTrades&#10;&#10;DisputeList&#10;&#10;RefundDisputeList&#10;&#10;SequenceNumberMap&#10;&#10;MyVoteList&#10;&#10;OpenOffers&#10;&#10;MyBlindVoteList&#10;&#10;ClosedTrades&#10;&#10;MediationDisputeList&#10;&#10;MyProposalList&#10;&#10;MailboxMessageList&#10;&#10;AccountAgeWitnessStore&#10;&#10;PendingTrades&#10;&#10;MyProofOfBurnList&#10;&#10;PreferencesPayload&#10;&#10;UserPayload&#10;&#10;AddressEntryList&#10;&#10;FailedTrades&#10;&#10;MyReputationList&#10;&#10;TempProposalStore&#10;&#10;NavigationPath&#10;&#10;UnconfirmedBsqChangeOutputList&#10;&#10;IgnoredMailboxMap&#10;&#10;PeerList&#10;&#10;RemovedPayloadsMap&#10;&#10;TradeStatistics3Store&#10;&#10;SignedWitnessStore&#10;&#10;</code></pre>
+<pre><code class="wiki-source-code" id="source-code-5">&#10;BsqSwapTrades&#10;&#10;DisputeList&#10;&#10;RefundDisputeList&#10;&#10;SequenceNumberMap&#10;&#10;MyVoteList&#10;&#10;OpenOffers&#10;&#10;MyBlindVoteList&#10;&#10;ClosedTrades&#10;&#10;MediationDisputeList&#10;&#10;MyProposalList&#10;&#10;MailboxMessageList&#10;&#10;AccountAgeWitnessStore&#10;&#10;PendingTrades&#10;&#10;MyProofOfBurnList&#10;&#10;PreferencesPayload&#10;&#10;UserPayload&#10;&#10;AddressEntryList&#10;&#10;FailedTrades&#10;&#10;MyReputationList&#10;&#10;TempProposalStore&#10;&#10;NavigationPath&#10;&#10;UnconfirmedBsqChangeOutputList&#10;&#10;IgnoredMailboxPayloadHashes&#10;&#10;PeerList&#10;&#10;RemovedPayloadsMap&#10;&#10;TradeStatistics3Store&#10;&#10;SignedWitnessStore&#10;&#10;</code></pre>
 
 Copy all the above files in the corresponding <code class="wiki-source-code" id="source-code-6">btc_mainnet/db</code> folder of your fresh data directory, overwriting the existing ones.
 
@@ -35,8 +35,8 @@ Then, delete from the fresh data directory, and replace with copies from the old
 
 <pre><code class="wiki-source-code" id="source-code-7">btc_mainnet/keys&#10;&#10;btc_mainnet/wallet&#10;&#10;btc_mainnet/tor/hiddenservice&#10;&#10;</code></pre>
 
-Cross your fingers, and start Bisq again hoping that everything, including the state of trades and disputes, has been restored; if not, this is a reversible step as you can simply restore the existing old folder after deleting the fresh one you created.
+Cross your fingers, and start Bisq again hoping that everything, including the state of trades and disputes, has been restored; if not, you can go back to the existing old folder after deleting the fresh one you created, as the steps above only copied files out of it. Going back does not undo what Bisq did on the network while it ran with your old keys: it takes the messages waiting in your mailbox off the network and republishes your open offers.
 
-If anything is off with the wallet balances shown by Bisq after this restore, you can try a SPV resync (or more)
+If anything is off with the wallet balances shown by Bisq after this restore, you can try an [SPV resync](../resyncing-spv-file/#from-the-bisq-interface) in `Settings` > `Network info` > `Resync SPV wallet` (or more)
 
 </div>
