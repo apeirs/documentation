@@ -126,7 +126,7 @@ On the Bisq settings screen, you can set:
 
 - Maximum amount of BTC that can be confirmed per trade (default: {{XmrAutoConfirmDefaultLimit}})
 - Monero Explorer node address (default: nodes run by Bisq contributors; see [below](../trading-monero/#set-up-your-own-node) for how to run your own)
-- Number of required confirmations (default: 5)
+- Number of required confirmations (default: 5, minimum: 2)
 
 Please note that changes to these settings are applied immediately only for trades for which payment hasn\'t been started yet. Restart Bisq for updated settings to apply to all trades.
 

@@ -82,7 +82,7 @@ In general, [the reason for payment field should be left blank](../trading-rules
 
 Some users have reported instances in which an intermediary bank converts a payment\'s currency to the their own currency before converting back to the destination bank\'s local currency, and taking fees for doing this.
 
-If you don\'t want this to happen, consider making the SWIFT sender put \"DO NOT CONVERT\" in the comment field for the wire transfer (not the comment field of the Bisq payment account). This will only work if the recipient is able to handle multi-currency incoming SWIFT payments.
+If you don\'t want this to happen, consider making the SWIFT sender put \"DO NOT CONVERT\" in the comment field for the wire transfer (not the comment field of the Bisq payment account). Agree on this with your trading peer in the trade chat first. This will only work if the recipient is able to handle multi-currency incoming SWIFT payments.
 
 <span class="wiki-legacy-anchor" id="Use_the_correct_fee_option" aria-hidden="true">
 </span>

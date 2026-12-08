@@ -14,7 +14,7 @@ Download, install Bisq.
 
 3\. Write down on paper the **12 words** and the **wallet date**.
 
-4\. These 12 words and date can be used to restore your wallet if you lose access to Bisq.
+4\. These 12 words and date can be used to restore your wallet if you lose access to Bisq. They restore only your BTC and BSQ funds: the seed words are not a replacement for a backup. To recover your payment accounts, trades and keys you need a backup of the data directory (see [Backing up application data](../backing-up-application-data/)).
 
 NEVER GIVE THEM TO ANYBODY. Your wallet seed controls your keys, your keys control your Bitcoin. Don\'t keep them online. Don\'t send them online. Don\'t take a digital picture of them. Keep them offline. Remember - **NOT YOUR KEYS, NOT YOUR BITCOIN!**
 
