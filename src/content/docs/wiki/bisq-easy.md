@@ -42,7 +42,7 @@ The security of the trade is proportional to the reputation of the seller.
 
 As Bisq Easy is <span class="wiki-link-gap">reputation based <small>[unresolved link: reputation based]</small></span>, and reputation provides a fairly low security model, it means traders on Bisq Easy are suited only to rather small amounts of bitcoin.
 
-By default buyers can only exchange messages with sellers that have a certain level of reputation, however, buyers can opt-out from that protection.
+A seller's reputation score limits the amount they can trade: they need {{ReputationScorePerUsd}} of the trade amount, up to {{MaxBisqEasyTrade}}, and at least {{MinSellerReputationScore}} to create a sell offer. See [Reputation](../reputation/#reputation-trade-rules-version-2-1-1-and-later).
 
 Trading with sellers without reputation, or very low reputation, carries significant risks and should be only done if the risks are well understood and managed.
 
