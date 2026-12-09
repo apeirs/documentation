@@ -4,7 +4,7 @@ import { newArticlesManifest, verifyNewArticles } from "./new-articles.mjs";
 import { articleRoute } from "./article-routes.mjs";
 
 const navigation = JSON.parse(readFileSync("src/data/article-groups.json", "utf8"));
-const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 33, 3];
+const expectedGroupCounts = [10, 29, 45, 22, 14, 13, 13, 20, 32, 3];
 
 /** Articles taken off the site after the restoration, and where their addresses lead (src/data/removed-articles.json). */
 export const removedArticles = JSON.parse(readFileSync("src/data/removed-articles.json", "utf8")).items;

@@ -8946,48 +8946,6 @@
       ]
     },
     {
-      "title": "Teams",
-      "slug": "teams",
-      "route": "/teams/",
-      "original_url": "https://bisq.wiki/Teams",
-      "source_language": "en",
-      "headings": [
-        {
-          "text": "List of Teams",
-          "anchor": "list-of-teams",
-          "legacy_id": "List_of_Teams",
-          "html_level": 2
-        },
-        {
-          "text": "Limits on growth",
-          "anchor": "limits-on-growth",
-          "legacy_id": "Limits_on_growth",
-          "html_level": 2
-        },
-        {
-          "text": "Privacy and security",
-          "anchor": "privacy-and-security",
-          "legacy_id": "Privacy_and_security",
-          "html_level": 2
-        },
-        {
-          "text": "Control",
-          "anchor": "control",
-          "legacy_id": "Control",
-          "html_level": 2
-        },
-        {
-          "text": "Recruitment",
-          "anchor": "recruitment",
-          "legacy_id": "Recruitment",
-          "html_level": 2
-        }
-      ],
-      "image_ids": [
-        "source-image-1"
-      ]
-    },
-    {
       "title": "Tikkie",
       "slug": "tikkie",
       "route": "/tikkie/",

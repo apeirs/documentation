@@ -15,7 +15,7 @@ Find articles by topic or name, or use the [complete title index](all/).
 - [Troubleshooting](troubleshooting/) (13): Errors, stuck transactions and performance
 - [Advanced setup](setup/) (14): Nodes, Tails, Qubes, command line and mobile
 - [DAO and BSQ](dao/) (20): BSQ, governance and compensation
-- [Contributing](contribute/) (34): Roles, teams and project processes
+- [Contributing](contribute/) (33): Roles, teams and project processes
 - [Reference](reference/) (3): Background articles and wiki history
 
 ## Saved wiki links

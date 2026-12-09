@@ -21,7 +21,7 @@ test("original articles, additions and new articles appear once in navigation an
 });
 
 test("removed articles (#259): off the site, with a page their addresses lead to", () => {
-  assert.deepEqual(removedArticles.map((item) => item.slug), ["ubiquitous-law-enforcement", "bisqpro", "cbdc", "fiat", "foss", "howto", "templates-as-macros", "emergency-multisig-payout-tool"]);
+  assert.deepEqual(removedArticles.map((item) => item.slug), ["ubiquitous-law-enforcement", "bisqpro", "cbdc", "fiat", "foss", "howto", "templates-as-macros", "emergency-multisig-payout-tool", "teams"]);
   const served = new Set(collectGuides().map((guide) => guide.slug));
   for (const item of removedArticles) {
     assert.ok(["snapshot", "older copy"].includes(item.source), item.slug);
