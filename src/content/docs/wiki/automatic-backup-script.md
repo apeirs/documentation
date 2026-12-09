@@ -113,7 +113,7 @@ fi
 &#10;ARCHIVE_COUNT=$(find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | wc -l)
 &#10;if [ "${ARCHIVE_COUNT}" -gt "${BACKUP_COUNT}" ]; then
   echo "found ${ARCHIVE_COUNT} backups, removing oldest one(s)"
-  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"${BACKUP_COUNT}" | xargs -I {} rm -f {}
+  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"$((BACKUP_COUNT + 1))" | xargs -I {} rm -f {}
 fi
 </code></pre>
 
@@ -246,7 +246,7 @@ Paste the following code and edit where needed:
 <pre><code class="wiki-source-code" id="source-code-12">
 #!/bin/bash
 &#10;# ==== EDIT THE FOLLOWING ====
-SOURCE_DIR="/Users/YOURUSERNAME/Library/Application\ Support/Bisq/btc_mainnet"
+SOURCE_DIR="/Users/YOURUSERNAME/Library/Application Support/Bisq/btc_mainnet"
 TARGET_FOLDER="/Volumes/BACKUPS/BISQ1"
 BACKUP_COUNT=4
 # ============================
@@ -306,7 +306,7 @@ fi
 &#10;ARCHIVE_COUNT=$(find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | wc -l)
 &#10;if [ "${ARCHIVE_COUNT}" -gt "${BACKUP_COUNT}" ]; then
   echo "Found ${ARCHIVE_COUNT} backups, removing oldest one(s)"
-  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"${BACKUP_COUNT}" | xargs -I {} rm -f {}
+  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"$((BACKUP_COUNT + 1))" | xargs -I {} rm -f {}
 fi
 </code></pre>
 
@@ -357,7 +357,7 @@ mv "/tmp/${ARCHIVE_NAME}" "${TARGET_FOLDER}"
 &#10;ARCHIVE_COUNT=$(find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | wc -l)
 &#10;if [ "${ARCHIVE_COUNT}" -gt "${BACKUP_COUNT}" ]; then
   echo "found ${ARCHIVE_COUNT} backups, removing oldest one(s)"
-  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"${BACKUP_COUNT}" | xargs -I {} rm -f {}
+  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"$((BACKUP_COUNT + 1))" | xargs -I {} rm -f {}
 fi
 </code></pre>
 
@@ -447,7 +447,7 @@ mv "/tmp/${ARCHIVE_NAME}" "${ARCHIVE_PATH}"
 &#10;ARCHIVE_COUNT=$(find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | wc -l)
 &#10;if [ "${ARCHIVE_COUNT}" -gt "${BACKUP_COUNT}" ]; then
   echo "Found ${ARCHIVE_COUNT} backups, removing oldest one(s)"
-  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"${BACKUP_COUNT}" | xargs -I {} rm -f {}
+  find "${TARGET_FOLDER}" -maxdepth 1 -type f -name "${ARCHIVE_ROOT}*.7z" | sort -r | tail -n +"$((BACKUP_COUNT + 1))" | xargs -I {} rm -f {}
 fi
 </code></pre>
 
