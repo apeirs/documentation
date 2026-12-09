@@ -59,7 +59,7 @@ The recommended method for Debian-based systems like Ubuntu is the automated ins
 
 ### Method 1: Installation Script (Recommended for Debian/Ubuntu) {#method-1-installation-script-recommended-for-debian-ubuntu}
 
-This script automates the installation of dependencies, building the software, configuring the Tor hidden service, and setting up the pricenode to run as a system service.
+This script automates the installation of dependencies, building the software, configuring the Tor hidden service, and setting up the pricenode to run as a system service. At the moment the script does not give a working install without manual changes: it installs Java 11 while the pricenode needs Java 21, and the service and start script look for files in the wrong places. The problems and their fixes are tracked in [bisq-pricenode#68](https://github.com/bisq-network/bisq-pricenode/issues/68).
 
 1. Ensure \`curl\` and \`sudo\` are available: \`sudo apt update && sudo apt install curl\`
 2. Run the installer script:
