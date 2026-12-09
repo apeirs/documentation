@@ -23,8 +23,6 @@ All scripts require 7z compression (7-zip on Windows, p7zip-full on Linux, p7zip
 
 The provided code will backup all functional files in the data directory, leaving out non-unique files that the Bisq application will fetch/re-create autonomously, and compress them into a 7zip archive, keeping the number of last backups that you define, while deleting the oldest one(s) if the existing number of backups is higher.
 
-**Review before scheduling:** these scripts use fixed file lists, so verify that they cover your installed release and test restoration into a separate directory. Copying live files is not a guaranteed consistent snapshot; prefer a copy made while Bisq is closed. The examples do not check every archive command for success before reporting completion or deleting old backups: disable rotation until creation and archive testing succeed, and keep a known-good independent copy. The Unix rotation starts at the Nth file, so it retains one fewer archive than `BACKUP_COUNT`; a corrected rotation must start at N+1 and still check archive success before deleting anything. Compression alone does not encrypt the backup, and `-spf` stores full paths, so inspect extraction paths before restoring.
-
 It is advised that you direct the backups to either an external drive, or a NAS, or an encrypted cloud storage.
 
 Depending on how bulletproof of a backup schedule you want, you can increase the number of backups to keep on disk to 10 or more (the size of each depends on the history of your instance, but it usually resides in a few tens of MB, often less) and the frequency the script runs with, for example every 1 or 2 hours.
