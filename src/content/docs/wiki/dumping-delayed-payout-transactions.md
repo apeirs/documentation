@@ -35,6 +35,8 @@ Shortly after running one of the commands above, you will find 3 newly-created f
 
 ## Next steps {#next-steps}
 
+Dumping the DPT does not mean you should broadcast it. Broadcasting it sends the trade funds to the Bisq Burning Men, as opening arbitration does, and the refund is then up to the arbitrator. Only broadcast it yourself if the trade is due for arbitration (the mediator\'s suggestion was not accepted or your trading peer is unresponsive, and the lock time is over: 10 days for altcoin trades, 20 days for fiat trades) and you cannot open arbitration from within Bisq.
+
 You can broadcast the DPT through any online tx broadcaster service, like that of [mempool.space](https://mempool.space/tx/push).
 
 Publishing the DPT will enable the arbitration process, where communication with RefundAgent will be necessary in order to manage the dispute. Chances are that if you need to manually broadcast the DPT, you cannot communicate with RefundAgent through the normal arbitration chat, so you will have to contact him through matrix, [Finding your arbitrator](../finding-your-arbitrator/)

@@ -10,7 +10,7 @@ tableOfContents: false
 
 Elevated **account limits** apply to fiat payment accounts in order to limit damage a malicious user can do while allowing honest users to start trading immediately with no KYC and utmost privacy.
 
-Altcoin accounts can trade 0.25 BTC right away (reduced from 0.5 BTC for security reasons), but all fiat payment account types have limits lower than 0.25 BTC to match their particular risk profiles (see [this table](../payment-methods/#fiat-payment-methods) for details). Some payment methods with chargeback risk implement a mechanism called *account signing* that restricts trading activity until a trader proves their integrity to further secure against foul play.
+Altcoin accounts can trade {{MaxTradeSizeAltcoin}} right away (reduced from 0.5 BTC for security reasons). Most fiat payment account types have a limit of {{MaxTradeSizeBisq1}}, and a few lower-risk ones more, up to {{MaxTradeSizeAltcoin}}, to match their particular risk profiles (see [this table](../payment-methods/#fiat-payment-methods) for details). Some payment methods with chargeback risk implement a mechanism called *account signing* that restricts trading activity until a trader proves their integrity to further secure against foul play.
 
 To reduce the size of trades entering arbitration Bisq also sets new users trade limits to be 0.1 BTC. This is an additional limit to account limits but users can opt out of this limit at any time.
 
