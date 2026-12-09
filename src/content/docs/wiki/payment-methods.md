@@ -117,7 +117,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1. The BTC 
 <td>Global (AUD, CAD, GBP, HKD, USD)</td>
 <td>1 day</td>
 <td>0.0624</td>
-<td>CelPay limit: ~$2,500/day.</td>
+<td><strong>No longer usable:</strong> Celsius closed its apps, including CelPay, on 29 February 2024. Bisq 1 still lists the method.</td>
 </tr>
 <tr>
 <td>Domestic Wire Transfer*</td>
@@ -243,7 +243,7 @@ Below is a list of fiat payment methods currently supported in Bisq v1. The BTC 
 <td>India</td>
 <td>1 day</td>
 <td>0.0250</td>
-<td>PayTM limit: ~100,000 INR/transaction.</td>
+<td><strong>Restricted:</strong> Paytm Payments Bank wallets cannot take further credits since 15 March 2024, so a PayTM wallet payment cannot be received. Bisq 1 still lists the method.</td>
 </tr>
 <tr>
 <td>Perfect Money*</td>
