@@ -98,7 +98,7 @@ Bisq Easy can be implemented as a mobile app (at least for Android there are no 
 
 ### Multiple wallets {#multiple-wallets}
 
-The standard Bisq 2 release does not include an integrated wallet (see [Bisq 2 Wallet](../bisq-2-wallet/)), but work is underway to support multiple wallet options.
+Currently Bisq 2 only offers the Bisq Easy protocol, and does not include an integrated wallet (see [Bisq 2 Wallet](../bisq-2-wallet/)), but work is underway to support multiple wallet options.
 
 Bitcoin core as a full wallet is already implemented (but not exposed in the UI). For users who do not want to run a full Bitcoin node, there will be a light wallet option. Currently Electrum is implemented but we might change to another solution.
 
