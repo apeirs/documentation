@@ -69,6 +69,8 @@ Mediators will be able to:
 - Help cancel trade if needed
 - Report a trader who severely violated the trade rules to the moderator who can ban the user.
 
+Mediators cannot enforce an outcome or guarantee recovery of funds (see [Dispute resolution in Bisq 2](../dispute-resolution-in-bisq-2/#mediation-in-bisq-easy)).
+
 Depending on the form of reputation used, a fraudulent seller can get their bonded BSQ confiscated by the DAO or their Bisq 1 onion address banned. As all reputation is linked to the user profile, a banned user profile disables their reputation.
 
 <span class="wiki-legacy-anchor" id="Security_deposit_requirements" aria-hidden="true">
