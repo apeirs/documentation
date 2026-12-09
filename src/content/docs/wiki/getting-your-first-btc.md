@@ -10,15 +10,15 @@ tableOfContents: false
 
 <aside class="wiki-admonition" role="note">
 
-**Retired**
+**Note**
 
-The Get your first BTC room has been retired and replaced by [Bisq Easy](../bisq-easy/).
+The Get your first BTC room still exists, but users are invited to use [Bisq Easy](../bisq-easy/) in order to buy their first BTC.
 
 </aside>
 
 To help new Bisq users who don\'t already have enough bitcoin to use Bisq, there is an **informal market for small BTC trades**.
 
-Trades take place on the [Matrix bisq.chat](../matrix-bisq-chat/) space, in the [Get your first BTC](https://matrix.to/#/#bisq.btc:bitcoin.kyoto) room. You need to join [bisq.chat](https://www.bisq.chat) first to be allowed to join the *Get your first BTC* room.
+Trades take place on the [Matrix bisq.chat](../matrix-bisq-chat/) space, in the [Get your first BTC](https://matrix.to/#/#bisq.btc:bitcoin.kyoto) room. You need to join [bisq.chat](https://bisq.chat) first to be allowed to join the *Get your first BTC* room.
 
 As of 2024, the get your first BTC room has now been largely replaced by [Bisq Easy](../bisq-easy/).
 
