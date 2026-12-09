@@ -124,12 +124,12 @@ A continuación mostramos una lista de métodos de pago soportados actualmente p
 
 Bisq también sporta una [variedad (eng)](https://bisq.network/markets/) de criptomonedas para comprar y vender bitcoin, como <a href="../trading-monero/">XMR</a>, <span class="wiki-link-gap">ETH <small>[unresolved link: ETH]</small></span>, <span class="wiki-link-gap">ZEC <small>[unresolved link: ZEC]</small></span>, <a href="../trading-l-btc/">L-BTC</a> or <span class="wiki-link-gap">LTC <small>[unresolved link: LTC]</small></span>.
 
-Debido a que las transferencias altcoin son reversibles y relativamente rápidas, los intercambios de altcoin pueden ser hasta de 2BTC desde el inicio (no es necesario esperar al envejecimiento o firmado de la cuenta).
+Debido a que las transferencias altcoin son irreversibles y relativamente rápidas, los intercambios de altcoin pueden ser hasta de {{MaxTradeSizeAltcoin}} desde el inicio (no es necesario esperar al envejecimiento o firmado de la cuenta).
 
 | Método de pago | Periodo de intercambio | Límite por intercambio |
 | --- | --- | --- |
-| Altcoins | 1 día | 2.00 BTC |
-| Altcoins Instant | 1 hora | 2.00 BTC |
+| Altcoins | 1 día | {{MaxTradeSizeAltcoin}} |
+| Altcoins Instant | 1 hora | {{MaxTradeSizeAltcoin}} |
 
 <details class="wiki-table-source" data-pagefind-ignore><summary>Original table source</summary><pre><code>{| class="wikitable"
 |-
