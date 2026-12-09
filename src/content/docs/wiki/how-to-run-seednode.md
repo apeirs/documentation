@@ -6,6 +6,6 @@ tableOfContents: false
 
 <div class="wiki-recovered-article" lang="en">
 
-<p>How to run a seednode <a href="https://docs.bisq.network/exchange/howto/run-seednode.html&lt;!-- BISQ VERSION: general --&gt;" rel="noopener noreferrer">https://docs.bisq.network/exchange/howto/run-seednode.html&lt;!-- BISQ VERSION: general --&gt;</a></p>
+How to run a seednode: see the [seednode README](https://github.com/bisq-network/bisq/blob/master/seednode/README.md) in the Bisq repository.
 
 </div>
