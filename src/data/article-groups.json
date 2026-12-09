@@ -743,7 +743,7 @@
       "id": "contribute",
       "label": "Contributing",
       "blurb": "Roles, teams and project processes",
-      "count": 33,
+      "count": 32,
       "articles": [
         {
           "title": "Bisq 2 Roles",
@@ -856,10 +856,6 @@
         {
           "title": "Support Team Lead",
           "route": "/support-team-lead/"
-        },
-        {
-          "title": "Teams",
-          "route": "/teams/"
         },
         {
           "title": "Translation",

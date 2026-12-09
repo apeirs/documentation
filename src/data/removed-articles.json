@@ -8,6 +8,7 @@
     { "title": "FOSS", "slug": "foss", "wiki_address": "FOSS", "source": "snapshot", "to": { "page": "/browse/all/", "label": "All articles" }, "issue": 259 },
     { "title": "Howto", "slug": "howto", "wiki_address": "Howto", "source": "snapshot", "to": { "page": "/browse/all/", "label": "All articles" }, "issue": 259 },
     { "title": "Templates as macros", "slug": "templates-as-macros", "wiki_address": "Templates_as_macros", "source": "snapshot", "to": { "page": "/shared-values/", "label": "Shared values" }, "issue": 260 },
-    { "title": "Emergency Multisig payout tool", "slug": "emergency-multisig-payout-tool", "wiki_address": "Emergency_Multisig_payout_tool", "source": "older copy", "to": { "article": "manual-payout" }, "pull": 97 }
+    { "title": "Emergency Multisig payout tool", "slug": "emergency-multisig-payout-tool", "wiki_address": "Emergency_Multisig_payout_tool", "source": "older copy", "to": { "article": "manual-payout" }, "pull": 97 },
+    { "title": "Teams", "slug": "teams", "wiki_address": "Teams", "source": "snapshot", "to": { "page": "/categories/teams/", "label": "Teams category" }, "pull": 100 }
   ]
 }
